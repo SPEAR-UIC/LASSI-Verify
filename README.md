@@ -2,6 +2,8 @@
 
 <img src="lassi/lassi-verify-logo.png" alt="LASSI-Verify Logo" width="300"/>
 
+[![DOI](https://zenodo.org/badge/1034799477.svg)](https://doi.org/10.5281/zenodo.24704760)
+
 ## What is LASSI-Verify?
 
 LASSI-Verify is an adaptive empirical verification framework for parallel scientific GPU code transformations. Its goal is to determine whether an LLM-generated refactoring of a CUDA kernel (optimized for runtime performance) is functionally equivalent to the original source and genuinely better-performing. The framework is adaptive in that verification properties are drawn from structured catalogs and instantiated relative to each specific transformation, while the three-tier architecture and mandatory coverage requirements remain fixed.
@@ -150,6 +152,14 @@ python -m lassi_verify_analysis.run_all \
 Point `--data-dir` at a run's `generated_codes/experiment/<label>__<timestamp>/` folder, or at a folder you've collected CSVs into. It must contain `lassi-verify_pipeline_data.csv` (required) and `lassi-verify_attempt_log.csv` (optional); the pipeline's `result_` filename prefix is also recognized.
 
 ## Reproducing the Paper
+
+The code and data that accompany the paper are archived as release [`v1.0.0`](https://github.com/SPEAR-UIC/LASSI-Verify/releases/tag/v1.0.0):
+
+| Paper | Release | Archive (DOI) |
+|---|---|---|
+| Dearing et al., Correctness '26 at SC26 | [`v1.0.0`](https://github.com/SPEAR-UIC/LASSI-Verify/releases/tag/v1.0.0) | [10.5281/zenodo.24704761](https://doi.org/10.5281/zenodo.24704761) |
+
+To reproduce the paper, check out that tag (`git checkout v1.0.0`) or download the archive. The DOI in the badge at the top, [10.5281/zenodo.24704760](https://doi.org/10.5281/zenodo.24704760), always resolves to the latest LASSI-Verify release.
 
 The per-trial records behind the paper's results are in [`paper_data/`](paper_data/): the oracle results, attempt logs, pipeline data and verification logs of the 17 experiment folders that make up the 16 kernels, 350 LASSI variants and 37 zero-shot variants (see [`paper_data/README.md`](paper_data/README.md)). To check every reproducible number in the paper against them, with no GPU and no LLM:
 
