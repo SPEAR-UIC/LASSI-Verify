@@ -187,8 +187,8 @@ No code changes required when adding a new kernel from the HeCBench collection n
 
 LASSI-Verify is part of a suite of tools from the SPEAR research group exploring LLM-based automated refactoring of parallel scientific GPU/HPC code:
 
-- **LASSI** — the original self-correcting pipeline for translating parallel scientific code between languages (e.g., CUDA to OpenMP) via an iterative LLM self-correction loop. LASSI-Verify's self-correction loop builds directly on this design.
-- **LASSI-EE** — re-targets the same self-correction loop at energy-efficiency refactoring, using runtime GPU power profiling and an LLM-as-judge screening step.
+- [**LASSI**](https://github.com/SPEAR-UIC/LASSI) — the original self-correcting pipeline for translating parallel scientific code between languages (e.g., CUDA to OpenMP) via an iterative LLM self-correction loop. LASSI-Verify's self-correction loop builds directly on this design.
+- [**LASSI-EE**](https://github.com/SPEAR-UIC/LASSI-EE) — re-targets the same self-correction loop at energy-efficiency refactoring, using runtime GPU power profiling and an LLM-as-judge screening step.
 - **LASSI-Verify** (this repository) — replaces human review / LLM-judge screening with a three-tier empirical verification framework plus a witness chain for cheat-resistant loop-deletion detection.
 
 See the Citation section below for references to all three.
