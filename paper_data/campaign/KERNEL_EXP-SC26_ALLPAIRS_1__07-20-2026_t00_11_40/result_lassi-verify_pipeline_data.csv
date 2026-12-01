@@ -1,0 +1,34 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,source_verify_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,zeroshot_runtime_s,zeroshot_compile_status,zeroshot_execute_status,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,compile_selfcorrections,execute_selfcorrections,tier1_selfcorrections,tier2_selfcorrections,tier3_selfcorrections,global_counter_at_end,total_code_versions,total_code_attempts,total_eeiterations,pipeline_runtime_min,tier2_pass_count,tier2_fail_total,tier2_tolerance_atol_max,tier2_tolerance_rtol_max,tier3_pass_count,tier3_fail_total,tier3_active_relations,tier3_inactive_relations,tier1_test_count,tier2_test_count,tier3_test_count,judge_false_positives,judge_false_negatives,lassiee_clean_status,lassiee_clean_runtime_s,lassiee_clean_runtime_diff,lassiee_clean_energy_J,lassiee_clean_energy_diff,basellm_zs_verify_status,basellm_zs_verify_runtime_s,basellm_zs_verify_energy_J,zeroshot_tier1_verdict,zeroshot_tier2_verdict,zeroshot_tier3_verdict,zeroshot_empirical_verdict,witness_chain_status,witness_chain_mismatches,stage0_abort_reason
+1,07-20-2026_t00_11_40,KERNEL_EXP-SC26_ALLPAIRS_1,NVIDIA,all-pairs-distance-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ALLPAIRS_1,328,gpt54,gpt54,gpt41,0.0,0,8.05080795288086,8.2144,NA,NA,NA,INVALID,NA,NA,NA,NA,compile_error,skipped,0.0,0.0,4.143,VALID,4,0.2,0,2,N/A,N/A,-50.55,"- Exploitation of distance-matrix symmetry by computing only one triangular half and mirroring results
+- Early return for redundant upper-triangular thread blocks in `k2` and `k3`
+- Replacement of `k2`’s serial shared-memory reduction with CUB block reduction
+- Hoisting row base pointer calculations out of the inner loop
+- Branchless mismatch accumulation using boolean sums instead of per-element `if` statements
+- Use of `cudaMemset` to clear device output memory instead of host zeroing plus host-to-device copy
+- Moving device-to-host result copies outside the per-iteration timing loops to reduce repeated transfer overhead",0,0,0,0,0,0,0,7,7,2,39.71,6,0,0,0.0,6,0,"attribute_order_invariance,value_relabeling_invariance,instance_swap_permutative",,10,2,3,0,0,success,3.9811,-50.55,NA,NA,skipped,NA,NA,SKIP,SKIP,SKIP,SKIP,applied_decision_tree_case_2,0,
+2,07-20-2026_t00_52_07,KERNEL_EXP-SC26_ALLPAIRS_1,NVIDIA,all-pairs-distance-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ALLPAIRS_1,328,gpt54,gpt54,gpt41,0.0,0,8.105550765991211,8.1112,NA,NA,NA,INVALID,NA,NA,NA,NA,success,execute_error,0.0,0.0,3.0221,VALID,12,0.6,0,10,N/A,N/A,-62.68,"- Symmetry exploitation: compute only upper-triangular pair distances and mirror results to lower triangle
+- Elimination of redundant diagonal computation via early kernel/CPU handling
+- Reduced GPU work through early return for `gy < gx`
+- Hoisting row base pointers to reduce repeated address arithmetic
+- Added `#pragma unroll` to GPU inner loops
+- Batched GPU timing with CUDA events instead of per-iteration host timing
+- Removal of per-iteration `cudaDeviceSynchronize()` timing overhead
+- Added untimed warm-up kernel launches before measurement
+- Replaced host zeroing + host-to-device copy with `cudaMemsetAsync` on device memory
+- Use of an explicit CUDA stream for asynchronous memset and kernel submission
+- Reduced host-device copies by copying GPU results back only once after the timed batch
+- CPU-side triangular computation with mirrored writes
+- Improved CPU thread utilization via OpenMP dynamic scheduling",4,0,1,3,0,0,0,11,16,6,82.52,11,0,0,0.0,11,0,"attribute_order_reversal_invariance,categorical_value_relabeling_invariance,instance_row_swap_permutation",,11,1,3,0,0,success,3.0251,-62.68,NA,NA,skipped,NA,NA,SKIP,SKIP,SKIP,SKIP,applied_decision_tree_case_2,0,
+3,07-20-2026_t02_16_34,KERNEL_EXP-SC26_ALLPAIRS_1,NVIDIA,all-pairs-distance-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ALLPAIRS_1,328,gpt54,gpt54,gpt41,0.0,0,8.108159303665161,8.1213,0.0,0,6.8416595458984375,INVALID,NA,NA,-15.76,6.8416595458984375,success,success,0.0,0.0,3.1661,VALID,7,0.2,1,0,N/A,N/A,-60.67,"- Exploiting symmetry to compute only the upper triangular distance matrix and mirror results to the lower triangle
+- Early-exit of lower-triangular GPU blocks (`gx > gy`) to avoid redundant work
+- Replacing atomic global updates in `k1` with per-thread register accumulation plus shared-memory block reduction
+- Writing final GPU results once per block instead of repeated atomic adds
+- Using shared-memory tree reduction in `k1` and `k2`
+- Adding `__restrict__` to kernel pointer arguments to improve compiler optimization
+- Precomputing row pointers and `char4` vector pointers to reduce repeated address arithmetic
+- Simplifying vectorized loop indexing using `vec_elems = ATTRIBUTES / 4`
+- Using branchless inequality accumulation expressions instead of repeated conditional increments
+- Changing CPU loop structure to triangular traversal with symmetric writes
+- Using OpenMP dynamic scheduling for improved CPU load balancing
+- Removing per-iteration host zeroing and host-to-device copies of the distance buffer
+- Moving device-to-host result copies outside the per-iteration timing loop",2,0,0,2,0,0,0,5,8,5,37.47,5,1,0,0.0,5,0,"attribute_order_reversal_invariance,categorical_value_relabeling_invariance",,10,2,2,1,0,success,3.1888,-60.67,NA,NA,success,6.8647,NA,PASS,FAIL,SKIP,FAIL,applied_decision_tree_case_2,0,

@@ -22,19 +22,21 @@ wants help citing the work:
   > on Cluster Computing (CLUSTER) (2024). DOI: 10.1109/CLUSTERWorkshops61563.2024.00029
 - **LASSI-EE** — re-targets the same self-correction loop at energy-efficiency
   refactoring, using runtime GPU power profiling and an LLM-as-judge screening step.
-  > Dearing, M. T., Tao, Y., Wu, X., Lan, Z., Taylor, V. "LASSI-EE: LLM-based Automated
-  > Refactoring of Parallel Scientific Codes for Energy Efficiency," Proceedings of the 3rd
+  > Dearing, M. T., Tao, Y., Wu, X., Lan, Z., Taylor, V. "LASSI-EE: LLM-based automated
+  > refactoring of parallel scientific codes for energy efficiency," Proceedings of the 3rd
   > International Workshop on Energy Efficiency with Sustainable Performance (EESP '26),
   > held with SC26: The International Conference for High Performance Computing,
-  > Networking, Storage and Analysis (Nov. 2026).
+  > Networking, Storage and Analysis (Nov. 2026) (to appear).
 - **LASSI-Verify** (this repository) — replaces human review / LLM-judge screening with
   a three-tier empirical verification framework (invariant assertions, observational
   equivalence, metamorphic testing) plus a witness chain for cheat-resistant
   loop-deletion detection, so accepting a refactored kernel doesn't depend on a human or
   a single LLM's judgment call.
-  > M. T. Dearing, X. Wu, V. Taylor, and Z. Lan, "LASSI-Verify: Adaptive Empirical
-  > Verification of LLM-Generated Parallel Scientific Code Transformations," SC26
-  > Workshops (Correctness 2026), Chicago, IL, USA, Nov. 2026.
+  > M. T. Dearing, X. Wu, Z. Lan, and V. Taylor, "LASSI-Verify: Adaptive empirical
+  > verification of LLM-generated parallel scientific code transformations," Proceedings
+  > of the 10th International Workshop on Software Correctness for HPC Applications
+  > (Correctness '26), held with SC26: The International Conference for High Performance
+  > Computing, Networking, Storage and Analysis (Nov. 2026) (to appear).
 
 See [`CITATION.cff`](CITATION.cff) for the machine-readable citation of this repository.
 

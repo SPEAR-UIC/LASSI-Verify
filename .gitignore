@@ -51,3 +51,7 @@ LASSI_power_pipeline_v4.ipynb
 # Runtime-generated benchmark output data files
 source_codes/**/*.dat
 test_codes/**/*.dat
+
+# Paper reproduction data (small, intentionally tracked)
+!paper_data/**/*.csv
+paper_results/

@@ -1,0 +1,5 @@
+app_name,trial_number,code_version,generation_type,oracle_class,oracle_method,oracle_verdict,class1_verdict,class2_verdict,oracle_detail,strip_status,run_args,source_fingerprint,variant_fingerprint,source_signal,variant_signal,tolerance
+murmurhash3,1,2,zeroshot,class1,builtin_check,UNTESTABLE_RUN,,,"CUDA error at /tmp/oracle_yelhtjo4/variant.cu:267: misaligned address
+",ok,750000 500,,,,,
+murmurhash3,2,2,zeroshot,class1,builtin_check,PASS,PASS,,,ok,750000 500,,,,,
+murmurhash3,3,2,zeroshot,class1,builtin_check,PASS,PASS,,,ok,750000 500,,,,,

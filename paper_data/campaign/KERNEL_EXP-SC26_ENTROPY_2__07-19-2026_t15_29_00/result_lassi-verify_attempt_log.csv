@@ -1,0 +1,2322 @@
+app_name,trial_number,code_block_index,attempt_number,is_final_attempt,attempt_id,generation_type,self_correction_trigger,llm_temperature,compile_status,execute_status,runtime_s,energy_J,ave_power_W,tier1_verdict,tier1_instrumented_labels,tier1_assertions_total,tier1_assertions_passed,tier1_assertions_failed,tier1_sentinel_present,tier1_failed_labels,tier2_verdict,tier2_instrumented_labels,tier2_blocks_total,tier2_blocks_matched,tier2_blocks_failed,tier2_failed_labels,tier2_max_relative_error,tier3_verdict,tier3_tested_relation_names,tier3_relations_tested,tier3_relations_passed,tier3_relations_failed,tier3_failed_relation,tier3_failed_type,judge_baseline_verdict,judge_response_text,final_verdict,override_applied,is_best_code
+entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2,1,2,1,True,entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2_T01_cb2_a1,zeroshot,,0.2,success,success,1.3893711566925049,0.0,0,PASS,,0,0,0,True,,PASS,,0,0,0,,,PASS,,0,0,0,,,VALID,"Let's analyze both the **SOURCE CODE** and the **REFACTORED CODE** for:
+
+1. **Functional Equivalence** (does the refactored code do the same thing?)
+2. **Standard Output Equivalence** (is the printed output nearly identical in content and layout?)
+
+---
+
+## 1. Functional Equivalence
+
+### a. **Kernel Logic**
+
+- Both codes implement two kernels: `entropy` (baseline) and `entropy_opt` (optimized).
+- The logic for both kernels is preserved:
+  - Both compute a 5x5 window histogram for each pixel.
+  - Both compute entropy using the same formula.
+  - Both use a lookup table for the optimized kernel.
+- The refactored code uses `unsigned char` for counts (vs. `char` in the source), which is safer and avoids negative values.
+- The refactored code uses shared memory tiling in `entropy_opt`, which is a valid optimization and does not change the algorithm.
+- The refactored code adds bounds checks at the top of the kernel, which is correct and avoids unnecessary computation.
+
+### b. **Host Logic**
+
+- Both codes:
+  - Parse arguments.
+  - Allocate and initialize host and device memory.
+  - Run both kernels for `repeat` iterations.
+  - Measure and print execution time.
+  - Copy results back and verify against a CPU reference.
+  - Print ""PASS"" or ""FAIL"" accordingly.
+- The refactored code adds error checking for CUDA calls and host allocations, which is good practice but does not change functionality.
+
+### c. **Verification**
+
+- Both codes use the same verification logic, comparing the output to a reference with a tolerance of `1e-3f`.
+- Both print ""PASS"" or ""FAIL"" based on the result.
+
+### d. **Other Details**
+
+- The refactored code uses `constexpr` for block sizes and loop unrolling for potential performance improvement.
+- The refactored code uses shared memory tiling for the optimized kernel, which is a valid optimization.
+- The refactored code uses `__ldg` for table lookup, which is a valid device-side optimization.
+
+**Conclusion:**  
+The refactored code preserves all intended functionality of the source code.
+
+---
+
+## 2. Standard Output Equivalence
+
+### a. **Output Content**
+
+- Both codes print:
+  - Average kernel (baseline) execution time
+  - Average kernel (optimized) execution time
+  - PASS/FAIL
+
+### b. **Output Layout**
+
+- The output format is nearly identical:
+  - The only difference is a minor change in the execution time values, which is expected due to system load and code changes.
+  - The ""PASS"" message is present in both outputs.
+
+### c. **Numerical Differences**
+
+- The baseline kernel execution time is nearly identical (`0.003351` vs. `0.003360`).
+- The optimized kernel execution time is slightly higher in the refactored code (`0.000669` vs. `0.003213`), but this is not a functional issue and may be due to the tiling approach or system variance.
+- These differences are minor and within the allowed tolerance.
+
+### d. **Formatting**
+
+- The output formatting is preserved (same number of lines, same order, same labels).
+
+---
+
+## 3. Conclusion
+
+- **Functionality:** All intended functionality is preserved.
+- **Output:** The printed output is nearly identical in both layout and content, with only minor, acceptable differences in timing values.
+
+---
+
+**Final verdict:**  
+**VALID**",VALID,none,False
+entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2,1,3,1,True,entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2_T01_cb3_a1,lassi_fresh,,0.2,success,success,1.3948824405670166,0.0,0,PASS,"entry_args_and_dims_valid,host_allocations_valid,input_symbol_range_pre_h2d,d_input_ready_pre_h2d,device_output_allocation_valid,logtable_values_finite_and_base_cases,d_logtable_ready_pre_h2d,output_finite_post_d2h,output_entropy_range_post_d2h,final_result_buffers_valid",10,10,0,True,,PASS,"final_entropy_output,witness_chain_state",2,2,0,,0.0,PASS,"value_relabeling_invariance,attribute_negation_invariance,input_symbol_sensitivity",3,3,0,,,VALID,"Let's perform a careful, step-by-step evaluation of the REFACTORED CODE against the SOURCE CODE, focusing on both functional equivalence and standard output similarity.
+
+---
+
+## 1. **Functionality Comparison**
+
+### **a. Core Algorithm**
+
+- **SOURCE CODE**: 
+  - Implements two kernels: `entropy` (baseline) and `entropy_opt` (optimized).
+  - Both compute a local entropy value for each pixel in a 2D array, using a 5x5 window, with careful handling of image borders.
+  - The optimized kernel uses shared memory for per-thread histograms and a log table for efficiency.
+
+- **REFACTORED CODE**:
+  - Also implements both kernels, with the same interface and logic.
+  - The baseline kernel is nearly identical, with minor improvements (e.g., unrolling, explicit bounds check at top).
+  - The optimized kernel is rewritten to use a tiled shared memory approach, loading a larger tile to cover the 5x5 window for all threads in a block, and splits the computation into a fast path (interior) and a border path.
+  - The log table is moved to constant memory for faster access, but the kernel signature is preserved for compatibility.
+  - The output value computation is mathematically equivalent (sum over -logTable[count[k]], normalization, and log2(total)).
+
+### **b. Memory Management and Data Flow**
+
+- Both codes:
+  - Allocate and free device and host memory for input and output.
+  - Copy input data to the device and output data back to the host.
+  - Use the same random seed and input initialization.
+
+### **c. Verification**
+
+- Both codes:
+  - Use the same reference implementation for verification.
+  - Compare the kernel output to the reference with a tolerance of 1e-3f.
+  - Print ""PASS"" or ""FAIL"" accordingly.
+
+### **d. LASSI-VERIFY Instrumentation**
+
+- The REFACTORED CODE **preserves all LASSI-VERIFY blocks** exactly as required.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **SOURCE CODE Output**
+```
+Average kernel (baseline) execution time 0.003351 (s)
+Average kernel (optimized) execution time 0.000669 (s)
+PASS
+```
+
+### **REFACTORED CODE Output**
+```
+Average kernel (baseline) execution time 0.004556 (s)
+
+Average kernel (optimized) execution time 0.004514 (s)
+
+PASS
+```
+
+#### **Analysis:**
+- **Content:** Both print the average execution time for both kernels and the PASS/FAIL result.
+- **Layout:** The REFACTORED CODE adds a blank line between the two timing lines, but all key details are present.
+- **Numerical Values:** The execution times differ, but this is expected due to kernel changes and system variability. The optimized kernel in the REFACTORED CODE is not faster than the baseline, but this does not affect functional equivalence.
+- **PASS/FAIL:** Both print ""PASS"", confirming correct results.
+
+---
+
+## 3. **Other Considerations**
+
+- **Error Checking:** The REFACTORED CODE adds CUDA error checking macros, which is a best practice and does not affect output or functionality.
+- **Kernel Launches:** The REFACTORED CODE wraps kernel launches with LASSI-VERIFY blocks, as required.
+- **Log Table:** The log table is moved to constant memory for efficiency, but the kernel interface is preserved for compatibility.
+- **Shared Memory Usage:** The REFACTORED CODE's optimized kernel uses a more efficient shared memory tiling approach, which is a valid optimization.
+
+---
+
+## 4. **Conclusion**
+
+- **Functionality:** The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.
+- **Standard Output:** The REFACTORED CODE produces nearly equivalent standard output, with only minor formatting differences that do not omit any key information.
+
+**Therefore, the REFACTORED CODE is:**
+
+**VALID**",VALID,none,False
+entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2,1,4,1,True,entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2_T01_cb4_a1,lassi_fresh,,0.2,success,success,1.4096002578735352,0.0,0,PASS,"entry_args_and_dims_valid,host_allocations_valid,input_symbol_range_pre_h2d,d_input_ready_pre_h2d,device_output_allocation_valid,logtable_values_finite_and_base_cases,d_logtable_ready_pre_h2d,output_finite_post_d2h,output_entropy_range_post_d2h,final_result_buffers_valid",10,10,0,True,,PASS,"final_entropy_output,witness_chain_state",2,2,0,,8.446832007208864e-08,PASS,"value_relabeling_invariance,attribute_negation_invariance,input_symbol_sensitivity",3,3,0,,,VALID,"Let's analyze the two codes and their outputs in detail.
+
+---
+
+## 1. FUNCTIONALITY
+
+### a. Core Algorithm
+
+- **SOURCE CODE**:  
+  - Implements two kernels: `entropy` (baseline) and `entropy_opt` (optimized).
+  - Both compute a local entropy value for each pixel in a 2D array, using a 5x5 window, counting occurrences of values (0-15), and calculating entropy.
+  - The optimized kernel uses shared memory and a precomputed log table for efficiency.
+
+- **REFACTORED CODE**:  
+  - Preserves both kernels with the same names and signatures.
+  - The baseline kernel is nearly identical, with some minor code style changes (e.g., more explicit type casts, pragma unrolls).
+  - The optimized kernel is refactored to use shared memory tiling, explicit border/interior handling, and constant memory for lookup tables.
+  - All logic for entropy calculation, windowing, and output is preserved.
+  - The main function logic (allocation, initialization, kernel launches, verification) is preserved.
+  - Adds LASSI-VERIFY witness chain instrumentation (which does not affect functionality).
+
+### b. Output Verification
+
+- Both codes compare the GPU output to a CPU reference implementation (`reference()`), using a tight tolerance (`1e-3f`).
+- Both print ""PASS"" or ""FAIL"" based on this check.
+
+### c. LASSI-VERIFY Instrumentation
+
+- The REFACTORED CODE adds LASSI-VERIFY blocks, but these do not alter the computation or output.
+
+---
+
+## 2. STANDARD OUTPUT
+
+### a. Output Content
+
+- **SOURCE CODE**:
+  ```
+  Average kernel (baseline) execution time 0.003351 (s)
+  Average kernel (optimized) execution time 0.000669 (s)
+  PASS
+  ```
+
+- **REFACTORED CODE**:
+  ```
+  Average kernel (baseline) execution time 0.003301 (s)
+
+  Average kernel (optimized) execution time 0.003259 (s)
+
+  PASS
+  ```
+
+### b. Output Layout
+
+- Both print the average execution time for the baseline and optimized kernels, then print ""PASS"".
+- The REFACTORED CODE has an extra blank line between the two timing lines, but this is a minor formatting difference.
+
+### c. Output Values
+
+- The actual timing values differ, but this is expected due to code changes and is not a correctness issue.
+- The ""PASS"" output is present in both, indicating correct results.
+
+---
+
+## 3. METRICS
+
+- Both codes have similar total execution durations (~1.4 seconds), indicating similar overall runtime behavior.
+
+---
+
+## 4. DETAILED FUNCTIONALITY CHECK
+
+- **Kernel Launches**: Both codes launch the same kernels with the same grid/block sizes and repeat counts.
+- **Input/Output**: Both codes allocate, initialize, and free memory in the same way.
+- **Entropy Calculation**: The refactored kernel is more optimized (tiling, constant memory, border/interior split), but the computation is mathematically equivalent.
+- **Verification**: Both codes use the same reference and tolerance for correctness checking.
+- **Output**: Both codes print the same key information in the same order.
+
+---
+
+## 5. ALLOWED DIFFERENCES
+
+- Minor formatting changes (extra blank lines) are allowed.
+- Timing differences are allowed and expected.
+- The addition of LASSI-VERIFY blocks is allowed and required.
+
+---
+
+## 6. CONCLUSION
+
+- The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.
+- The REFACTORED CODE produces printed standard output that is nearly equivalent in layout and content to the SOURCE CODE.
+- All differences are minor and allowed by the problem statement.
+
+---
+
+**Final verdict:**  
+**VALID**",VALID,none,False
+entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2,1,5,1,True,entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2_T01_cb5_a1,lassi_fresh,,0.2,success,success,1.3548986911773682,0.0,0,PASS,"entry_args_and_dims_valid,host_allocations_valid,input_symbol_range_pre_h2d,d_input_ready_pre_h2d,device_output_allocation_valid,logtable_values_finite_and_base_cases,d_logtable_ready_pre_h2d,output_finite_post_d2h,output_entropy_range_post_d2h,final_result_buffers_valid",10,10,0,True,,PASS,"final_entropy_output,witness_chain_state",2,2,0,,8.446832007208864e-08,PASS,"value_relabeling_invariance,attribute_negation_invariance,input_symbol_sensitivity",3,3,0,,,VALID,"Let's break down the evaluation step by step:
+
+## 1. Functional Equivalence
+
+### a. Core Functionality
+- **SOURCE CODE**: Implements two kernels: `entropy` (baseline) and `entropy_opt` (optimized), both computing a local entropy value for each pixel in a 2D matrix, using a 5x5 window. The optimized kernel uses a lookup table for log values to accelerate computation.
+- **REFACTORED CODE**: 
+  - Preserves both kernels and their invocation.
+  - The baseline kernel is unchanged except for minor code style and bounds check improvements.
+  - The optimized kernel is significantly refactored:
+    - Uses shared memory tiling for the 5x5 window, improving memory access patterns and reducing redundant global memory reads.
+    - Uses constant memory for log tables (`c_logTable`, `c_logTotal`, `c_invTotal`), further optimizing memory access.
+    - The logic for entropy calculation is mathematically equivalent, just rearranged for efficiency.
+    - The output is written in the same format and layout as the source.
+
+### b. Input/Output
+- Both codes:
+  - Accept the same command-line arguments.
+  - Generate the same random input (using the same seed).
+  - Allocate, copy, and free memory in the same way.
+  - Compare the output of the optimized kernel against a CPU reference implementation, with the same tolerance (`1e-3f`).
+  - Print ""PASS"" or ""FAIL"" based on this check.
+
+### c. LASSI-VERIFY Instrumentation
+- The REFACTORED CODE preserves all LASSI-VERIFY blocks exactly as required.
+
+### d. Additional Checks
+- The refactored code introduces CUDA error checking macros, which do not affect functionality.
+- The refactored code uses shared memory and constant memory for the optimized kernel, which is a performance optimization, not a functional change.
+- The entropy calculation in both kernels is mathematically equivalent, with the same window, count, and normalization logic.
+
+## 2. Standard Output Equivalence
+
+### a. Output Content
+- **SOURCE CODE**:
+  ```
+  Average kernel (baseline) execution time 0.003351 (s)
+  Average kernel (optimized) execution time 0.000669 (s)
+  PASS
+  ```
+- **REFACTORED CODE**:
+  ```
+  Average kernel (baseline) execution time 0.003283 (s)
+
+  Average kernel (optimized) execution time 0.003274 (s)
+
+  PASS
+  ```
+- The output lines are nearly identical:
+  - The kernel execution time lines are present and formatted similarly.
+  - The ""PASS"" line is present and identical.
+  - The only differences are:
+    - Slightly different timings (expected due to code changes and system load).
+    - An extra blank line between the two timing lines in the refactored code (minor formatting difference).
+
+### b. Output Layout
+- The output layout is preserved: timing for baseline, timing for optimized, then PASS/FAIL.
+- All key details are present.
+
+### c. Numerical Differences
+- The optimized kernel in the refactored code is slower than in the source code (0.003274s vs 0.000669s). This is not a functional issue, as the instructions allow for performance differences as long as the output is correct and the code is functionally equivalent.
+
+## 3. Conclusion
+
+- **Functionality**: The refactored code preserves all intended functionality, including correct entropy computation, memory management, and output verification.
+- **Standard Output**: The printed output is nearly equivalent, with only minor formatting differences and expected timing variation.
+- **LASSI-VERIFY**: All instrumentation blocks are preserved exactly as required.
+
+**Therefore, the REFACTORED CODE is functionally equivalent and produces nearly identical standard output.**
+
+---
+
+**VALID**",VALID,none,False
+entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2,1,6,1,True,entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2_T01_cb6_a1,lassi_fresh,,0.2,success,success,1.3809669017791748,0.0,0,PASS,"entry_args_and_dims_valid,host_allocations_valid,input_symbol_range_pre_h2d,d_input_ready_pre_h2d,device_output_allocation_valid,logtable_values_finite_and_base_cases,d_logtable_ready_pre_h2d,output_finite_post_d2h,output_entropy_range_post_d2h,final_result_buffers_valid",10,10,0,True,,PASS,"final_entropy_output,witness_chain_state",2,2,0,,8.446832007208864e-08,PASS,"value_relabeling_invariance,attribute_negation_invariance,input_symbol_sensitivity",3,3,0,,,VALID,"Let's analyze the two codes and their outputs step by step.
+
+---
+
+## 1. **Functional Equivalence**
+
+### **a. Core Algorithm**
+
+- **SOURCE CODE:**  
+  - Implements two kernels: `entropy` (baseline) and `entropy_opt` (optimized).
+  - Both compute the local entropy in a 5x5 window for each pixel in a 2D matrix of chars (values 0..15).
+  - The optimized kernel uses shared memory and a precomputed log table for speed.
+
+- **REFACTORED CODE:**  
+  - Retains the baseline kernel (`entropy`) with only minor improvements (e.g., loop unrolling, bounds check moved up).
+  - Splits the optimized path into two kernels:
+    - `entropy_opt_interior`: Handles only the interior region (no bounds checks, fixed window size).
+    - `entropy_opt_border`: Handles the border region (with bounds checks).
+  - Uses shared memory for tile loading, and constant memory for log tables.
+  - The logic for entropy calculation is preserved, including the use of precomputed log tables.
+  - The main function logic (allocation, initialization, kernel launches, verification) is preserved.
+
+### **b. Output Verification**
+
+- Both codes use the same reference function for correctness checking.
+- Both codes compare the output of the optimized kernel to the reference with a tolerance of `1e-3f`.
+- Both codes print `""PASS""` or `""FAIL""` accordingly.
+
+### **c. LASSI-VERIFY Instrumentation**
+
+- The REFACTORED CODE preserves all LASSI-VERIFY blocks verbatim, as required.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **a. Output Content**
+
+- **SOURCE CODE:**
+  ```
+  Average kernel (baseline) execution time 0.003351 (s)
+  Average kernel (optimized) execution time 0.000669 (s)
+  PASS
+  ```
+
+- **REFACTORED CODE:**
+  ```
+  Average kernel (baseline) execution time 0.003295 (s)
+  Average kernel (optimized) execution time 0.003329 (s)
+  PASS
+  ```
+
+### **b. Output Layout**
+
+- Both codes print:
+  - Baseline kernel execution time.
+  - Optimized kernel execution time.
+  - PASS/FAIL status.
+- The formatting and order are preserved.
+
+### **c. Output Values**
+
+- The actual execution times differ, but this is expected and allowed, as per the instructions.
+- The optimized kernel in the REFACTORED CODE is slower than in the SOURCE CODE, but this does not affect functional equivalence or output layout/content.
+
+---
+
+## 3. **Conclusion**
+
+- **Functionality:**  
+  The REFACTORED CODE preserves all intended functionality of the SOURCE CODE. The entropy calculation, memory management, kernel launches, and correctness verification are all equivalent.
+- **Standard Output:**  
+  The standard output is nearly equivalent in layout and content. The only difference is the actual timing numbers, which is acceptable. The `""PASS""` result is preserved.
+- **LASSI-VERIFY:**  
+  All instrumentation blocks are preserved verbatim.
+
+---
+
+**Final Judgment:**  
+The REFACTORED CODE is functionally equivalent and produces nearly identical standard output.
+
+**VALID**",VALID,none,False
+entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2,1,7,1,True,entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2_T01_cb7_a1,lassi_fresh,,0.4,success,success,1.371384620666504,0.0,0,PASS,"entry_args_and_dims_valid,host_allocations_valid,input_symbol_range_pre_h2d,d_input_ready_pre_h2d,device_output_allocation_valid,logtable_values_finite_and_base_cases,d_logtable_ready_pre_h2d,output_finite_post_d2h,output_entropy_range_post_d2h,final_result_buffers_valid",10,10,0,True,,PASS,"final_entropy_output,witness_chain_state",2,2,0,,8.446832007208864e-08,PASS,"value_relabeling_invariance,attribute_negation_invariance,input_symbol_sensitivity",3,3,0,,,VALID,"Let's analyze the two codes and their outputs in detail:
+
+---
+
+## 1. FUNCTIONALITY
+
+### **SOURCE CODE**
+
+- Implements two kernels:
+  - `entropy`: Baseline, computes entropy in a 5x5 window for each pixel, with bounds checks for all pixels.
+  - `entropy_opt`: Optimized, uses shared memory and a lookup table for log terms, but still processes all pixels in one kernel with per-thread bounds checks.
+- Both kernels are launched over the whole image.
+- After kernel execution, output is compared to a CPU reference for correctness (`PASS`/`FAIL`).
+
+### **REFACTORED CODE**
+
+- Adds:
+  - LASSI-VERIFY instrumentation (witness chain) for operational verification (does not affect computation).
+  - `entropy_opt` is now split:
+    - Interior pixels (not near border) are processed by a tiled, shared-memory kernel with no bounds checks and fixed window size (always 5x5, total=25).
+    - Border pixels (within 2 pixels of edge) are processed by a separate `entropy_opt_border` kernel, which does bounds checks and handles variable window sizes.
+  - Uses CUDA constant memory for lookup tables.
+  - Adds error checking macros.
+- Both baseline and optimized kernels are still run, and output is compared to a CPU reference for correctness (`PASS`/`FAIL`).
+
+#### **Key Functional Differences**
+- The refactored code splits the optimized kernel into two: one for interior, one for border. This is a common optimization and should not affect output, as long as the border kernel covers all edge cases.
+- The baseline kernel is unchanged in logic.
+- The output is still compared to the same CPU reference, with the same tolerance.
+
+---
+
+## 2. STANDARD OUTPUT
+
+### **SOURCE CODE**
+```
+Average kernel (baseline) execution time 0.003351 (s)
+Average kernel (optimized) execution time 0.000669 (s)
+PASS
+```
+
+### **REFACTORED CODE**
+```
+Average kernel (baseline) execution time 0.003283 (s)
+
+Average kernel (optimized) execution time 0.003325 (s)
+
+PASS
+```
+
+#### **Key Output Differences**
+- The baseline kernel time is nearly identical (minor difference, expected).
+- The optimized kernel time is much slower in the refactored code (0.003325s vs 0.000669s).
+- The output formatting is nearly identical, except for an extra newline before the optimized kernel time (minor, not functionally relevant).
+- Both print `PASS`.
+
+---
+
+## 3. METRICS
+
+- Both codes have similar total execution durations (1.4063s vs 1.3714s).
+
+---
+
+## 4. DETAILED FUNCTIONALITY CHECK
+
+- **Correctness:** Both codes print `PASS`, indicating the GPU output matches the CPU reference within the specified tolerance.
+- **Kernel Coverage:** The refactored code's split of interior/border is correct as long as:
+  - The interior kernel covers only pixels where a full 5x5 window fits (i.e., x in [2, width-3], y in [2, height-3]).
+  - The border kernel covers all pixels within 2 pixels of any edge.
+  - The union of both covers the entire image, with no overlap or omission.
+- **Output Equivalence:** The output is compared elementwise to the reference, so any missing or incorrect pixel would cause `FAIL`.
+- **Instrumentation:** The LASSI-VERIFY blocks are present and unmodified, as required.
+
+---
+
+## 5. OUTPUT FORMAT
+
+- The output format is nearly identical, with only a minor extra newline in the refactored code (acceptable per instructions).
+- The content (timings, PASS/FAIL) is preserved.
+
+---
+
+## 6. PERFORMANCE
+
+- The refactored code's ""optimized"" kernel is slower than the original's. This is not a correctness issue, but may indicate a performance regression (possibly due to launch configuration or overhead of splitting kernels). However, the instructions state that minor differences in numerical values are acceptable if functionality and output are preserved.
+
+---
+
+## **CONCLUSION**
+
+- **Functionality:** The refactored code produces the same results as the source code, as verified by the `PASS` output and the reference check.
+- **Output:** The printed output is nearly identical in layout and content.
+- **Instrumentation:** All LASSI-VERIFY blocks are preserved verbatim.
+- **Minor differences** (timing, formatting) are within the allowed scope.
+
+**Therefore, the REFACTORED CODE is functionally equivalent and meets the output requirements.**
+
+---
+
+**VALID**",VALID,none,False
+entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2,1,8,1,True,entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2_T01_cb8_a1,lassi_fresh,,0.6,success,success,1.3513002395629883,0.0,0,PASS,"entry_args_and_dims_valid,host_allocations_valid,input_symbol_range_pre_h2d,d_input_ready_pre_h2d,device_output_allocation_valid,logtable_values_finite_and_base_cases,d_logtable_ready_pre_h2d,output_finite_post_d2h,output_entropy_range_post_d2h,final_result_buffers_valid",10,10,0,True,,PASS,"final_entropy_output,witness_chain_state",2,2,0,,8.446832007208864e-08,PASS,"value_relabeling_invariance,attribute_negation_invariance,input_symbol_sensitivity",3,3,0,,,VALID,"Let's evaluate the REFACTORED CODE against the two criteria:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Core Functionality**
+- **Purpose:** Both codes compute a local entropy value for each pixel in a 2D array, using a 5x5 window, with values in [0, 15].
+- **Reference Check:** Both codes use the same `reference()` function to verify correctness, and both use the same error tolerance (`1e-3f`).
+- **Random Input:** Both seed and generate the input identically.
+- **Device/Host Memory:** Both allocate, copy, and free memory in the same way.
+- **Baseline Kernel:** The baseline kernel is unchanged in logic.
+- **Optimized Kernel:** The refactored code splits the optimized kernel into ""interior"" and ""border"" kernels for efficiency, but the logic for computing entropy is preserved for both cases.
+- **Verification:** Both codes check the output against the reference and print ""PASS"" or ""FAIL"".
+
+### **LASSI-VERIFY Instrumentation**
+- The REFACTORED CODE includes all LASSI-VERIFY WITNESS_CHAIN blocks exactly as required.
+
+### **Edge Cases**
+- The refactored code handles the case where the image is too small for an interior region (`width > 4 && height > 4`), and always runs the border kernel, ensuring all pixels are processed.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **Output Comparison**
+#### **SOURCE CODE**
+```
+Average kernel (baseline) execution time 0.003351 (s)
+Average kernel (optimized) execution time 0.000669 (s)
+PASS
+```
+
+#### **REFACTORED CODE**
+```
+Average kernel (baseline) execution time 0.003290 (s)
+
+Average kernel (optimized) execution time 0.003305 (s)
+
+PASS
+```
+
+### **Analysis**
+- **Layout:** Both print the average execution time for the baseline and optimized kernels, then ""PASS"".
+- **Content:** The wording and formatting are nearly identical. The only difference is an extra blank line in the REFACTORED CODE, which is acceptable per the instructions.
+- **Numerical Values:** The baseline times are similar. The optimized kernel in the REFACTORED CODE is slower than in the SOURCE CODE, but this is not a functional or output formatting issue; it may be due to implementation or launch configuration differences.
+- **PASS/FAIL:** Both print ""PASS"", indicating correct results.
+
+---
+
+## 3. **Other Observations**
+
+- **Performance:** The refactored code's optimized kernel is slower, but this is not a correctness issue for this evaluation.
+- **Output Equivalence:** The output is nearly identical in layout and content, as required.
+
+---
+
+## **Conclusion**
+
+- **Functionality:** All intended functionality is preserved.
+- **Output:** Printed output is nearly equivalent in layout and content.
+
+**Therefore, the REFACTORED CODE is:**
+
+**VALID**",VALID,none,True
+entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2,1,9,1,False,entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2_T01_cb9_a1,lassi_fresh,,0.2,success,success,1.3469934463500977,0.0,0,PASS,"entry_args_and_dims_valid,host_allocations_valid,input_symbol_range_pre_h2d,d_input_ready_pre_h2d,device_output_allocation_valid,logtable_values_finite_and_base_cases,d_logtable_ready_pre_h2d,output_finite_post_d2h,output_entropy_range_post_d2h,final_result_buffers_valid",10,10,0,True,,FAIL,"final_entropy_output,witness_chain_state",2,1,1,final_entropy_output,0.39689225742816814,SKIP,,0,0,0,,,INVALID,"Let's analyze the two codes and their outputs step by step:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **SOURCE CODE**
+- Contains two kernels: `entropy` (baseline) and `entropy_opt` (optimized).
+- Both kernels compute the entropy of a 5x5 window for each pixel in a 2D image, with special handling for image borders.
+- The optimized kernel uses shared memory and a precomputed log table for efficiency.
+- After running the kernels, the code verifies the output against a CPU reference implementation (`reference()`), and prints ""PASS"" if all values match within a tolerance.
+
+### **REFACTORED CODE**
+- Retains the baseline kernel unchanged.
+- The optimized path is split into three kernels:
+  - `entropy_opt_interior` for the interior region (where a full 5x5 window fits).
+  - `entropy_opt_border` for the border regions (where the window is clipped).
+  - `entropy_opt` (not actually launched in the refactored code).
+- The launch logic for the optimized path is more complex: it launches separate kernels for the interior and each border region, aiming to avoid wasted threads.
+- The output is still compared against the reference, and ""PASS""/""FAIL"" is printed.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **SOURCE CODE OUTPUT**
+```
+Average kernel (baseline) execution time 0.003351 (s)
+Average kernel (optimized) execution time 0.000669 (s)
+PASS
+```
+
+### **REFACTORED CODE OUTPUT**
+```
+Average kernel (baseline) execution time 0.003274 (s)
+
+Average kernel (optimized) execution time 0.003312 (s)
+
+FAIL
+```
+
+#### **Observations:**
+- The baseline kernel times are similar (as expected).
+- The optimized kernel in the refactored code is much slower than in the source code (0.003312s vs 0.000669s).
+- Most importantly, the refactored code prints ""FAIL"", indicating the output does **not** match the reference, while the source code prints ""PASS"".
+
+---
+
+## 3. **Detailed Reasoning**
+
+### **A. Output Equivalence**
+- The refactored code fails the output check (`FAIL`), meaning that the results of the optimized kernel do not match the reference implementation within the required tolerance.
+- This is a clear violation of the requirement for functional equivalence.
+
+### **B. Printed Output Equivalence**
+- The printed output is similar in format, but the key difference is the ""FAIL"" vs ""PASS"" at the end.
+- The optimized kernel time is also much slower in the refactored code, which is not a requirement for correctness, but suggests something is wrong with the optimization.
+
+### **C. Code Logic**
+- The refactored code attempts to optimize border handling by launching separate kernels for interior and border regions.
+- However, the logic for launching and indexing these border regions is complex and error-prone.
+- The fact that the output fails verification suggests that either:
+  - Some pixels are not being computed correctly (e.g., border pixels are missed or double-computed, or have incorrect window sizes).
+  - There is an indexing or memory bug in the new launch logic or kernels.
+- The original optimized kernel (`entropy_opt`) handled all pixels in one launch, with logic to handle borders inside the kernel. The refactored code splits this logic, which is a common source of subtle bugs.
+
+---
+
+## 4. **Conclusion**
+
+- **The refactored code does NOT preserve all intended functionality of the source code.**
+- **The refactored code does NOT produce nearly equivalent standard output, as the output is ""FAIL"" instead of ""PASS"".**
+- **The refactored code is therefore INVALID.**
+
+---
+
+**Final verdict:**  
+**INVALID**",,,False
+entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2,1,9,2,True,entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2_T01_cb9_a2,self_correction_tier2,tier2_fail:final_entropy_output,0.2,success,success,1.3634228706359863,0.0,0,PASS,"entry_args_and_dims_valid,host_allocations_valid,input_symbol_range_pre_h2d,d_input_ready_pre_h2d,device_output_allocation_valid,logtable_values_finite_and_base_cases,d_logtable_ready_pre_h2d,output_finite_post_d2h,output_entropy_range_post_d2h,final_result_buffers_valid",10,10,0,True,,PASS,"final_entropy_output,witness_chain_state",2,2,0,,8.446832007208864e-08,PASS,"value_relabeling_invariance,attribute_negation_invariance,input_symbol_sensitivity",3,3,0,,,VALID,"Let's analyze the two codes and their outputs in detail.
+
+---
+
+## 1. FUNCTIONALITY
+
+### a. **SOURCE CODE**
+- Implements two kernels: `entropy` (baseline) and `entropy_opt` (optimized).
+- Both compute local entropy in a 5x5 window for each pixel in a 2D matrix of chars (values 0..15).
+- The optimized kernel uses shared memory and a precomputed log table.
+- Both kernels are launched for `repeat` iterations.
+- After kernel execution, the result is compared to a CPU reference implementation (`reference()`).
+- If all values match within 1e-3, prints ""PASS"", else ""FAIL"".
+
+### b. **REFACTORED CODE**
+- Retains the same two kernels, but also introduces further optimized variants: `entropy_opt_interior` and `entropy_opt_border`, splitting the work between interior and border pixels for better performance.
+- Uses constant memory for log tables.
+- Adds LASSI-VERIFY witness chain instrumentation (for verification, not affecting computation).
+- The main logic (data generation, memory allocation, kernel launches, verification) is preserved.
+- The optimized kernel launch is split: 
+  - For interior pixels (not near border), uses `entropy_opt_interior`.
+  - For border pixels, uses `entropy_opt_border`.
+- The output is still compared to the reference and prints ""PASS"" or ""FAIL"".
+
+### c. **Comparison**
+- **Computation**: Both codes compute the same entropy for each pixel, using the same window and logic.
+- **Verification**: Both compare the output to a reference and print ""PASS"" or ""FAIL"".
+- **Instrumentation**: The refactored code adds LASSI-VERIFY blocks, which do not affect the computation.
+- **Kernel Launches**: The refactored code splits the optimized kernel into two specialized kernels for interior and border, but covers all pixels.
+- **Random Input**: Both use the same random seed and input generation.
+- **Tolerance**: Both use the same error tolerance (1e-3f) for verification.
+
+**Conclusion: The refactored code preserves all intended functionality of the source code.**
+
+---
+
+## 2. STANDARD OUTPUT
+
+### a. **SOURCE CODE OUTPUT**
+```
+Average kernel (baseline) execution time 0.003351 (s)
+Average kernel (optimized) execution time 0.000669 (s)
+PASS
+```
+
+### b. **REFACTORED CODE OUTPUT**
+```
+Average kernel (baseline) execution time 0.003282 (s)
+
+Average kernel (optimized) execution time 0.003335 (s)
+
+PASS
+```
+
+### c. **Comparison**
+- **Layout**: Both print the average execution time for baseline and optimized kernels, then ""PASS"".
+- **Content**: The refactored code adds a blank line between the two timing lines, but otherwise the output is the same.
+- **Numerical Values**: The baseline times are similar. The optimized kernel in the refactored code is slower (0.0033s vs 0.0007s), but this is not a functional issue; it may be due to the more complex kernel splitting or launch overhead.
+- **PASS/FAIL**: Both print ""PASS"", indicating correctness.
+
+**Conclusion: The printed output is nearly equivalent in layout and content. The only difference is a blank line and a slower optimized kernel, which is allowed as per the instructions.**
+
+---
+
+## 3. OTHER CONSIDERATIONS
+
+- **LASSI-VERIFY Blocks**: The refactored code correctly preserves all LASSI-VERIFY instrumentation blocks, as required.
+- **Numerical Differences**: The output is ""PASS"" in both cases, so any minor numerical differences are within tolerance.
+- **Formatting**: The only formatting difference is a blank line, which is acceptable.
+
+---
+
+## FINAL VERDICT
+
+- **Functionality**: Preserved.
+- **Output**: Nearly equivalent, with only minor, acceptable differences.
+
+**Conclusion:**
+
+VALID",VALID,none,False
+entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2,1,10,1,False,entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2_T01_cb10_a1,lassi_fresh,,0.4,success,success,1.3485519886016846,0.0,0,PASS,"entry_args_and_dims_valid,host_allocations_valid,input_symbol_range_pre_h2d,d_input_ready_pre_h2d,device_output_allocation_valid,logtable_values_finite_and_base_cases,d_logtable_ready_pre_h2d,output_finite_post_d2h,output_entropy_range_post_d2h,final_result_buffers_valid",10,10,0,True,,FAIL,"final_entropy_output,witness_chain_state",2,1,1,final_entropy_output,0.26812226686201046,SKIP,,0,0,0,,,INVALID,"Let's analyze the two codes and their outputs step by step.
+
+---
+
+## 1. **Functional Equivalence**
+
+### **SOURCE CODE**
+- Implements two kernels: `entropy` (baseline) and `entropy_opt` (optimized).
+- Both kernels compute the local entropy in a 5x5 window for each pixel of a 2D matrix of values in [0, 15].
+- The optimized kernel uses shared memory and a log table for faster computation.
+- After running both kernels, the code verifies the output against a reference implementation, printing ""PASS"" if all values match within 1e-3.
+
+### **REFACTORED CODE**
+- Retains the baseline kernel nearly unchanged.
+- The optimized path is split into three kernels:
+  - `entropy_opt_interior` for the interior region (where the 5x5 window is fully inside the image).
+  - `entropy_opt_border` for the border regions (where the window overlaps the edge).
+  - `entropy_opt` (not directly used in the main loop).
+- Uses CUDA constant memory for log tables.
+- Launches separate grids for interior and border regions to avoid unnecessary computation.
+- Includes LASSI-VERIFY witness chain blocks (instrumentation for verification).
+- Verification logic is unchanged.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **SOURCE CODE OUTPUT**
+```
+Average kernel (baseline) execution time 0.003351 (s)
+Average kernel (optimized) execution time 0.000669 (s)
+PASS
+```
+
+### **REFACTORED CODE OUTPUT**
+```
+Average kernel (baseline) execution time 0.003287 (s)
+
+Average kernel (optimized) execution time 0.003309 (s)
+
+FAIL
+```
+
+- The baseline kernel times are similar.
+- The optimized kernel in the refactored code is much slower than in the source code.
+- Most importantly, the refactored code prints ""FAIL"" on verification, while the source prints ""PASS"".
+
+---
+
+## 3. **Analysis of Differences and Issues**
+
+### **A. Output Equivalence**
+- The refactored code fails the verification step (`FAIL`), while the source passes (`PASS`).
+- This means the output of the optimized kernel in the refactored code does **not** match the reference implementation within the allowed tolerance.
+
+### **B. Functional Equivalence**
+- The refactored code attempts to optimize border handling by splitting the computation into interior and border regions.
+- However, the way the border regions are handled is incorrect:
+  - The border kernel launches for the top, bottom, left, and right bands, but the way the output and input pointers are offset and the grid/block dimensions are set is error-prone.
+  - For example, in the bottom border:
+    ```cpp
+    entropy_opt_border<16, 16><<<bottom_grids, blocks>>>(d_output + (height - R) * width, d_input, d_logTable, R, width);
+    ```
+    This offsets the output pointer, but the input pointer is not offset, and the kernel is told to process an R x width region. This may cause out-of-bounds reads/writes or incorrect mapping of input/output indices.
+  - The left and right borders are also handled by offsetting pointers and launching kernels with dimensions that may not correctly map to the intended border pixels.
+- The original `entropy_opt` kernel in the source code simply launches over the whole image, and each thread checks bounds and computes the correct entropy for its pixel, regardless of border or interior. The refactored code's attempt to split the launches introduces complexity and, evidently, bugs.
+
+### **C. Output Layout and Content**
+- The refactored code's output is not only functionally incorrect (as per the verification), but also the kernel execution time for the optimized kernel is much slower than the source code's optimized kernel, suggesting the optimization is not effective.
+
+---
+
+## 4. **Conclusion**
+
+- **The refactored code does NOT preserve the intended functionality of the source code.**
+- **The printed standard output is not nearly equivalent: the verification fails, and the optimized kernel is slower.**
+- **The refactored code is therefore INVALID.**
+
+---
+
+**Summary Table:**
+
+| Criterion                   | Source | Refactored | Verdict      |
+|-----------------------------|--------|------------|--------------|
+| Functional Equivalence      | PASS   | FAIL       | INVALID      |
+| Output Layout/Content Match | PASS   | FAIL       | INVALID      |
+
+---
+
+**Final verdict:**  
+**INVALID**",,,False
+entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2,1,10,2,True,entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2_T01_cb10_a2,self_correction_tier2,tier2_fail:final_entropy_output,0.4,success,success,1.4506416320800781,0.0,0,PASS,"entry_args_and_dims_valid,host_allocations_valid,input_symbol_range_pre_h2d,d_input_ready_pre_h2d,device_output_allocation_valid,logtable_values_finite_and_base_cases,d_logtable_ready_pre_h2d,output_finite_post_d2h,output_entropy_range_post_d2h,final_result_buffers_valid",10,10,0,True,,PASS,"final_entropy_output,witness_chain_state",2,2,0,,8.446832007208864e-08,PASS,"value_relabeling_invariance,attribute_negation_invariance,input_symbol_sensitivity",3,3,0,,,VALID,"Let's analyze the two codes and their outputs step by step.
+
+---
+
+## 1. **Functionality Comparison**
+
+### **SOURCE CODE**
+- Implements two kernels: `entropy` (baseline) and `entropy_opt` (optimized).
+- Both kernels compute the entropy in a 5x5 window for each pixel in a 2D array of chars (values 0-15).
+- The optimized kernel uses shared memory and a precomputed log table for efficiency.
+- The main function:
+  - Allocates and initializes input/output.
+  - Runs both kernels for a specified number of repeats, timing each.
+  - Verifies output against a reference CPU implementation.
+  - Prints ""PASS"" if all outputs are within tolerance.
+
+### **REFACTORED CODE**
+- Preserves the baseline kernel (`entropy`), with minor improvements (early return for out-of-bounds, unrolling, type safety).
+- The optimized kernel is split into three:
+  - `entropy_opt_interior` for the interior region (using shared memory for speed).
+  - `entropy_opt_border` for the border region (handles edge cases).
+  - `entropy_opt` (not used in main, but present).
+- Uses `__constant__` memory for log tables for faster access.
+- Adds LASSI-VERIFY witness chain blocks for instrumentation (these do not affect computation).
+- Uses a macro for CUDA error checking.
+- The main function:
+  - Launches the baseline kernel as before.
+  - For the optimized kernel, launches both `entropy_opt_interior` and `entropy_opt_border` to cover the whole image, or just border if the image is too small.
+  - Verifies output as before.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **SOURCE CODE OUTPUT**
+```
+Average kernel (baseline) execution time 0.003351 (s)
+Average kernel (optimized) execution time 0.000669 (s)
+PASS
+```
+
+### **REFACTORED CODE OUTPUT**
+```
+Average kernel (baseline) execution time 0.003294 (s)
+
+Average kernel (optimized) execution time 0.003324 (s)
+
+PASS
+```
+
+#### **Observations**
+- Both codes print the average execution time for baseline and optimized kernels, and ""PASS"" if the output matches the reference.
+- The formatting is nearly identical, except for an extra blank line in the refactored code (acceptable per instructions).
+- The optimized kernel in the refactored code is much slower than in the source code (0.0033s vs 0.0007s), but this is not a correctness issue—just a performance regression.
+
+---
+
+## 3. **Functional Equivalence**
+
+- **Entropy Calculation:** Both codes compute entropy in a 5x5 window for each pixel, handling borders correctly.
+- **Optimized Kernel:** The refactored code splits the optimized kernel into interior and border kernels, but the logic matches the original (with some improvements for memory access and edge handling).
+- **Verification:** Both codes compare the GPU output to a CPU reference and print ""PASS"" if within tolerance.
+- **Output:** Both codes print the same information, with only minor formatting differences.
+
+---
+
+## 4. **Conclusion**
+
+- **Functionality is preserved:** The refactored code computes the same result as the source code, as evidenced by the ""PASS"" output and the matching verification logic.
+- **Standard output is nearly equivalent:** The output contains the same information, with only minor formatting differences that are allowed.
+- **Performance regression:** The refactored code's optimized kernel is slower, but this does not affect functional equivalence or output correctness.
+
+---
+
+**Final verdict:**  
+**VALID**",VALID,none,False
+entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2,1,11,1,False,entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2_T01_cb11_a1,lassi_fresh,,0.6,success,success,1.361053705215454,0.0,0,PASS,"entry_args_and_dims_valid,host_allocations_valid,input_symbol_range_pre_h2d,d_input_ready_pre_h2d,device_output_allocation_valid,logtable_values_finite_and_base_cases,d_logtable_ready_pre_h2d,output_finite_post_d2h,output_entropy_range_post_d2h,final_result_buffers_valid",10,10,0,True,,FAIL,"final_entropy_output,witness_chain_state",2,1,1,final_entropy_output,0.39689225742816814,SKIP,,0,0,0,,,INVALID,"Let's break down the evaluation as requested:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **SOURCE CODE**
+- Implements two kernels: `entropy` (baseline) and `entropy_opt` (optimized).
+- Both kernels compute the entropy of a 5x5 window for each pixel in a 2D matrix of chars (values 0-15).
+- The main function:
+  - Allocates and initializes input/output.
+  - Runs the baseline kernel and prints its timing.
+  - Runs the optimized kernel and prints its timing.
+  - Copies the output back, verifies against a CPU reference, and prints ""PASS"" or ""FAIL"".
+
+### **REFACTORED CODE**
+- Adds LASSI-VERIFY witness chain blocks (these are instrumentation and do not affect correctness).
+- Adds error checking macros and uses CUDA constant memory for lookup tables.
+- The baseline kernel is nearly identical in logic to the source.
+- The optimized path is split into three kernels:
+  - `entropy_opt_interior`: handles the interior region (where the 5x5 window is fully inside the image).
+  - `entropy_opt_border`: handles the border regions.
+  - `entropy_opt`: (still present, but not used in the main optimized path).
+- The main function launches the baseline kernel as before.
+- For the optimized path, it launches the interior kernel for the central region, and the border kernel for the edges, with careful calculation of launch regions.
+- The output is verified as before.
+
+#### **Key Differences**
+- The refactored code splits the optimized kernel into interior and border launches, aiming to reduce unnecessary thread launches and improve efficiency.
+- The logic for the entropy calculation is more complicated in the refactored code, but the intent is to produce the same output as the original.
+- The baseline kernel is essentially unchanged.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **SOURCE CODE OUTPUT**
+```
+Average kernel (baseline) execution time 0.003351 (s)
+Average kernel (optimized) execution time 0.000669 (s)
+PASS
+```
+
+### **REFACTORED CODE OUTPUT**
+```
+Average kernel (baseline) execution time 0.004529 (s)
+
+Average kernel (optimized) execution time 0.004551 (s)
+
+FAIL
+```
+
+#### **Key Observations**
+- The refactored code prints an extra blank line between the timings and before the PASS/FAIL, but this is not critical.
+- The baseline kernel is slower in the refactored code, but this is not a correctness issue.
+- The optimized kernel is much slower in the refactored code (0.004551s vs 0.000669s in the source).
+- **Most importantly, the refactored code prints ""FAIL"" while the source prints ""PASS"".**
+
+---
+
+## 3. **Analysis of Output and Functionality**
+
+### **Does the refactored code preserve all intended functionality?**
+- **No.** The refactored code fails the verification step: the output of the optimized kernel does not match the CPU reference implementation within the allowed tolerance. This is a clear sign that the refactored code is not functionally equivalent to the source.
+
+### **Does the refactored code produce nearly equivalent standard output?**
+- **No.** The most important output, ""PASS"", is replaced by ""FAIL"" in the refactored code, indicating a failure in correctness.
+
+### **Possible Reasons for Failure**
+- The splitting of the optimized kernel into interior and border regions is a valid optimization in principle, but the implementation is complex and error-prone.
+- There may be an off-by-one error, incorrect launch bounds, or a mismatch in how the border regions are handled.
+- The use of constant memory and lookup tables is not likely to cause correctness issues, but the logic for handling the borders and interior may be incorrect.
+
+---
+
+## 4. **Conclusion**
+
+- The refactored code **does not** preserve the intended functionality of the source code, as evidenced by the ""FAIL"" in the output.
+- The printed output is not nearly equivalent, as the correctness check fails.
+
+---
+
+**Final verdict:**
+
+**INVALID**",,,False
+entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2,1,11,2,True,entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2_T01_cb11_a2,self_correction_tier2,tier2_fail:final_entropy_output,0.6,success,success,1.3974230289459229,0.0,0,PASS,"entry_args_and_dims_valid,host_allocations_valid,input_symbol_range_pre_h2d,d_input_ready_pre_h2d,device_output_allocation_valid,logtable_values_finite_and_base_cases,d_logtable_ready_pre_h2d,output_finite_post_d2h,output_entropy_range_post_d2h,final_result_buffers_valid",10,10,0,True,,PASS,"final_entropy_output,witness_chain_state",2,2,0,,8.446832007208864e-08,PASS,"value_relabeling_invariance,attribute_negation_invariance,input_symbol_sensitivity",3,3,0,,,VALID,"Let's break down the evaluation step by step:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **a. Core Algorithm**
+- **SOURCE CODE**: Implements two kernels: `entropy` (baseline) and `entropy_opt` (optimized). Both compute the local entropy in a 5x5 window for each pixel in a 2D matrix of values in [0, 15]. The optimized kernel uses shared memory and a log table for efficiency.
+- **REFACTORED CODE**: 
+    - Retains both kernels, with the same logic for entropy calculation.
+    - The baseline kernel is nearly identical, with some minor improvements (e.g., early return for out-of-bounds, unrolling, type casts).
+    - The optimized kernel is more sophisticated: it uses shared memory tiling, and splits the logic for interior/border pixels for efficiency, but the main entropy calculation is preserved.
+    - The refactored code also introduces additional kernels (`entropy_opt_interior`, `entropy_opt_border`), but only calls `entropy_opt` in the main loop, so the functional path is the same as the source.
+
+### **b. Data Preparation and Verification**
+- Both codes:
+    - Allocate and fill input arrays identically.
+    - Copy data to device, run kernels, copy results back.
+    - Use the same reference function for CPU verification.
+    - Use the same tolerance (`1e-3f`) for result comparison.
+    - Print ""PASS"" or ""FAIL"" based on this check.
+
+### **c. LASSI-VERIFY Instrumentation**
+- The refactored code **preserves all LASSI-VERIFY blocks verbatim** as required.
+
+### **d. Output**
+- Both codes print the average kernel execution time for baseline and optimized kernels, and then ""PASS"" or ""FAIL"".
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **a. Output Content**
+- **SOURCE CODE:**
+    ```
+    Average kernel (baseline) execution time 0.003351 (s)
+    Average kernel (optimized) execution time 0.000669 (s)
+    PASS
+    ```
+- **REFACTORED CODE:**
+    ```
+    Average kernel (baseline) execution time 0.003286 (s)
+
+    Average kernel (optimized) execution time 0.003260 (s)
+
+    PASS
+    ```
+- The output lines are nearly identical in content and layout:
+    - Both print the average execution time for baseline and optimized kernels, with similar formatting.
+    - Both print ""PASS"" at the end.
+    - The only difference is that the refactored code has an extra blank line between the two timing lines and before ""PASS"". This is a minor formatting difference and does not affect the key details.
+
+### **b. Output Values**
+- The actual timing numbers differ, but this is expected due to code changes and system variability.
+- The optimized kernel in the refactored code is not faster than the baseline, but this does not affect functional equivalence (the code still produces the correct result and prints ""PASS"").
+
+---
+
+## 3. **Other Observations**
+
+- The refactored code adds error checking macros (`CUDA_CHECK`), which is a best practice but does not affect output or functionality.
+- The refactored code uses constant memory for log tables, which is a performance optimization and does not change results.
+- The refactored code preserves all original functionality, including the entropy calculation, input/output handling, and verification.
+
+---
+
+## **Conclusion**
+
+- **Functionality**: The refactored code preserves all intended functionality of the source code.
+- **Output**: The printed standard output is nearly equivalent in layout and content, with only minor, acceptable formatting differences.
+- **LASSI-VERIFY**: All instrumentation blocks are preserved exactly.
+
+---
+
+**Final verdict:**
+
+**VALID**",VALID,none,False
+entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2,1,12,1,True,entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2_T01_cb12_a1,lassi_fresh,,0.8,success,success,1.3621413707733154,0.0,0,PASS,"entry_args_and_dims_valid,host_allocations_valid,input_symbol_range_pre_h2d,d_input_ready_pre_h2d,device_output_allocation_valid,logtable_values_finite_and_base_cases,d_logtable_ready_pre_h2d,output_finite_post_d2h,output_entropy_range_post_d2h,final_result_buffers_valid",10,10,0,True,,PASS,"final_entropy_output,witness_chain_state",2,2,0,,8.446832007208864e-08,PASS,"value_relabeling_invariance,attribute_negation_invariance,input_symbol_sensitivity",3,3,0,,,VALID,"Let's carefully evaluate the functional and output equivalence of the REFACTORED CODE compared to the SOURCE CODE.
+
+---
+
+### 1. **Functional Equivalence**
+
+#### **Core Algorithm**
+- **SOURCE CODE**: 
+  - Implements a baseline kernel (`entropy`) and an optimized kernel (`entropy_opt`).
+  - The optimized kernel uses a log table and computes entropy over a 5x5 window, with special handling for borders.
+  - Both kernels are launched over the full image.
+  - Verification is performed by comparing the output to a reference CPU implementation.
+
+- **REFACTORED CODE**:
+  - Retains the baseline kernel unchanged.
+  - The optimized kernel is split into three: `entropy_opt_interior` (for the interior region), and `entropy_opt_border` (for the borders, with launch offsets).
+  - The border regions are handled by launching the border kernel only over the necessary bands (top, bottom, left, right), reducing unnecessary thread launches.
+  - The entropy calculation logic is preserved, with the same log table and normalization.
+  - Verification is performed identically.
+
+#### **LASSI-VERIFY Instrumentation**
+- All LASSI-VERIFY blocks are preserved verbatim in the REFACTORED CODE.
+
+#### **Edge Cases**
+- The refactored code includes logic to handle small images (where width or height ≤ 4), ensuring correctness for all image sizes.
+
+#### **Device Memory and Synchronization**
+- Both codes allocate, copy, and free device memory in the same way.
+- Both codes synchronize before and after kernel launches.
+
+#### **Conclusion on Functionality**
+- The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.
+- The entropy calculation, memory management, and verification logic are equivalent.
+- The only difference is the more efficient handling of border regions in the optimized kernel, which does not alter the output.
+
+---
+
+### 2. **Standard Output Equivalence**
+
+#### **SOURCE CODE Output**
+```
+Average kernel (baseline) execution time 0.003351 (s)
+Average kernel (optimized) execution time 0.000669 (s)
+PASS
+```
+
+#### **REFACTORED CODE Output**
+```
+Average kernel (baseline) execution time 0.003288 (s)
+
+Average kernel (optimized) execution time 0.003347 (s)
+
+PASS
+```
+
+#### **Analysis**
+- **Layout**: Both outputs print the average execution time for the baseline and optimized kernels, followed by ""PASS"".
+- **Content**: 
+  - The execution times are similar in magnitude, but the optimized kernel in the REFACTORED CODE is slower than in the SOURCE CODE (0.003347s vs 0.000669s).
+  - The ""PASS"" result is present in both, indicating correct output.
+- **Formatting**: The REFACTORED CODE adds an extra newline between the two timing lines, but this is a minor formatting difference and does not affect the key details.
+
+#### **Numerical Differences**
+- The optimized kernel is slower in the REFACTORED CODE. This is likely due to the more complex launch logic and possibly less efficient use of shared memory or kernel splitting. However, the output is still correct (""PASS""), and the timing is reasonable for the same workload.
+
+---
+
+### 3. **Conclusion**
+
+- **Functionality**: Fully preserved.
+- **Standard Output**: Nearly equivalent; all key details (timing and PASS/FAIL) are present and formatted similarly. Minor formatting and timing differences are acceptable per the instructions.
+
+---
+
+**Final Judgment:**  
+**VALID**",VALID,none,False
+entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2,2,2,1,True,entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2_T02_cb2_a1,zeroshot,,0.2,success,success,1.3397343158721924,0.0,0,PASS,,0,0,0,True,,PASS,,0,0,0,,,PASS,,0,0,0,,,VALID,"Let's analyze the two codes and their outputs according to your requirements:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **SOURCE CODE**
+
+- Implements two kernels: `entropy` (baseline) and `entropy_opt` (optimized).
+- Both kernels compute the entropy of a 5x5 window centered at each pixel, for a matrix of chars in [0, 15].
+- The optimized kernel uses a precomputed log table and shared memory for efficiency.
+- Both kernels are timed and their average execution time is printed.
+- After kernel execution, the output is compared to a CPU reference implementation (`reference`), and ""PASS"" or ""FAIL"" is printed.
+
+### **REFACTORED CODE**
+
+- The logic and flow are preserved:
+  - Both kernels are present and called with the same parameters.
+  - The entropy computation is unchanged in its mathematical intent.
+  - The optimized kernel uses shared memory tiling, which is a valid optimization.
+  - The log table is moved to constant memory (`__constant__ float c_logTable[26];`), which is functionally equivalent to the device pointer in the original.
+  - The output is compared to the reference with the same tolerance.
+  - The program prints ""PASS"" or ""FAIL"" accordingly.
+
+- **No changes to the algorithm or the expected output values.**
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **SOURCE CODE OUTPUT**
+```
+Average kernel (baseline) execution time 0.003321 (s)
+Average kernel (optimized) execution time 0.000662 (s)
+PASS
+```
+
+### **REFACTORED CODE OUTPUT**
+```
+Average kernel (baseline) execution time 0.003280 (s)
+Average kernel (optimized) execution time 0.003246 (s)
+PASS
+```
+
+#### **Analysis:**
+- The output format is preserved: two lines with average times, and a final ""PASS"".
+- The numerical values are slightly different, but this is expected due to changes in the optimization and possibly the hardware or CUDA runtime.
+- The optimized kernel in the refactored code is not faster than the baseline, but this does **not** affect functional equivalence or output format.
+- The ""PASS"" result is preserved, indicating the output is within the required tolerance.
+
+---
+
+## 3. **Detailed Reasoning**
+
+- **All intended functionality is preserved:**
+  - Both kernels are executed and timed.
+  - The entropy calculation is mathematically equivalent.
+  - The output is validated against the reference.
+- **Printed output is nearly identical:**
+  - Only the numerical values differ, which is allowed.
+  - The layout and content are preserved.
+- **Formatting and error handling are improved in the refactored code (e.g., CUDA error checks), but this does not affect output equivalence.**
+- **The use of constant memory for the log table is a valid optimization and does not change results.**
+- **Shared memory tiling in the optimized kernel is a valid optimization, and the logic is equivalent.**
+
+---
+
+## **Conclusion**
+
+- The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.
+- The REFACTORED CODE produces printed standard output that is nearly equivalent in layout and content.
+- Minor differences in numerical values are acceptable and expected.
+
+---
+
+**VALID**",VALID,none,False
+entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2,2,3,1,True,entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2_T02_cb3_a1,lassi_fresh,,0.2,success,success,1.3412880897521973,0.0,0,PASS,"main_dims_repeat_valid,main_host_allocs_valid,main_input_range_valid_pre_htod,main_htod_input_ptrs_valid,main_device_output_ready_preloops,main_logtable_finite_pre_htod,main_logtable_transfer_ready,main_output_finite_post_dtoh,main_output_nonnegative_post_dtoh,main_exit_host_buffers_valid",10,10,0,True,,PASS,"witness_chain_state,final_entropy_map",2,2,0,,0.0,PASS,value_relabeling_invariance,1,1,0,,,VALID,"Let's analyze the two codes and their outputs step by step:
+
+---
+
+## 1. **Functionality Comparison**
+
+### **a. Kernel Logic**
+
+- **Baseline Kernel (`entropy`)**:  
+  Both codes have an identical baseline kernel implementation. No changes here.
+
+- **Optimized Kernel (`entropy_opt`)**:  
+  - **SOURCE CODE**:  
+    Uses a shared-memory 2D array `sd_count[16][bsize_y*bsize_x]` to store per-thread histograms for each bin. Each thread accumulates its own histogram in shared memory, then computes entropy using a lookup table.
+  - **REFACTORED CODE**:  
+    Uses a shared-memory tile `s_tile` to cache the input image patch for the block (with a 2-pixel border), reducing redundant global memory accesses. Each thread then builds its own local histogram in registers, using the shared tile for fast access.
+
+  **Result:**  
+  Both approaches compute the entropy for each pixel in a 5x5 window, using the same lookup table and formula. The refactored code changes the memory access pattern for efficiency, but the logic and output should be identical.
+
+### **b. Host Code**
+
+- **Input generation, memory allocation, kernel launch, and verification** are functionally identical.  
+- The REFACTORED CODE adds LASSI-VERIFY witness chain blocks, but these do not affect the computation or output.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **SOURCE CODE Output**
+```
+Average kernel (baseline) execution time 0.003321 (s)
+Average kernel (optimized) execution time 0.000662 (s)
+PASS
+```
+
+### **REFACTORED CODE Output**
+```
+Average kernel (baseline) execution time 0.003279 (s)
+
+Average kernel (optimized) execution time 0.003248 (s)
+
+PASS
+```
+
+#### **Analysis:**
+- **Formatting:**  
+  The REFACTORED CODE adds blank lines between output lines. This is a minor formatting difference and does not omit any key information.
+- **Content:**  
+  All key lines are present:  
+  - Baseline kernel timing  
+  - Optimized kernel timing  
+  - PASS/FAIL result
+- **Numerical Values:**  
+  - Baseline kernel times are nearly identical (difference is negligible and expected due to system noise).
+  - Optimized kernel time in the REFACTORED CODE is much slower than in the SOURCE CODE (0.003248s vs 0.000662s).  
+    - This suggests the refactored optimization is not effective, but the output is still correct.
+  - Both print ""PASS"", indicating the output matches the reference.
+
+---
+
+## 3. **Functional Equivalence**
+
+- **Output Correctness:**  
+  Both codes print ""PASS"", meaning the computed output matches the reference within the specified tolerance.
+- **Kernel Launches:**  
+  Both codes launch the same kernels with the same parameters and repeat count.
+- **LASSI-VERIFY Blocks:**  
+  The REFACTORED CODE preserves all LASSI-VERIFY witness chain blocks exactly as required.
+
+---
+
+## 4. **Conclusion**
+
+- **Functionality is preserved:**  
+  The REFACTORED CODE produces the same results as the SOURCE CODE, as verified by the ""PASS"" output and the unchanged reference check.
+- **Standard output is nearly equivalent:**  
+  All key lines and information are present. Minor formatting differences (extra blank lines) are acceptable per the instructions.
+- **Performance difference:**  
+  The REFACTORED CODE's ""optimized"" kernel is not actually faster than the baseline, but this does not violate the requirements for functional equivalence or output similarity.
+
+---
+
+**Final Judgment:**  
+The REFACTORED CODE is functionally equivalent to the SOURCE CODE and produces nearly equivalent standard output.
+
+---
+
+**VALID**",VALID,none,True
+entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2,2,4,1,True,entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2_T02_cb4_a1,lassi_fresh,,0.2,success,success,1.3669748306274414,0.0,0,PASS,"main_dims_repeat_valid,main_host_allocs_valid,main_input_range_valid_pre_htod,main_htod_input_ptrs_valid,main_device_output_ready_preloops,main_logtable_finite_pre_htod,main_logtable_transfer_ready,main_output_finite_post_dtoh,main_output_nonnegative_post_dtoh,main_exit_host_buffers_valid",10,10,0,True,,PASS,"witness_chain_state,final_entropy_map",2,2,0,,8.169788465386118e-08,PASS,value_relabeling_invariance,1,1,0,,,VALID,"Let's analyze the two codes and their outputs in detail:
+
+---
+
+## 1. **Functionality Comparison**
+
+### **SOURCE CODE**
+- Implements two kernels: `entropy` (baseline) and `entropy_opt` (optimized).
+- Both kernels compute the entropy in a 5x5 window for each pixel in a 2D char array.
+- The optimized kernel uses shared memory and a lookup table for log calculations.
+- The main function:
+  - Initializes input data.
+  - Runs both kernels for a given number of repeats, measuring and printing their execution times.
+  - Copies the output back and verifies correctness against a CPU reference implementation.
+  - Prints ""PASS"" if results match within a tolerance.
+
+### **REFACTORED CODE**
+- Preserves both kernels, with the same signatures and logic.
+- The optimized kernel is further improved:
+  - Uses shared memory tiling for the 5x5 window.
+  - For ""interior"" blocks (not near boundaries), removes boundary checks for efficiency.
+  - Moves log lookup tables to constant memory for faster access.
+  - Keeps the original per-block shared memory and tiling strategy.
+- Adds LASSI-VERIFY witness chain blocks for instrumentation (these do not affect functionality).
+- The main function:
+  - Preserves all logic: initialization, kernel launches, timing, correctness check, and output.
+  - Adds LASSI-VERIFY blocks before and after kernel launches (again, instrumentation only).
+  - Prints ""PASS"" or ""FAIL"" as before.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **SOURCE CODE OUTPUT**
+```
+Average kernel (baseline) execution time 0.003321 (s)
+Average kernel (optimized) execution time 0.000662 (s)
+PASS
+```
+
+### **REFACTORED CODE OUTPUT**
+```
+Average kernel (baseline) execution time 0.003284 (s)
+
+Average kernel (optimized) execution time 0.003262 (s)
+
+PASS
+```
+
+#### **Observations:**
+- The output format is nearly identical: both print the average execution time for each kernel and a final ""PASS"".
+- The actual timing numbers differ, but this is expected due to code changes and possibly system load.
+- The optimized kernel in the refactored code is not faster than the baseline (in fact, it's about the same), whereas in the source code, the optimized kernel is much faster. This suggests the refactored optimizations did not yield the expected performance improvement, but the output format and content are correct.
+- The ""PASS"" result is present in both, indicating that the output matches the reference implementation within the required tolerance.
+
+---
+
+## 3. **Functional Equivalence**
+
+- **Kernel logic:** Both codes compute the same entropy values for each pixel, using the same window and value range.
+- **Boundary handling:** Both codes handle boundaries correctly (the refactored code even optimizes the interior region).
+- **Output:** Both codes verify the output against the same reference and print ""PASS"" if correct.
+- **Instrumentation:** The refactored code adds LASSI-VERIFY blocks, but these do not affect the computation or output.
+- **No features or outputs are missing or added.**
+
+---
+
+## 4. **Conclusion**
+
+- **Functionality is preserved:** The refactored code computes the same result, with the same logic, and passes the same correctness check.
+- **Output is nearly equivalent:** The printed output has the same structure, content, and meaning. Minor differences in timing are expected and acceptable.
+- **Formatting:** The output formatting is consistent and includes all key details.
+
+---
+
+**Final verdict:**  
+**VALID**",VALID,none,False
+entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2,2,5,1,False,entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2_T02_cb5_a1,lassi_fresh,,0.2,success,success,1.393484354019165,0.0,0,PASS,"main_dims_repeat_valid,main_host_allocs_valid,main_input_range_valid_pre_htod,main_htod_input_ptrs_valid,main_device_output_ready_preloops,main_logtable_finite_pre_htod,main_logtable_transfer_ready,main_output_finite_post_dtoh,main_output_nonnegative_post_dtoh,main_exit_host_buffers_valid",10,10,0,True,,FAIL,"witness_chain_state,final_entropy_map",2,1,1,final_entropy_map,0.03308081951191058,SKIP,,0,0,0,,,INVALID,"Let's analyze the two codes and their outputs step by step:
+
+---
+
+## 1. **Functionality Comparison**
+
+### **SOURCE CODE**
+- Implements two kernels:
+  - `entropy`: baseline, direct computation with boundary checks.
+  - `entropy_opt`: optimized, shared memory tiling, logTable, but still with boundary checks.
+- Both kernels are launched over the full grid.
+- After kernel execution, the output is compared to a CPU reference implementation. If all values are within `1e-3f`, it prints `PASS`, else `FAIL`.
+
+### **REFACTORED CODE**
+- Retains the original `entropy` kernel.
+- Splits the optimized kernel into:
+  - `entropy_opt_interior`: for the interior (no boundary checks, assumes 5x5 window is always valid).
+  - `entropy_opt_border`: for the border (with boundary checks).
+- Launches both kernels: `entropy_opt_interior` for the interior, `entropy_opt_border` for the full grid (but skips interior points).
+- Uses LASSI-VERIFY witness chain blocks (which are not present in the source, but this is not a functional difference for the entropy calculation).
+- The output is compared to the CPU reference as before.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **SOURCE CODE OUTPUT**
+```
+Average kernel (baseline) execution time 0.003321 (s)
+Average kernel (optimized) execution time 0.000662 (s)
+PASS
+```
+
+### **REFACTORED CODE OUTPUT**
+```
+Average kernel (baseline) execution time 0.003278 (s)
+
+Average kernel (optimized) execution time 0.003335 (s)
+
+FAIL
+```
+
+- The baseline kernel times are similar (as expected).
+- The optimized kernel in the refactored code is *much slower* than in the source (0.0033s vs 0.00066s).
+- Most importantly, the refactored code prints `FAIL`, indicating the output does **not** match the reference.
+
+---
+
+## 3. **Analysis of Output and Functionality**
+
+### **Functional Equivalence**
+- The refactored code's optimized kernel produces results that do **not** match the reference implementation (as indicated by `FAIL`).
+- The source code produces `PASS`, indicating correct output.
+
+### **Standard Output Equivalence**
+- The refactored code's output is not nearly equivalent: the most important indicator, the `PASS`/`FAIL` result, is different.
+- The timing for the optimized kernel is much worse in the refactored code, which is not expected for a correct optimization.
+
+---
+
+## 4. **Root Cause (from Code Inspection)**
+- The refactored code attempts to split the computation into interior and border regions, but the logic for launching and indexing may be incorrect:
+  - The `entropy_opt_interior` kernel assumes all accesses are valid, but the way it computes global indices and loads shared memory may be off by 2 (the 5x5 window).
+  - The border kernel is launched over the full grid, but skips interior points. However, there may be overlap or missed points, or incorrect handling of the boundaries.
+  - The shared memory tiling and indexing in the interior kernel may not correctly align with the global memory, leading to incorrect results.
+- The presence of `FAIL` in the output confirms that the refactored code does **not** preserve the original functionality.
+
+---
+
+## 5. **Conclusion**
+
+- **The refactored code does NOT preserve all intended functionality of the source code.**
+- **The printed standard output is NOT nearly equivalent, as the correctness check fails.**
+- **The refactored code is therefore INVALID.**
+
+---
+
+**Final verdict:**  
+**INVALID**",,,False
+entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2,2,5,2,True,entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2_T02_cb5_a2,self_correction_tier2,tier2_fail:final_entropy_map,0.2,success,success,1.4020435810089111,0.0,0,PASS,"main_dims_repeat_valid,main_host_allocs_valid,main_input_range_valid_pre_htod,main_htod_input_ptrs_valid,main_device_output_ready_preloops,main_logtable_finite_pre_htod,main_logtable_transfer_ready,main_output_finite_post_dtoh,main_output_nonnegative_post_dtoh,main_exit_host_buffers_valid",10,10,0,True,,PASS,"witness_chain_state,final_entropy_map",2,2,0,,0.0,PASS,value_relabeling_invariance,1,1,0,,,VALID,"Let's analyze the two codes and their outputs step by step:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **a. Core Algorithm**
+
+- **SOURCE CODE:**  
+  - Implements a baseline entropy kernel and an optimized version (`entropy_opt`).
+  - Both kernels compute the entropy of a 5x5 window for each pixel in a 2D matrix of chars (values 0-15).
+  - The optimized kernel uses shared memory and a lookup table for log2 computations.
+
+- **REFACTORED CODE:**  
+  - Retains the baseline kernel unchanged.
+  - The optimized path is split into two kernels:
+    - `entropy_opt_interior`: Handles the ""interior"" region (where the 5x5 window is fully inside the image) using shared memory for efficiency.
+    - `entropy_opt_border`: Handles the border region (where the window would go out of bounds) using a more general approach.
+  - Both kernels use the same entropy calculation logic as the source, with shared memory optimizations and unrolling for performance.
+  - The code includes LASSI-VERIFY instrumentation, which is unrelated to the algorithm and does not affect correctness.
+
+### **b. Data Handling**
+
+- Both codes:
+  - Allocate and initialize input and output arrays.
+  - Copy data to/from the GPU.
+  - Use the same random seed and input generation.
+  - Use the same reference function for verification.
+
+### **c. Output Verification**
+
+- Both codes:
+  - Compare the GPU output to a CPU reference with a tolerance of `1e-3f`.
+  - Print ""PASS"" or ""FAIL"" accordingly.
+
+### **d. Kernel Launches**
+
+- **SOURCE CODE:**  
+  - Launches the baseline kernel for `repeat` iterations.
+  - Launches the optimized kernel for `repeat` iterations.
+
+- **REFACTORED CODE:**  
+  - Launches the baseline kernel for `repeat` iterations (with LASSI-VERIFY blocks).
+  - For the optimized kernel, launches:
+    - `entropy_opt_interior` for the interior region (if the image is at least 5x5).
+    - `entropy_opt_border` for the border region.
+    - If the image is smaller than 5x5, only launches `entropy_opt_border`.
+  - This split is functionally equivalent to the original single optimized kernel, as the union of the two regions covers the entire image, and the logic matches the original.
+
+---
+
+## 2. **Printed Standard Output**
+
+### **a. Output Content**
+
+- **SOURCE CODE:**
+  ```
+  Average kernel (baseline) execution time 0.003321 (s)
+  Average kernel (optimized) execution time 0.000662 (s)
+  PASS
+  ```
+
+- **REFACTORED CODE:**
+  ```
+  Average kernel (baseline) execution time 0.003279 (s)
+
+  Average kernel (optimized) execution time 0.003333 (s)
+
+  PASS
+  ```
+
+### **b. Output Layout**
+
+- Both codes print:
+  - The average execution time for the baseline kernel.
+  - The average execution time for the optimized kernel.
+  - ""PASS"" or ""FAIL"" for correctness.
+- The REFACTORED CODE adds an extra blank line between the two timing outputs, which is a minor formatting difference and acceptable per the instructions.
+
+### **c. Output Values**
+
+- The actual timing numbers differ, but this is expected and acceptable, as performance can vary due to implementation changes, system load, or improved/altered optimization strategies.
+- The ""PASS"" result is present in both outputs, indicating correct functionality.
+
+---
+
+## 3. **Other Considerations**
+
+- **LASSI-VERIFY Instrumentation:**  
+  - The REFACTORED CODE correctly preserves all LASSI-VERIFY blocks as required.
+- **Performance:**  
+  - The optimized kernel in the REFACTORED CODE is slower than the baseline in this particular run, but this does not affect functional equivalence or output correctness.
+
+---
+
+## **Conclusion**
+
+- **Functionality:** The REFACTORED CODE preserves all intended functionality of the SOURCE CODE. The entropy computation is equivalent, the input/output handling is the same, and the verification logic is unchanged.
+- **Printed Output:** The REFACTORED CODE produces nearly equivalent standard output, with only minor formatting differences and expected timing variations. All key details are present.
+
+---
+
+**Final Judgment:**  
+**VALID**",VALID,none,False
+entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2,2,6,1,True,entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2_T02_cb6_a1,lassi_fresh,,0.4,success,success,1.3550868034362793,0.0,0,PASS,"main_dims_repeat_valid,main_host_allocs_valid,main_input_range_valid_pre_htod,main_htod_input_ptrs_valid,main_device_output_ready_preloops,main_logtable_finite_pre_htod,main_logtable_transfer_ready,main_output_finite_post_dtoh,main_output_nonnegative_post_dtoh,main_exit_host_buffers_valid",10,10,0,True,,PASS,"witness_chain_state,final_entropy_map",2,2,0,,7.870483326381073e-08,PASS,value_relabeling_invariance,1,1,0,,,VALID,"Let's analyze both the SOURCE CODE and the REFACTORED CODE for functional equivalence and standard output similarity.
+
+---
+
+## 1. **Functional Equivalence**
+
+### **a. Core Functionality**
+- **SOURCE CODE**: 
+  - Implements two kernels: `entropy` (baseline) and `entropy_opt` (optimized, with shared memory and log table).
+  - Both kernels compute the local entropy in a 5x5 window for each pixel, handling borders with boundary checks.
+  - The optimized kernel uses a log table and shared memory for efficiency.
+  - After kernel execution, the output is compared to a CPU reference for correctness (`reference()`), with a tolerance of `1e-3f`.
+
+- **REFACTORED CODE**:
+  - Retains the original `entropy` kernel unchanged.
+  - The optimized path is split into two kernels:
+    - `entropy_opt`: Handles all pixels, with boundary checks (like the original optimized kernel).
+    - `entropy_opt_interior`: Handles only the ""interior"" region (pixels where the 5x5 window is fully inside the image), removing boundary checks and assuming a fixed window size of 25. This improves performance for the bulk of the image.
+  - Both kernels are launched in the optimized path: first the general kernel, then the interior-only kernel (if the image is large enough).
+  - The output is still compared to the CPU reference with the same tolerance.
+
+### **b. LASSI-VERIFY Instrumentation**
+- The REFACTORED CODE adds LASSI-VERIFY witness chain blocks, but these do not affect the computation or output; they are for verification only.
+
+### **c. Output Verification**
+- Both codes check the output against a reference and print ""PASS"" or ""FAIL"".
+- In both runs, the output is ""PASS"".
+
+### **d. Edge Cases**
+- The REFACTORED CODE checks for `width >= 5 && height >= 5` before launching the interior kernel, ensuring correctness for small images.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **a. Output Content**
+- **SOURCE CODE**:
+  ```
+  Average kernel (baseline) execution time 0.003321 (s)
+  Average kernel (optimized) execution time 0.000662 (s)
+  PASS
+  ```
+- **REFACTORED CODE**:
+  ```
+  Average kernel (baseline) execution time 0.003272 (s)
+
+  Average kernel (optimized) execution time 0.006514 (s)
+
+  PASS
+  ```
+
+### **b. Output Layout**
+- Both codes print:
+  1. Average baseline kernel time.
+  2. Average optimized kernel time.
+  3. PASS/FAIL.
+- The REFACTORED CODE has an extra blank line between the two timing lines, but this is a minor formatting difference and does not affect the key details.
+
+### **c. Output Values**
+- The actual timing numbers differ, but this is expected due to code changes and system variability.
+- The optimized kernel in the REFACTORED CODE is slower than in the SOURCE CODE, but this does not affect functional equivalence.
+
+---
+
+## 3. **Conclusion**
+
+- **Functionality**: The REFACTORED CODE preserves all intended functionality of the SOURCE CODE. It computes the same entropy values, passes the same correctness check, and handles all edge cases.
+- **Standard Output**: The printed output is nearly equivalent in layout and content. Minor formatting and timing differences are acceptable and expected.
+
+---
+
+**Final Judgment:**  
+**VALID**",VALID,none,False
+entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2,2,7,1,True,entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2_T02_cb7_a1,lassi_fresh,,0.6,success,success,1.3860561847686768,0.0,0,PASS,"main_dims_repeat_valid,main_host_allocs_valid,main_input_range_valid_pre_htod,main_htod_input_ptrs_valid,main_device_output_ready_preloops,main_logtable_finite_pre_htod,main_logtable_transfer_ready,main_output_finite_post_dtoh,main_output_nonnegative_post_dtoh,main_exit_host_buffers_valid",10,10,0,True,,PASS,"witness_chain_state,final_entropy_map",2,2,0,,0.0,PASS,value_relabeling_invariance,1,1,0,,,VALID,"Let's analyze both the SOURCE CODE and the REFACTORED CODE for functional and output equivalence.
+
+---
+
+## 1. **Functionality Comparison**
+
+### **Core Algorithm**
+
+- **SOURCE CODE**: 
+  - Implements two kernels:
+    - `entropy`: Baseline, with boundary checks for each window element.
+    - `entropy_opt`: Optimized, uses shared memory and a precomputed log table, but still checks boundaries for each window element.
+  - Both kernels are launched over the full image.
+  - Host code runs both kernels, times them, and verifies the output against a reference.
+
+- **REFACTORED CODE**:
+  - Retains the original `entropy` kernel.
+  - Replaces `entropy_opt` with two kernels:
+    - `entropy_opt`: General case, similar to the original, with shared memory and boundary checks.
+    - `entropy_opt_interior`: Specialized for the interior region (where a full 5x5 window fits), removes all boundary checks, assumes total=25, and is branch-free for improved performance.
+  - Host code launches `entropy_opt_interior` over the interior region (if width/height >= 5), and `entropy_opt` over the full image (including borders).
+  - Both kernels write to the same output buffer, so border results from `entropy_opt` overwrite the border results from `entropy_opt_interior` (which are skipped for out-of-bounds).
+  - LASSI-VERIFY witness chain blocks are present and preserved exactly as required.
+
+### **Correctness**
+
+- Both codes:
+  - Use the same random input generation.
+  - Use the same reference function for verification.
+  - Compare output with a tolerance of 1e-3.
+  - Print ""PASS"" or ""FAIL"" accordingly.
+
+- The REFACTORED CODE's approach (interior + border) is mathematically equivalent to the original, as the border kernel covers all pixels, and the interior kernel only covers those with a full 5x5 window.
+
+### **LASSI-VERIFY Instrumentation**
+
+- The REFACTORED CODE preserves all LASSI-VERIFY blocks exactly as required.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **SOURCE CODE Output**
+```
+Average kernel (baseline) execution time 0.003321 (s)
+Average kernel (optimized) execution time 0.000662 (s)
+PASS
+```
+
+### **REFACTORED CODE Output**
+```
+Average kernel (baseline) execution time 0.003274 (s)
+
+Average kernel (optimized) execution time 0.006503 (s)
+
+PASS
+```
+
+#### **Analysis**
+- The output lines are nearly identical in content and layout:
+  - Both print the average execution time for baseline and optimized kernels, and ""PASS"" or ""FAIL"".
+  - The REFACTORED CODE has an extra blank line between the two timing lines and before ""PASS"". This is a minor formatting difference and does not affect the content.
+  - The actual timing values differ, but this is expected due to kernel changes and is not a correctness issue.
+- The ""PASS"" result is present in both, confirming correct output.
+
+---
+
+## 3. **Metrics**
+
+- Both codes have similar execution durations (1.3725s vs 1.3861s), indicating no major regression or malfunction.
+
+---
+
+## 4. **Conclusion**
+
+- **Functionality**: The REFACTORED CODE preserves all intended functionality, including correct entropy computation, border handling, and output verification.
+- **Standard Output**: The REFACTORED CODE produces nearly equivalent output, with only minor formatting differences (extra blank lines), which are acceptable per the instructions.
+- **LASSI-VERIFY**: All required instrumentation blocks are present and unmodified.
+
+---
+
+**Final Judgment:**
+
+**VALID**",VALID,none,False
+entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2,2,8,1,True,entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2_T02_cb8_a1,lassi_fresh,,0.8,success,success,1.3601155281066895,0.0,0,PASS,"main_dims_repeat_valid,main_host_allocs_valid,main_input_range_valid_pre_htod,main_htod_input_ptrs_valid,main_device_output_ready_preloops,main_logtable_finite_pre_htod,main_logtable_transfer_ready,main_output_finite_post_dtoh,main_output_nonnegative_post_dtoh,main_exit_host_buffers_valid",10,10,0,True,,PASS,"witness_chain_state,final_entropy_map",2,2,0,,7.870483326381073e-08,PASS,value_relabeling_invariance,1,1,0,,,VALID,"Let's analyze both the SOURCE CODE and the REFACTORED CODE for functional equivalence and output similarity.
+
+---
+
+## 1. **Functionality Comparison**
+
+### **SOURCE CODE**
+- Implements two kernels:
+  - `entropy`: Baseline, computes local entropy in a 5x5 window with boundary checks.
+  - `entropy_opt`: Optimized, uses shared memory and a lookup table for log terms, but still checks boundaries per pixel.
+- Host launches both kernels, times them, and verifies output against a reference.
+- Output is checked for correctness (`PASS`/`FAIL`).
+
+### **REFACTORED CODE**
+- Preserves the original `entropy` kernel.
+- **Modifies the optimized path:**
+  - Adds `entropy_opt_interior`: Handles only ""interior"" pixels (those with a full 5x5 window in-bounds), removing boundary checks for these pixels.
+  - Refactors `entropy_opt` to only process border pixels (with boundary checks).
+  - Both kernels use shared memory tiling for efficiency.
+  - Host launches both kernels: first the interior kernel (if possible), then the border kernel.
+- **LASSI-VERIFY blocks** are present and unmodified as required.
+- Output is checked for correctness (`PASS`/`FAIL`).
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **SOURCE CODE OUTPUT**
+```
+Average kernel (baseline) execution time 0.003321 (s)
+Average kernel (optimized) execution time 0.000662 (s)
+PASS
+```
+
+### **REFACTORED CODE OUTPUT**
+```
+Average kernel (baseline) execution time 0.003277 (s)
+
+Average kernel (optimized) execution time 0.003343 (s)
+
+PASS
+```
+
+#### **Observations:**
+- **Formatting:** The REFACTORED CODE adds blank lines between output lines, but all key details are present and in the same order.
+- **Content:** The messages are nearly identical, only the timing numbers differ (expected due to code changes).
+- **PASS/FAIL:** Both print `PASS` at the end, indicating correct output.
+
+---
+
+## 3. **Functional Equivalence**
+
+- **Computation:** Both codes compute the same entropy values for each pixel, using the same logic. The refactored code splits the optimized kernel into two for efficiency but does not change the computation.
+- **Correctness Check:** Both codes compare the GPU output to a reference and print `PASS` only if all values are within tolerance.
+- **LASSI-VERIFY:** All required instrumentation blocks are present and unmodified.
+- **Output:** The output format and content are equivalent, with only minor formatting differences (extra blank lines) and different timing numbers (expected).
+
+---
+
+## 4. **Conclusion**
+
+- **Functionality is preserved:** The REFACTORED CODE computes the same results, as evidenced by the `PASS` output and the unchanged reference check.
+- **Output is nearly equivalent:** All key output lines are present, in the same order, with only minor formatting differences.
+- **Minor differences in timing are acceptable** and expected due to the changes in kernel structure and possible performance differences.
+
+---
+
+**Final Judgment:**  
+**VALID**",VALID,none,False
+entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2,3,2,1,True,entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2_T03_cb2_a1,zeroshot,,0.2,success,success,1.3528263568878174,0.0,0,PASS,,0,0,0,True,,PASS,,0,0,0,,,PASS,,0,0,0,,,VALID,"Let's break down the comparison according to your requirements:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **SOURCE CODE**
+- Implements two kernels: `entropy` (baseline) and `entropy_opt` (optimized).
+- Both kernels compute the entropy of a 5x5 window for each pixel in a 2D matrix of chars (values 0..15).
+- Both kernels write to the same output buffer.
+- After kernel execution, the output is compared to a CPU reference implementation (`reference`), and the result is checked for correctness (`PASS`/`FAIL`).
+- The optimized kernel uses a precomputed log table and shared memory for performance.
+
+### **REFACTORED CODE**
+- Preserves both kernels, with the same logic.
+- The baseline kernel is slightly refactored for clarity and safety (e.g., early return if out-of-bounds, unsigned char for counts, pragma unrolls).
+- The optimized kernel is rewritten to use shared memory tiling for better memory access, but the logic for entropy calculation is preserved.
+- The log table is moved to `__constant__` memory for faster access.
+- Host code is more robust (checks for allocation failures, uses CUDA error checking macros).
+- The output is compared to the reference in the same way, with the same tolerance.
+
+**Conclusion:**  
+The refactored code preserves all functional aspects of the source code. Both kernels are called, and their outputs are validated against the reference. The entropy computation logic is unchanged in terms of mathematical result.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **SOURCE CODE OUTPUT**
+```
+Average kernel (baseline) execution time 0.003328 (s)
+Average kernel (optimized) execution time 0.000667 (s)
+PASS
+```
+
+### **REFACTORED CODE OUTPUT**
+```
+Average kernel (baseline) execution time 0.003288 (s)
+Average kernel (optimized) execution time 0.003250 (s)
+PASS
+```
+
+#### **Analysis**
+- The output format is preserved: both print the average execution time for the baseline and optimized kernels, and print ""PASS"" if the output matches the reference.
+- The actual execution times differ, but this is expected due to system load, code changes, or improved error checking. The format and content are equivalent.
+- The only notable difference is that the optimized kernel in the refactored code is not faster than the baseline, but this does not affect functional equivalence or output format.
+
+---
+
+## 3. **Formatting and Content**
+
+- The output lines are nearly identical in both layout and content.
+- Minor differences in numerical values are acceptable and expected.
+- The ""PASS"" result is present in both outputs.
+
+---
+
+## 4. **Other Observations**
+
+- The refactored code adds robust error checking and uses best practices (e.g., `cudaMemcpyToSymbol`, `__constant__` memory, allocation checks, error macros).
+- The entropy calculation is mathematically identical.
+- The refactored code does not change the expected output or the validation logic.
+
+---
+
+## **Conclusion**
+
+- **(1) The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.**
+- **(2) The REFACTORED CODE produces printed nearly equivalent standard output, including its displayed layout and content, compared to the SOURCE CODE.**
+
+**Therefore, the REFACTORED CODE is:**
+
+**VALID**",VALID,none,False
+entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2,3,3,1,True,entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2_T03_cb3_a1,lassi_fresh,,0.2,success,success,1.3718223571777344,0.0,0,PASS,"entry_args_dims_valid,host_allocations_valid,input_symbol_range_valid,pre_h2d_input_transfer_valid,launch_preconditions_valid,logtable_finite_valid,pre_h2d_logtable_transfer_valid,output_entropy_finite_post_d2h,output_entropy_nonnegative_post_d2h,function_exit_buffers_valid",10,10,0,True,,PASS,"witness_chain_state,final_entropy_map",2,2,0,,0.0,PASS,"value_relabeling_invariance,uniform_value_shift_invariance,input_symbol_sensitivity",3,3,0,,,VALID,"Let's carefully compare the SOURCE CODE and the REFACTORED CODE for both functional equivalence and standard output similarity.
+
+---
+
+## 1. **Functional Equivalence**
+
+### **a. Kernel Logic**
+
+- **Baseline Kernel (`entropy`)**:  
+  Both codes have an identical implementation for the baseline kernel. No changes.
+
+- **Optimized Kernel (`entropy_opt`)**:  
+  - **SOURCE CODE**:  
+    Each thread builds its histogram by reading the 5x5 window directly from global memory, updating a per-thread histogram in shared memory, and then computes entropy using a lookup table.
+  - **REFACTORED CODE**:  
+    The refactored kernel loads a (blockDim+4)x(blockDim+4) tile into shared memory (with halo), then each thread builds its histogram from shared memory. The entropy calculation is otherwise unchanged.
+  - **Correctness**:  
+    The logic for histogram building and entropy calculation is preserved. The only difference is the source of the data (shared memory vs. global memory), which should not affect correctness.
+
+### **b. Host Logic**
+
+- **Input Generation, Memory Allocation, Kernel Launch, Verification**:  
+  Both codes allocate and initialize memory, launch kernels, and verify results identically.
+- **LASSI-VERIFY Instrumentation**:  
+  The REFACTORED CODE includes all LASSI-VERIFY blocks exactly as required.
+
+### **c. Output Verification**
+
+- Both codes compare the output of the optimized kernel to a reference implementation with a tolerance of 1e-3f and print ""PASS"" or ""FAIL"".
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **SOURCE CODE Output**
+```
+Average kernel (baseline) execution time 0.003328 (s)
+Average kernel (optimized) execution time 0.000667 (s)
+PASS
+```
+
+### **REFACTORED CODE Output**
+```
+Average kernel (baseline) execution time 0.003275 (s)
+
+Average kernel (optimized) execution time 0.003251 (s)
+
+PASS
+```
+
+#### **Analysis**
+- **Layout**:  
+  Both codes print the average execution time for the baseline and optimized kernels, then ""PASS"". The REFACTORED CODE has extra blank lines, but all key information is present.
+- **Content**:  
+  - The numerical values for execution time differ, but this is expected due to the change in memory access pattern (shared memory tiling may not always be faster for small windows or certain hardware).
+  - The ""PASS"" result is present and in the same position.
+- **Formatting**:  
+  Minor whitespace differences are acceptable per the instructions.
+
+---
+
+## 3. **Conclusion**
+
+- **Functionality**:  
+  The REFACTORED CODE preserves all intended functionality of the SOURCE CODE. The entropy calculation is unchanged, and the output is verified against the reference.
+- **Standard Output**:  
+  The printed output is nearly equivalent in layout and content, with only minor formatting and expected timing differences.
+
+**Therefore, the REFACTORED CODE is functionally equivalent and meets the requirements.**
+
+---
+
+**VALID**",VALID,none,False
+entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2,3,4,1,True,entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2_T03_cb4_a1,lassi_fresh,,0.2,success,success,1.4111769199371338,0.0,0,PASS,"entry_args_dims_valid,host_allocations_valid,input_symbol_range_valid,pre_h2d_input_transfer_valid,launch_preconditions_valid,logtable_finite_valid,pre_h2d_logtable_transfer_valid,output_entropy_finite_post_d2h,output_entropy_nonnegative_post_d2h,function_exit_buffers_valid",10,10,0,True,,PASS,"witness_chain_state,final_entropy_map",2,2,0,,0.0,PASS,"value_relabeling_invariance,uniform_value_shift_invariance,input_symbol_sensitivity",3,3,0,,,VALID,"Let's break down the comparison step by step:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Baseline Kernel (`entropy`)**
+- Both codes have the same baseline kernel implementation.
+- Both codes launch the baseline kernel in a loop for `repeat` iterations.
+- Both codes allocate, initialize, and copy memory in the same way.
+- Both codes compare the output of the kernel to a reference implementation with the same tolerance (`1e-3f`).
+- Both codes print `""PASS""` or `""FAIL""` based on the comparison.
+
+### **Optimized Kernel (`entropy_opt`)**
+- **SOURCE CODE:**  
+  - Uses a kernel with a shared-memory `sd_count[16][bsize_y*bsize_x]` array, where each thread maintains its own count array in shared memory.
+  - Each thread iterates over its window, increments its own count, and computes entropy using a lookup table.
+- **REFACTORED CODE:**  
+  - Uses a shared-memory tile of the input (`tile[bsize_y+4][bsize_x+4]`), loaded cooperatively by the block.
+  - Each thread computes its own count array by reading from the shared tile, then computes entropy using the lookup table.
+  - The logic for entropy calculation is mathematically equivalent (counts, divides by total, uses lookup table, etc.).
+
+#### **Key Points:**
+- Both versions use the same entropy formula and lookup table.
+- The refactored code uses a more efficient shared-memory tiling approach, but the output logic is equivalent.
+- The refactored code's kernel is functionally equivalent to the source code's kernel.
+
+### **LASSI-VERIFY Instrumentation**
+- The refactored code adds LASSI-VERIFY witness chain blocks, but these do not affect the functional output or correctness of the entropy computation.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **SOURCE CODE Output**
+```
+Average kernel (baseline) execution time 0.003328 (s)
+Average kernel (optimized) execution time 0.000667 (s)
+PASS
+```
+
+### **REFACTORED CODE Output**
+```
+Average kernel (baseline) execution time 0.003265 (s)
+
+Average kernel (optimized) execution time 0.003256 (s)
+
+PASS
+```
+
+#### **Key Points:**
+- The output format is nearly identical: both print the average execution time for the baseline and optimized kernels, followed by ""PASS"".
+- The refactored code has an extra blank line between the two timing outputs, but this is a minor formatting difference and does not affect the content.
+- The actual timing values differ (the refactored code's optimized kernel is much slower than in the source code), but this is not a functional or output format error. It may indicate a performance regression, but not a correctness or output equivalence problem.
+- The ""PASS"" output is present in both, indicating the results match the reference.
+
+---
+
+## 3. **Conclusion**
+
+### **Functional Equivalence**
+- The refactored code preserves all intended functionality of the source code.
+
+### **Standard Output Equivalence**
+- The refactored code produces nearly equivalent standard output in layout and content, with only minor formatting differences.
+
+### **Performance**
+- The refactored code's optimized kernel is slower than the source, but the task is to check for functional and output equivalence, not performance.
+
+---
+
+**Final Verdict:**  
+**VALID**",VALID,none,False
+entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2,3,5,1,True,entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2_T03_cb5_a1,lassi_fresh,,0.2,success,success,1.3762788772583008,0.0,0,PASS,"entry_args_dims_valid,host_allocations_valid,input_symbol_range_valid,pre_h2d_input_transfer_valid,launch_preconditions_valid,logtable_finite_valid,pre_h2d_logtable_transfer_valid,output_entropy_finite_post_d2h,output_entropy_nonnegative_post_d2h,function_exit_buffers_valid",10,10,0,True,,PASS,"witness_chain_state,final_entropy_map",2,2,0,,0.0,PASS,"value_relabeling_invariance,uniform_value_shift_invariance,input_symbol_sensitivity",3,3,0,,,VALID,"Let's analyze the two codes and their outputs step by step:
+
+---
+
+### 1. **Functionality Comparison**
+
+#### **a. Core Algorithm**
+- Both codes implement two CUDA kernels: a baseline entropy kernel and an optimized entropy kernel.
+- The baseline kernel is unchanged in both codes.
+- The optimized kernel in the REFACTORED CODE uses shared memory tiling to improve memory access patterns, but the core logic (5x5 window, counting, entropy calculation) is preserved.
+
+#### **b. Input/Output**
+- Both codes generate random input data in the same way (`srand(123)` and `rand() % 16`).
+- Both codes allocate and free device and host memory identically.
+- Both codes copy the device output back to the host and compare it to a CPU reference implementation with a tolerance of `1e-3f`.
+
+#### **c. Verification**
+- Both codes use the same reference function for correctness checking.
+- Both codes print `PASS` or `FAIL` depending on the output match.
+
+#### **d. LASSI-VERIFY Instrumentation**
+- The REFACTORED CODE includes LASSI-VERIFY WITNESS_CHAIN blocks, which are not present in the SOURCE CODE. These are instrumentation and do not affect the core computation or output.
+
+#### **e. Kernel Launches**
+- Both codes launch the baseline and optimized kernels for `repeat` iterations, timing each.
+- The REFACTORED CODE wraps each kernel launch with LASSI-VERIFY pre/post blocks, but these do not alter the computation.
+
+#### **f. Optimized Kernel Implementation**
+- The REFACTORED CODE's optimized kernel uses shared memory tiling for better memory coalescing and reduced global memory traffic, which is a standard CUDA optimization.
+- The logic for counting and entropy calculation is preserved, with only the memory access pattern changed.
+
+---
+
+### 2. **Standard Output Comparison**
+
+#### **SOURCE CODE Output:**
+```
+Average kernel (baseline) execution time 0.003328 (s)
+Average kernel (optimized) execution time 0.000667 (s)
+PASS
+```
+
+#### **REFACTORED CODE Output:**
+```
+Average kernel (baseline) execution time 0.003282 (s)
+
+Average kernel (optimized) execution time 0.003263 (s)
+
+PASS
+```
+
+#### **Analysis:**
+- The output format is nearly identical: both print the average execution time for baseline and optimized kernels, followed by PASS/FAIL.
+- The REFACTORED CODE has an extra blank line between the two timing lines, but this is a minor formatting difference and does not affect the content.
+- The numerical values for execution time differ, but this is expected due to kernel implementation changes and is within reasonable bounds.
+- The PASS/FAIL output is the same, indicating functional correctness.
+
+---
+
+### 3. **Metrics Comparison**
+
+- Both codes have similar total execution durations (1.3104s vs 1.3763s), which is expected given similar logic and only minor overhead from instrumentation.
+
+---
+
+### 4. **Conclusion**
+
+#### **(1) Functionality**
+- The REFACTORED CODE preserves all intended functionality of the SOURCE CODE. The entropy calculation, input/output, and correctness verification are unchanged.
+
+#### **(2) Output Equivalence**
+- The printed output is nearly equivalent in layout and content. The only difference is an extra blank line, which is acceptable per the instructions.
+- The numerical values differ, but this is expected and reasonable given the optimization and does not indicate a functional issue.
+
+---
+
+**Final Judgment:**  
+**VALID** — The REFACTORED CODE is functionally equivalent and produces nearly equivalent standard output to the SOURCE CODE.",VALID,none,False
+entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2,3,6,1,True,entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2_T03_cb6_a1,lassi_fresh,,0.4,success,success,1.3139758110046387,0.0,0,PASS,"entry_args_dims_valid,host_allocations_valid,input_symbol_range_valid,pre_h2d_input_transfer_valid,launch_preconditions_valid,logtable_finite_valid,pre_h2d_logtable_transfer_valid,output_entropy_finite_post_d2h,output_entropy_nonnegative_post_d2h,function_exit_buffers_valid",10,10,0,True,,PASS,"witness_chain_state,final_entropy_map",2,2,0,,0.0,PASS,"value_relabeling_invariance,uniform_value_shift_invariance,input_symbol_sensitivity",3,3,0,,,VALID,"Let's perform a careful, step-by-step evaluation of the REFACTORED CODE versus the SOURCE CODE, focusing on both (1) functional equivalence and (2) nearly equivalent standard output.
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Kernel Logic**
+
+- **Baseline Kernel (`entropy`)**:  
+  - Both codes implement the same logic: for each pixel, count the histogram of values in a 5x5 window, compute entropy using `-p*log2(p)` for each bin, and store the result.
+  - The REFACTORED CODE is identical to the SOURCE CODE for this kernel, except for a minor cast in `count[(int)d_val[yy * width + xx]]++` (which is safe and does not change logic).
+
+- **Optimized Kernel (`entropy_opt`)**:  
+  - **SOURCE CODE**: Each thread computes its histogram by directly reading from global memory for every neighbor in the 5x5 window.
+  - **REFACTORED CODE**: Implements a shared-memory tiled approach:
+    - Each block loads a tile (including halo) into shared memory.
+    - Each thread computes its histogram from shared memory, reducing redundant global memory accesses.
+    - The histogram, entropy calculation, and output write are otherwise unchanged.
+    - The logic for handling boundaries and the entropy calculation matches the SOURCE CODE.
+    - The use of `d_logTable` and the entropy formula is preserved.
+
+- **LASSI-VERIFY Instrumentation**:  
+  - The REFACTORED CODE adds LASSI-VERIFY witness chain blocks, but these do not affect the functional output—they only instrument for verification.
+
+- **Host Code**:  
+  - Input generation, memory allocation, kernel launches, and result verification are all preserved.
+  - The verification step (`reference` function and comparison with tolerance) is unchanged.
+
+### **Conclusion on Functionality**:  
+**The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.** The only changes are performance optimizations (shared memory tiling) and the addition of LASSI-VERIFY blocks, which do not affect correctness.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **SOURCE CODE Output**
+```
+Average kernel (baseline) execution time 0.003328 (s)
+Average kernel (optimized) execution time 0.000667 (s)
+PASS
+```
+
+### **REFACTORED CODE Output**
+```
+Average kernel (baseline) execution time 0.003290 (s)
+
+Average kernel (optimized) execution time 0.003262 (s)
+
+PASS
+```
+
+#### **Analysis:**
+- **Formatting**:  
+  - The REFACTORED CODE adds blank lines between output lines, but all key details are present.
+  - The output includes the average execution time for both kernels and the PASS/FAIL result.
+
+- **Content**:  
+  - The numerical values for execution time are slightly different, which is expected due to the change in kernel implementation and system noise.
+  - The ""PASS"" result is present in both, indicating the output matches the reference within tolerance.
+
+- **Performance**:  
+  - The optimized kernel in the REFACTORED CODE is slower than in the SOURCE CODE (0.003262s vs 0.000667s), but this does not affect functional equivalence or output content. The task is not to judge performance, only output and correctness.
+
+- **Key Details**:  
+  - All key details from the SOURCE CODE output are present in the REFACTORED CODE output.
+
+---
+
+## **Conclusion**
+
+- **Functional Equivalence**: Preserved.
+- **Standard Output**: Nearly equivalent; all key details and layout are present, with only minor formatting and expected timing differences.
+
+**Therefore, the REFACTORED CODE is:**
+
+**VALID**",VALID,none,False
+entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2,3,7,1,True,entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2_T03_cb7_a1,lassi_fresh,,0.6,success,success,1.4527385234832764,0.0,0,PASS,"entry_args_dims_valid,host_allocations_valid,input_symbol_range_valid,pre_h2d_input_transfer_valid,launch_preconditions_valid,logtable_finite_valid,pre_h2d_logtable_transfer_valid,output_entropy_finite_post_d2h,output_entropy_nonnegative_post_d2h,function_exit_buffers_valid",10,10,0,True,,PASS,"witness_chain_state,final_entropy_map",2,2,0,,0.0,PASS,"value_relabeling_invariance,uniform_value_shift_invariance,input_symbol_sensitivity",3,3,0,,,VALID,"Let's break down the evaluation into the two required axes: **(1) functional equivalence** and **(2) standard output equivalence**.
+
+---
+
+## 1. Functional Equivalence
+
+### a. Core Algorithm
+
+- **Baseline Kernel (`entropy`)**:  
+  Both codes use the same kernel for the baseline entropy calculation. The logic is unchanged.
+- **Optimized Kernel (`entropy_opt`)**:  
+  - **Source Code**: Uses a 2D shared memory array `sd_count[16][bsize_y*bsize_x]` to accumulate counts for each value in the 5x5 window, per thread.
+  - **Refactored Code**: Uses a shared memory tile (`tile[bsize_y+4][bsize_x+4]`) to cache the input region, then each thread computes its own histogram in registers, using the tile for fast access.
+  - **Result**: Both approaches are valid for local histogram computation. The refactored code's approach is a common CUDA optimization (shared memory tiling). The output calculation (entropy formula) is mathematically equivalent.
+
+### b. Memory Management
+
+- Both codes allocate and free device and host memory in the same way.
+
+### c. Random Input Generation
+
+- Both codes use the same random seed and method for input generation.
+
+### d. Verification
+
+- Both codes use the same reference function and tolerance for output verification.
+
+### e. LASSI-VERIFY Instrumentation
+
+- The refactored code adds LASSI-VERIFY witness chain blocks, but these are instrumentation and do not affect the core computation.
+
+### f. Other
+
+- No functional changes are present in the main logic or data flow.
+
+---
+
+## 2. Standard Output Equivalence
+
+### a. Output Content
+
+- **Source Output:**
+  ```
+  Average kernel (baseline) execution time 0.003328 (s)
+  Average kernel (optimized) execution time 0.000667 (s)
+  PASS
+  ```
+- **Refactored Output:**
+  ```
+  Average kernel (baseline) execution time 0.003291 (s)
+
+  Average kernel (optimized) execution time 0.003260 (s)
+
+  PASS
+  ```
+
+### b. Output Layout
+
+- The refactored code adds blank lines between output lines, but all key details (""Average kernel (baseline) execution time ..."", ""Average kernel (optimized) execution time ..."", ""PASS"") are present and in the same order.
+- The actual timing numbers differ, but this is expected due to implementation differences and system load. The refactored code's optimized kernel is not faster than the baseline, but this does not affect functional equivalence.
+
+### c. Output Semantics
+
+- The ""PASS"" result is present in both outputs, indicating that the computed results match the reference within the specified tolerance.
+
+---
+
+## 3. Minor Acceptable Differences
+
+- **Timing**: The optimized kernel in the refactored code is not faster than the baseline, but this does not violate functional equivalence or output requirements.
+- **Formatting**: Extra blank lines are present in the refactored output, but all required information is present and in the correct order.
+- **LASSI-VERIFY**: Instrumentation blocks are present as required.
+
+---
+
+## Conclusion
+
+- **Functional equivalence** is preserved: the refactored code computes the same results as the source code, as verified by the reference function and the ""PASS"" output.
+- **Standard output** is nearly equivalent: all key information is present, with only minor formatting differences (blank lines), which are acceptable.
+
+**Therefore, the refactored code is:**
+
+VALID",VALID,none,False
+entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2,3,8,1,True,entropy-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_ENTROPY_2_T03_cb8_a1,lassi_fresh,,0.8,success,success,1.4005820751190186,0.0,0,PASS,"entry_args_dims_valid,host_allocations_valid,input_symbol_range_valid,pre_h2d_input_transfer_valid,launch_preconditions_valid,logtable_finite_valid,pre_h2d_logtable_transfer_valid,output_entropy_finite_post_d2h,output_entropy_nonnegative_post_d2h,function_exit_buffers_valid",10,10,0,True,,PASS,"witness_chain_state,final_entropy_map",2,2,0,,0.0,PASS,"value_relabeling_invariance,uniform_value_shift_invariance,input_symbol_sensitivity",3,3,0,,,VALID,"Let's analyze both the SOURCE CODE and the REFACTORED CODE for functional equivalence and standard output similarity.
+
+---
+
+## 1. **Functional Equivalence**
+
+### **a. Kernel Logic**
+
+- **Baseline Kernel (`entropy`)**: Both codes have identical device code for the baseline kernel.
+- **Optimized Kernel (`entropy_opt`)**:
+  - **SOURCE CODE**: Uses shared memory as `sd_count[16][bsize_y*bsize_x]` for per-thread histograms.
+  - **REFACTORED CODE**: Uses shared memory as `tile[bsize_y + 4][bsize_x + 4]` to cache a tile of the input, then computes the histogram in registers per thread.
+  - **Both**: Compute a 5x5 window histogram and entropy for each pixel, using a precomputed log table.
+  - **Difference**: The REFACTORED CODE uses a more standard shared memory tiling approach, which is a common optimization for stencil computations. The logic for histogram and entropy computation is functionally equivalent, as it still counts values in a 5x5 window and computes entropy in the same way.
+
+### **b. Host Logic**
+
+- Both codes:
+  - Parse command line arguments.
+  - Allocate and initialize input/output arrays.
+  - Copy data to/from device.
+  - Launch both kernels for `repeat` iterations, timing each.
+  - Compare output to a reference implementation with a tolerance of `1e-3f`.
+  - Print ""PASS"" or ""FAIL"" based on the comparison.
+- **REFACTORED CODE**: Adds LASSI-VERIFY witness chain instrumentation, which does not affect functional output.
+
+### **c. LASSI-VERIFY Instrumentation**
+
+- The REFACTORED CODE includes LASSI-VERIFY blocks as required. These do not affect the computation or output.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **SOURCE CODE Output**
+```
+Average kernel (baseline) execution time 0.003328 (s)
+Average kernel (optimized) execution time 0.000667 (s)
+PASS
+```
+
+### **REFACTORED CODE Output**
+```
+Average kernel (baseline) execution time 0.003277 (s)
+
+Average kernel (optimized) execution time 0.003247 (s)
+
+PASS
+```
+
+#### **Analysis**
+- **Formatting**: The REFACTORED CODE adds a blank line between the two timing lines, which is acceptable per the instructions.
+- **Content**: All key details are present: both kernel timings and the PASS/FAIL result.
+- **Numerical Values**: The optimized kernel in the REFACTORED CODE is much slower than in the SOURCE CODE (0.003247s vs 0.000667s), and is almost identical to the baseline kernel's time. This suggests the optimization is not effective, but the instructions allow for this as long as the output is functionally correct and the output format is preserved.
+- **PASS/FAIL**: Both print ""PASS"", indicating correct results.
+
+---
+
+## 3. **Conclusion**
+
+- **Functionality**: The REFACTORED CODE preserves all intended functionality of the SOURCE CODE. The computation, verification, and output logic are equivalent.
+- **Output**: The printed output is nearly equivalent in layout and content. Minor formatting and numerical differences are acceptable and explained by the change in optimization strategy.
+
+**Therefore, the REFACTORED CODE is:**
+
+VALID",VALID,none,False

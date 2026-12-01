@@ -1,0 +1,19 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,source_verify_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,zeroshot_runtime_s,zeroshot_compile_status,zeroshot_execute_status,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,compile_selfcorrections,execute_selfcorrections,tier1_selfcorrections,tier2_selfcorrections,tier3_selfcorrections,global_counter_at_end,total_code_versions,total_code_attempts,total_eeiterations,pipeline_runtime_min,tier2_pass_count,tier2_fail_total,tier2_tolerance_atol_max,tier2_tolerance_rtol_max,tier3_pass_count,tier3_fail_total,tier3_active_relations,tier3_inactive_relations,tier1_test_count,tier2_test_count,tier3_test_count,judge_false_positives,judge_false_negatives,lassiee_clean_status,lassiee_clean_runtime_s,lassiee_clean_runtime_diff,lassiee_clean_energy_J,lassiee_clean_energy_diff,basellm_zs_verify_status,basellm_zs_verify_runtime_s,basellm_zs_verify_energy_J,zeroshot_tier1_verdict,zeroshot_tier2_verdict,zeroshot_tier3_verdict,zeroshot_empirical_verdict,witness_chain_status,witness_chain_mismatches,stage0_abort_reason
+2,07-23-2026_t07_42_47,KERNEL_EXP-SC26_FLOYDW_2,NVIDIA,floydwarshall-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_FLOYDW_2,295,gpt54,gpt54,gpt41,0.0,0,8.879612684249878,8.7876,0.0,0,10.267005920410156,VALID,NA,NA,16.83,10.267005920410156,success,success,0.0,0.0,6.8867,VALID,6,0.2,0,4,N/A,N/A,-22.12,"- Blocked/tiled Floyd-Warshall implementation
+- Shared memory tiling for pivot, row, column, and current tiles
+- Three-phase kernel decomposition (pivot tile, pivot row/column, remaining tiles)
+- Device-to-device buffer reset across iterations instead of repeated host-to-device copies
+- Exact-size processing with bounds checks instead of padding `numNodes`
+- Ceil-divided grid sizing with boundary guards to avoid unnecessary extra work
+- Reduced index recomputation through cached row-base values
+- Removal of GPU `pathBuffer` update work from the hot computation path",3,0,0,3,0,0,0,9,12,4,57.45,9,0,0,0.0,9,0,input_matrix_sensitivity,,9,1,1,0,0,success,6.9151,-22.12,NA,NA,success,10.2782,NA,PASS,PASS,PASS,PASS,applied_decision_tree_case_2,0,
+3,07-23-2026_t08_40_54,KERNEL_EXP-SC26_FLOYDW_2,NVIDIA,floydwarshall-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_FLOYDW_2,295,gpt54,gpt54,gpt41,0.0,0,8.920453548431396,8.7866,0.0,0,36.39929914474487,VALID,NA,NA,314.26,36.39929914474487,success,success,0.0,0.0,5.6301,VALID,11,0.4,0,8,N/A,N/A,-36.47,"- Blocked/tiled Floyd-Warshall algorithm replacing naive full-matrix per-pass updates
+- Shared-memory tiling for pivot, row, column, and current tiles
+- Three-phase kernel decomposition (pivot tile, pivot row/column, remaining tiles)
+- Loop unrolling in tile-local inner loops via `#pragma unroll`
+- Keeping immutable baseline matrices on the GPU
+- Resetting per-iteration state with device-to-device copies instead of repeated host-to-device transfers
+- Eliminating input-size padding and using bounds-checked edge-tile handling to avoid unnecessary computation
+- Fixed GPU-friendly tile/block size (`16x16`) tuned for tiled execution
+- CUDA event-based GPU timing instead of host `chrono` timing with broader synchronization overhead
+- CPU reference code locality/indexing improvements using row pointers",1,1,0,0,0,0,0,12,14,4,102.2,13,0,0,0.0,13,0,"distance_matrix_permutation_invariance,distance_matrix_symmetric_edge_swap_invariance",,10,1,2,0,0,success,5.6676,-36.47,NA,NA,success,36.4985,NA,PASS,PASS,PASS,PASS,applied_decision_tree_case_2,0,

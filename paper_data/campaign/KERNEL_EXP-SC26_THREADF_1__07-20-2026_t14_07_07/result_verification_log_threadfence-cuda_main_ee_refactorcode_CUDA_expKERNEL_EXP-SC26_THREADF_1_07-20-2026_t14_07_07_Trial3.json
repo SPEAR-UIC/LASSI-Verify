@@ -1,0 +1,668 @@
+{
+  "gpu_health_timeline": [
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 40,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 4,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pipeline_start",
+      "timestamp": "2026-07-20T14:57:39",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": "PASS",
+      "compute_test_detail": null,
+      "power_profile": {
+        "power_limit_w": null,
+        "power_default_limit_w": 80,
+        "power_min_limit_w": 5,
+        "power_max_limit_w": 95,
+        "persistence_mode": "Disabled",
+        "max_sm_clock_mhz": 3105,
+        "os_power_profile": "performance",
+        "ac_adapter_online": 1,
+        "battery_capacity_pct": 100
+      },
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pipeline_start] verdict=OK temp=40C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB compute=PASS"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 46,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 5,
+      "power_draw_w": 58,
+      "perf_state": "P1",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "post_source_pre_lassi",
+      "timestamp": "2026-07-20T15:00:50",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": "PASS",
+      "compute_test_detail": null,
+      "power_profile": {
+        "power_limit_w": null,
+        "power_default_limit_w": 80,
+        "power_min_limit_w": 5,
+        "power_max_limit_w": 95,
+        "persistence_mode": "Disabled",
+        "max_sm_clock_mhz": 3105,
+        "os_power_profile": "performance",
+        "ac_adapter_online": 1,
+        "battery_capacity_pct": 100
+      },
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | post_source_pre_lassi] verdict=OK temp=46C util=100% perf=P1 throttle=0x0000000000000000 mem=18/15947MB compute=PASS"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 44,
+      "util_gpu_pct": 4,
+      "util_mem_pct": 0,
+      "power_draw_w": 51,
+      "perf_state": "P2",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v2",
+      "timestamp": "2026-07-20T15:00:50",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v2] verdict=OK temp=44C util=4% perf=P2 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 39,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 25,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v3",
+      "timestamp": "2026-07-20T15:04:28",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v3] verdict=WARN: throttled (0x24) temp=39C util=0% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 42,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 57,
+      "power_draw_w": 50,
+      "perf_state": "P2",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v4",
+      "timestamp": "2026-07-20T15:07:08",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v4] verdict=WARN: throttled (0x4) temp=42C util=100% perf=P2 throttle=0x0000000000000004 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 40,
+      "util_gpu_pct": 44,
+      "util_mem_pct": 1,
+      "power_draw_w": 24,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v5",
+      "timestamp": "2026-07-20T15:09:16",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v5] verdict=WARN: throttled (0x24) temp=40C util=44% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 41,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 100,
+      "power_draw_w": 26,
+      "perf_state": "P2",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v6",
+      "timestamp": "2026-07-20T15:12:29",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v6] verdict=WARN: throttled (0x4) temp=41C util=100% perf=P2 throttle=0x0000000000000004 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 41,
+      "util_gpu_pct": 61,
+      "util_mem_pct": 69,
+      "power_draw_w": 35,
+      "perf_state": "P2",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v7",
+      "timestamp": "2026-07-20T15:15:43",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v7] verdict=OK temp=41C util=61% perf=P2 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 40,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 8,
+      "power_draw_w": 24,
+      "perf_state": "P2",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v8",
+      "timestamp": "2026-07-20T15:18:34",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v8] verdict=WARN: throttled (0x4) temp=40C util=100% perf=P2 throttle=0x0000000000000004 mem=18/15947MB"
+    }
+  ],
+  "witness_chain_seed": "0x590049c2ff27e428",
+  "run_llm_judge": true,
+  "tier2_enabled": true,
+  "tier2_tolerance": 1e-06,
+  "tier2_results": [
+    {
+      "code_version": 3,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_reduction_result": {
+            "type": "float",
+            "max_magnitude": 250000000.0,
+            "buffer_size": 1,
+            "N_safety_factor": 16,
+            "atol": 476.837158203125,
+            "rtol": 1.9073486328125e-06,
+            "tolerance_source": "default_log2_derived"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 4,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_reduction_result": {
+            "type": "float",
+            "max_magnitude": 250000000.0,
+            "buffer_size": 1,
+            "N_safety_factor": 16,
+            "atol": 476.837158203125,
+            "rtol": 1.9073486328125e-06,
+            "tolerance_source": "default_log2_derived"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 5,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_reduction_result": {
+            "type": "float",
+            "max_magnitude": 250000000.0,
+            "buffer_size": 1,
+            "N_safety_factor": 16,
+            "atol": 476.837158203125,
+            "rtol": 1.9073486328125e-06,
+            "tolerance_source": "default_log2_derived"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 6,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_reduction_result": {
+            "type": "float",
+            "max_magnitude": 250000000.0,
+            "buffer_size": 1,
+            "N_safety_factor": 16,
+            "atol": 476.837158203125,
+            "rtol": 1.9073486328125e-06,
+            "tolerance_source": "default_log2_derived"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 7,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_reduction_result": {
+            "type": "float",
+            "max_magnitude": 250000000.0,
+            "buffer_size": 1,
+            "N_safety_factor": 16,
+            "atol": 476.837158203125,
+            "rtol": 1.9073486328125e-06,
+            "tolerance_source": "default_log2_derived"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 8,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_reduction_result": {
+            "type": "float",
+            "max_magnitude": 250000000.0,
+            "buffer_size": 1,
+            "N_safety_factor": 16,
+            "atol": 476.837158203125,
+            "rtol": 1.9073486328125e-06,
+            "tolerance_source": "default_log2_derived"
+          }
+        }
+      }
+    }
+  ],
+  "tier2_pass_count": 6,
+  "judge_discrepancies": [
+    {
+      "code_version": 2,
+      "zero_shot": true,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's break down the evaluation according to your requirements:\n\n---\n\n### 1. **Functional Equivalence**\n\n#### **SOURCE CODE Functionality**\n- Initializes an array of length N with -1.0f.\n- Sums the array on the GPU using a custom reduction kernel (`sum`), which:\n  - Each block computes a partial sum using atomicAdd to shared memory.\n  - Each block writes its partial sum to a global array.\n  - The last block (detected via atomicAdd on a counter) sums all partials and writes the final result to result[0].\n- The host checks if the result is exactly -N (since all elements are -1.0f).\n- Repeats the kernel `repeat` times, measuring and printing average kernel execution time.\n- Prints \"PASS\" if the sum is correct, otherwise \"FAIL\".\n\n#### **REFACTORED CODE Functionality**\n- Initializes an array of length N with -1.0f.\n- Sums the array on the GPU using a two-stage reduction:\n  - `reduce_stage1`: Each block computes a partial sum using warp and block reduction, writes to a partials array.\n  - `reduce_stage2`: A single block sums the partials array, writes the result to device memory.\n- The host checks if the result is exactly -N.\n- Repeats the kernel `repeat` times, measuring and printing average kernel execution time.\n- Prints \"PASS\" if the sum is correct, otherwise \"FAIL\".\n\n#### **Comparison**\n- Both codes perform a sum reduction of an array of -1.0f values, and check for the correct result.\n- Both codes repeat the kernel and measure average execution time.\n- Both codes print \"PASS\" or \"FAIL\" based on correctness.\n- The refactored code uses a more standard and efficient reduction pattern, but the result is mathematically identical.\n- The refactored code uses CUDA events for timing, which is more accurate than host-side timing, but does not affect correctness.\n- The refactored code adds error checking and some input validation, but this does not change the core functionality.\n\n**Conclusion:** The REFACTORED CODE preserves all intended functionality.\n\n---\n\n### 2. **Printed Standard Output Equivalence**\n\n#### **SOURCE CODE Output**\n```\nAverage kernel execution time: 49.798566 (ms)\nPASS\n```\n\n#### **REFACTORED CODE Output**\n```\nAverage kernel execution time: 2.296228 (ms)\nPASS\n```\n\n#### **Comparison**\n- Both print the average kernel execution time in ms, with the same format and label.\n- Both print \"PASS\" on a new line.\n- The only difference is the numerical value for execution time, which is expected to be lower in the refactored code due to improved efficiency.\n- The output layout and content are equivalent.\n\n---\n\n### 3. **Conclusion**\n\n- **Functionality:** Preserved.\n- **Output:** Nearly identical, with only expected performance improvement in the timing value.\n\n---\n\n**Final Judgment:**  \n```\nVALID\n```\n\n**Reasoning:**  \nThe REFACTORED CODE is functionally equivalent to the SOURCE CODE and produces nearly identical printed standard output, with only the expected difference in execution time due to improved efficiency. All other aspects (output format, correctness check, and result) are preserved.",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 3,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze both the SOURCE CODE and REFACTORED CODE for functional equivalence and output similarity.\n\n---\n\n## 1. **Functionality Comparison**\n\n### **SOURCE CODE**\n- Implements a two-phase reduction in a single kernel:\n  - Each block computes a partial sum using atomicAdd on shared memory.\n  - The last block (determined via atomicAdd on a counter) performs a final reduction of all partial sums and writes the result to result[0].\n- Uses volatile and __threadfence to ensure memory visibility.\n- The main loop:\n  - Initializes the array to -1.f.\n  - Copies to device.\n  - Runs the kernel multiple times, timing each run.\n  - Checks if the result is exactly -1.f * N.\n  - Prints average kernel time and PASS/FAIL.\n\n### **REFACTORED CODE**\n- Replaces atomicAdd-based shared memory reduction with warp shuffle-based reduction (warpReduceSum, blockReduceSum).\n- Each thread accumulates its grid-stride subset, reducing global memory traffic and atomic contention.\n- The last block (determined the same way) performs the final reduction, but now using the optimized reduction.\n- LASSI-VERIFY witness chain blocks are added for verification (these do not affect functional output).\n- The rest of the logic (initialization, timing, correctness check, output) is unchanged.\n\n#### **Key Points**\n- The input, output, and correctness check are identical.\n- The kernel's output (sum of all elements) is mathematically identical.\n- The only change is the method of reduction, which is more efficient and numerically stable but does not change the result for this input (all -1.f).\n- LASSI-VERIFY blocks are instrumentation for verification and do not alter the computation.\n\n---\n\n## 2. **Standard Output Comparison**\n\n### **SOURCE CODE OUTPUT**\n```\nAverage kernel execution time: 49.798566 (ms)\nPASS\n```\n\n### **REFACTORED CODE OUTPUT**\n```\nAverage kernel execution time: 4.755744 (ms)\n\nPASS\n```\n\n#### **Key Points**\n- Both print the average kernel execution time in ms, with similar formatting and label.\n- Both print \"PASS\" on a new line.\n- The only difference is the actual time value, which is expected to be lower in the refactored code due to optimization.\n- The extra blank line before \"PASS\" in the refactored code is a minor formatting difference and does not affect content.\n\n---\n\n## 3. **Metrics Comparison**\n\n- The refactored code is much faster (as expected).\n- The output and correctness check remain unchanged.\n\n---\n\n## 4. **Conclusion**\n\n### **Functional Equivalence**\n- The REFACTORED CODE computes the same sum, checks for the same result, and prints the same PASS/FAIL outcome.\n- The reduction method is improved but does not alter the output for this input.\n- LASSI-VERIFY blocks are present and do not interfere.\n\n### **Standard Output Equivalence**\n- The output format and content are nearly identical.\n- The only differences are the (expected) improved timing and a minor extra blank line, which is acceptable.\n\n---\n\n**Final Judgment:**  \n**VALID** \u2014 The REFACTORED CODE preserves all intended functionality and produces nearly equivalent standard output.",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 4,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs in detail:\n\n---\n\n## 1. FUNCTIONALITY\n\n### SOURCE CODE\n\n- Implements a parallel sum reduction on the GPU using a single kernel launch.\n- Each block computes a partial sum, writes it to global memory, and uses a global atomic counter to determine which block is the last to finish.\n- The last finishing block performs a final reduction over all partial sums and writes the total to result[0].\n- The host checks the result and prints timing and PASS/FAIL.\n\n### REFACTORED CODE\n\n- Implements a multi-pass reduction:\n    - First pass: Each block computes a partial sum over a strided subset of the input.\n    - Subsequent passes: The same kernel is launched recursively to reduce the partial sums, until only one value remains.\n- Uses warp and block-level reductions for efficiency.\n- Removes the global atomic counter and last-block logic.\n- Maintains the same output checking and reporting.\n- Adds LASSI-VERIFY witness chain instrumentation (which is required to be preserved, and is).\n- Preserves all original function names, parameters, and outputs.\n\n### FUNCTIONALITY COMPARISON\n\n- **Both codes compute the sum of a float array on the GPU and return the result to the host.**\n- **Both check if the result is correct (`h_sum == -1.f * N`) and print PASS/FAIL.**\n- **Both print the average kernel execution time.**\n- **The refactored code uses a more standard, robust, and scalable reduction pattern (multi-pass), which is a best practice in CUDA.**\n- **No functional logic is lost or changed; only the reduction implementation is improved.**\n- **All LASSI-VERIFY blocks are preserved verbatim.**\n\n---\n\n## 2. STANDARD OUTPUT\n\n### SOURCE CODE OUTPUT\n\n```\nAverage kernel execution time: 49.798566 (ms)\nPASS\n```\n\n### REFACTORED CODE OUTPUT\n\n```\nAverage kernel execution time: 2.255562 (ms)\nPASS\n```\n\n#### COMPARISON\n\n- **Both outputs print the average kernel execution time and PASS/FAIL.**\n- **The format and content are nearly identical.**\n- **The only difference is the actual timing value, which is expected to be much lower in the refactored code due to improved efficiency.**\n- **PASS/FAIL is preserved and correct.**\n- **No extraneous or missing output.**\n\n---\n\n## 3. METRICS\n\n- The refactored code is much faster (as expected).\n- This is consistent with the improved reduction strategy.\n\n---\n\n## 4. NUMERICAL ACCURACY\n\n- Both codes check for exact equality (`h_sum == -1.f * N`).\n- Both print PASS, indicating the result is bitwise correct.\n- No loss of accuracy or correctness.\n\n---\n\n## 5. REQUIRED INSTRUMENTATION\n\n- All LASSI-VERIFY blocks are present and unmodified in the refactored code.\n\n---\n\n## CONCLUSION\n\n- **The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.**\n- **The printed standard output is nearly identical in layout and content, with only the expected improvement in timing.**\n- **All required instrumentation is preserved.**\n- **No functional or output regressions are present.**\n\n---\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 5,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's carefully analyze the two codes and their outputs for functional and output equivalence.\n\n---\n\n## 1. FUNCTIONALITY\n\n### SOURCE CODE\n\n- Implements a two-stage reduction kernel for summing a large array of floats on the GPU.\n- Uses a custom synchronization mechanism (`count` and `isLastBlockDone`) to coordinate partial sums and the final reduction.\n- The kernel is launched once per reduction, and the final sum is written to `result[0]`.\n- The main loop runs the kernel `repeat` times, measuring execution time, and checks if the sum is correct (`h_sum == -1.f * N`).\n- Prints average kernel execution time and \"PASS\"/\"FAIL\".\n\n### REFACTORED CODE\n\n- Implements a multi-pass reduction using a ping-pong buffer strategy, avoiding in-place reduction and improving correctness and performance.\n- Uses warp and block-level reductions for efficiency.\n- The kernel is called multiple times in a loop to reduce the partial sums until only one value remains.\n- LASSI-VERIFY witness chain instrumentation is present (as required).\n- The correctness check and output are preserved.\n- Prints average kernel execution time and \"PASS\"/\"FAIL\".\n\n### Key Differences\n\n- **Reduction Strategy**: The refactored code uses a more robust and scalable multi-pass reduction, which is a best practice for large reductions on the GPU.\n- **Synchronization**: The refactored code eliminates the need for global synchronization and atomic counters, which can be a bottleneck.\n- **Instrumentation**: The refactored code includes LASSI-VERIFY blocks, which do not affect functionality but are required for verification.\n- **Performance**: The refactored code is much faster (2.26 ms vs 49.8 ms average kernel time).\n\n### Functional Equivalence\n\n- Both codes sum an array of `N` floats (all set to -1.0f), and check if the result is `-N`.\n- Both codes print \"PASS\" if the result is correct.\n- The refactored code preserves all original functionality, including the correctness check and output.\n\n---\n\n## 2. STANDARD OUTPUT\n\n### SOURCE CODE OUTPUT\n\n```\nAverage kernel execution time: 49.798566 (ms)\nPASS\n```\n\n### REFACTORED CODE OUTPUT\n\n```\nAverage kernel execution time: 2.262425 (ms)\nPASS\n```\n\n#### Comparison\n\n- The only difference is the average kernel execution time, which is expected to be much lower in the refactored code due to improved efficiency.\n- The output format, wording, and correctness check (\"PASS\") are identical.\n- The numerical value for execution time is different, but this is expected and reasonable given the performance improvements.\n\n---\n\n## 3. METRICS\n\n- The refactored code is much faster overall (0.93s vs 5.7s), which is consistent with the improved kernel design.\n\n---\n\n## 4. CONCLUSION\n\n- **Functionality is preserved:** The refactored code computes the same result, checks correctness in the same way, and prints the same output (except for the expected improved timing).\n- **Output is equivalent:** The printed output matches in format and content, with only the timing value changed (as expected).\n- **No evidence of missing or altered functionality.**\n- **LASSI-VERIFY blocks are present and unmodified.**\n\n---\n\n**Final Judgment:**  \n**VALID** \u2014 The REFACTORED CODE preserves all intended functionality and produces nearly equivalent standard output as the SOURCE CODE.",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 6,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs in detail:\n\n---\n\n## 1. FUNCTIONALITY\n\n### SOURCE CODE\n\n- Implements a custom reduction kernel (`sum`) that:\n  - Each block computes a partial sum of the input array.\n  - Uses shared memory and atomics to accumulate per-block partial sums.\n  - Uses a global `count` and a `volatile` output buffer to coordinate a final reduction pass in the last block.\n  - The last block writes the total sum to `result[0]`.\n- Host code:\n  - Initializes an array of `-1.f` values.\n  - Launches the kernel `repeat` times, timing each run.\n  - After all runs, copies the result and checks if it matches `-1.f * N`.\n  - Prints average kernel time and \"PASS\"/\"FAIL\".\n\n### REFACTORED CODE\n\n- Implements a more efficient reduction:\n  - Uses warp and block-level reductions with shuffles and shared memory.\n  - Launches a first reduction pass with a tuned grid size.\n  - Performs additional reduction passes (with tuned grid sizes) until only one value remains.\n  - The final result is always written to `d_result[0]`.\n- Host code:\n  - Same initialization and correctness check as the source.\n  - Uses an extra buffer for intermediate reductions.\n  - Incorporates LASSI-VERIFY witness chain blocks (which do not affect functional output).\n  - Prints average kernel time and \"PASS\"/\"FAIL\".\n\n### Comparison\n\n- **Input and Output:** Both codes initialize the array identically and check for the same result (`-1.f * N`).\n- **Reduction Logic:** Both codes reduce the array to a single sum, but the refactored code does so in a more scalable, efficient, and modular way.\n- **Correctness Check:** Both codes check the final sum for correctness and print \"PASS\" or \"FAIL\".\n- **LASSI-VERIFY Blocks:** The refactored code includes these, but they do not affect the main computation or output.\n\n**Conclusion:**  \nThe refactored code preserves all intended functionality of the source code.\n\n---\n\n## 2. STANDARD OUTPUT\n\n### SOURCE CODE OUTPUT\n\n```\nAverage kernel execution time: 49.798566 (ms)\nPASS\n```\n\n### REFACTORED CODE OUTPUT\n\n```\nAverage kernel execution time: 2.258601 (ms)\n\nPASS\n```\n\n### Comparison\n\n- **Average kernel execution time:** The refactored code is much faster (as expected from the improved reduction), but the format and content of the output are equivalent: the message is the same, only the number changes.\n- **PASS/FAIL:** Both codes print \"PASS\" on success.\n- **Formatting:** The refactored code has an extra blank line before \"PASS\", but this is a minor formatting difference and does not affect the key details.\n\n---\n\n## 3. METRICS\n\n- The refactored code is significantly faster, which is expected and desirable.\n\n---\n\n## 4. NUMERICAL OUTPUT\n\n- The only numerical value printed is the average kernel execution time, which is expected to change with optimizations.\n- The correctness check is strict (`h_sum != -1.f * N`), so the result is guaranteed to be correct if \"PASS\" is printed.\n\n---\n\n## 5. EDGE CASES\n\n- Both codes handle arbitrary `N` and `repeat` values.\n- Both codes check for correct usage (argument count).\n- Both codes free all allocated memory.\n\n---\n\n## 6. LASSI-VERIFY BLOCKS\n\n- The refactored code preserves all LASSI-VERIFY blocks exactly as required.\n\n---\n\n## FINAL EVALUATION\n\n- **Functionality:** Preserved.\n- **Output:** Nearly equivalent; only the timing number and a minor formatting difference (extra blank line) differ, which is acceptable.\n- **Numerical differences:** Only in timing, which is expected and reasonable.\n- **LASSI-VERIFY:** All blocks preserved verbatim.\n\n---\n\n**Conclusion:**  \nThe REFACTORED CODE is **functionally equivalent** to the SOURCE CODE and produces nearly equivalent standard output.\n\n---\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 7,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs step by step:\n\n---\n\n## 1. **Functionality Comparison**\n\n### **SOURCE CODE**\n- Implements a two-level reduction:\n  - Each block computes a partial sum of the input array using atomicAdd to a shared variable.\n  - The partial sums are written to a global array.\n  - The last block (detected via atomicAdd on a global counter) sums all partial sums and writes the final result to result[0].\n- Uses a global counter (`count`) and a volatile pointer for synchronization.\n- Only one kernel launch per reduction.\n- After the kernel, the result is copied back and checked for correctness.\n\n### **REFACTORED CODE**\n- Implements a multi-pass reduction:\n  - First pass: Each block computes a partial sum using warp/block reduction (no atomics), writing to a global array.\n  - Subsequent passes: Continue reducing the partial sums with the same kernel until only one value remains.\n  - No global counter or atomic synchronization between blocks; instead, uses multiple kernel launches for each reduction pass.\n- Uses a more efficient reduction (warp/block reduction) and grid-stride loops for better GPU utilization.\n- The final result is copied back and checked for correctness.\n- **LASSI-VERIFY blocks** are present and preserved exactly as required.\n\n### **Key Observations**\n- **Both codes compute the sum of an array of -1.f values and check if the result is -N.**\n- **Both codes print the average kernel execution time and PASS/FAIL.**\n- **The refactored code uses a more modern, efficient, and scalable reduction pattern.**\n- **No functional logic is lost; the output check is identical.**\n- **All LASSI-VERIFY blocks are preserved verbatim.**\n\n---\n\n## 2. **Standard Output Comparison**\n\n### **SOURCE CODE OUTPUT**\n```\nAverage kernel execution time: 49.798566 (ms)\nPASS\n```\n\n### **REFACTORED CODE OUTPUT**\n```\nAverage kernel execution time: 2.248446 (ms)\nPASS\n```\n\n### **Key Observations**\n- The output format is nearly identical: the average kernel execution time is printed in the same format, followed by PASS/FAIL.\n- The only difference is the numeric value for execution time, which is **much lower** in the refactored code (as expected, due to improved efficiency).\n- The PASS/FAIL logic and output are identical.\n- No extraneous or missing output.\n\n---\n\n## 3. **Metrics Comparison**\n\n- **SOURCE CODE:** 5.6999 seconds\n- **REFACTORED CODE:** 0.9647 seconds\n\nThis confirms the refactored code is much faster, as expected.\n\n---\n\n## 4. **Detailed Reasoning**\n\n- **Functional Equivalence:**  \n  - Both codes sum the same array, check the result, and print the same PASS/FAIL message.\n  - The refactored code uses a more efficient reduction, but the mathematical result is the same.\n  - The output check (`h_sum != -1.f * N`) is identical.\n  - All CUDA memory management and error checks are preserved.\n  - The LASSI-VERIFY blocks are present and unmodified.\n\n- **Output Equivalence:**  \n  - The only difference is the average kernel execution time value, which is expected to be lower in the refactored code due to improved efficiency.\n  - The output format and content are otherwise identical.\n\n- **Formatting:**  \n  - The output formatting is preserved.\n  - All key details are present.\n\n- **Numerical Differences:**  \n  - The only numerical difference is the execution time, which is consistent with improved efficiency and is reasonable.\n\n---\n\n## **Conclusion**\n\n- The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.\n- The REFACTORED CODE produces nearly equivalent standard output, with only expected and justified differences in execution time.\n\n**Therefore, the refactored code is:**\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 8,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze both the SOURCE CODE and the REFACTORED CODE for functional equivalence and standard output similarity.\n\n---\n\n## 1. **Functionality Comparison**\n\n### **SOURCE CODE**\n- Implements a custom block-level reduction with a global synchronization mechanism using an atomic counter and a volatile buffer.\n- Each block computes a partial sum, writes it to a global buffer, and the last block to finish performs a final reduction of all partial sums.\n- The kernel is launched once per reduction, regardless of input size, with a single grid of blocks.\n- The host checks the result for correctness (`h_sum == -1.f * N`).\n\n### **REFACTORED CODE**\n- Uses warp and block-level reductions for efficiency.\n- Performs a multi-pass reduction: first pass computes partial sums, subsequent passes reduce those until only one value remains.\n- Dynamically chooses the number of blocks for the first pass based on device properties.\n- For the final reduction, if the number of partial sums is small enough, it finishes in a single block.\n- The host checks the result for correctness in the same way as the source.\n- LASSI-VERIFY instrumentation is present and preserved exactly as required.\n\n### **Key Points**\n- Both codes:\n  - Sum an array of `N` floats (all set to -1.0f).\n  - Validate the result.\n  - Print the average kernel execution time and \"PASS\"/\"FAIL\".\n- The REFACTORED CODE uses a more efficient, scalable reduction pattern, but the mathematical operation and correctness check are identical.\n- The REFACTORED CODE preserves all LASSI-VERIFY blocks verbatim.\n\n---\n\n## 2. **Standard Output Comparison**\n\n### **SOURCE CODE OUTPUT**\n```\nAverage kernel execution time: 49.798566 (ms)\nPASS\n```\n\n### **REFACTORED CODE OUTPUT**\n```\nAverage kernel execution time: 2.168764 (ms)\n\nPASS\n```\n\n### **Key Points**\n- The output format is nearly identical:\n  - Both print the average kernel execution time in ms, with a similar label and floating-point format.\n  - Both print \"PASS\" on a new line.\n- The only difference is a blank line before \"PASS\" in the REFACTORED CODE, which is a minor formatting difference and does not affect the key content.\n- The execution time is much lower in the REFACTORED CODE, which is expected due to improved efficiency.\n\n---\n\n## 3. **Metrics Comparison**\n\n- The REFACTORED CODE is much faster (0.93s vs 5.7s total duration), which is consistent with the more efficient reduction approach.\n- The correctness check (`h_sum == -1.f * N`) is preserved and passes in both cases.\n\n---\n\n## 4. **Conclusion**\n\n- **Functionality:** The REFACTORED CODE preserves all intended functionality of the SOURCE CODE, including correct reduction, validation, and output.\n- **Standard Output:** The printed output is nearly equivalent in layout and content, with only a minor, acceptable formatting difference (extra blank line).\n- **Instrumentation:** All LASSI-VERIFY blocks are preserved verbatim.\n\n---\n\n**Final verdict:**\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    }
+  ],
+  "tier3_enabled": true,
+  "tier3_tolerance": 1e-05,
+  "tier3_contract": {
+    "relations": [
+      {
+        "name": "input_scaling_sum",
+        "type": "SCALING",
+        "description": "This is a linear reduction kernel: scaling every element of h_array by alpha scales the final reduced sum by the same alpha.",
+        "factor": 2.0,
+        "input_variables": [
+          "h_array"
+        ],
+        "observation_points": [
+          "final_reduction_result"
+        ],
+        "expected_relationship": "output = factor * original_output",
+        "tolerance": 1e-05,
+        "cost": "cheap",
+        "source_status": "PASS",
+        "canonical_transform": {
+          "default": "    const double alpha = 2.0;\n    for (int i = 0; i < N; i++) h_array[i] = (float)(h_array[i] * alpha);"
+        },
+        "canonical_target_index": {},
+        "_canonical_target_index": null
+      }
+    ]
+  },
+  "tier3_active_relations": [
+    "input_scaling_sum"
+  ],
+  "tier3_results": [
+    {
+      "code_version": 3,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "input_scaling_sum",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "input_scaling_sum",
+            "factor": 2.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied SCALING relation (factor=2.0, rtol=1.9e-06, atol=|factor*orig_max|*rtol per block)."
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 4,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "input_scaling_sum",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "input_scaling_sum",
+            "factor": 2.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied SCALING relation (factor=2.0, rtol=1.9e-06, atol=|factor*orig_max|*rtol per block)."
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 5,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "input_scaling_sum",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "input_scaling_sum",
+            "factor": 2.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied SCALING relation (factor=2.0, rtol=1.9e-06, atol=|factor*orig_max|*rtol per block)."
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 6,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "input_scaling_sum",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "input_scaling_sum",
+            "factor": 2.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied SCALING relation (factor=2.0, rtol=1.9e-06, atol=|factor*orig_max|*rtol per block)."
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 7,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "input_scaling_sum",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "input_scaling_sum",
+            "factor": 2.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied SCALING relation (factor=2.0, rtol=1.9e-06, atol=|factor*orig_max|*rtol per block)."
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 8,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "input_scaling_sum",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "input_scaling_sum",
+            "factor": 2.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied SCALING relation (factor=2.0, rtol=1.9e-06, atol=|factor*orig_max|*rtol per block)."
+          }
+        }
+      ]
+    }
+  ],
+  "tier3_pass_count": 6,
+  "verify_zeroshot": true,
+  "zeroshot_tier1_verdict": "PASS",
+  "zeroshot_tier2_verdict": "PASS",
+  "zeroshot_tier3_verdict": "PASS",
+  "zeroshot_empirical_verdict": "PASS",
+  "witness_chain_status": "applied_decision_tree_case_3",
+  "source_verify_consistency_verdict": "PASS",
+  "source_verify_consistency_mismatches": [],
+  "source_verify_consistency_run2_status": "0",
+  "tier2_per_block_tolerance": {
+    "final_reduction_result": {
+      "type": "float",
+      "max_magnitude": 250000000.0,
+      "buffer_size": 1,
+      "N_safety_factor": 16,
+      "atol": 476.837158203125,
+      "rtol": 1.9073486328125e-06,
+      "tolerance_source": "default_log2_derived"
+    }
+  },
+  "tier2_tolerance_atol_max": 476.837158203125,
+  "tier2_tolerance_rtol_max": 1.9073486328125e-06,
+  "tolerance_safety_factor": null,
+  "zeroshot_tier1_diagnostic": {
+    "verdict": "PASS",
+    "failing_labels": [],
+    "passing_labels": [
+      "main_entry_args_valid",
+      "problem_spec_and_grids_valid",
+      "alloc_ptrs_valid",
+      "input_array_finite_pre_h2d",
+      "output_sum_finite_post_d2h",
+      "exit_state_valid"
+    ],
+    "pass_count": 6,
+    "fail_count": 0,
+    "summary": "PASS: All assertion(s) passed (sentinel confirmed, no failures detected)."
+  },
+  "zeroshot_tier2_diagnostic": {
+    "verdict": "PASS",
+    "method": "deterministic",
+    "tolerance": 1e-06,
+    "blocks_compared": 2,
+    "failures": [],
+    "max_relative_error": 0.0,
+    "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+    "per_block_tolerance": {
+      "final_reduction_result": {
+        "type": "float",
+        "max_magnitude": 250000000.0,
+        "buffer_size": 1,
+        "N_safety_factor": 16,
+        "atol": 476.837158203125,
+        "rtol": 1.9073486328125e-06,
+        "tolerance_source": "default_log2_derived"
+      }
+    }
+  },
+  "zeroshot_tier3_diagnostic": {},
+  "zeroshot_tier3_results": [
+    {
+      "name": "input_scaling_sum",
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "relation_name": "input_scaling_sum",
+        "factor": 2.0,
+        "blocks_compared": 1,
+        "failures": [],
+        "summary": "PASS: 1 block(s) satisfied SCALING relation (factor=2.0, rtol=1.9e-06, atol=|factor*orig_max|*rtol per block)."
+      }
+    }
+  ]
+}

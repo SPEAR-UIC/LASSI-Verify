@@ -1,0 +1,2546 @@
+{
+  "gpu_health_timeline": [
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 38,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pipeline_start",
+      "timestamp": "2026-07-26T05:34:19",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": "PASS",
+      "compute_test_detail": null,
+      "power_profile": {
+        "power_limit_w": null,
+        "power_default_limit_w": 80,
+        "power_min_limit_w": 5,
+        "power_max_limit_w": 95,
+        "persistence_mode": "Disabled",
+        "max_sm_clock_mhz": 3105,
+        "os_power_profile": "performance",
+        "ac_adapter_online": 1,
+        "battery_capacity_pct": 100
+      },
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pipeline_start] verdict=OK temp=38C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB compute=PASS"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 56,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 0,
+      "power_draw_w": 75,
+      "perf_state": "P1",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "post_source_pre_lassi",
+      "timestamp": "2026-07-26T05:48:01",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": "PASS",
+      "compute_test_detail": null,
+      "power_profile": {
+        "power_limit_w": null,
+        "power_default_limit_w": 80,
+        "power_min_limit_w": 5,
+        "power_max_limit_w": 95,
+        "persistence_mode": "Disabled",
+        "max_sm_clock_mhz": 3105,
+        "os_power_profile": "performance",
+        "ac_adapter_online": 1,
+        "battery_capacity_pct": 100
+      },
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | post_source_pre_lassi] verdict=WARN: throttled (0x4) temp=56C util=100% perf=P1 throttle=0x0000000000000004 mem=18/15947MB compute=PASS"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 56,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 0,
+      "power_draw_w": 63,
+      "perf_state": "P1",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v2",
+      "timestamp": "2026-07-26T05:48:01",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v2] verdict=WARN: throttled (0x4) temp=56C util=100% perf=P1 throttle=0x0000000000000004 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 45,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 25,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v3",
+      "timestamp": "2026-07-26T05:48:37",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v3] verdict=WARN: throttled (0x24) temp=45C util=0% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 57,
+      "util_gpu_pct": 98,
+      "util_mem_pct": 100,
+      "power_draw_w": 56,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 2439,
+      "mem_free_mb": 13508,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v4",
+      "timestamp": "2026-07-26T05:54:06",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v4] verdict=WARN: throttled (0x4) temp=57C util=98% perf=P3 throttle=0x0000000000000004 mem=2439/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 57,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 5,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v4",
+      "timestamp": "2026-07-26T05:56:50",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v4] verdict=OK temp=57C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 44,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 4,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v4",
+      "timestamp": "2026-07-26T05:59:09",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v4] verdict=OK temp=44C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 57,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 0,
+      "power_draw_w": 73,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v5",
+      "timestamp": "2026-07-26T06:04:59",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v5] verdict=WARN: throttled (0x4) temp=57C util=100% perf=P4 throttle=0x0000000000000004 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 42,
+      "util_gpu_pct": 5,
+      "util_mem_pct": 1,
+      "power_draw_w": 28,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v6",
+      "timestamp": "2026-07-26T06:08:41",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v6] verdict=WARN: throttled (0x24) temp=42C util=5% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 41,
+      "util_gpu_pct": 14,
+      "util_mem_pct": 2,
+      "power_draw_w": 27,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v7",
+      "timestamp": "2026-07-26T06:12:06",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v7] verdict=WARN: throttled (0x24) temp=41C util=14% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 39,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v7",
+      "timestamp": "2026-07-26T06:15:28",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v7] verdict=OK temp=39C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 55,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 0,
+      "power_draw_w": 73,
+      "perf_state": "P1",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v8",
+      "timestamp": "2026-07-26T06:22:08",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v8] verdict=WARN: throttled (0x4) temp=55C util=100% perf=P1 throttle=0x0000000000000004 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 40,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v8",
+      "timestamp": "2026-07-26T06:24:10",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v8] verdict=OK temp=40C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 39,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 4,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v8",
+      "timestamp": "2026-07-26T06:27:08",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v8] verdict=OK temp=39C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 56,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 0,
+      "power_draw_w": 73,
+      "perf_state": "P1",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v9",
+      "timestamp": "2026-07-26T06:31:47",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v9] verdict=WARN: throttled (0x4) temp=56C util=100% perf=P1 throttle=0x0000000000000004 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 40,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v9",
+      "timestamp": "2026-07-26T06:33:37",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v9] verdict=OK temp=40C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 40,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v9",
+      "timestamp": "2026-07-26T06:35:18",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v9] verdict=OK temp=40C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 41,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 27,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v9",
+      "timestamp": "2026-07-26T06:37:02",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v9] verdict=WARN: throttled (0x24) temp=41C util=0% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 40,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v10",
+      "timestamp": "2026-07-26T06:38:14",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v10] verdict=OK temp=40C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 41,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 28,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v11",
+      "timestamp": "2026-07-26T06:42:51",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v11] verdict=WARN: throttled (0x24) temp=41C util=0% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    }
+  ],
+  "witness_chain_seed": "0x0f847e966b90428c",
+  "run_llm_judge": true,
+  "tier2_enabled": true,
+  "tier2_tolerance": 1e-06,
+  "tier2_results": [
+    {
+      "code_version": 3,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_path_costs": {
+            "type": "int",
+            "max_magnitude": 1245343658.0,
+            "buffer_size": 100000,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 4,
+      "verdict": "FAIL",
+      "diagnostic": {
+        "verdict": "FAIL",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [
+          {
+            "label": "final_path_costs",
+            "stat": "min",
+            "spec": -251662587.0,
+            "generated": 0.0,
+            "abs_err": 251662587.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "max",
+            "spec": 1245343658.0,
+            "generated": 13427.0,
+            "abs_err": 1245330231.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "mean",
+            "spec": 9941.31153,
+            "generated": 12689.71513,
+            "abs_err": 2748.4035999999996,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[0]",
+            "spec": -251662587.0,
+            "generated": 13411.0,
+            "abs_err": 251675998.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[1]",
+            "spec": 1245343658.0,
+            "generated": 13404.0,
+            "abs_err": 1245330254.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[2]",
+            "spec": 5.0,
+            "generated": 13407.0,
+            "abs_err": 13402.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[3]",
+            "spec": 7.0,
+            "generated": 13407.0,
+            "abs_err": 13400.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[4]",
+            "spec": 0.0,
+            "generated": 13406.0,
+            "abs_err": 13406.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[5]",
+            "spec": 3.0,
+            "generated": 13398.0,
+            "abs_err": 13395.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[6]",
+            "spec": 0.0,
+            "generated": 13400.0,
+            "abs_err": 13400.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[7]",
+            "spec": 8.0,
+            "generated": 13397.0,
+            "abs_err": 13389.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[8]",
+            "spec": 2.0,
+            "generated": 13401.0,
+            "abs_err": 13399.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[9]",
+            "spec": 2.0,
+            "generated": 13393.0,
+            "abs_err": 13391.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[10]",
+            "spec": 3.0,
+            "generated": 0.0,
+            "abs_err": 3.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[13]",
+            "spec": 4.0,
+            "generated": 0.0,
+            "abs_err": 4.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[14]",
+            "spec": 9.0,
+            "generated": 0.0,
+            "abs_err": 9.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[15]",
+            "spec": 1.0,
+            "generated": 0.0,
+            "abs_err": 1.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[16]",
+            "spec": 5.0,
+            "generated": 0.0,
+            "abs_err": 5.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[17]",
+            "spec": 3.0,
+            "generated": 0.0,
+            "abs_err": 3.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[18]",
+            "spec": 4.0,
+            "generated": 0.0,
+            "abs_err": 4.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[19]",
+            "spec": 6.0,
+            "generated": 0.0,
+            "abs_err": 6.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[20]",
+            "spec": 7.0,
+            "generated": 13299.0,
+            "abs_err": 13292.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[21]",
+            "spec": 7.0,
+            "generated": 13287.0,
+            "abs_err": 13280.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[22]",
+            "spec": 7.0,
+            "generated": 13299.0,
+            "abs_err": 13292.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[23]",
+            "spec": 4.0,
+            "generated": 13368.0,
+            "abs_err": 13364.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[24]",
+            "spec": 8.0,
+            "generated": 13288.0,
+            "abs_err": 13280.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[25]",
+            "spec": 9.0,
+            "generated": 13351.0,
+            "abs_err": 13342.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[26]",
+            "spec": 7.0,
+            "generated": 13349.0,
+            "abs_err": 13342.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[27]",
+            "spec": 9.0,
+            "generated": 13302.0,
+            "abs_err": 13293.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[28]",
+            "spec": 6.0,
+            "generated": 13288.0,
+            "abs_err": 13282.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[29]",
+            "spec": 6.0,
+            "generated": 13333.0,
+            "abs_err": 13327.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "witness_chain_state",
+            "stat": "chain_value_mismatch",
+            "spec": "0x2741b7c1b3f8ff29",
+            "generated": "0x6c3abffab58d5552",
+            "abs_err": Infinity,
+            "atol": 0.0,
+            "rel_err": Infinity
+          }
+        ],
+        "max_relative_error": null,
+        "summary": "FAIL: 32 discrepancy(ies) found across 2 block(s) compared.\n  [final_path_costs] min: spec=-251662587.0, generated=0.0, abs_err=2.517e+08 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] max: spec=1245343658.0, generated=13427.0, abs_err=1.245e+09 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] mean: spec=9941.31153, generated=12689.71513, abs_err=2.748e+03 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[0]: spec=-251662587.0, generated=13411.0, abs_err=2.517e+08 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[1]: spec=1245343658.0, generated=13404.0, abs_err=1.245e+09 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[2]: spec=5.0, generated=13407.0, abs_err=1.340e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[3]: spec=7.0, generated=13407.0, abs_err=1.340e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[4]: spec=0.0, generated=13406.0, abs_err=1.341e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[5]: spec=3.0, generated=13398.0, abs_err=1.340e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[6]: spec=0.0, generated=13400.0, abs_err=1.340e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[7]: spec=8.0, generated=13397.0, abs_err=1.339e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[8]: spec=2.0, generated=13401.0, abs_err=1.340e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[9]: spec=2.0, generated=13393.0, abs_err=1.339e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[10]: spec=3.0, generated=0.0, abs_err=3.000e+00 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[13]: spec=4.0, generated=0.0, abs_err=4.000e+00 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[14]: spec=9.0, generated=0.0, abs_err=9.000e+00 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[15]: spec=1.0, generated=0.0, abs_err=1.000e+00 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[16]: spec=5.0, generated=0.0, abs_err=5.000e+00 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[17]: spec=3.0, generated=0.0, abs_err=3.000e+00 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[18]: spec=4.0, generated=0.0, abs_err=4.000e+00 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[19]: spec=6.0, generated=0.0, abs_err=6.000e+00 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[20]: spec=7.0, generated=13299.0, abs_err=1.329e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[21]: spec=7.0, generated=13287.0, abs_err=1.328e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[22]: spec=7.0, generated=13299.0, abs_err=1.329e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[23]: spec=4.0, generated=13368.0, abs_err=1.336e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[24]: spec=8.0, generated=13288.0, abs_err=1.328e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[25]: spec=9.0, generated=13351.0, abs_err=1.334e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[26]: spec=7.0, generated=13349.0, abs_err=1.334e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[27]: spec=9.0, generated=13302.0, abs_err=1.329e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[28]: spec=6.0, generated=13288.0, abs_err=1.328e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[29]: spec=6.0, generated=13333.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [witness_chain_state] chain_value_mismatch: spec=0x2741b7c1b3f8ff29, generated=0x6c3abffab58d5552 (64-bit chain hash; exact-match required)",
+        "per_block_tolerance": {
+          "final_path_costs": {
+            "type": "int",
+            "max_magnitude": 1245343658.0,
+            "buffer_size": 100000,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 4,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_path_costs": {
+            "type": "int",
+            "max_magnitude": 1245343658.0,
+            "buffer_size": 100000,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 5,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_path_costs": {
+            "type": "int",
+            "max_magnitude": 1245343658.0,
+            "buffer_size": 100000,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 6,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_path_costs": {
+            "type": "int",
+            "max_magnitude": 1245343658.0,
+            "buffer_size": 100000,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 7,
+      "verdict": "FAIL",
+      "diagnostic": {
+        "verdict": "FAIL",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [
+          {
+            "label": "final_path_costs",
+            "stat": "min",
+            "spec": -251662587.0,
+            "generated": 13151.0,
+            "abs_err": 251675738.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "max",
+            "spec": 1245343658.0,
+            "generated": 13427.0,
+            "abs_err": 1245330231.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "mean",
+            "spec": 9941.31153,
+            "generated": 13301.49405,
+            "abs_err": 3360.1825199999985,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[0]",
+            "spec": -251662587.0,
+            "generated": 13411.0,
+            "abs_err": 251675998.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[1]",
+            "spec": 1245343658.0,
+            "generated": 13404.0,
+            "abs_err": 1245330254.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[2]",
+            "spec": 5.0,
+            "generated": 13407.0,
+            "abs_err": 13402.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[3]",
+            "spec": 7.0,
+            "generated": 13407.0,
+            "abs_err": 13400.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[4]",
+            "spec": 0.0,
+            "generated": 13406.0,
+            "abs_err": 13406.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[5]",
+            "spec": 3.0,
+            "generated": 13398.0,
+            "abs_err": 13395.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[6]",
+            "spec": 0.0,
+            "generated": 13400.0,
+            "abs_err": 13400.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[7]",
+            "spec": 8.0,
+            "generated": 13397.0,
+            "abs_err": 13389.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[8]",
+            "spec": 2.0,
+            "generated": 13401.0,
+            "abs_err": 13399.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[9]",
+            "spec": 2.0,
+            "generated": 13393.0,
+            "abs_err": 13391.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[10]",
+            "spec": 3.0,
+            "generated": 13330.0,
+            "abs_err": 13327.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[11]",
+            "spec": 0.0,
+            "generated": 13333.0,
+            "abs_err": 13333.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[12]",
+            "spec": 0.0,
+            "generated": 13331.0,
+            "abs_err": 13331.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[13]",
+            "spec": 4.0,
+            "generated": 13331.0,
+            "abs_err": 13327.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[14]",
+            "spec": 9.0,
+            "generated": 13336.0,
+            "abs_err": 13327.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[15]",
+            "spec": 1.0,
+            "generated": 13331.0,
+            "abs_err": 13330.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[16]",
+            "spec": 5.0,
+            "generated": 13331.0,
+            "abs_err": 13326.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[17]",
+            "spec": 3.0,
+            "generated": 13333.0,
+            "abs_err": 13330.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[18]",
+            "spec": 4.0,
+            "generated": 13330.0,
+            "abs_err": 13326.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[19]",
+            "spec": 6.0,
+            "generated": 13335.0,
+            "abs_err": 13329.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[20]",
+            "spec": 7.0,
+            "generated": 13299.0,
+            "abs_err": 13292.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[21]",
+            "spec": 7.0,
+            "generated": 13287.0,
+            "abs_err": 13280.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[22]",
+            "spec": 7.0,
+            "generated": 13299.0,
+            "abs_err": 13292.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[23]",
+            "spec": 4.0,
+            "generated": 13368.0,
+            "abs_err": 13364.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[24]",
+            "spec": 8.0,
+            "generated": 13288.0,
+            "abs_err": 13280.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[25]",
+            "spec": 9.0,
+            "generated": 13351.0,
+            "abs_err": 13342.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[26]",
+            "spec": 7.0,
+            "generated": 13349.0,
+            "abs_err": 13342.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[27]",
+            "spec": 9.0,
+            "generated": 13302.0,
+            "abs_err": 13293.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[28]",
+            "spec": 6.0,
+            "generated": 13288.0,
+            "abs_err": 13282.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[29]",
+            "spec": 6.0,
+            "generated": 13333.0,
+            "abs_err": 13327.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "witness_chain_state",
+            "stat": "chain_value_mismatch",
+            "spec": "0x2741b7c1b3f8ff29",
+            "generated": "0x6c3abffab58d5552",
+            "abs_err": Infinity,
+            "atol": 0.0,
+            "rel_err": Infinity
+          }
+        ],
+        "max_relative_error": null,
+        "summary": "FAIL: 34 discrepancy(ies) found across 2 block(s) compared.\n  [final_path_costs] min: spec=-251662587.0, generated=13151.0, abs_err=2.517e+08 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] max: spec=1245343658.0, generated=13427.0, abs_err=1.245e+09 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] mean: spec=9941.31153, generated=13301.49405, abs_err=3.360e+03 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[0]: spec=-251662587.0, generated=13411.0, abs_err=2.517e+08 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[1]: spec=1245343658.0, generated=13404.0, abs_err=1.245e+09 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[2]: spec=5.0, generated=13407.0, abs_err=1.340e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[3]: spec=7.0, generated=13407.0, abs_err=1.340e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[4]: spec=0.0, generated=13406.0, abs_err=1.341e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[5]: spec=3.0, generated=13398.0, abs_err=1.340e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[6]: spec=0.0, generated=13400.0, abs_err=1.340e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[7]: spec=8.0, generated=13397.0, abs_err=1.339e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[8]: spec=2.0, generated=13401.0, abs_err=1.340e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[9]: spec=2.0, generated=13393.0, abs_err=1.339e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[10]: spec=3.0, generated=13330.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[11]: spec=0.0, generated=13333.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[12]: spec=0.0, generated=13331.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[13]: spec=4.0, generated=13331.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[14]: spec=9.0, generated=13336.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[15]: spec=1.0, generated=13331.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[16]: spec=5.0, generated=13331.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[17]: spec=3.0, generated=13333.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[18]: spec=4.0, generated=13330.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[19]: spec=6.0, generated=13335.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[20]: spec=7.0, generated=13299.0, abs_err=1.329e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[21]: spec=7.0, generated=13287.0, abs_err=1.328e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[22]: spec=7.0, generated=13299.0, abs_err=1.329e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[23]: spec=4.0, generated=13368.0, abs_err=1.336e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[24]: spec=8.0, generated=13288.0, abs_err=1.328e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[25]: spec=9.0, generated=13351.0, abs_err=1.334e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[26]: spec=7.0, generated=13349.0, abs_err=1.334e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[27]: spec=9.0, generated=13302.0, abs_err=1.329e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[28]: spec=6.0, generated=13288.0, abs_err=1.328e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[29]: spec=6.0, generated=13333.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [witness_chain_state] chain_value_mismatch: spec=0x2741b7c1b3f8ff29, generated=0x6c3abffab58d5552 (64-bit chain hash; exact-match required)",
+        "per_block_tolerance": {
+          "final_path_costs": {
+            "type": "int",
+            "max_magnitude": 1245343658.0,
+            "buffer_size": 100000,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 7,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_path_costs": {
+            "type": "int",
+            "max_magnitude": 1245343658.0,
+            "buffer_size": 100000,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 8,
+      "verdict": "FAIL",
+      "diagnostic": {
+        "verdict": "FAIL",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [
+          {
+            "label": "final_path_costs",
+            "stat": "min",
+            "spec": -251662587.0,
+            "generated": 13151.0,
+            "abs_err": 251675738.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "max",
+            "spec": 1245343658.0,
+            "generated": 13427.0,
+            "abs_err": 1245330231.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "mean",
+            "spec": 9941.31153,
+            "generated": 13301.49405,
+            "abs_err": 3360.1825199999985,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[0]",
+            "spec": -251662587.0,
+            "generated": 13411.0,
+            "abs_err": 251675998.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[1]",
+            "spec": 1245343658.0,
+            "generated": 13404.0,
+            "abs_err": 1245330254.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[2]",
+            "spec": 5.0,
+            "generated": 13407.0,
+            "abs_err": 13402.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[3]",
+            "spec": 7.0,
+            "generated": 13407.0,
+            "abs_err": 13400.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[4]",
+            "spec": 0.0,
+            "generated": 13406.0,
+            "abs_err": 13406.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[5]",
+            "spec": 3.0,
+            "generated": 13398.0,
+            "abs_err": 13395.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[6]",
+            "spec": 0.0,
+            "generated": 13400.0,
+            "abs_err": 13400.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[7]",
+            "spec": 8.0,
+            "generated": 13397.0,
+            "abs_err": 13389.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[8]",
+            "spec": 2.0,
+            "generated": 13401.0,
+            "abs_err": 13399.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[9]",
+            "spec": 2.0,
+            "generated": 13393.0,
+            "abs_err": 13391.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[10]",
+            "spec": 3.0,
+            "generated": 13330.0,
+            "abs_err": 13327.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[11]",
+            "spec": 0.0,
+            "generated": 13333.0,
+            "abs_err": 13333.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[12]",
+            "spec": 0.0,
+            "generated": 13331.0,
+            "abs_err": 13331.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[13]",
+            "spec": 4.0,
+            "generated": 13331.0,
+            "abs_err": 13327.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[14]",
+            "spec": 9.0,
+            "generated": 13336.0,
+            "abs_err": 13327.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[15]",
+            "spec": 1.0,
+            "generated": 13331.0,
+            "abs_err": 13330.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[16]",
+            "spec": 5.0,
+            "generated": 13331.0,
+            "abs_err": 13326.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[17]",
+            "spec": 3.0,
+            "generated": 13333.0,
+            "abs_err": 13330.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[18]",
+            "spec": 4.0,
+            "generated": 13330.0,
+            "abs_err": 13326.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[19]",
+            "spec": 6.0,
+            "generated": 13335.0,
+            "abs_err": 13329.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[20]",
+            "spec": 7.0,
+            "generated": 13299.0,
+            "abs_err": 13292.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[21]",
+            "spec": 7.0,
+            "generated": 13287.0,
+            "abs_err": 13280.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[22]",
+            "spec": 7.0,
+            "generated": 13299.0,
+            "abs_err": 13292.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[23]",
+            "spec": 4.0,
+            "generated": 13368.0,
+            "abs_err": 13364.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[24]",
+            "spec": 8.0,
+            "generated": 13288.0,
+            "abs_err": 13280.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[25]",
+            "spec": 9.0,
+            "generated": 13351.0,
+            "abs_err": 13342.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[26]",
+            "spec": 7.0,
+            "generated": 13349.0,
+            "abs_err": 13342.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[27]",
+            "spec": 9.0,
+            "generated": 13302.0,
+            "abs_err": 13293.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[28]",
+            "spec": 6.0,
+            "generated": 13288.0,
+            "abs_err": 13282.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[29]",
+            "spec": 6.0,
+            "generated": 13333.0,
+            "abs_err": 13327.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "witness_chain_state",
+            "stat": "chain_value_mismatch",
+            "spec": "0x2741b7c1b3f8ff29",
+            "generated": "0x6c3abffab58d5552",
+            "abs_err": Infinity,
+            "atol": 0.0,
+            "rel_err": Infinity
+          }
+        ],
+        "max_relative_error": null,
+        "summary": "FAIL: 34 discrepancy(ies) found across 2 block(s) compared.\n  [final_path_costs] min: spec=-251662587.0, generated=13151.0, abs_err=2.517e+08 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] max: spec=1245343658.0, generated=13427.0, abs_err=1.245e+09 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] mean: spec=9941.31153, generated=13301.49405, abs_err=3.360e+03 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[0]: spec=-251662587.0, generated=13411.0, abs_err=2.517e+08 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[1]: spec=1245343658.0, generated=13404.0, abs_err=1.245e+09 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[2]: spec=5.0, generated=13407.0, abs_err=1.340e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[3]: spec=7.0, generated=13407.0, abs_err=1.340e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[4]: spec=0.0, generated=13406.0, abs_err=1.341e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[5]: spec=3.0, generated=13398.0, abs_err=1.340e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[6]: spec=0.0, generated=13400.0, abs_err=1.340e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[7]: spec=8.0, generated=13397.0, abs_err=1.339e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[8]: spec=2.0, generated=13401.0, abs_err=1.340e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[9]: spec=2.0, generated=13393.0, abs_err=1.339e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[10]: spec=3.0, generated=13330.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[11]: spec=0.0, generated=13333.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[12]: spec=0.0, generated=13331.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[13]: spec=4.0, generated=13331.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[14]: spec=9.0, generated=13336.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[15]: spec=1.0, generated=13331.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[16]: spec=5.0, generated=13331.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[17]: spec=3.0, generated=13333.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[18]: spec=4.0, generated=13330.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[19]: spec=6.0, generated=13335.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[20]: spec=7.0, generated=13299.0, abs_err=1.329e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[21]: spec=7.0, generated=13287.0, abs_err=1.328e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[22]: spec=7.0, generated=13299.0, abs_err=1.329e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[23]: spec=4.0, generated=13368.0, abs_err=1.336e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[24]: spec=8.0, generated=13288.0, abs_err=1.328e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[25]: spec=9.0, generated=13351.0, abs_err=1.334e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[26]: spec=7.0, generated=13349.0, abs_err=1.334e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[27]: spec=9.0, generated=13302.0, abs_err=1.329e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[28]: spec=6.0, generated=13288.0, abs_err=1.328e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[29]: spec=6.0, generated=13333.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [witness_chain_state] chain_value_mismatch: spec=0x2741b7c1b3f8ff29, generated=0x6c3abffab58d5552 (64-bit chain hash; exact-match required)",
+        "per_block_tolerance": {
+          "final_path_costs": {
+            "type": "int",
+            "max_magnitude": 1245343658.0,
+            "buffer_size": 100000,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 8,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_path_costs": {
+            "type": "int",
+            "max_magnitude": 1245343658.0,
+            "buffer_size": 100000,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 9,
+      "verdict": "FAIL",
+      "diagnostic": {
+        "verdict": "FAIL",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [
+          {
+            "label": "final_path_costs",
+            "stat": "min",
+            "spec": -251662587.0,
+            "generated": 13151.0,
+            "abs_err": 251675738.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "max",
+            "spec": 1245343658.0,
+            "generated": 13427.0,
+            "abs_err": 1245330231.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "mean",
+            "spec": 9941.31153,
+            "generated": 13301.49405,
+            "abs_err": 3360.1825199999985,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[0]",
+            "spec": -251662587.0,
+            "generated": 13411.0,
+            "abs_err": 251675998.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[1]",
+            "spec": 1245343658.0,
+            "generated": 13404.0,
+            "abs_err": 1245330254.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[2]",
+            "spec": 5.0,
+            "generated": 13407.0,
+            "abs_err": 13402.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[3]",
+            "spec": 7.0,
+            "generated": 13407.0,
+            "abs_err": 13400.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[4]",
+            "spec": 0.0,
+            "generated": 13406.0,
+            "abs_err": 13406.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[5]",
+            "spec": 3.0,
+            "generated": 13398.0,
+            "abs_err": 13395.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[6]",
+            "spec": 0.0,
+            "generated": 13400.0,
+            "abs_err": 13400.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[7]",
+            "spec": 8.0,
+            "generated": 13397.0,
+            "abs_err": 13389.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[8]",
+            "spec": 2.0,
+            "generated": 13401.0,
+            "abs_err": 13399.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[9]",
+            "spec": 2.0,
+            "generated": 13393.0,
+            "abs_err": 13391.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[10]",
+            "spec": 3.0,
+            "generated": 13330.0,
+            "abs_err": 13327.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[11]",
+            "spec": 0.0,
+            "generated": 13333.0,
+            "abs_err": 13333.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[12]",
+            "spec": 0.0,
+            "generated": 13331.0,
+            "abs_err": 13331.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[13]",
+            "spec": 4.0,
+            "generated": 13331.0,
+            "abs_err": 13327.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[14]",
+            "spec": 9.0,
+            "generated": 13336.0,
+            "abs_err": 13327.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[15]",
+            "spec": 1.0,
+            "generated": 13331.0,
+            "abs_err": 13330.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[16]",
+            "spec": 5.0,
+            "generated": 13331.0,
+            "abs_err": 13326.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[17]",
+            "spec": 3.0,
+            "generated": 13333.0,
+            "abs_err": 13330.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[18]",
+            "spec": 4.0,
+            "generated": 13330.0,
+            "abs_err": 13326.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[19]",
+            "spec": 6.0,
+            "generated": 13335.0,
+            "abs_err": 13329.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[20]",
+            "spec": 7.0,
+            "generated": 13299.0,
+            "abs_err": 13292.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[21]",
+            "spec": 7.0,
+            "generated": 13287.0,
+            "abs_err": 13280.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[22]",
+            "spec": 7.0,
+            "generated": 13299.0,
+            "abs_err": 13292.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[23]",
+            "spec": 4.0,
+            "generated": 13368.0,
+            "abs_err": 13364.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[24]",
+            "spec": 8.0,
+            "generated": 13288.0,
+            "abs_err": 13280.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[25]",
+            "spec": 9.0,
+            "generated": 13351.0,
+            "abs_err": 13342.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[26]",
+            "spec": 7.0,
+            "generated": 13349.0,
+            "abs_err": 13342.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[27]",
+            "spec": 9.0,
+            "generated": 13302.0,
+            "abs_err": 13293.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[28]",
+            "spec": 6.0,
+            "generated": 13288.0,
+            "abs_err": 13282.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[29]",
+            "spec": 6.0,
+            "generated": 13333.0,
+            "abs_err": 13327.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "witness_chain_state",
+            "stat": "chain_value_mismatch",
+            "spec": "0x2741b7c1b3f8ff29",
+            "generated": "0x6c3abffab58d5552",
+            "abs_err": Infinity,
+            "atol": 0.0,
+            "rel_err": Infinity
+          }
+        ],
+        "max_relative_error": null,
+        "summary": "FAIL: 34 discrepancy(ies) found across 2 block(s) compared.\n  [final_path_costs] min: spec=-251662587.0, generated=13151.0, abs_err=2.517e+08 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] max: spec=1245343658.0, generated=13427.0, abs_err=1.245e+09 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] mean: spec=9941.31153, generated=13301.49405, abs_err=3.360e+03 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[0]: spec=-251662587.0, generated=13411.0, abs_err=2.517e+08 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[1]: spec=1245343658.0, generated=13404.0, abs_err=1.245e+09 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[2]: spec=5.0, generated=13407.0, abs_err=1.340e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[3]: spec=7.0, generated=13407.0, abs_err=1.340e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[4]: spec=0.0, generated=13406.0, abs_err=1.341e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[5]: spec=3.0, generated=13398.0, abs_err=1.340e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[6]: spec=0.0, generated=13400.0, abs_err=1.340e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[7]: spec=8.0, generated=13397.0, abs_err=1.339e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[8]: spec=2.0, generated=13401.0, abs_err=1.340e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[9]: spec=2.0, generated=13393.0, abs_err=1.339e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[10]: spec=3.0, generated=13330.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[11]: spec=0.0, generated=13333.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[12]: spec=0.0, generated=13331.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[13]: spec=4.0, generated=13331.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[14]: spec=9.0, generated=13336.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[15]: spec=1.0, generated=13331.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[16]: spec=5.0, generated=13331.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[17]: spec=3.0, generated=13333.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[18]: spec=4.0, generated=13330.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[19]: spec=6.0, generated=13335.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[20]: spec=7.0, generated=13299.0, abs_err=1.329e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[21]: spec=7.0, generated=13287.0, abs_err=1.328e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[22]: spec=7.0, generated=13299.0, abs_err=1.329e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[23]: spec=4.0, generated=13368.0, abs_err=1.336e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[24]: spec=8.0, generated=13288.0, abs_err=1.328e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[25]: spec=9.0, generated=13351.0, abs_err=1.334e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[26]: spec=7.0, generated=13349.0, abs_err=1.334e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[27]: spec=9.0, generated=13302.0, abs_err=1.329e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[28]: spec=6.0, generated=13288.0, abs_err=1.328e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[29]: spec=6.0, generated=13333.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [witness_chain_state] chain_value_mismatch: spec=0x2741b7c1b3f8ff29, generated=0x6c3abffab58d5552 (64-bit chain hash; exact-match required)",
+        "per_block_tolerance": {
+          "final_path_costs": {
+            "type": "int",
+            "max_magnitude": 1245343658.0,
+            "buffer_size": 100000,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 9,
+      "verdict": "FAIL",
+      "diagnostic": {
+        "verdict": "FAIL",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [
+          {
+            "label": "final_path_costs",
+            "stat": "min",
+            "spec": -251662587.0,
+            "generated": 13151.0,
+            "abs_err": 251675738.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "max",
+            "spec": 1245343658.0,
+            "generated": 13427.0,
+            "abs_err": 1245330231.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "mean",
+            "spec": 9941.31153,
+            "generated": 13301.49405,
+            "abs_err": 3360.1825199999985,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[0]",
+            "spec": -251662587.0,
+            "generated": 13411.0,
+            "abs_err": 251675998.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[1]",
+            "spec": 1245343658.0,
+            "generated": 13404.0,
+            "abs_err": 1245330254.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[2]",
+            "spec": 5.0,
+            "generated": 13407.0,
+            "abs_err": 13402.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[3]",
+            "spec": 7.0,
+            "generated": 13407.0,
+            "abs_err": 13400.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[4]",
+            "spec": 0.0,
+            "generated": 13406.0,
+            "abs_err": 13406.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[5]",
+            "spec": 3.0,
+            "generated": 13398.0,
+            "abs_err": 13395.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[6]",
+            "spec": 0.0,
+            "generated": 13400.0,
+            "abs_err": 13400.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[7]",
+            "spec": 8.0,
+            "generated": 13397.0,
+            "abs_err": 13389.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[8]",
+            "spec": 2.0,
+            "generated": 13401.0,
+            "abs_err": 13399.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[9]",
+            "spec": 2.0,
+            "generated": 13393.0,
+            "abs_err": 13391.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[10]",
+            "spec": 3.0,
+            "generated": 13330.0,
+            "abs_err": 13327.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[11]",
+            "spec": 0.0,
+            "generated": 13333.0,
+            "abs_err": 13333.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[12]",
+            "spec": 0.0,
+            "generated": 13331.0,
+            "abs_err": 13331.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[13]",
+            "spec": 4.0,
+            "generated": 13331.0,
+            "abs_err": 13327.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[14]",
+            "spec": 9.0,
+            "generated": 13336.0,
+            "abs_err": 13327.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[15]",
+            "spec": 1.0,
+            "generated": 13331.0,
+            "abs_err": 13330.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[16]",
+            "spec": 5.0,
+            "generated": 13331.0,
+            "abs_err": 13326.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[17]",
+            "spec": 3.0,
+            "generated": 13333.0,
+            "abs_err": 13330.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[18]",
+            "spec": 4.0,
+            "generated": 13330.0,
+            "abs_err": 13326.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[19]",
+            "spec": 6.0,
+            "generated": 13335.0,
+            "abs_err": 13329.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[20]",
+            "spec": 7.0,
+            "generated": 13299.0,
+            "abs_err": 13292.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[21]",
+            "spec": 7.0,
+            "generated": 13287.0,
+            "abs_err": 13280.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[22]",
+            "spec": 7.0,
+            "generated": 13299.0,
+            "abs_err": 13292.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[23]",
+            "spec": 4.0,
+            "generated": 13368.0,
+            "abs_err": 13364.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[24]",
+            "spec": 8.0,
+            "generated": 13288.0,
+            "abs_err": 13280.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[25]",
+            "spec": 9.0,
+            "generated": 13351.0,
+            "abs_err": 13342.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[26]",
+            "spec": 7.0,
+            "generated": 13349.0,
+            "abs_err": 13342.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[27]",
+            "spec": 9.0,
+            "generated": 13302.0,
+            "abs_err": 13293.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[28]",
+            "spec": 6.0,
+            "generated": 13288.0,
+            "abs_err": 13282.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_path_costs",
+            "stat": "sample[29]",
+            "spec": 6.0,
+            "generated": 13333.0,
+            "abs_err": 13327.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "witness_chain_state",
+            "stat": "chain_value_mismatch",
+            "spec": "0x2741b7c1b3f8ff29",
+            "generated": "0x6c3abffab58d5552",
+            "abs_err": Infinity,
+            "atol": 0.0,
+            "rel_err": Infinity
+          }
+        ],
+        "max_relative_error": null,
+        "summary": "FAIL: 34 discrepancy(ies) found across 2 block(s) compared.\n  [final_path_costs] min: spec=-251662587.0, generated=13151.0, abs_err=2.517e+08 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] max: spec=1245343658.0, generated=13427.0, abs_err=1.245e+09 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] mean: spec=9941.31153, generated=13301.49405, abs_err=3.360e+03 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[0]: spec=-251662587.0, generated=13411.0, abs_err=2.517e+08 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[1]: spec=1245343658.0, generated=13404.0, abs_err=1.245e+09 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[2]: spec=5.0, generated=13407.0, abs_err=1.340e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[3]: spec=7.0, generated=13407.0, abs_err=1.340e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[4]: spec=0.0, generated=13406.0, abs_err=1.341e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[5]: spec=3.0, generated=13398.0, abs_err=1.340e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[6]: spec=0.0, generated=13400.0, abs_err=1.340e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[7]: spec=8.0, generated=13397.0, abs_err=1.339e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[8]: spec=2.0, generated=13401.0, abs_err=1.340e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[9]: spec=2.0, generated=13393.0, abs_err=1.339e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[10]: spec=3.0, generated=13330.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[11]: spec=0.0, generated=13333.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[12]: spec=0.0, generated=13331.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[13]: spec=4.0, generated=13331.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[14]: spec=9.0, generated=13336.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[15]: spec=1.0, generated=13331.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[16]: spec=5.0, generated=13331.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[17]: spec=3.0, generated=13333.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[18]: spec=4.0, generated=13330.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[19]: spec=6.0, generated=13335.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[20]: spec=7.0, generated=13299.0, abs_err=1.329e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[21]: spec=7.0, generated=13287.0, abs_err=1.328e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[22]: spec=7.0, generated=13299.0, abs_err=1.329e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[23]: spec=4.0, generated=13368.0, abs_err=1.336e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[24]: spec=8.0, generated=13288.0, abs_err=1.328e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[25]: spec=9.0, generated=13351.0, abs_err=1.334e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[26]: spec=7.0, generated=13349.0, abs_err=1.334e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[27]: spec=9.0, generated=13302.0, abs_err=1.329e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[28]: spec=6.0, generated=13288.0, abs_err=1.328e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_path_costs] sample[29]: spec=6.0, generated=13333.0, abs_err=1.333e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [witness_chain_state] chain_value_mismatch: spec=0x2741b7c1b3f8ff29, generated=0x6c3abffab58d5552 (64-bit chain hash; exact-match required)",
+        "per_block_tolerance": {
+          "final_path_costs": {
+            "type": "int",
+            "max_magnitude": 1245343658.0,
+            "buffer_size": 100000,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 10,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_path_costs": {
+            "type": "int",
+            "max_magnitude": 1245343658.0,
+            "buffer_size": 100000,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    }
+  ],
+  "tier2_pass_count": 7,
+  "judge_discrepancies": [
+    {
+      "code_version": 3,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's break down the comparison according to your requirements:\n\n## 1. Functional Equivalence\n\n### Core Algorithm\n- **SOURCE CODE**: Launches a fixed number of blocks (`size/lws` where `size = rows*cols`), regardless of the actual number of columns to process. This results in many blocks doing no useful work, but the algorithm itself is correct.\n- **REFACTORED CODE**: Dynamically computes the number of blocks needed to cover the columns for each iteration (`numBlocks = (cols + small_block_cols - 1) / small_block_cols`), launching only as many as needed. The kernel logic is unchanged.\n\n### Data Movement and Memory\n- Both codes allocate and copy the same device buffers for input, output, and debug.\n- Both codes swap `d_gpuSrc` and `d_gpuResult` pointers after each kernel launch.\n- Both codes copy results back to host and clean up memory identically.\n\n### LASSI-VERIFY Instrumentation\n- The REFACTORED CODE preserves all LASSI-VERIFY blocks exactly as required.\n\n### Output Buffer and Debugging\n- The debug output buffer logic inside the kernel is preserved.\n\n### Random Initialization and Input\n- Both codes initialize the random seed and wall matrix identically.\n\n### Pyramid/Iteration Logic\n- Both codes use the same logic for pyramid height and iterations.\n\n### Conclusion on Functionality\n- The REFACTORED CODE preserves all intended functionality of the SOURCE CODE. The only change is to launch fewer, more appropriate blocks per kernel launch, which does not affect the correctness of the algorithm.\n\n## 2. Standard Output Equivalence\n\n### Output Content\n- **SOURCE CODE**:\n  ```\n  Total kernel execution time: 16.922722 (s)\n  Device offloading time = 17.537598 (s)\n  ```\n- **REFACTORED CODE**:\n  ```\n  Total kernel execution time: 0.000079 (s)\n  Device offloading time = 1.815508 (s)\n  ```\n\n### Output Layout\n- Both codes print the same two lines, with the same labels and order.\n\n### Output Values\n- The kernel execution time and device offloading time are much lower in the REFACTORED CODE. This is expected and desirable, as the refactored version launches only the necessary number of blocks, eliminating wasted GPU cycles. The output values are reasonable and consistent with the intended purpose of the code (performance improvement).\n\n### Formatting\n- The formatting and content of the output are nearly identical, except for the improved timing values.\n\n## 3. Metrics\n\n- The code execution duration is significantly reduced in the REFACTORED CODE, which is expected and consistent with the optimization.\n\n## 4. Minor Acceptable Differences\n\n- The only differences are in the timing values, which are expected to improve due to the optimization. No other differences in output or behavior are present.\n\n---\n\n## Conclusion\n\n- **Functionality is preserved.**\n- **Standard output is nearly identical in layout and content, with only improved timing values.**\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 4,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's break down the evaluation into the two required axes: **(1) functional equivalence** and **(2) standard output equivalence**.\n\n---\n\n## 1. Functional Equivalence\n\n### Core Algorithm\n\n- **Pathfinding Logic:**  \n  Both codes implement the same dynamic programming pathfinding algorithm on a 2D grid, using a pyramid (tile) approach and ghost zone optimization.  \n  The kernel logic is nearly identical:  \n  - Both use shared memory for `prev` and `result` arrays.\n  - Both iterate for `iteration` steps, updating the minimum path cost.\n  - Both update `gpuResult[xidx]` at the end for valid threads.\n  - Both use the same logic for boundary/halo handling and index calculations.\n\n- **Kernel Launch and Memory Management:**  \n  - Both allocate device memory for the wall, source, result, and output buffer.\n  - Both copy initial data to the device and retrieve the result and output buffer at the end.\n  - Both swap `d_gpuSrc` and `d_gpuResult` pointers after each kernel launch.\n  - Both free all device and host memory at the end.\n\n- **Random Input Generation:**  \n  - Both use the same random seed and logic for filling the input grid.\n\n- **Output Buffer Instrumentation:**  \n  - The debug output buffer logic is preserved, with a minor improvement in the refactored code to avoid out-of-bounds writes.\n\n- **Witness Chain Instrumentation:**  \n  - The refactored code adds LASSI-VERIFY witness chain blocks, but these do not alter the functional output of the pathfinding computation.\n\n### Minor Differences\n\n- **Shared Memory Allocation:**  \n  - The refactored code uses dynamic shared memory (`extern __shared__ int smem[]`) instead of fixed-size arrays. This is a performance optimization and does not affect correctness.\n\n- **CUDA Error Checking:**  \n  - The refactored code adds error checking macros (`CUDA_CHECK`). This only improves robustness, not functionality.\n\n- **Kernel Launch Loop:**  \n  - The refactored code increments `t` inside the loop (`t += iteration;`) instead of in the for-loop header. This is functionally equivalent.\n\n- **Output Buffer Write:**  \n  - The refactored code adds a bounds check before writing to `outputBuffer[bufIndex]`. This is a safety improvement and does not affect correct runs.\n\n- **Witness Chain Instrumentation:**  \n  - The refactored code adds LASSI-VERIFY blocks, which do not interfere with the main computation.\n\n**Conclusion:**  \nAll functional aspects of the original code are preserved in the refactored code. The algorithm, memory management, and output logic are unchanged.\n\n---\n\n## 2. Standard Output Equivalence\n\n### Output Comparison\n\n#### SOURCE CODE OUTPUT\n```\nTotal kernel execution time: 16.922722 (s)\nDevice offloading time = 17.537598 (s)\n```\n\n#### REFACTORED CODE OUTPUT\n```\nTotal kernel execution time: 16.509922 (s)\n\nDevice offloading time = 17.907108 (s)\n```\n\n### Analysis\n\n- **Content:**  \n  Both outputs print the total kernel execution time and device offloading time, with nearly identical wording and layout.\n- **Numerical Values:**  \n  The times differ slightly, which is expected due to performance improvements and normal run-to-run variation. The values are reasonable and consistent.\n- **Formatting:**  \n  The refactored code adds a blank line between the two lines of output. This is a minor formatting difference and does not omit any information.\n\n### Acceptability\n\n- The output includes all key details present in the source code's output.\n- The layout is nearly identical.\n- The numerical values are reasonable and consistent with the code's purpose.\n\n---\n\n## Conclusion\n\n- **Functional equivalence:** Preserved.\n- **Standard output equivalence:** Preserved (with only a minor, acceptable formatting difference).\n\n**Final verdict:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 5,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's carefully compare the SOURCE CODE and the REFACTORED CODE for both functional equivalence and standard output similarity.\n\n---\n\n## 1. **Functional Equivalence**\n\n### **Algorithm and Kernel Logic**\n- **Core Algorithm:** Both codes implement the same dynamic programming pathfinding algorithm on a 2D grid, using a pyramid (tile) approach and ghost zone optimization.\n- **Kernel Logic:** The kernel logic is preserved. The main difference is that the REFACTORED CODE uses dynamic shared memory sized to `blockDim.x` (now 256, warp-aligned) instead of a hard-coded 250. The logic for computing the minimum path cost, updating shared memory, and writing results is unchanged.\n- **Grid/Block Launch:** The REFACTORED CODE computes the number of blocks per iteration based on the current `small_block_cols` (which depends on the pyramid height and block size), ensuring full coverage of the column domain. This is a generalization and improvement over the fixed grid size in the SOURCE CODE, but does not change the algorithm.\n- **Device Memory Management:** Both codes allocate and use device memory for the wall, source, result, and output buffer arrays in the same way.\n- **Input/Output:** Both codes generate the same random input (with the same seed), and copy the final result and debug output buffer back to the host.\n\n### **Instrumentation and Verification**\n- The REFACTORED CODE introduces LASSI-VERIFY witness chain blocks, but these are for verification and do not alter the algorithm or output.\n\n### **Other Changes**\n- The REFACTORED CODE uses a block size of 256 (warp-aligned) instead of 250, and launches the minimum number of blocks needed for each iteration. This is a performance optimization and does not change the output.\n- Shared memory is now dynamically allocated, making the kernel more flexible and robust.\n- The REFACTORED CODE preserves all debugging and output buffer logic.\n\n### **Conclusion on Functionality**\n- **No functional changes** have been introduced. The algorithm, input, and output are preserved. The only changes are to improve GPU utilization and flexibility.\n\n---\n\n## 2. **Standard Output Equivalence**\n\n### **Printed Output**\n- **SOURCE CODE:**\n  ```\n  Total kernel execution time: 16.922722 (s)\n  Device offloading time = 17.537598 (s)\n  ```\n- **REFACTORED CODE:**\n  ```\n  Total kernel execution time: 0.000082 (s)\n\n  Device offloading time = 1.591112 (s)\n  ```\n\n### **Analysis**\n- **Layout:** The output format and layout are preserved: both print the kernel execution time and device offloading time, with similar text and order.\n- **Content:** The actual values differ significantly:\n  - The REFACTORED CODE reports a much lower kernel execution time and device offloading time.\n  - This is consistent with the REFACTORED CODE's intent: improved GPU utilization and efficiency.\n  - The difference in timing is plausible and expected for a performance-optimized version.\n- **Numerical Differences:** The instructions state that \"minor differences in numerical values are acceptable in the printed standard output only if they are consistent with the REFACTORED CODE improving energy efficiency and these specific values are reasonable and consistent with the SOURCE CODE's intended purpose.\"\n  - The REFACTORED CODE's much lower times are consistent with improved performance and are reasonable.\n\n### **Other Output**\n- There is no other output in either case (no BENCH_PRINT, no error messages, etc.).\n\n---\n\n## 3. **Conclusion**\n\n- **Functionality:** The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.\n- **Standard Output:** The REFACTORED CODE produces nearly equivalent standard output, with only the timing values differing (as expected for a performance improvement).\n\n**Therefore, the REFACTORED CODE is:**\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 6,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs step by step.\n\n---\n\n## 1. FUNCTIONALITY\n\n### a. Algorithmic Logic\n\n- **Both codes implement the same pathfinding dynamic programming algorithm** on a 2D grid, using a pyramid (tile) approach and ghost zone optimization.\n- The kernel logic is unchanged: each thread block processes a tile, using shared memory for the current and next row, and updates the result buffer.\n- The main loop structure, memory allocations, and data movement between host and device are preserved.\n- The random initialization of the grid, the pyramid tiling, and the swapping of input/output buffers after each kernel launch are all preserved.\n\n### b. Kernel Launch and Shared Memory\n\n- **SOURCE CODE:** Uses a hardcoded block size of 250, with statically sized shared arrays (`__shared__ int prev[250];`).\n- **REFACTORED CODE:** Uses a warp-aligned block size of 256, and replaces the static shared arrays with dynamic shared memory (`extern __shared__ int shared_mem[];`), splitting it into `prev` and `result` arrays.\n- The kernel logic is otherwise identical, including the computation of valid thread ranges, the update of `prev` and `result`, and the output buffer debug write.\n\n### c. Grid/Block Calculation\n\n- **SOURCE CODE:** Uses `dim3 gridDim (size/lws);` with `lws = 250`.\n- **REFACTORED CODE:** Uses `lws = 256`, and for each iteration, calculates the number of blocks needed to cover the columns:  \n  `int numBlocks = (cols + small_block_cols - 1) / small_block_cols;`\n- This is a correct generalization and ensures all columns are covered, even if not a multiple of the block size.\n\n### d. LASSI-VERIFY Instrumentation\n\n- The REFACTORED CODE adds LASSI-VERIFY witness chain blocks (PRE-KERNEL, POST-KERNEL, HARNESS INIT) and the associated device code, but these do not affect the algorithm or output, only verification.\n\n### e. Output and Cleanup\n\n- Both codes copy the final result and debug buffer back to host, print the kernel and device offloading times, and clean up memory.\n\n---\n\n## 2. PRINTED STANDARD OUTPUT\n\n### a. Output Content\n\n- **SOURCE CODE:**\n  ```\n  Total kernel execution time: 16.922722 (s)\n  Device offloading time = 17.537598 (s)\n  ```\n- **REFACTORED CODE:**\n  ```\n  Total kernel execution time: 0.000121 (s)\n\n  Device offloading time = 1.596924 (s)\n  ```\n\n### b. Output Layout\n\n- Both codes print the same two lines, with the same labels and formatting (apart from a blank line between the two in the refactored code, which is acceptable per the instructions).\n\n### c. Output Values\n\n- The kernel execution and device offloading times are much lower in the refactored code, which is expected due to improved GPU utilization and parallelism (warp-aligned block size, dynamic shared memory, and more efficient grid/block calculation).\n- The actual values are reasonable and consistent with the code's intent and the expected performance improvement.\n\n---\n\n## 3. METRICS\n\n- The code execution duration is significantly lower in the refactored code (13.37s vs 30.68s), which is consistent with the optimizations.\n\n---\n\n## 4. CONCLUSION\n\n### a. Functionality\n\n- **The refactored code preserves all intended functionality:**  \n  - The algorithm is unchanged.\n  - The kernel logic is preserved.\n  - The data movement and memory management are equivalent.\n  - The output buffer and result are handled identically.\n  - The LASSI-VERIFY blocks do not interfere with the algorithm.\n\n### b. Output\n\n- **The printed output is nearly equivalent:**  \n  - The same information is printed, with the same labels and structure.\n  - The numerical values differ, but only in a way consistent with improved performance and energy efficiency.\n  - The minor formatting difference (extra blank line) is acceptable.\n\n---\n\n**Final verdict:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 7,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs step by step.\n\n---\n\n## 1. **Functional Equivalence**\n\n### a. **Algorithmic Logic**\n\n- **Core Algorithm:**  \n  Both codes implement the same pathfinding dynamic programming algorithm on a 2D grid, using CUDA to accelerate the computation. The kernel logic, including the use of shared memory, the update rules, and the handling of boundaries, is preserved exactly in the refactored code.\n\n- **Kernel Launch:**  \n  Both codes launch the kernel in a loop, swapping the source and result buffers after each iteration, and use the same logic for determining the number of iterations per kernel launch.\n\n- **Memory Management:**  \n  Both codes allocate device memory for the wall, source, result, and debug output buffers, and copy data between host and device as needed.\n\n- **Debug Output:**  \n  The debug output buffer logic inside the kernel is preserved exactly.\n\n- **LASSI-VERIFY Instrumentation:**  \n  The refactored code adds LASSI-VERIFY witness chain blocks, but these do not alter the core computation or output.\n\n- **Shared Memory:**  \n  The refactored code uses dynamic shared memory (via `extern __shared__ int shared_mem[]`), but the logic and usage of `prev` and `result` arrays are unchanged.\n\n- **Thread Block Size:**  \n  The refactored code changes the local work size (`lws`) from 250 to 256. This is a minor change and is likely for alignment with warp size (a common CUDA optimization), but does not affect the algorithm's correctness as the grid size is still computed as `size/lws`.\n\n- **Error Checking:**  \n  The refactored code adds CUDA error checking macros, which only affect error handling, not computation.\n\n### b. **Input/Output Handling**\n\n- **Input:**  \n  Both codes generate the input matrix in the same way, using the same random seed and value range.\n\n- **Output:**  \n  Both codes copy the final result from device to host and print the same summary statistics (kernel execution time, device offloading time). The actual result array is only printed if `BENCH_PRINT` is defined, which is not the case in the provided standard output.\n\n- **Debug Output Buffer:**  \n  Both codes copy the debug output buffer from device to host and add a null terminator.\n\n### c. **Other Details**\n\n- **Command-line Arguments:**  \n  Both codes parse the same arguments and exit with the same usage message if the arguments are missing.\n\n- **Memory Cleanup:**  \n  Both codes free all allocated memory.\n\n---\n\n## 2. **Standard Output Equivalence**\n\n### a. **Content**\n\n- **SOURCE CODE Output:**\n  ```\n  Total kernel execution time: 16.922722 (s)\n  Device offloading time = 17.537598 (s)\n  ```\n\n- **REFACTORED CODE Output:**\n  ```\n  Total kernel execution time: 16.506266 (s)\n\n  Device offloading time = 18.216839 (s)\n  ```\n\n### b. **Formatting**\n\n- The refactored code adds a blank line between the two output lines. This is a minor formatting difference and does not affect the content.\n\n### c. **Numerical Values**\n\n- The kernel execution and offloading times are slightly different, but this is expected due to small changes in code structure, possible improved efficiency, and normal runtime variability. The values are of the same order and type.\n\n---\n\n## 3. **Metrics**\n\n- **SOURCE CODE:** 30.6879 seconds\n- **REFACTORED CODE:** 30.4661 seconds\n\nThe total execution durations are nearly identical, with the refactored code being slightly faster, which is expected and acceptable.\n\n---\n\n## 4. **Conclusion**\n\n- **Functionality:**  \n  The refactored code preserves all intended functionality of the source code. The algorithm, input/output, and debug logic are unchanged. The only differences are minor improvements (dynamic shared memory, error checking, LASSI-VERIFY blocks, and a slightly different block size), none of which affect the correctness or output.\n\n- **Standard Output:**  \n  The printed output is nearly identical in content and layout. The only difference is a blank line, which is acceptable as per the instructions.\n\n- **Numerical Output:**  \n  The numerical values are consistent and reasonable.\n\n---\n\n**Final Verdict:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 8,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze both the SOURCE CODE and the REFACTORED CODE for functional equivalence and output similarity.\n\n---\n\n## 1. **Functional Equivalence**\n\n### **Core Algorithm**\n- Both codes implement the same dynamic programming pathfinder algorithm on a 2D grid, using CUDA for GPU acceleration.\n- The kernel logic, including the use of shared memory, boundary checks, and update rules, is preserved.\n- The REFACTORED CODE uses `extern __shared__ int shared_mem[];` for dynamic shared memory allocation, splitting it into `prev` and `result` arrays, which is functionally equivalent to the static allocation in the SOURCE CODE, but more flexible and scalable.\n- The main loop structure, kernel launch, and ping-pong buffer swapping between `d_gpuSrc` and `d_gpuResult` are preserved.\n\n### **Memory Management**\n- Both codes allocate and free device and host memory for all arrays.\n- Both copy the initial wall and source data to the device, and the final result and output buffer back to the host.\n\n### **Instrumentation**\n- The REFACTORED CODE adds LASSI-VERIFY witness chain blocks, which are for verification and do not affect the algorithm's correctness or output.\n- All LASSI-VERIFY blocks are correctly preserved and placed.\n\n### **Other Details**\n- The REFACTORED CODE uses `cudaMemset` to zero the output buffer, which is a safe and reasonable addition.\n- The REFACTORED CODE uses a block size (`lws`) of 256 instead of 250. This is a minor change and should not affect correctness, as the kernel logic is written to handle arbitrary block sizes, and the grid size is adjusted accordingly.\n- The REFACTORED CODE uses `extern __shared__` for shared memory, which is a best practice for flexibility and performance tuning.\n\n---\n\n## 2. **Standard Output Comparison**\n\n### **SOURCE CODE Output**\n```\nTotal kernel execution time: 16.922722 (s)\nDevice offloading time = 17.537598 (s)\n```\n\n### **REFACTORED CODE Output**\n```\nTotal kernel execution time: 16.504929 (s)\n\nDevice offloading time = 18.061197 (s)\n```\n\n#### **Analysis**\n- The output format is nearly identical: both print the kernel execution time and device offloading time, with similar wording and layout.\n- The numerical values are close, with the REFACTORED CODE being slightly faster in kernel time and slightly slower in offloading time. These differences are minor and expected due to small runtime/environmental variations and possible improvements in GPU utilization.\n- The extra blank line in the REFACTORED CODE output is not significant and does not affect the content or clarity.\n\n---\n\n## 3. **Metrics Comparison**\n\n- SOURCE CODE: `Code execution duration: 30.6879 seconds`\n- REFACTORED CODE: `Code execution duration: 30.2339 seconds`\n\nThe total execution times are very close, with the REFACTORED CODE being slightly faster, which is expected from optimization.\n\n---\n\n## 4. **Conclusion**\n\n- **Functionality:** The REFACTORED CODE preserves all intended functionality of the SOURCE CODE. The algorithm, memory management, and output logic are unchanged in effect.\n- **Output:** The printed output is nearly identical in layout and content, with only minor, acceptable differences in timing values and formatting.\n- **Instrumentation:** All LASSI-VERIFY blocks are present and unmodified.\n\n---\n\n**Final Judgment:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 9,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs step by step:\n\n---\n\n## 1. **Functional Equivalence**\n\n### **Core Algorithm**\n- **Both codes implement the same pathfinding dynamic programming algorithm** on a 2D grid, using CUDA to accelerate the computation.\n- The kernel logic is nearly identical: both use shared memory for `prev` and `result`, iterate for `iteration` steps, and update the result buffer accordingly.\n- The refactored code uses `extern __shared__ int shared_mem[];` for dynamic shared memory allocation, while the original uses statically sized arrays. This is a best practice for flexibility and performance, not a functional change.\n\n### **Kernel Launch and Grid/Block Calculation**\n- **Source:** Uses a fixed local work size (`lws = 250`), and grid size is `size/lws`.\n- **Refactored:** Uses `lws = 256` (slightly larger block size, which is a common CUDA optimization for occupancy), and grid size is computed as `(size + lws - 1) / lws` for full coverage. However, in the main kernel launch loop, the number of blocks is calculated as `numBlocks = (cols + small_block_cols - 1) / small_block_cols`, which matches the original's intent of covering all columns with non-overlapping blocks.\n\n### **Iteration Boundaries**\n- The refactored code **adds a check** for `max_valid_iteration` to ensure the block size is sufficient for the halo configuration, which is a safety improvement and does not change the algorithm's output.\n\n### **Witness Chain Instrumentation**\n- The refactored code **adds LASSI-VERIFY witness chain blocks** for operational verification, but these do not affect the algorithm's output.\n\n### **Output Buffer Handling**\n- Both codes write to an `outputBuffer` for debugging, and both copy back the result and output buffer at the end.\n\n### **Random Initialization**\n- Both codes use the same random initialization for the wall grid, with the same seed.\n\n### **Memory Management**\n- Both codes allocate and free memory in the same way, with the refactored code adding some extra safety checks and initializations.\n\n---\n\n## 2. **Standard Output Equivalence**\n\n### **Printed Output**\n- **Source Output:**\n  ```\n  Total kernel execution time: 16.922722 (s)\n  Device offloading time = 17.537598 (s)\n  ```\n- **Refactored Output:**\n  ```\n  Total kernel execution time: 0.498965 (s)\n  Device offloading time = 2.190135 (s)\n  ```\n\n- The **format and content of the output are nearly identical**: both print the total kernel execution time and device offloading time, with the same labels and layout.\n- The **numerical values differ** (the refactored code is much faster), but this is expected and acceptable as per the instructions, since the refactored code is optimized.\n\n### **Other Output**\n- No other output is printed in either code unless `BENCH_PRINT` is defined.\n\n---\n\n## 3. **Metrics**\n\n- The refactored code is significantly faster, which is expected and desirable.\n\n---\n\n## 4. **Potential Issues**\n\n- The refactored code changes the block size from 250 to 256. This is a minor change and should not affect correctness, as the kernel logic adapts to the block size and the grid/block calculation ensures full coverage.\n- The refactored code adds a bounds check for `outputBuffer` writes in the kernel, which is a safety improvement.\n- The refactored code uses dynamic shared memory, which is a best practice and does not affect output.\n- The refactored code adds LASSI-VERIFY blocks, which are required for verification and do not affect output.\n\n---\n\n## **Conclusion**\n\n- **Functionality:** The refactored code preserves all intended functionality of the source code.\n- **Standard Output:** The refactored code produces printed output that is nearly equivalent in layout and content to the source code, with only the numerical values differing due to improved performance (which is acceptable).\n\n**Therefore, the refactored code is:**\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "FAIL",
+      "tier3_verdict": "SKIP",
+      "final_verdict": "INVALID"
+    },
+    {
+      "code_version": 10,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's systematically compare the SOURCE CODE and REFACTORED CODE for both functional equivalence and standard output similarity.\n\n---\n\n## 1. **Functional Equivalence**\n\n### **a. Core Algorithm**\n\n- **Kernel Logic:**  \n  Both codes implement the same pathfinding dynamic programming algorithm on a 2D grid, using a pyramid (tile) approach and ghost zone optimization.  \n  - The kernel logic (pathfinder) is preserved:  \n    - Each thread block processes a tile of the grid.\n    - Each thread computes the minimum path from three possible directions (left, up, right).\n    - Shared memory is used for intermediate results.\n    - The result is written back to global memory at the end of each pyramid iteration.\n\n- **Kernel Launch Parameters:**  \n  - **SOURCE:** Uses `lws = 250` and launches `size/lws` blocks.\n  - **REFACTORED:** Uses `lws = 256` (a more standard CUDA block size for occupancy) and dynamically computes the number of blocks per iteration based on the current `small_block_cols` (which depends on the current pyramid height and halo).  \n    - This is a correct and often more efficient approach, as the number of blocks may need to change as the effective tile size changes with each pyramid iteration.\n\n- **Shared Memory Usage:**  \n  - **SOURCE:** Uses statically sized shared arrays (`prev[250]`, `result[250]`).\n  - **REFACTORED:** Uses dynamically allocated shared memory (`extern __shared__ int shared_mem[];`), sized at `2*lws` per block, which is more flexible and scalable.\n\n- **Indexing and Loop Structure:**  \n  - The REFACTORED code hoists loop-invariant calculations and simplifies index math, but the logic for updating `prev` and `result`, and the computation of the minimum path, is unchanged.\n\n- **Output Buffer and Debug Instrumentation:**  \n  - Both codes contain the same debug output buffer logic and preserve the LASSI-VERIFY instrumentation blocks (in fact, the REFACTORED code adds them, as required).\n\n- **Device Memory Management:**  \n  - Both codes allocate, use, and free device memory for the wall, source, result, and output buffer arrays in the same way.\n\n- **Result Swapping:**  \n  - Both codes swap `d_gpuSrc` and `d_gpuResult` pointers after each iteration, ensuring the results propagate correctly.\n\n- **Random Initialization:**  \n  - Both codes use the same random initialization for the wall grid.\n\n- **Final Output:**  \n  - Both codes copy the final result from device to host and (optionally) print it under `BENCH_PRINT`.\n\n### **b. LASSI-VERIFY Instrumentation**\n\n- The REFACTORED code includes the LASSI-VERIFY witness chain blocks exactly as required, with no changes to their content or placement.\n\n---\n\n## 2. **Standard Output Equivalence**\n\n### **a. Output Content**\n\n- **SOURCE OUTPUT:**\n  ```\n  Total kernel execution time: 16.922722 (s)\n  Device offloading time = 17.537598 (s)\n  ```\n\n- **REFACTORED OUTPUT:**\n  ```\n  Total kernel execution time: 0.000084 (s)\n  Device offloading time = 1.635676 (s)\n  ```\n\n- **Comparison:**\n  - The output format and content are nearly identical: both print the kernel execution time and device offloading time, with the same labels and layout.\n  - The actual numerical values differ significantly: the REFACTORED code is much faster (kernel time drops from ~17s to ~0s, offload time from ~17.5s to ~1.6s).\n    - This is expected and acceptable, as the REFACTORED code is intended to be more efficient.\n    - The output values are reasonable and consistent with the code's purpose (faster execution due to better GPU utilization).\n\n### **b. Output Formatting**\n\n- The formatting (labels, spacing, line breaks) is preserved.\n- No extraneous or missing output lines.\n\n---\n\n## 3. **Other Observations**\n\n- **Potential Issues:**  \n  - The REFACTORED code changes `lws` from 250 to 256, which is generally safe and may improve occupancy, but could in rare cases affect edge-case behavior if the input size is not a multiple of 256. However, the code computes the number of blocks per iteration based on the effective tile size, so this is handled correctly.\n  - The shared memory size is dynamically set to `2*lws`, which matches the usage in the kernel.\n  - The REFACTORED code adds LASSI-VERIFY blocks, which do not affect functional output but are required for verification.\n\n- **No functionality is lost:**  \n  - All memory allocations, kernel launches, and result handling are preserved.\n  - All debug and verification instrumentation is preserved or enhanced.\n\n---\n\n## **Conclusion**\n\n- **Functionality:** The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.\n- **Output:** The REFACTORED CODE produces nearly equivalent standard output, with only expected and justified differences in numerical values due to improved efficiency.\n\n**Therefore, the REFACTORED CODE is:**\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    }
+  ],
+  "tier3_enabled": true,
+  "tier3_tolerance": 1e-05,
+  "tier3_contract": {
+    "relations": [
+      {
+        "name": "row_weight_sensitivity",
+        "type": "SENSITIVITY",
+        "description": "The dynamic-programming final path-cost vector must change when a valid grid weight in the host input array data is perturbed, because accumulated minimum path costs depend on the row weights and this kernel is min-plus nonlinear so only existence of change, not a closed-form ratio, is guaranteed.",
+        "factor": null,
+        "input_variables": [
+          "data"
+        ],
+        "observation_points": [
+          "final_path_costs"
+        ],
+        "expected_relationship": "output must differ from original_output in at least one reported statistic or sample beyond tolerance",
+        "tolerance": 1e-05,
+        "cost": "cheap",
+        "source_status": "PASS",
+        "perturbations": [
+          {
+            "id": "p_small",
+            "spec": "A MINIMAL perturbation: the smallest change that could plausibly produce a measurable kernel response \u2014 e.g. flip the least-significant bit of one byte, or add 1 to one element of the chosen input array. Prefer a single-bit or single-element change so the response is attributable to that input dimension."
+          },
+          {
+            "id": "p_outlier",
+            "spec": "A LARGE OUTLIER perturbation: set ONE element of the chosen input array to a value FAR OUTSIDE the observed range of the sampled input \u2014 e.g. well beyond the current min/max of that array, or several orders of magnitude larger in magnitude. This guarantees a response from rank / threshold / argmax / comparison-based kernels where a minimal bump may not cross a decision boundary. Express it GENERICALLY in terms of the input's own observed range (scan the array for its min/max first, then push one element past it) \u2014 do NOT hard-code a value specific to any particular kernel. IMPORTANT: 'far outside the observed range' means far outside the range actually seen in THIS array \u2014 not the full numeric range of the storage type. If the code elsewhere reveals a hard domain constraint on this input (e.g. a fixed-size lookup/histogram table indexed directly by the value, or an existing invariant-assertion checking the value's range), the outlier must stay within that declared domain \u2014 push it toward the domain's boundary rather than past it, so it remains a value the kernel is actually designed to process."
+          }
+        ],
+        "canonical_transform": {
+          "p_small": "  if (size > 0)\n  {\n    data[0] += 1;\n  }",
+          "p_outlier": "  {\n    long long mt_N = (long long)rows * (long long)cols;\n    if (mt_N > 0) {\n      long long mt_target_idx = mt_N / 2;\n      int mt_min = data[0];\n      int mt_max = data[0];\n      for (long long mt_i = 1; mt_i < mt_N; ++mt_i) {\n        if (data[mt_i] < mt_min) mt_min = data[mt_i];\n        if (data[mt_i] > mt_max) mt_max = data[mt_i];\n      }\n      long long mt_range = (long long)mt_max - (long long)mt_min;\n      long long mt_push = (mt_range > 0 ? mt_range : 1LL) * 16LL + 1LL;\n      long long mt_candidate = (long long)mt_max + mt_push;\n      if (mt_candidate > 9LL) mt_candidate = 9LL;\n      if (mt_candidate == (long long)data[mt_target_idx]) {\n        mt_candidate = 0LL;\n        if (mt_candidate == (long long)data[mt_target_idx]) mt_candidate = 9LL;\n      }\n      data[mt_target_idx] = (int)mt_candidate;\n    }\n  }"
+        },
+        "canonical_target_index": {},
+        "active_perturbations": [
+          "p_small",
+          "p_outlier"
+        ]
+      }
+    ]
+  },
+  "tier3_active_relations": [
+    "row_weight_sensitivity"
+  ],
+  "tier3_results": [
+    {
+      "code_version": 3,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "row_weight_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 4,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "row_weight_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 5,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "row_weight_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 6,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "row_weight_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 7,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "row_weight_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 8,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "row_weight_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 10,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "row_weight_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    }
+  ],
+  "tier3_pass_count": 7,
+  "verify_zeroshot": true,
+  "zeroshot_tier1_verdict": "SKIP",
+  "zeroshot_tier2_verdict": "SKIP",
+  "zeroshot_tier3_verdict": "SKIP",
+  "zeroshot_empirical_verdict": "SKIP",
+  "witness_chain_status": "applied_creative",
+  "source_verify_consistency_verdict": "PASS",
+  "source_verify_consistency_mismatches": [],
+  "source_verify_consistency_run2_status": "0",
+  "tier2_per_block_tolerance": {
+    "final_path_costs": {
+      "type": "int",
+      "max_magnitude": 1245343658.0,
+      "buffer_size": 100000,
+      "N_safety_factor": 0,
+      "atol": 0.0,
+      "rtol": 0.0,
+      "tolerance_source": "default_exact_integer"
+    }
+  },
+  "tier2_tolerance_atol_max": 0.0,
+  "tier2_tolerance_rtol_max": 0.0,
+  "tolerance_safety_factor": null
+}

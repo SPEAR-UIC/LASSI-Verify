@@ -1,0 +1,2081 @@
+app_name,trial_number,code_block_index,attempt_number,is_final_attempt,attempt_id,generation_type,self_correction_trigger,llm_temperature,compile_status,execute_status,runtime_s,energy_J,ave_power_W,tier1_verdict,tier1_instrumented_labels,tier1_assertions_total,tier1_assertions_passed,tier1_assertions_failed,tier1_sentinel_present,tier1_failed_labels,tier2_verdict,tier2_instrumented_labels,tier2_blocks_total,tier2_blocks_matched,tier2_blocks_failed,tier2_failed_labels,tier2_max_relative_error,tier3_verdict,tier3_tested_relation_names,tier3_relations_tested,tier3_relations_passed,tier3_relations_failed,tier3_failed_relation,tier3_failed_type,judge_baseline_verdict,judge_response_text,final_verdict,override_applied,is_best_code
+bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1,1,2,1,True,bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1_T01_cb2_a1,zeroshot,,0.2,compile_error,skipped,,,,SKIP,,0,0,0,False,,SKIP,,0,0,0,,,SKIP,,0,0,0,,,INVALID,,INVALID,baseline_compile_failed,False
+bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1,1,3,1,True,bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1_T01_cb3_a1,lassi_fresh,,0.2,success,success,2.5255720615386963,0.0,0,PASS,"main_input_params_valid,main_host_alloc_and_sizes_valid,main_array_a_sorted_finite,main_array_z_range_finite,main_device_ptrs_valid_pre_h2d,main_output_indices_in_bounds_post_d2h,main_output_bracketing_valid_post_d2h,main_exit_ptrs_valid",8,8,0,True,,PASS,"final_bs_output,final_bs2_output,final_bs3_output,final_bs4_output,witness_chain_state",2,2,0,,0.0,PASS,query_permutation_sensitivity,1,1,0,,,VALID,"Let's break down the comparison step by step:
+
+---
+
+## 1. **Functionality**
+
+### **a. Core Algorithm**
+- Both codes implement four binary search CUDA kernels (`kernel_BS`, `kernel_BS2`, `kernel_BS3`, `kernel_BS4`) and corresponding host wrappers (`bs`, `bs2`, `bs3`, `bs4`).
+- The logic of the kernels is unchanged between the two codes, except for the addition of a bounds check (`if (i >= zSize) return;`) in the refactored code, which is a safety improvement to prevent out-of-bounds memory access when the number of threads exceeds the number of elements. This is a best practice and does not alter the algorithm's intent or output.
+
+### **b. Host Code**
+- Both codes allocate and initialize memory in the same way.
+- Both codes copy data to and from the device in the same way.
+- Both codes call the four kernel wrappers in the same order, with the same arguments.
+- Both codes (when `DEBUG` is defined) verify the results in the same way.
+
+### **c. Output and Verification**
+- The refactored code introduces LASSI-VERIFY witness chain instrumentation, but this is strictly for verification and does not alter the computation or output.
+- The refactored code does not change the core computation or the result verification logic.
+
+---
+
+## 2. **Standard Output**
+
+### **a. Output Content**
+- Both codes print the average kernel execution time for each of the four binary search variants, with labels `bs1`, `bs2`, `bs3`, `bs4`.
+- The output lines are nearly identical in both content and format, e.g.:
+  ```
+  Average kernel execution time (bs1) 0.00470498 (s)
+  Average kernel execution time (bs2) 0.0046631 (s)
+  Average kernel execution time (bs3) 0.00484274 (s)
+  Average kernel execution time (bs4) 0.00459611 (s)
+  ```
+  vs
+  ```
+  Average kernel execution time (bs1) 0.00466175 (s)
+  Average kernel execution time (bs2) 0.00465492 (s)
+  Average kernel execution time (bs3) 0.00484488 (s)
+  Average kernel execution time (bs4) 0.0046016 (s)
+  ```
+- The only differences are the actual timing numbers, which are expected to vary slightly due to system load and the improved efficiency of the refactored code.
+
+### **b. Output Layout**
+- The output layout is preserved: one line per kernel, in the same order, with the same labeling and units.
+
+### **c. Usage Message**
+- Both codes print the same usage message if the wrong number of arguments is provided.
+
+---
+
+## 3. **Metrics**
+
+- The refactored code has a significantly reduced execution duration (2.53s vs 7.57s), which is consistent with improved efficiency and does not indicate a loss of functionality.
+
+---
+
+## 4. **Other Observations**
+
+- The refactored code adds bounds checking to the kernels, which is a safety improvement and does not affect correct outputs.
+- The grid size calculation is improved to handle cases where `zSize` is not a multiple of the block size.
+- The LASSI-VERIFY blocks are present and unmodified, as required.
+
+---
+
+## 5. **Conclusion**
+
+- **Functionality is preserved**: The refactored code computes the same results as the source code, with improved safety and efficiency.
+- **Standard output is nearly equivalent**: The printed output is nearly identical in layout and content, with only minor, expected differences in timing values.
+- **No loss of intended behavior**: All original features and outputs are present and correct.
+
+---
+
+**Final verdict:**
+
+**VALID**",VALID,none,True
+bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1,1,4,1,True,bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1_T01_cb4_a1,lassi_fresh,,0.2,success,success,2.5995216369628906,0.0,0,PASS,"main_input_params_valid,main_host_alloc_and_sizes_valid,main_array_a_sorted_finite,main_array_z_range_finite,main_device_ptrs_valid_pre_h2d,main_output_indices_in_bounds_post_d2h,main_output_bracketing_valid_post_d2h,main_exit_ptrs_valid",8,8,0,True,,PASS,"final_bs_output,final_bs2_output,final_bs3_output,final_bs4_output,witness_chain_state",2,2,0,,0.0,PASS,query_permutation_sensitivity,1,1,0,,,VALID,"Let's analyze both the SOURCE CODE and the REFACTORED CODE for functional equivalence and output similarity.
+
+---
+
+## 1. **Functionality Comparison**
+
+### **a. Core Algorithm**
+
+- **Kernels**: All four kernels (`kernel_BS`, `kernel_BS2`, `kernel_BS3`, `kernel_BS4`) are present in both codes, with identical logic for binary search. The only change is the addition of an out-of-bounds check (`if (i >= zSize) return;`) in the refactored code, which is a safety improvement and does not alter correct behavior.
+- **Host Functions**: The host-side wrappers (`bs`, `bs2`, `bs3`, `bs4`) are present and call the correct kernels in both codes.
+- **Input Data**: Both codes initialize the input arrays `a` and `z` identically, with `a` strictly ascending and `z` filled with random values in the correct range.
+- **Output Validation**: The `verify` function is present and unchanged under `#ifdef DEBUG` in both codes.
+
+### **b. Memory Management**
+
+- **Host Memory**: The source uses `posix_memalign`, while the refactored code uses `cudaMallocHost` for pinned memory. This is a performance optimization and does not affect correctness.
+- **Device Memory**: Both codes allocate and copy memory for `d_a`, `d_z`, `d_r` identically.
+
+### **c. Kernel Launch and Timing**
+
+- **Source**: Launches each kernel in a loop for `repeat` iterations, using `cudaDeviceSynchronize` and `std::chrono` for timing.
+- **Refactored**: Uses CUDA Graphs to capture and replay the kernel launch sequence, with CUDA events for timing. This is a performance improvement but does not change the computation.
+
+### **d. LASSI-VERIFY Instrumentation**
+
+- All LASSI-VERIFY blocks are preserved verbatim in the refactored code, as required.
+
+### **e. Miscellaneous**
+
+- **Error Checking**: The refactored code adds error checking macros (`CUDA_CHECK`), which is a best practice but does not affect output or functionality.
+- **Main Function**: Both codes parse arguments, allocate memory, initialize data, run all four kernel variants, and clean up.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **a. Output Content**
+
+- **Source Output:**
+  ```
+  Average kernel execution time (bs1) 0.00470498 (s)
+  Average kernel execution time (bs2) 0.0046631 (s)
+  Average kernel execution time (bs3) 0.00484274 (s)
+  Average kernel execution time (bs4) 0.00459611 (s)
+  ```
+- **Refactored Output:**
+  ```
+  Average kernel execution time (bs1) 0.00467616 (s)
+  Average kernel execution time (bs2) 0.00464956 (s)
+  Average kernel execution time (bs3) 0.00481043 (s)
+  Average kernel execution time (bs4) 0.00471862 (s)
+  ```
+
+- The output lines are nearly identical in format and content. The only differences are in the numerical values, which are very close and within the expected range for repeated kernel launches on random data. The slight differences are due to improved timing accuracy and performance optimizations (e.g., CUDA Graphs, pinned memory).
+
+### **b. Output Layout**
+
+- The order and formatting of the output lines are preserved.
+
+---
+
+## 3. **Metrics Comparison**
+
+- The refactored code is significantly faster (2.6s vs 7.6s), which is expected due to the optimizations (CUDA Graphs, pinned memory, etc.).
+- The output values for kernel execution times are similar, and the performance improvement is consistent with the refactoring goals.
+
+---
+
+## 4. **Conclusion**
+
+- **Functionality**: The refactored code preserves all intended functionality of the source code. All kernels, data initialization, and result validation logic are unchanged.
+- **Output**: The printed output is nearly identical in layout and content, with only minor and expected differences in timing values.
+
+**Therefore, the REFACTORED CODE is functionally equivalent and produces nearly equivalent standard output.**
+
+---
+
+**VALID**",VALID,none,False
+bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1,1,5,1,True,bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1_T01_cb5_a1,lassi_fresh,,0.2,success,success,2.5629031658172607,0.0,0,PASS,"main_input_params_valid,main_host_alloc_and_sizes_valid,main_array_a_sorted_finite,main_array_z_range_finite,main_device_ptrs_valid_pre_h2d,main_output_indices_in_bounds_post_d2h,main_output_bracketing_valid_post_d2h,main_exit_ptrs_valid",8,8,0,True,,PASS,"final_bs_output,final_bs2_output,final_bs3_output,final_bs4_output,witness_chain_state",2,2,0,,0.0,PASS,query_permutation_sensitivity,1,1,0,,,VALID,"Let's analyze the two codes and their outputs step by step:
+
+---
+
+## 1. **Functionality Comparison**
+
+### **a. Kernels and Host Wrappers**
+
+- **Kernels (`kernel_BS`, `kernel_BS2`, `kernel_BS3`, `kernel_BS4`):**
+  - **SOURCE CODE:** Each kernel implements a variant of binary search for a batch of queries, writing results to `acc_r`.
+  - **REFACTORED CODE:** The kernels are functionally identical, but now each receives `zSize` as an argument and checks `if (i >= zSize) return;` to avoid out-of-bounds accesses. This is a correctness and safety improvement, not a functional change.
+
+- **Host Wrappers (`bs`, `bs2`, `bs3`, `bs4`):**
+  - **SOURCE CODE:** Launches kernels with `zSize/256` blocks of 256 threads, no bounds check in kernel.
+  - **REFACTORED CODE:** Launches with `(zSize + 255)/256` blocks, and kernels check bounds. This is a best practice for CUDA and ensures all elements are processed even if `zSize` is not a multiple of 256.
+
+### **b. LASSI-VERIFY Instrumentation**
+
+- **SOURCE CODE:** No LASSI-VERIFY blocks.
+- **REFACTORED CODE:** Contains LASSI-VERIFY WITNESS_CHAIN blocks before and after each kernel launch, and in main for initialization. These do not affect the functional output of the program, only add instrumentation for verification.
+
+### **c. Main Logic**
+
+- Both codes:
+  - Parse arguments.
+  - Allocate and initialize arrays.
+  - Copy data to device.
+  - Run all four binary search variants.
+  - (Optionally) verify results if `DEBUG` is defined.
+  - Free memory and exit.
+
+- **REFACTORED CODE:** Adds a `cudaMemcpy` of `r` from device to host after all kernels, but only in the `#else` branch of `#ifdef DEBUG`. This is harmless and does not affect output or correctness.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **SOURCE CODE:**
+```
+Average kernel execution time (bs1) 0.00470498 (s)
+Average kernel execution time (bs2) 0.0046631 (s)
+Average kernel execution time (bs3) 0.00484274 (s)
+Average kernel execution time (bs4) 0.00459611 (s)
+```
+
+### **REFACTORED CODE:**
+```
+Average kernel execution time (bs1) 0.00466053 (s)
+Average kernel execution time (bs2) 0.00464807 (s)
+Average kernel execution time (bs3) 0.00481571 (s)
+Average kernel execution time (bs4) 0.00459395 (s)
+```
+
+- **Layout:** Identical.
+- **Content:** Only minor differences in the floating-point numbers, which are expected due to small timing variations and possibly improved efficiency.
+- **All key details and formatting are preserved.**
+
+---
+
+## 3. **Metrics Comparison**
+
+- **SOURCE CODE:** 7.5694 seconds
+- **REFACTORED CODE:** 2.5629 seconds
+
+- The refactored code is faster, which is expected due to improved grid/block calculation and bounds checking.
+
+---
+
+## 4. **Functional Equivalence**
+
+- **All four binary search variants are executed.**
+- **All output is present and formatted identically.**
+- **No functionality is lost.**
+- **LASSI-VERIFY blocks do not interfere with computation or output.**
+- **Any changes (e.g., grid calculation, bounds checking) are best practices and do not alter the results.**
+
+---
+
+## 5. **Conclusion**
+
+- **Functionality is preserved.**
+- **Printed output is nearly identical in layout and content.**
+- **Minor timing differences are expected and reasonable.**
+- **No evidence of missing or altered functionality.**
+
+---
+
+**VALID**",VALID,none,False
+bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1,1,6,1,False,bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1_T01_cb6_a1,lassi_fresh,,0.4,compile_error,skipped,,,,SKIP,,0,0,0,False,,SKIP,,0,0,0,,,SKIP,,0,0,0,,,,,,,False
+bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1,1,6,2,True,bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1_T01_cb6_a2,self_correction_compile,compile_error,0.4,success,success,2.5472538471221924,0.0,0,PASS,"main_input_params_valid,main_host_alloc_and_sizes_valid,main_array_a_sorted_finite,main_array_z_range_finite,main_device_ptrs_valid_pre_h2d,main_output_indices_in_bounds_post_d2h,main_output_bracketing_valid_post_d2h,main_exit_ptrs_valid",8,8,0,True,,PASS,"final_bs_output,final_bs2_output,final_bs3_output,final_bs4_output,witness_chain_state",2,2,0,,0.0,PASS,query_permutation_sensitivity,1,1,0,,,VALID,"Let's carefully compare the SOURCE CODE and the REFACTORED CODE for both functional equivalence and standard output similarity.
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Main Algorithmic Logic**
+
+- **Kernels**: All four kernels (`kernel_BS`, `kernel_BS2`, `kernel_BS3`, `kernel_BS4`) in the refactored code perform the same binary search logic as in the source code. The only changes are:
+  - The start mask (`k`) for the binary search is precomputed on the host and passed via constant memory (`c_bs_start_k`), rather than recomputed per-thread or per-block.
+  - The kernels now take an extra `zSize` parameter and check `if (i >= zSize) return;` to avoid out-of-bounds accesses, which is a best practice for grid-stride loops and does not alter correctness.
+  - The shared memory and `__syncthreads()` in `kernel_BS4` are removed, replaced by constant memory, which is correct and safe for this use.
+
+- **Host Code**: The host code logic is unchanged except for:
+  - Precomputing the start mask for the binary search and copying it to device constant memory.
+  - More robust error checking for memory allocation.
+  - The addition of LASSI-VERIFY instrumentation blocks, which do not affect functional output.
+
+- **Random Input Generation**: Both codes generate the same input data (strictly ascending `a`, random `z` in `[0, N-1]`).
+
+- **Verification**: The `verify` function is unchanged and only runs if `DEBUG` is defined.
+
+- **Memory Management**: Both codes allocate and free memory in the same way, with the refactored code adding more robust checks.
+
+### **LASSI-VERIFY Instrumentation**
+
+- The refactored code includes LASSI-VERIFY witness chain blocks before and after each kernel launch, as required. These do not affect the functional output of the program.
+
+### **Edge Cases**
+
+- The refactored code adds bounds checks in kernels to avoid out-of-bounds accesses, which is a best practice and does not change the output for valid input.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **Source Output**
+```
+Average kernel execution time (bs1) 0.00470498 (s)
+Average kernel execution time (bs2) 0.0046631 (s)
+Average kernel execution time (bs3) 0.00484274 (s)
+Average kernel execution time (bs4) 0.00459611 (s)
+```
+
+### **Refactored Output**
+```
+Average kernel execution time (bs1) 0.00466252 (s)
+Average kernel execution time (bs2) 0.00463194 (s)
+Average kernel execution time (bs3) 0.00471037 (s)
+Average kernel execution time (bs4) 0.00463133 (s)
+```
+
+- The output format is **identical**: each line reports the average kernel execution time for each kernel, with the same label and units.
+- The numerical values are very close, with minor differences that are consistent with improved efficiency and are reasonable for the same algorithm and input.
+- There are no missing or extra lines, and the layout is preserved.
+
+---
+
+## 3. **Other Observations**
+
+- **Performance**: The refactored code is significantly faster (2.5s vs 7.5s total duration), which is expected due to the optimizations (removing redundant per-thread computation, improved memory access, and better kernel launch configuration).
+- **Output Consistency**: The output is nearly identical in both content and formatting.
+- **Functionality**: All four binary search variants are executed and timed as in the original.
+
+---
+
+## **Conclusion**
+
+- **Functionality is preserved**: The refactored code computes the same results as the source code for all kernels.
+- **Standard output is nearly identical**: The output format, content, and layout match the source code, with only minor, reasonable differences in timing values.
+
+**Therefore, the refactored code is:**
+
+VALID",VALID,none,False
+bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1,1,7,1,True,bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1_T01_cb7_a1,lassi_fresh,,0.6,success,success,2.5387110710144043,0.0,0,PASS,"main_input_params_valid,main_host_alloc_and_sizes_valid,main_array_a_sorted_finite,main_array_z_range_finite,main_device_ptrs_valid_pre_h2d,main_output_indices_in_bounds_post_d2h,main_output_bracketing_valid_post_d2h,main_exit_ptrs_valid",8,8,0,True,,PASS,"final_bs_output,final_bs2_output,final_bs3_output,final_bs4_output,witness_chain_state",2,2,0,,0.0,PASS,query_permutation_sensitivity,1,1,0,,,VALID,"Let's analyze the two codes and their outputs in detail.
+
+---
+
+## 1. **Functionality Comparison**
+
+### a. **Kernels and Algorithms**
+
+- **SOURCE CODE**:  
+  - Four kernels: `kernel_BS`, `kernel_BS2`, `kernel_BS3`, `kernel_BS4`.
+  - Each kernel implements a binary search variant.
+  - `kernel_BS4` uses shared memory and `__syncthreads()` to compute the starting mask `k` per block.
+
+- **REFACTORED CODE**:  
+  - Four kernels: same names and logic.
+  - **Key change:** `kernel_BS4` no longer uses shared memory or `__syncthreads()`. Instead, the starting mask `k` is computed on the host and passed via CUDA constant memory (`__constant__ size_t c_bs4_start_k`).
+  - All kernels now take an additional `zSize` parameter and include a bounds check (`if (i >= zSize) return;`), making them robust to non-multiple-of-blocksize launches.
+  - The rest of the logic in each kernel is unchanged and matches the source.
+
+### b. **Host Code**
+
+- Both codes:
+  - Allocate and initialize input/output arrays identically.
+  - Launch each kernel in turn, timing each and printing the average execution time.
+  - (Optionally) verify results if `DEBUG` is defined.
+  - Free all resources at the end.
+
+- **REFACTORED CODE**:
+  - Uses a constant `BS_BLOCK_SIZE` for block size, and computes the grid size as `(zSize + BS_BLOCK_SIZE - 1) / BS_BLOCK_SIZE` for all kernels, making it robust to any input size.
+  - Precomputes the starting mask for `kernel_BS4` on the host and copies it to device constant memory.
+  - Adds LASSI-VERIFY witness chain blocks before and after each kernel launch (these are instrumentation and do not affect functional output).
+
+### c. **LASSI-VERIFY Instrumentation**
+
+- The refactored code includes LASSI-VERIFY witness chain blocks, which are required to be preserved verbatim. These do not affect the functional output or correctness of the main computation.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### a. **SOURCE CODE Output**
+```
+Average kernel execution time (bs1) 0.00470498 (s)
+Average kernel execution time (bs2) 0.0046631 (s)
+Average kernel execution time (bs3) 0.00484274 (s)
+Average kernel execution time (bs4) 0.00459611 (s)
+```
+
+### b. **REFACTORED CODE Output**
+```
+Average kernel execution time (bs1) 0.00468726 (s)
+Average kernel execution time (bs2) 0.00464657 (s)
+Average kernel execution time (bs3) 0.00481925 (s)
+Average kernel execution time (bs4) 0.00461206 (s)
+```
+
+- The output format and content are **nearly identical**.
+- The numerical values are very close, with minor differences expected due to timing variability and possible efficiency improvements.
+- All four kernel timings are reported, with the same labels and units.
+
+---
+
+## 3. **Metrics Comparison**
+
+- **SOURCE CODE**: 7.5694 seconds
+- **REFACTORED CODE**: 2.5387 seconds
+
+The refactored code is significantly faster, which is expected due to the removal of unnecessary synchronization and improved launch configuration.
+
+---
+
+## 4. **Potential Issues**
+
+- **Functional correctness**:  
+  - The binary search logic is unchanged.
+  - The bounds checks in the kernels make the code more robust.
+  - The change to `kernel_BS4` (host-computed mask, constant memory) is functionally equivalent to the original per-block shared memory approach, but more efficient and correct (avoids possible synchronization hazards).
+  - All memory allocations, initializations, and kernel launches are preserved.
+  - The LASSI-VERIFY blocks are present and unmodified.
+
+- **Output equivalence**:  
+  - The printed output is nearly identical in format and content.
+  - Minor timing differences are expected and acceptable.
+
+---
+
+## 5. **Conclusion**
+
+- **Functionality**: The refactored code preserves all intended functionality of the source code.
+- **Output**: The printed standard output is nearly equivalent in layout and content.
+
+**Therefore, the refactored code is:**
+
+VALID",VALID,none,False
+bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1,1,8,1,True,bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1_T01_cb8_a1,lassi_fresh,,0.8,success,success,2.527284860610962,0.0,0,PASS,"main_input_params_valid,main_host_alloc_and_sizes_valid,main_array_a_sorted_finite,main_array_z_range_finite,main_device_ptrs_valid_pre_h2d,main_output_indices_in_bounds_post_d2h,main_output_bracketing_valid_post_d2h,main_exit_ptrs_valid",8,8,0,True,,PASS,"final_bs_output,final_bs2_output,final_bs3_output,final_bs4_output,witness_chain_state",2,2,0,,0.0,PASS,query_permutation_sensitivity,1,1,0,,,VALID,"Let's analyze both the SOURCE CODE and the REFACTORED CODE for the two criteria:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **a. Kernel Logic**
+
+- **Kernels (`kernel_BS`, `kernel_BS2`, `kernel_BS3`, `kernel_BS4`)**:
+  - The REFACTORED CODE adds an extra `zSize` parameter to each kernel and guards each thread with `if (i >= zSize) return;`. This is a standard CUDA best practice to prevent out-of-bounds accesses when the grid size is rounded up. The original code did not do this, but since the grid size was always `zSize/256` (assuming `zSize` is divisible by 256), this is functionally equivalent and safer.
+  - The core logic of each kernel is otherwise unchanged.
+
+### **b. Host Logic**
+
+- **Memory Allocation, Initialization, and Copying**:
+  - Both codes allocate and initialize host and device memory identically.
+  - Data initialization (strictly ascending `a`, random `z`) is the same.
+
+- **Kernel Launches**:
+  - The REFACTORED CODE computes the grid size as `(zSize + BS_BLOCK_SIZE - 1) / BS_BLOCK_SIZE`, which is correct and robust for any `zSize`.
+  - The original code uses `zSize/256`, which is only correct if `zSize` is a multiple of 256. The refactored version is more robust.
+
+- **Verification**:
+  - The `verify` function is unchanged and is only compiled in DEBUG mode in both codes.
+
+- **LASSI-VERIFY Instrumentation**:
+  - All LASSI-VERIFY blocks are preserved verbatim in the REFACTORED CODE, as required.
+
+### **c. Error Checking**
+
+- The REFACTORED CODE adds `cuda_check` error checking after all CUDA API calls, which is a best practice and does not affect functionality.
+
+### **d. Timing**
+
+- The REFACTORED CODE replaces host-side wall-clock timing with CUDA event timing. This is a more accurate measure of GPU kernel execution time and does not affect the correctness of the computation.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **a. Output Content**
+
+- **SOURCE CODE Output:**
+  ```
+  Average kernel execution time (bs1) 0.00470498 (s)
+  Average kernel execution time (bs2) 0.0046631 (s)
+  Average kernel execution time (bs3) 0.00484274 (s)
+  Average kernel execution time (bs4) 0.00459611 (s)
+  ```
+
+- **REFACTORED CODE Output:**
+  ```
+  Average kernel execution time (bs1) 0.00465903 (s)
+  Average kernel execution time (bs2) 0.00464647 (s)
+  Average kernel execution time (bs3) 0.00481882 (s)
+  Average kernel execution time (bs4) 0.00459786 (s)
+  ```
+
+- The output format and content are nearly identical. The only differences are in the numerical values, which are expected to vary slightly due to the change from host wall-clock timing to CUDA event timing. This is explicitly allowed by the instructions, as the values are reasonable and consistent with the intended purpose.
+
+### **b. Output Layout**
+
+- The layout and labeling of the output are preserved exactly.
+
+---
+
+## 3. **Other Observations**
+
+- The REFACTORED CODE is more robust (handles non-multiples of 256 for `zSize`), safer (bounds checks in kernels), and more accurate in timing (CUDA events).
+- All required LASSI-VERIFY blocks are present and unmodified.
+- No functional changes to the kernel logic or output.
+
+---
+
+## **Conclusion**
+
+- **Functional Equivalence:** Preserved (all kernels, logic, and verification are unchanged; only safety and robustness improved).
+- **Standard Output:** Nearly identical in format and content; minor timing differences are justified and allowed.
+
+**Therefore, the REFACTORED CODE is:**
+
+**VALID**",VALID,none,False
+bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1,2,2,1,True,bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1_T02_cb2_a1,zeroshot,,0.2,success,success,2.445211887359619,0.0,0,PASS,,0,0,0,True,,PASS,,0,0,0,,,PASS,,0,0,0,,,VALID,"Let's analyze the REFACTORED CODE compared to the SOURCE CODE with respect to the two requirements:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Core Algorithm**
+- The four binary search kernel implementations (`kernel_BS`, `kernel_BS2`, `kernel_BS3`, `kernel_BS4`) are preserved, with only minor changes:
+  - The REFACTORED CODE adds bounds checks (`if (i >= zSize) return;`) to prevent out-of-bounds accesses, which is a correctness improvement for edge cases.
+  - The calculation of `k` (the initial stride for the bitwise search) is moved to the host and passed as a kernel argument, which is functionally equivalent and more efficient.
+  - The main logic of the binary search in all kernels is unchanged.
+
+### **Kernel Launch and Timing**
+- The REFACTORED CODE wraps kernel launches in a timing function using CUDA events for more accurate timing, but this does not affect the actual computation.
+- The number of kernel launches and their arguments are preserved.
+- The REFACTORED CODE launches a few warmup iterations before timing, which does not affect correctness.
+
+### **Memory Management**
+- Host and device memory allocation and initialization are equivalent.
+- The REFACTORED CODE uses `cudaMemcpyAsync` and a non-blocking stream, but synchronizes before kernel launch, so the effect is the same as synchronous copy in this context.
+- The REFACTORED CODE adds error checking macros for CUDA calls, which does not affect functionality.
+
+### **Verification**
+- The `verify` function is unchanged and is called in the same places (guarded by `#ifdef DEBUG`).
+
+### **Input/Output**
+- The REFACTORED CODE adds checks for valid input arguments (e.g., `numElem >= 2`, `repeat > 0`), which is an improvement.
+- The main computation and data flow are unchanged.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **Output Content**
+- Both codes print four lines, one for each kernel, in the format:
+  ```
+  Average kernel execution time (bsX) <value> (s)
+  ```
+- The REFACTORED CODE prints the same labels (`bs1`, `bs2`, `bs3`, `bs4`) and the same units.
+- The order of output is preserved.
+
+### **Output Formatting**
+- The only difference is that the SOURCE CODE's first line has a leading space, while the REFACTORED CODE does not. This is a trivial formatting difference and does not affect the key details or layout.
+- The numerical values are very close (within a few milliseconds), which is expected due to timing noise and possibly the warmup iterations in the REFACTORED CODE.
+
+---
+
+## **Conclusion**
+
+- **Functionality**: The REFACTORED CODE preserves all intended functionality of the SOURCE CODE. All algorithms, data movement, and verification are equivalent.
+- **Standard Output**: The REFACTORED CODE produces nearly identical output in both content and layout. The only difference is a leading space in the first line, which is not significant.
+
+---
+
+**Reasoning Summary**:
+- All four kernel variants are present and functionally equivalent.
+- All host logic and verification are preserved.
+- Output is equivalent in content and order.
+- Minor formatting and timing differences are acceptable and do not affect the requirements.
+
+---
+
+**Final Verdict:**  
+**VALID**",VALID,none,False
+bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1,2,3,1,True,bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1_T02_cb3_a1,lassi_fresh,,0.2,success,success,2.4174861907958984,0.0,0,PASS,"main_config_valid,input_a_sorted_finite,input_z_range_finite,device_ptrs_valid_pre_h2d,final_state_valid_pre_cleanup",5,5,0,True,,PASS,"final_d_r_bs4,witness_chain_state",2,2,0,,0.0,PASS,"query_shift_invariance,query_input_sensitivity",2,2,0,,,VALID,"Let's analyze both the SOURCE CODE and the REFACTORED CODE for functional and output equivalence.
+
+---
+
+## 1. **Functional Equivalence**
+
+### a. **Kernel Logic**
+- All four kernels (`kernel_BS`, `kernel_BS2`, `kernel_BS3`, `kernel_BS4`) are present and their logic is unchanged in the refactored code.
+- The only changes in the kernels are:
+  - The addition of a bounds check: `if (i >= zSize) return;`
+    - In the refactored code, `zSize` is computed as `gridDim.x * blockDim.x`, which is the total number of threads launched.
+    - In the original code, the kernel launch is always `zSize/256, 256`, so the number of threads is exactly `zSize` (since `zSize` is always a multiple of 256).
+    - The bounds check is a safety measure and does not affect correctness as long as the launch configuration is correct.
+  - No other changes to the kernel logic.
+
+### b. **Host Logic**
+- The host code for memory allocation, initialization, and kernel launches is functionally identical.
+- The refactored code introduces a helper function `make_grid_1d` for grid size calculation, but it computes the same value as the original code.
+- The refactored code adds LASSI-VERIFY witness chain instrumentation, which is orthogonal to the algorithm and does not affect the output or correctness.
+- The `verify` function (for DEBUG) is unchanged.
+
+### c. **Witness Chain Instrumentation**
+- The refactored code adds LASSI-VERIFY blocks before and after each kernel launch, as required by the verification harness. These do not affect the computation or output.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### a. **Output Content**
+- Both codes print four lines, one for each kernel, in the format:
+  ```
+  Average kernel execution time (bs1) <time> (s)
+  Average kernel execution time (bs2) <time> (s)
+  Average kernel execution time (bs3) <time> (s)
+  Average kernel execution time (bs4) <time> (s)
+  ```
+- The times are very close (differences are in the 1e-5 to 1e-4 range), which is expected due to run-to-run variation and the addition of witness chain kernels (which are negligible in cost).
+- The output order and content are preserved.
+
+### b. **Formatting**
+- The formatting of the output is identical.
+- The usage message and error handling are unchanged.
+
+---
+
+## 3. **Metrics**
+
+- The overall code execution duration is nearly identical (2.4578s vs 2.4175s), which is within normal run-to-run variation.
+
+---
+
+## 4. **Other Observations**
+
+- The refactored code is slightly more robust (adds bounds checks in kernels), but since the launch configuration is unchanged, this does not affect the result.
+- The LASSI-VERIFY blocks are present and unmodified, as required.
+- No functionality is lost or changed.
+- No output is missing or reordered.
+
+---
+
+## **Conclusion**
+
+- **Functionality:** The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.
+- **Output:** The REFACTORED CODE produces nearly identical standard output in both layout and content.
+
+**Therefore, the REFACTORED CODE is:**
+
+**VALID**",VALID,none,False
+bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1,2,4,1,True,bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1_T02_cb4_a1,lassi_fresh,,0.2,success,success,2.4131791591644287,0.0,0,PASS,"main_config_valid,input_a_sorted_finite,input_z_range_finite,device_ptrs_valid_pre_h2d,final_state_valid_pre_cleanup",5,5,0,True,,PASS,"final_d_r_bs4,witness_chain_state",2,2,0,,0.0,PASS,"query_shift_invariance,query_input_sensitivity",2,2,0,,,VALID,"Let's analyze the two codes and their outputs in detail:
+
+---
+
+## 1. Functionality Comparison
+
+### a. Core Algorithm
+
+- **Both codes implement four variants of a binary search kernel (kernel_BS, kernel_BS2, kernel_BS3, kernel_BS4) on the GPU.**
+- **Both codes allocate and initialize input/output arrays, copy them to the GPU, launch each kernel multiple times, and print the average execution time for each kernel.**
+- **Both codes use the same input initialization:**
+  - `a` is strictly ascending (`a[i] = i`)
+  - `z` is random values in `[0, N-1]`
+- **Both codes use the same output validation logic (when DEBUG is enabled).**
+
+### b. Refactoring Changes
+
+- The refactored code:
+  - Adds bounds checks in kernels (`if (i >= zSize) return;`) to avoid out-of-bounds accesses.
+  - Calculates the grid size more robustly for arbitrary `zSize` (not just multiples of 256).
+  - Precomputes `k_init` for kernels that need it, passing it as a parameter instead of recomputing per thread.
+  - Adds LASSI-VERIFY witness chain instrumentation (which is required to be preserved and does not affect core functionality).
+  - Adds some code style improvements (e.g., helper functions for grid size and top bit calculation).
+  - Maintains all original logic for memory allocation, initialization, kernel launches, and output.
+
+### c. Output
+
+- The printed output in both is:
+  ```
+  Average kernel execution time (bs1) <value> (s)
+  Average kernel execution time (bs2) <value> (s)
+  Average kernel execution time (bs3) <value> (s)
+  Average kernel execution time (bs4) <value> (s)
+  ```
+  The values are similar and the format is preserved.
+
+---
+
+## 2. Output Comparison
+
+### a. Standard Output
+
+- **SOURCE CODE:**
+  ```
+  Average kernel execution time (bs1) 0.00470869 (s)
+  Average kernel execution time (bs2) 0.00467986 (s)
+  Average kernel execution time (bs3) 0.00483063 (s)
+  Average kernel execution time (bs4) 0.00459625 (s)
+  ```
+- **REFACTORED CODE:**
+  ```
+  Average kernel execution time (bs1) 0.00491949 (s)
+  Average kernel execution time (bs2) 0.00463739 (s)
+  Average kernel execution time (bs3) 0.00466018 (s)
+  Average kernel execution time (bs4) 0.00465516 (s)
+  ```
+
+- **Analysis:**  
+  - The output format is identical.
+  - The numerical values are very close (minor differences are expected due to system load, timing, or small code changes).
+  - All kernel names and order are preserved.
+
+### b. Metrics
+
+- **SOURCE CODE:** 2.4578 seconds
+- **REFACTORED CODE:** 2.4132 seconds
+- **Analysis:**  
+  - The total execution time is nearly identical, with the refactored code being slightly faster (as expected for a refactor focused on efficiency).
+
+---
+
+## 3. Potential Issues
+
+- **Bounds Checking:**  
+  - The refactored code adds `if (i >= zSize) return;` in kernels, which is a safety improvement and does not affect correctness for valid indices.
+- **Shared Memory in kernel_BS4:**  
+  - The original uses `__shared__ size_t k;` and computes `k` only for `threadIdx.x == 0`, then uses `__syncthreads()`. The refactored code precomputes `k_init` on the host and passes it as a parameter, which is functionally equivalent and more efficient.
+- **Witness Chain Instrumentation:**  
+  - The refactored code adds LASSI-VERIFY blocks, which are required and do not affect the algorithm's correctness or output.
+- **No changes to input generation, memory allocation, or result validation.**
+
+---
+
+## 4. Conclusion
+
+- **Functionality:**  
+  - The refactored code preserves all intended functionality of the source code. The binary search logic, input/output handling, and kernel launches are equivalent.
+- **Output:**  
+  - The printed output is nearly identical in both layout and content, with only minor, expected differences in timing values.
+- **Improvements:**  
+  - The refactored code is safer (bounds checks), more robust (grid calculation), and more efficient (precomputing `k_init`).
+
+---
+
+**Final Verdict:**  
+**VALID** — The refactored code is functionally equivalent to the source code and produces nearly identical standard output.",VALID,none,False
+bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1,2,5,1,True,bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1_T02_cb5_a1,lassi_fresh,,0.2,success,success,2.5689239501953125,0.0,0,PASS,"main_config_valid,input_a_sorted_finite,input_z_range_finite,device_ptrs_valid_pre_h2d,final_state_valid_pre_cleanup",5,5,0,True,,PASS,"final_d_r_bs4,witness_chain_state",2,2,0,,0.0,PASS,"query_shift_invariance,query_input_sensitivity",2,2,0,,,VALID,"Let's analyze the two codes and their outputs for functional and output equivalence.
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Core Algorithm**
+- Both codes implement four binary search CUDA kernels (`kernel_BS`, `kernel_BS2`, `kernel_BS3`, `kernel_BS4`) and launch them in sequence, timing each.
+- The logic of each kernel is preserved in the refactored code, with only minor changes (e.g., bounds checking on thread index, passing `zSize` and `k_init` as kernel arguments for safety and efficiency).
+- The refactored code uses `cudaMallocHost` instead of `posix_memalign` for host allocations, which is functionally equivalent for CUDA and can improve transfer speed.
+- The refactored code uses asynchronous memory copies and streams for better overlap and efficiency, but this does not change the results.
+
+### **Kernel Launch and Timing**
+- Both codes launch the kernels with the same grid/block configuration (`zSize/256, 256` or equivalent).
+- Both codes synchronize after kernel launches before timing ends.
+- The refactored code uses CUDA Graphs for repeated kernel launches, which is a performance optimization but does not alter the computation.
+
+### **Input Generation**
+- Both codes generate `a` as a strictly ascending array and `z` as random values in the valid range.
+- Both codes use the same random seed (`srand(2)`), so the generated data is identical.
+
+### **Output Verification**
+- Both codes (optionally, under `#ifdef DEBUG`) verify the correctness of the kernel output.
+
+### **LASSI-VERIFY Instrumentation**
+- The refactored code preserves all LASSI-VERIFY blocks exactly as required.
+
+### **Resource Management**
+- Both codes free all resources at the end.
+
+**Conclusion:** The refactored code preserves all intended functionality.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **Output Format**
+- **Source:**
+  ```
+  Average kernel execution time (bs1) 0.00470869 (s)
+  Average kernel execution time (bs2) 0.00467986 (s)
+  Average kernel execution time (bs3) 0.00483063 (s)
+  Average kernel execution time (bs4) 0.00459625 (s)
+  ```
+- **Refactored:**
+  ```
+  Average kernel execution time (bs1) 0.00505164 (s)
+  Average kernel execution time (bs2) 0.00463185 (s)
+  Average kernel execution time (bs3) 0.00468838 (s)
+  Average kernel execution time (bs4) 0.00463901 (s)
+  ```
+
+### **Output Content**
+- The output lines are nearly identical in format and content.
+- The only differences are the actual timing numbers, which are expected to vary slightly due to system load, CUDA Graphs, and other runtime factors.
+- The output layout, labels, and order are preserved.
+
+### **Metrics**
+- The code execution duration is similar (2.4578s vs 2.5689s), which is within expected variance.
+
+---
+
+## 3. **Minor Acceptable Differences**
+
+- The refactored code uses CUDA Graphs and pinned memory for performance, which may slightly change timing but not functionality.
+- The output numbers are slightly different but within a reasonable range and consistent with the code's intent.
+
+---
+
+## **Conclusion**
+
+- **Functionality:** Preserved.
+- **Output:** Nearly identical in layout and content, with only minor, expected timing differences.
+
+**Final verdict:**
+
+**VALID**",VALID,none,False
+bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1,2,6,1,True,bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1_T02_cb6_a1,lassi_fresh,,0.4,success,success,2.4705560207366943,0.0,0,PASS,"main_config_valid,input_a_sorted_finite,input_z_range_finite,device_ptrs_valid_pre_h2d,final_state_valid_pre_cleanup",5,5,0,True,,PASS,"final_d_r_bs4,witness_chain_state",2,2,0,,0.0,PASS,"query_shift_invariance,query_input_sensitivity",2,2,0,,,VALID,"Let's break down the evaluation step by step, focusing on the two requirements:
+
+**1. Functional Equivalence**
+
+- **Kernels:**  
+  - All four kernels (`kernel_BS`, `kernel_BS2`, `kernel_BS3`, `kernel_BS4`) are present in both codes.
+  - The logic in each kernel is preserved, with the only change being the addition of a bounds check (`if (i >= zSize) return;`) in the refactored code. This is a safety improvement and does not alter functionality for valid input sizes.
+  - The refactored code passes the initial value of `k` (as `k_init`) to kernels 2-4, precomputed on the host, which is equivalent to the original per-thread computation of `k` in the source code.
+  - The shared memory usage in `kernel_BS4` is removed in favor of passing `k_init` as a parameter, which is functionally equivalent and more efficient.
+
+- **Host Code:**  
+  - The main logic for memory allocation, initialization, kernel launches, and cleanup is preserved.
+  - The refactored code adds a GPU warm-up phase (`warmup_bs1`) before timing, which does not affect correctness or output.
+  - The LASSI-VERIFY witness chain blocks are present and unmodified, as required.
+  - The `verify` function is unchanged and still only active under `#ifdef DEBUG`.
+
+- **Other Details:**  
+  - The input generation, memory management, and kernel launch parameters are unchanged in their effect.
+  - The refactored code uses helper functions for grid/block calculation and top bit computation, but these do not alter the logic or results.
+
+**2. Standard Output Equivalence**
+
+- **Output Content:**  
+  - Both codes print four lines, one for each kernel, with the format:
+    ```
+    Average kernel execution time (bsX) <value> (s)
+    ```
+  - The kernel names and order are identical.
+  - The numerical values differ slightly (as expected due to timing variability and the warm-up phase), but the values are reasonable and consistent with the original code's intent.
+  - The layout and content of the output are preserved.
+
+- **Formatting:**  
+  - The output formatting (spacing, line breaks, etc.) is nearly identical and preserves all key details.
+
+**Conclusion**
+
+- The refactored code preserves all intended functionality of the source code.
+- The printed standard output is nearly equivalent in layout and content, with only minor, reasonable differences in timing values.
+- All LASSI-VERIFY blocks are preserved verbatim.
+
+**Final Verdict:**  
+**VALID**",VALID,none,False
+bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1,2,7,1,True,bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1_T02_cb7_a1,lassi_fresh,,0.6,success,success,2.4477057456970215,0.0,0,PASS,"main_config_valid,input_a_sorted_finite,input_z_range_finite,device_ptrs_valid_pre_h2d,final_state_valid_pre_cleanup",5,5,0,True,,PASS,"final_d_r_bs4,witness_chain_state",2,2,0,,0.0,PASS,"query_shift_invariance,query_input_sensitivity",2,2,0,,,VALID,"Let's systematically evaluate the REFACTORED CODE against the SOURCE CODE for both (1) functional equivalence and (2) nearly equivalent standard output.
+
+---
+
+## 1. **Functional Equivalence**
+
+### **a. Algorithmic Logic**
+
+- **Kernels**:  
+  - All four kernels (`kernel_BS`, `kernel_BS2`, `kernel_BS3`, `kernel_BS4`) are present in both codes.
+  - The logic of each kernel is preserved. The only changes are:
+    - The addition of bounds checking (`if (i >= zSize) return;`) in the refactored code, which is a safety improvement and does not alter correct behavior.
+    - The refactored code passes `zSize` and `k_init` as explicit kernel arguments, which is equivalent to the original code's in-kernel calculation.
+    - The shared memory usage in `kernel_BS4` is replaced by passing `k_init` as a kernel argument, which is functionally equivalent and more efficient.
+
+- **Host Code**:
+  - The main logic (allocation, initialization, kernel launches, result verification) is preserved.
+  - The only change is the use of `cudaMallocHost`/`cudaFreeHost` for host allocations instead of `posix_memalign`/`free`, which is a performance optimization and does not affect correctness.
+
+- **LASSI-VERIFY Instrumentation**:
+  - The refactored code includes all required LASSI-VERIFY blocks, preserving them exactly as required.
+
+### **b. Data Initialization and Transfers**
+
+- Arrays `a`, `z`, and `r` are initialized identically in both codes.
+- Device memory allocation and host-to-device transfers are performed in both codes.
+- The refactored code uses pinned memory for host arrays, which only affects transfer speed, not correctness.
+
+### **c. Verification**
+
+- The `verify` function is present and unchanged (guarded by `#ifdef DEBUG` in both codes).
+
+### **d. Error Handling**
+
+- The refactored code adds error checking macros (`CUDA_CHECK`) for CUDA calls, which is an improvement but does not affect the logic.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **a. Output Content**
+
+- **SOURCE CODE Output:**
+  ```
+  Average kernel execution time (bs1) 0.00470869 (s)
+  Average kernel execution time (bs2) 0.00467986 (s)
+  Average kernel execution time (bs3) 0.00483063 (s)
+  Average kernel execution time (bs4) 0.00459625 (s)
+  ```
+
+- **REFACTORED CODE Output:**
+  ```
+  Average kernel execution time (bs1) 0.00488737 (s)
+  Average kernel execution time (bs2) 0.0046306 (s)
+  Average kernel execution time (bs3) 0.00470505 (s)
+  Average kernel execution time (bs4) 0.00464383 (s)
+  ```
+
+- The output lines are nearly identical in format, content, and order. The only differences are the floating-point values, which are within a reasonable range and expected due to minor runtime variations and the use of pinned memory (which may slightly affect timings).
+
+### **b. Output Formatting**
+
+- The formatting (spacing, line breaks, labels) is preserved.
+
+---
+
+## 3. **Metrics**
+
+- **Execution Duration**:  
+  - SOURCE: 2.4578 seconds  
+  - REFACTORED: 2.4477 seconds  
+  - The durations are nearly identical, with the refactored code being marginally faster, as expected due to pinned memory.
+
+---
+
+## 4. **Summary and Conclusion**
+
+- **All original functionality is preserved**: The algorithms, data flow, and verification logic are unchanged.
+- **Standard output is nearly identical**: Only minor, reasonable timing differences are present.
+- **Improvements**: The refactored code improves robustness (error checking), performance (pinned memory), and safety (bounds checks), but does not change the program's behavior or output.
+
+---
+
+**Conclusion:**  
+The REFACTORED CODE is **functionally equivalent** to the SOURCE CODE and produces nearly identical standard output.
+
+**VALID**",VALID,none,False
+bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1,2,8,1,True,bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1_T02_cb8_a1,lassi_fresh,,0.8,success,success,2.3988163471221924,0.0,0,PASS,"main_config_valid,input_a_sorted_finite,input_z_range_finite,device_ptrs_valid_pre_h2d,final_state_valid_pre_cleanup",5,5,0,True,,PASS,"final_d_r_bs4,witness_chain_state",2,2,0,,0.0,PASS,"query_shift_invariance,query_input_sensitivity",2,2,0,,,VALID,"Let's analyze both the SOURCE CODE and the REFACTORED CODE for the two required criteria:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Algorithmic Logic**
+- Both codes implement four binary search CUDA kernels (`kernel_BS`, `kernel_BS2`, `kernel_BS3`, `kernel_BS4`) and corresponding host wrappers (`bs`, `bs2`, `bs3`, `bs4`).
+- The kernels in the REFACTORED CODE are functionally identical to the SOURCE CODE, with only minor changes:
+  - The REFACTORED CODE adds a bounds check (`if (i >= zSize) return;`) to prevent out-of-bounds accesses, which is a best practice and does not alter correct behavior.
+  - The REFACTORED CODE passes `zSize` and `k_init` as kernel arguments rather than recomputing them in the kernel, which is an optimization but does not change the logic.
+  - The shared memory optimization in `kernel_BS4` (SOURCE CODE) is replaced by passing `k_init` as an argument (REFACTORED CODE), which is functionally equivalent and avoids unnecessary shared memory usage.
+
+### **Resource Management**
+- Both codes allocate and free device and host memory identically.
+- Both initialize input arrays in the same way.
+
+### **Instrumentation**
+- The REFACTORED CODE adds LASSI-VERIFY witness chain instrumentation blocks, but these do not affect the computation or output; they are for verification only.
+
+### **Kernel Launch and Synchronization**
+- The REFACTORED CODE uses CUDA Graphs for repeated kernel launches, which is a performance optimization and does not change the result.
+- Both codes synchronize after kernel launches.
+
+### **Verification**
+- The optional `verify` function is present and unchanged in both codes (guarded by `#ifdef DEBUG`).
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **Output Content**
+- Both codes print four lines, one for each kernel, in the format:
+  ```
+  Average kernel execution time (bs1) <time> (s)
+  Average kernel execution time (bs2) <time> (s)
+  Average kernel execution time (bs3) <time> (s)
+  Average kernel execution time (bs4) <time> (s)
+  ```
+- The REFACTORED CODE uses the same labels as the SOURCE CODE (`bs1`, `bs2`, `bs3`, `bs4`).
+
+### **Output Formatting**
+- The only difference is that the SOURCE CODE's first line has a leading space before ""Average"", while the REFACTORED CODE does not. This is a trivial formatting difference and does not affect the content or meaning of the output.
+
+### **Numerical Values**
+- The reported times are very close between the two codes, with only minor differences (expected due to system noise and possible improved efficiency from CUDA Graphs).
+
+---
+
+## 3. **Conclusion**
+
+### **Reasoning**
+- The REFACTORED CODE preserves all intended functionality of the SOURCE CODE. All algorithms, memory management, and kernel logic are equivalent or improved for safety/performance without changing results.
+- The printed standard output is nearly identical in layout and content. The only difference is a leading space on the first line, which is not significant.
+- Numerical values are consistent and reasonable.
+
+---
+
+**Final verdict:**
+
+**VALID**",VALID,none,False
+bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1,2,9,1,True,bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1_T02_cb9_a1,lassi_fresh,,0.2,success,success,2.4135172367095947,0.0,0,PASS,"main_config_valid,input_a_sorted_finite,input_z_range_finite,device_ptrs_valid_pre_h2d,final_state_valid_pre_cleanup",5,5,0,True,,PASS,"final_d_r_bs4,witness_chain_state",2,2,0,,0.0,PASS,"query_shift_invariance,query_input_sensitivity",2,2,0,,,VALID,"Let's analyze the two codes and their outputs step by step:
+
+---
+
+## 1. **Functionality Comparison**
+
+### **a. Kernels and Algorithms**
+
+- **SOURCE CODE**: Implements four binary search kernels (`kernel_BS`, `kernel_BS2`, `kernel_BS3`, `kernel_BS4`) with slightly different logic and launches them in sequence, each with its own host wrapper (`bs`, `bs2`, `bs3`, `bs4`). Each kernel is launched with a grid size of `zSize/256` and block size 256, and each kernel is called `repeat` times.
+- **REFACTORED CODE**: 
+  - The kernels are refactored to take an additional `zSize` parameter and include a bounds check (`if (i >= zSize) return;`), which is a best practice to avoid out-of-bounds accesses.
+  - The calculation of the initial `k` value for the binary search is moved to the host and passed as a parameter, which is more efficient.
+  - The kernels' logic is otherwise unchanged.
+  - The kernels are launched using CUDA Graphs for improved efficiency, but the actual computation is the same.
+  - A warm-up kernel launch is added before timing to reduce cold-start effects.
+  - All LASSI-VERIFY blocks are preserved verbatim.
+
+### **b. Host Code and Memory Management**
+
+- Both codes allocate and initialize memory in the same way.
+- Both codes initialize the input arrays identically.
+- Both codes launch the four kernels in sequence, with the same arguments and repeat count.
+- Both codes (when `DEBUG` is defined) verify the results after each kernel.
+- Both codes free all resources at the end.
+
+### **c. Output and Verification**
+
+- Both codes print the average kernel execution time for each kernel, with the same output format and kernel labels.
+- The LASSI-VERIFY instrumentation is preserved exactly in the refactored code.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **SOURCE CODE:**
+```
+Average kernel execution time (bs1) 0.00470869 (s)
+Average kernel execution time (bs2) 0.00467986 (s)
+Average kernel execution time (bs3) 0.00483063 (s)
+Average kernel execution time (bs4) 0.00459625 (s)
+```
+
+### **REFACTORED CODE:**
+```
+Average kernel execution time (bs1) 0.00504872 (s)
+Average kernel execution time (bs2) 0.00463351 (s)
+Average kernel execution time (bs3) 0.00468439 (s)
+Average kernel execution time (bs4) 0.00464024 (s)
+```
+
+- The output format and labels are **identical**.
+- The numerical values are very close, with only minor differences, which are expected due to timing fluctuations and the addition of a warm-up phase (which is not timed).
+- The order and content of the output are preserved.
+
+---
+
+## 3. **Metrics Comparison**
+
+- **SOURCE CODE Duration:** 2.4578 seconds
+- **REFACTORED CODE Duration:** 2.4135 seconds
+
+The total runtime is nearly identical, with the refactored code being slightly faster, which is expected due to the optimizations (CUDA Graphs, warm-up, bounds checks).
+
+---
+
+## 4. **Functional Equivalence**
+
+- The refactored code preserves all original functionality:
+  - The same kernels are run, with the same logic and on the same data.
+  - The output is printed in the same format and order.
+  - All LASSI-VERIFY blocks are preserved verbatim.
+  - The only changes are improvements in safety (bounds checks), efficiency (precomputing `k`, using CUDA Graphs), and best practices (warm-up, stream reuse).
+- There are **no changes to the core algorithm or output**.
+
+---
+
+## 5. **Conclusion**
+
+- **Functionality is preserved.**
+- **Standard output is nearly identical in layout and content.**
+- **Minor timing differences are reasonable and expected.**
+- **All LASSI-VERIFY blocks are preserved.**
+
+---
+
+**Final verdict:**  
+**VALID**",VALID,none,False
+bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1,2,10,1,True,bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1_T02_cb10_a1,lassi_fresh,,0.4,success,success,2.403998613357544,0.0,0,PASS,"main_config_valid,input_a_sorted_finite,input_z_range_finite,device_ptrs_valid_pre_h2d,final_state_valid_pre_cleanup",5,5,0,True,,PASS,"final_d_r_bs4,witness_chain_state",2,2,0,,0.0,PASS,"query_shift_invariance,query_input_sensitivity",2,2,0,,,VALID,"Let's analyze the two codes and their outputs in detail:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **a. Kernels**
+- **SOURCE CODE**: Four kernels (`kernel_BS`, `kernel_BS2`, `kernel_BS3`, `kernel_BS4`) implement different binary search variants. Each is launched with a grid size of `zSize/256` and block size `256`.
+- **REFACTORED CODE**: The same four kernels exist, with the same logic, but:
+  - Each kernel now checks `if (i >= zSize) return;` to avoid out-of-bounds access if `zSize` is not a multiple of 256.
+  - The kernels take an extra `zSize` parameter (for bounds check) and, for BS2/BS3/BS4, a precomputed `k_init` (top bit of `n`), which is correct and equivalent to the original per-thread computation.
+  - The logic inside each kernel is otherwise unchanged.
+
+### **b. Kernel Launch**
+- **SOURCE CODE**: Each kernel is launched in a loop for `repeat` times, with a `cudaDeviceSynchronize()` after the loop.
+- **REFACTORED CODE**: Uses CUDA Graphs for repeated launches, which is a performance optimization. The kernel is still launched `repeat` times, and the output is synchronized after all launches. This is functionally equivalent.
+
+### **c. Memory Management and Initialization**
+- Both codes allocate and initialize host and device memory identically.
+- Both fill `a` with strictly ascending values and `z` with random values in `[0, N-1]`.
+- Both copy data to the device before kernel launches.
+
+### **d. Output Verification**
+- Both codes have a `verify` function under `#ifdef DEBUG` that checks correctness, but this is not enabled in the provided runs.
+
+### **e. LASSI-VERIFY Instrumentation**
+- The REFACTORED CODE includes LASSI-VERIFY blocks, but these do not affect the functional output or kernel logic.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **a. Output Content**
+- **SOURCE CODE**:
+  ```
+  Average kernel execution time (bs1) 0.00470869 (s)
+  Average kernel execution time (bs2) 0.00467986 (s)
+  Average kernel execution time (bs3) 0.00483063 (s)
+  Average kernel execution time (bs4) 0.00459625 (s)
+  ```
+- **REFACTORED CODE**:
+  ```
+  Average kernel execution time (bs1) 0.00468455 (s)
+  Average kernel execution time (bs2) 0.00461743 (s)
+  Average kernel execution time (bs3) 0.00470144 (s)
+  Average kernel execution time (bs4) 0.0046385 (s)
+  ```
+
+- The output format and content are nearly identical. The only difference is the numeric values, which are very close (within 1% or less), and this is expected due to minor runtime fluctuations and possible improvements from CUDA Graphs.
+
+### **b. Output Layout**
+- Both codes print the same lines in the same order, with the same labels and formatting.
+
+---
+
+## 3. **Metrics**
+
+- **SOURCE CODE**: 2.4578 seconds
+- **REFACTORED CODE**: 2.4040 seconds
+
+The total execution time is slightly lower for the refactored code, which is expected due to optimizations (CUDA Graphs, bounds checks, etc.).
+
+---
+
+## 4. **Other Observations**
+
+- The REFACTORED CODE is robust to cases where `zSize` is not a multiple of 256, while the SOURCE CODE is not (could cause out-of-bounds access).
+- The REFACTORED CODE uses CUDA streams and graphs for better performance, but this does not change the functional output.
+- The LASSI-VERIFY blocks are present and unmodified, as required.
+
+---
+
+## **Conclusion**
+
+- **Functionality**: The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.
+- **Standard Output**: The printed output is nearly identical in content and layout, with only minor, expected differences in timing values.
+- **Improvements**: The REFACTORED CODE is safer (bounds checks), more robust, and more efficient, but does not change the program's behavior or output.
+
+**Therefore, the REFACTORED CODE is:**
+
+**VALID**",VALID,none,False
+bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1,2,11,1,True,bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1_T02_cb11_a1,lassi_fresh,,0.6,success,success,2.445495128631592,0.0,0,PASS,"main_config_valid,input_a_sorted_finite,input_z_range_finite,device_ptrs_valid_pre_h2d,final_state_valid_pre_cleanup",5,5,0,True,,PASS,"final_d_r_bs4,witness_chain_state",2,2,0,,0.0,PASS,"query_shift_invariance,query_input_sensitivity",2,2,0,,,VALID,"Let's analyze the two codes and their outputs for functional and output equivalence.
+
+---
+
+### 1. **Functionality Comparison**
+
+#### **a. Core Algorithm**
+- **SOURCE CODE**: Implements four binary search CUDA kernels (`kernel_BS`, `kernel_BS2`, `kernel_BS3`, `kernel_BS4`) and launches each in a loop for benchmarking.
+- **REFACTORED CODE**: Implements the same four kernels, with some refactoring:
+  - Adds bounds checks (`if (i >= zSize) return;`) to prevent out-of-bounds access.
+  - Passes `zSize` and precomputed `k_init` as kernel arguments instead of recomputing inside the kernel.
+  - Uses a helper to compute grid size.
+  - Uses CUDA Graphs for kernel launch and benchmarking.
+  - Adds LASSI-VERIFY instrumentation (which is not present in the source, but is not relevant to functional correctness).
+
+#### **b. Memory Management**
+- Both codes allocate and initialize host and device memory identically.
+- Both copy input data to device and output data back to host (under `#ifdef DEBUG`).
+
+#### **c. Output Verification**
+- Both codes have a `verify` function under `#ifdef DEBUG` to check correctness of results.
+
+#### **d. Kernel Launch**
+- **SOURCE CODE**: Launches kernels directly in a loop.
+- **REFACTORED CODE**: Uses CUDA Graphs to capture and replay the kernel launches for benchmarking, but the actual computation is unchanged.
+
+#### **e. Input/Output**
+- Both codes take the same command-line arguments and print usage if incorrect.
+- Both codes generate the same input data (`a` strictly ascending, `z` random in `[0, N-1]`).
+
+#### **f. LASSI-VERIFY Instrumentation**
+- The refactored code adds LASSI-VERIFY blocks, but these do not affect the functional output of the program.
+
+---
+
+### 2. **Standard Output Comparison**
+
+#### **SOURCE CODE OUTPUT**
+```
+Average kernel execution time (bs1) 0.00470869 (s)
+Average kernel execution time (bs2) 0.00467986 (s)
+Average kernel execution time (bs3) 0.00483063 (s)
+Average kernel execution time (bs4) 0.00459625 (s)
+```
+
+#### **REFACTORED CODE OUTPUT**
+```
+Average kernel execution time (bs1) 0.00504623 (s)
+Average kernel execution time (bs2) 0.0046415 (s)
+Average kernel execution time (bs3) 0.00469107 (s)
+Average kernel execution time (bs4) 0.00464266 (s)
+```
+
+#### **Analysis**
+- The output format is nearly identical: each line reports the average kernel execution time for each kernel, with the same label and units.
+- The numerical values are slightly different, but this is expected due to minor changes in benchmarking methodology (e.g., CUDA Graphs overhead, timing granularity) and is within the bounds of normal run-to-run variation.
+- The layout and content are preserved.
+
+---
+
+### 3. **Metrics Comparison**
+
+- **SOURCE CODE**: `Code execution duration: 2.4578 seconds`
+- **REFACTORED CODE**: `Code execution duration: 2.4455 seconds`
+- The total runtime is nearly identical, with the refactored code being slightly faster.
+
+---
+
+### 4. **Potential Issues**
+
+- The refactored code adds bounds checks in the kernels (`if (i >= zSize) return;`), which is a best practice and prevents out-of-bounds memory access. This does not change the output or functionality, only improves safety.
+- The refactored code uses CUDA Graphs for benchmarking, which may slightly affect timing but not the actual computation or output.
+- The LASSI-VERIFY blocks are instrumentation for verification and do not affect the functional output.
+
+---
+
+### 5. **Conclusion**
+
+- **Functionality**: The refactored code preserves all intended functionality of the source code. The core computation, memory management, and input/output are unchanged.
+- **Standard Output**: The printed output is nearly identical in layout and content, with only minor, expected numerical differences.
+
+---
+
+**Final Verdict:**  
+**VALID**",VALID,none,False
+bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1,2,12,1,True,bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1_T02_cb12_a1,lassi_fresh,,0.8,success,success,2.3777172565460205,0.0,0,PASS,"main_config_valid,input_a_sorted_finite,input_z_range_finite,device_ptrs_valid_pre_h2d,final_state_valid_pre_cleanup",5,5,0,True,,PASS,"final_d_r_bs4,witness_chain_state",2,2,0,,0.0,PASS,"query_shift_invariance,query_input_sensitivity",2,2,0,,,VALID,"Let's proceed step by step, as requested:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **a. Kernel Logic**
+
+- **SOURCE CODE**: Four kernels (`kernel_BS`, `kernel_BS2`, `kernel_BS3`, `kernel_BS4`) implement different binary search variants. Each is launched in a loop for `repeat` times, with a grid size of `zSize/256` and block size 256. Each kernel processes one element per thread, with no bounds check (assumes `zSize` is a multiple of 256).
+- **REFACTORED CODE**: The same four kernels are present, with the same logic. The main differences:
+  - Each kernel now takes an extra `zSize` parameter and checks `if (i >= zSize) return;` to avoid out-of-bounds access.
+  - For `kernel_BS2`, `kernel_BS3`, and `kernel_BS4`, the initial `k` value is computed on the host and passed as a parameter, rather than computed in each thread.
+  - The shared memory usage in `kernel_BS4` is removed, replaced by passing `k_init` as a parameter, which is correct and more efficient.
+
+**Conclusion**: The kernel logic is preserved, and the changes are either neutral or improve safety and efficiency.
+
+---
+
+### **b. Host Logic**
+
+- **SOURCE CODE**: For each kernel, the host function launches the kernel in a loop, synchronizes, and prints the average execution time.
+- **REFACTORED CODE**: The host functions use CUDA Graphs to capture the kernel launch (with LASSI-VERIFY witness chain instrumentation), then launch the graph in a loop for `repeat` times, synchronize, and print the average execution time.
+
+**Conclusion**: The functional behavior is preserved. The use of CUDA Graphs is a performance optimization and does not change the result.
+
+---
+
+### **c. Memory Management and Data Initialization**
+
+- Both codes allocate and initialize host and device memory identically.
+- Both initialize `a` as strictly ascending and `z` as random values in `[0, N-1]`.
+- Both copy data to the device before running kernels.
+- Both free all memory at the end.
+
+**Conclusion**: No functional difference.
+
+---
+
+### **d. Output Verification**
+
+- Both codes have an optional `verify` function under `#ifdef DEBUG` to check correctness, which is unchanged.
+
+---
+
+### **e. LASSI-VERIFY Instrumentation**
+
+- The REFACTORED CODE includes LASSI-VERIFY witness chain blocks, as required, but these do not affect functional output or correctness.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **a. Output Content and Layout**
+
+- **SOURCE CODE**:
+  ```
+  Average kernel execution time (bs1) 0.00470869 (s)
+  Average kernel execution time (bs2) 0.00467986 (s)
+  Average kernel execution time (bs3) 0.00483063 (s)
+  Average kernel execution time (bs4) 0.00459625 (s)
+  ```
+- **REFACTORED CODE**:
+  ```
+  Average kernel execution time (bs1) 0.00470096 (s)
+  Average kernel execution time (bs2) 0.00461888 (s)
+  Average kernel execution time (bs3) 0.00470172 (s)
+  Average kernel execution time (bs4) 0.00463186 (s)
+  ```
+
+- The output lines are nearly identical in content and layout. The only differences are in the numerical values, which are expected to vary slightly due to minor runtime differences and the use of CUDA Graphs (which may improve efficiency).
+
+### **b. Acceptable Differences**
+
+- The numerical differences are minor and consistent with improved efficiency.
+- The output format, order, and content are preserved.
+
+---
+
+## 3. **Metrics**
+
+- **SOURCE CODE**: 2.4578 seconds
+- **REFACTORED CODE**: 2.3777 seconds
+
+The total runtime is slightly improved in the refactored code, as expected.
+
+---
+
+## 4. **Summary Table**
+
+| Aspect                | Source Code | Refactored Code | Difference/Notes                                      |
+|-----------------------|-------------|-----------------|-------------------------------------------------------|
+| Kernel logic          | 4 kernels   | 4 kernels       | Logic preserved, minor safety/efficiency improvements |
+| Host logic            | Loop launch | CUDA Graphs     | Equivalent, graphs are a perf optimization            |
+| Output                | 4 lines     | 4 lines         | Nearly identical, only minor timing differences       |
+| Memory management     | Identical   | Identical       | No difference                                         |
+| Verification          | Optional    | Optional        | No difference                                         |
+| LASSI-VERIFY          | None        | Present         | Instrumentation only, does not affect output          |
+| Metrics               | 2.4578s     | 2.3777s         | Refactored is slightly faster                         |
+
+---
+
+## 5. **Conclusion**
+
+- **Functionality**: All intended functionality is preserved. The kernels, data flow, and results are unchanged.
+- **Output**: The printed output is nearly identical in layout and content, with only minor, expected differences in timing values.
+- **Minor differences**: All differences are either performance improvements or safety enhancements, and do not affect correctness or output.
+
+---
+
+**Final verdict:**
+
+**VALID**",VALID,none,True
+bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1,2,13,1,True,bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1_T02_cb13_a1,lassi_fresh,,0.2,success,success,2.451003074645996,0.0,0,PASS,"main_config_valid,input_a_sorted_finite,input_z_range_finite,device_ptrs_valid_pre_h2d,final_state_valid_pre_cleanup",5,5,0,True,,FAIL,"final_d_r_bs4,witness_chain_state",2,1,1,witness_chain_state,,SKIP,,0,0,0,,,VALID,"Let's carefully compare the SOURCE CODE and the REFACTORED CODE for both functional equivalence and standard output similarity.
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Core Algorithm**
+
+- Both codes implement four binary search CUDA kernels (`kernel_BS`, `kernel_BS2`, `kernel_BS3`, `kernel_BS4`) that operate on arrays `a` and `z` and write results to `r`.
+- The logic of the kernels is preserved in the refactored code, with only minor changes:
+  - The refactored kernels add bounds checks (`if (i >= zSize) return;`) to avoid out-of-bounds accesses, which is a safety improvement.
+  - The shared-memory optimization in `kernel_BS4` is replaced by passing `k_init` as a parameter, which is functionally equivalent and more efficient.
+- The host code still allocates and initializes the arrays, copies them to the device, launches each kernel, and (optionally, under `DEBUG`) verifies the results.
+
+### **Memory Management**
+
+- SOURCE: Uses `posix_memalign` for host memory allocation.
+- REFACTORED: Uses `cudaMallocHost` for pinned host memory, which improves H2D/D2H transfer speed but does not change correctness.
+
+### **Kernel Launch and Synchronization**
+
+- SOURCE: Launches kernels in a loop, synchronizes after each batch.
+- REFACTORED: Uses CUDA Graphs for repeated kernel launches, with a warmup run, which is a performance optimization but does not affect correctness.
+
+### **Witness Chain Instrumentation**
+
+- The refactored code includes LASSI-VERIFY witness chain blocks, which are not present in the source, but these do not affect the functional output of the program—they are for verification/instrumentation only.
+
+### **Other Details**
+
+- Both codes initialize `a` as a strictly ascending array and `z` as random values in `[0, N-1]`.
+- Both codes process the same number of elements and repeats, as set by the command-line arguments.
+- The result verification logic (under `DEBUG`) is identical.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **SOURCE OUTPUT**
+```
+Average kernel execution time (bs1) 0.00470869 (s)
+Average kernel execution time (bs2) 0.00467986 (s)
+Average kernel execution time (bs3) 0.00483063 (s)
+Average kernel execution time (bs4) 0.00459625 (s)
+```
+
+### **REFACTORED OUTPUT**
+```
+Average kernel execution time (bs1) 0.00467513 (s)
+Average kernel execution time (bs2) 0.00463233 (s)
+Average kernel execution time (bs3) 0.00468825 (s)
+Average kernel execution time (bs4) 0.00463562 (s)
+```
+
+- The output format is nearly identical: each line reports the average kernel execution time for each kernel, labeled as `(bs1)`, `(bs2)`, etc.
+- The numerical values are very close, with only minor differences attributable to system noise or improved efficiency (as allowed by the instructions).
+- The layout and content are preserved.
+
+---
+
+## 3. **Conclusion**
+
+- **Functionality:** The refactored code preserves all intended functionality of the source code. All kernels, data initialization, and result verification logic are preserved or improved for safety/performance without changing the algorithm.
+- **Output:** The printed output is nearly identical in both layout and content, with only minor, reasonable differences in timing values.
+
+**Therefore, the refactored code is:**
+
+VALID",INVALID,global_sc_budget_exhausted,False
+bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1,3,2,1,True,bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1_T03_cb2_a1,zeroshot,,0.2,success,success,2.351031541824341,0.0,0,PASS,,0,0,0,True,,PASS,,0,0,0,,,PASS,,0,0,0,,,VALID,"Let's break down the comparison as requested:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Kernel Logic**
+
+- **SOURCE CODE**:  
+  - Each kernel (`kernel_BS`, `kernel_BS2`, `kernel_BS3`, `kernel_BS4`) implements a variant of binary search for a sorted array, with slightly different approaches.
+  - The kernels are launched with `zSize/256` blocks of 256 threads each (assuming `zSize` is a multiple of 256).
+  - No bounds checking is performed in the kernels; it is assumed that `zSize` is a multiple of 256 and that all threads are valid.
+
+- **REFACTORED CODE**:  
+  - The kernels are modified to include bounds checking:  
+    `if (i >= zSize) return;`
+  - The launch configuration is changed to `(zSize + blockSize - 1) / blockSize` blocks, which is safer and more general.
+  - For `kernel_BS2`, `kernel_BS3`, and `kernel_BS4`, the initial value of `k` is computed on the host and passed as a parameter, rather than being computed in the kernel.
+  - The rest of the kernel logic is unchanged, except for minor stylistic changes (e.g., use of `const`).
+
+**Conclusion:**  
+The core binary search logic is preserved. The only functional change is the addition of bounds checking, which makes the code safer and more robust, but does not alter the results for valid input.
+
+---
+
+### **Host Code**
+
+- **SOURCE CODE**:  
+  - Uses `posix_memalign` for aligned allocation.
+  - Initializes arrays as before.
+  - Launches kernels as described.
+  - Uses `cudaMemcpy` and `cudaMalloc` without error checking.
+  - Prints average kernel execution time using `std::chrono`.
+
+- **REFACTORED CODE**:  
+  - Uses `CUDA_CHECK` macro for error checking on all CUDA API calls.
+  - Uses `cudaEvent_t` for timing kernel execution, which is more accurate for GPU timing.
+  - Otherwise, the host code logic is unchanged.
+
+**Conclusion:**  
+The host code is functionally equivalent, with improved error checking and more accurate timing.
+
+---
+
+### **Random Number Generation and Data Initialization**
+
+Both codes use the same random seed and logic for initializing `a` and `z`. The results should be identical.
+
+---
+
+### **Verification**
+
+The `verify` function is unchanged and only compiled if `DEBUG` is defined.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+- **SOURCE CODE**:  
+  ```
+  Average kernel execution time (bs1) 0.00475801 (s)
+  Average kernel execution time (bs2) 0.00471314 (s)
+  Average kernel execution time (bs3) 0.00480496 (s)
+  Average kernel execution time (bs4) 0.00461426 (s)
+  ```
+
+- **REFACTORED CODE**:  
+  ```
+  Average kernel execution time (bs1) 0.00508382 (s)
+  Average kernel execution time (bs2) 0.0046421 (s)
+  Average kernel execution time (bs3) 0.00469765 (s)
+  Average kernel execution time (bs4) 0.00463859 (s)
+  ```
+
+- The output format is preserved exactly.
+- The numerical values are slightly different, which is expected due to the use of different timing mechanisms and possibly improved kernel launch configuration. The differences are minor and within expectations for performance tuning.
+
+---
+
+## 3. **Other Observations**
+
+- The refactored code is more robust (bounds checking, error checking, general launch configuration).
+- The refactored code is more portable and less likely to crash on edge cases.
+- The output is nearly identical in format and content.
+
+---
+
+## **Conclusion**
+
+- **(1) Functionality is preserved.**
+- **(2) Output is nearly identical in layout and content.**
+
+**Therefore, the REFACTORED CODE is:**
+
+**VALID**",VALID,none,False
+bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1,3,3,1,True,bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1_T03_cb3_a1,lassi_fresh,,0.2,success,success,2.5127453804016113,0.0,0,PASS,"main_problem_sizes_valid,main_allocs_and_dims_valid,main_input_a_strictly_increasing,main_input_z_range_valid,main_device_ptrs_valid,main_output_indices_in_bounds,main_output_bracketing_valid,main_debug_verify_completed",7,7,0,True,,PASS,"witness_chain_state,final_search_indices",2,2,0,,0.0,PASS,query_permutation_sensitivity,1,1,0,,,VALID,"Let's carefully compare the SOURCE CODE and REFACTORED CODE for both (1) functional equivalence and (2) nearly equivalent standard output.
+
+---
+
+## 1. **Functional Equivalence**
+
+### **a. Core Algorithm and Kernels**
+
+- **Kernels (`kernel_BS`, `kernel_BS2`, `kernel_BS3`, `kernel_BS4`):**
+  - The logic of all four kernels is preserved. The only difference is that the refactored code adds a bounds check (`if (i >= zSize) return;`) to avoid out-of-bounds accesses if the grid size is not a perfect multiple of the block size. This is a best practice and does not change the result for valid indices.
+  - The computation inside each kernel is otherwise identical.
+
+- **Kernel Launch Configuration:**
+  - The original code launches `zSize/256` blocks of 256 threads each, assuming `zSize` is a multiple of 256.
+  - The refactored code uses `ceil_div_int(zSize, blockSize)` to compute the grid size, which is safer and more general. The bounds check inside the kernel ensures correctness for any `zSize`.
+  - This is an improvement and does not change the output.
+
+### **b. Host Code and Data Management**
+
+- **Memory allocation, initialization, and copying** are unchanged.
+- **Main loop**: The sequence of kernel launches and (optionally) verification is identical.
+- **DEBUG verification**: The verification function is unchanged and is called in the same places.
+- **Witness chain instrumentation**: The refactored code adds LASSI-VERIFY witness chain blocks, but these do not affect the functional output or correctness of the computation.
+
+### **c. Output and Return Value**
+
+- Both codes return 0 on success and 1 on incorrect usage.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+- The output in both codes is:
+  ```
+  Average kernel execution time (bs1) <float> (s)
+  Average kernel execution time (bs2) <float> (s)
+  Average kernel execution time (bs3) <float> (s)
+  Average kernel execution time (bs4) <float> (s)
+  ```
+- The only difference is the actual floating-point values, which are very close (e.g., 0.00475801 vs 0.00467686). This is expected due to slight timing differences and is acceptable as per the instructions.
+- The layout, labels, and order are identical.
+
+---
+
+## 3. **Other Observations**
+
+- The refactored code introduces LASSI-VERIFY witness chain blocks, but these are instrumentation for verification and do not affect the functional output.
+- The refactored code is more robust to non-multiple-of-blocksize input, which is a best practice.
+- No unnecessary code or output is added or removed.
+
+---
+
+## **Conclusion**
+
+- **Functionality**: The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.
+- **Standard Output**: The REFACTORED CODE produces nearly equivalent standard output, with only minor, acceptable differences in timing values.
+
+**Therefore, the REFACTORED CODE is:**
+
+VALID",VALID,none,False
+bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1,3,4,1,True,bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1_T03_cb4_a1,lassi_fresh,,0.2,success,success,2.4785900115966797,0.0,0,PASS,"main_problem_sizes_valid,main_allocs_and_dims_valid,main_input_a_strictly_increasing,main_input_z_range_valid,main_device_ptrs_valid,main_output_indices_in_bounds,main_output_bracketing_valid,main_debug_verify_completed",7,7,0,True,,PASS,"witness_chain_state,final_search_indices",2,2,0,,0.0,PASS,query_permutation_sensitivity,1,1,0,,,VALID,"Let's analyze the two codes and their outputs for functional and output equivalence.
+
+---
+
+## 1. **Functional Equivalence**
+
+### **a. Kernel Launches and Bounds Checking**
+- **SOURCE CODE:**  
+  - Launches kernels with `zSize/256` blocks of 256 threads each.  
+  - No bounds check in kernels: assumes `zSize` is divisible by 256.
+- **REFACTORED CODE:**  
+  - Launches kernels with `ceil(zSize/256)` blocks of 256 threads each (using `(zSize + 255)/256`), which is correct for arbitrary `zSize`.
+  - Adds `if (i >= zSize) return;` in each kernel to prevent out-of-bounds accesses.
+
+**Conclusion:**  
+The refactored code is strictly more robust and correct for all `zSize`, not just multiples of 256. This is a best practice and does not change the output for valid input.
+
+---
+
+### **b. Kernel Functionality**
+- All four kernels (`kernel_BS`, `kernel_BS2`, `kernel_BS3`, `kernel_BS4`) are functionally identical between the two codes, except for the added bounds check and the extra `zSize` parameter (which is only used for the bounds check).
+- The logic for binary search and result writing is unchanged.
+
+---
+
+### **c. Host-Side Logic**
+- Both codes allocate and initialize host and device memory identically.
+- Both codes copy data to the device, run the kernels, and (optionally, under `#ifdef DEBUG`) verify the results.
+- Both codes free all memory at the end.
+
+---
+
+### **d. LASSI-VERIFY Instrumentation**
+- The refactored code includes LASSI-VERIFY witness chain blocks, as required, but these do not affect functional output or correctness.
+- These blocks are inserted before and after kernel launches, as required by the verification system.
+
+---
+
+### **e. Output Copying**
+- Both codes copy the output back to host after all kernels (the refactored code does so unconditionally if `DEBUG` is not defined, but this does not affect correctness).
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **a. Output Content and Layout**
+- **SOURCE CODE:**
+  ```
+  Average kernel execution time (bs1) 0.00475801 (s)
+  Average kernel execution time (bs2) 0.00471314 (s)
+  Average kernel execution time (bs3) 0.00480496 (s)
+  Average kernel execution time (bs4) 0.00461426 (s)
+  ```
+- **REFACTORED CODE:**
+  ```
+  Average kernel execution time (bs1) 0.00470603 (s)
+  Average kernel execution time (bs2) 0.00466344 (s)
+  Average kernel execution time (bs3) 0.00481456 (s)
+  Average kernel execution time (bs4) 0.00461385 (s)
+  ```
+
+**Analysis:**  
+- The output lines are identical in format and content, only differing in the floating-point values (which are expected to vary slightly run-to-run and are within the same range).
+- The order and labeling of the output is preserved exactly.
+
+---
+
+### **b. Metrics**
+- **SOURCE CODE:** `Code execution duration: 2.4757 seconds`
+- **REFACTORED CODE:** `Code execution duration: 2.4786 seconds`
+- These are nearly identical and within expected run-to-run variation.
+
+---
+
+## 3. **Summary of Differences**
+- The refactored code is more robust (handles arbitrary `zSize`), safer (bounds checks), and instrumented for LASSI-VERIFY, but does not change the core logic or output.
+- Output is nearly identical in both content and layout.
+- All original functionality is preserved.
+
+---
+
+## **Conclusion**
+
+- The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.
+- The REFACTORED CODE produces printed standard output that is nearly exactly equivalent in both layout and content.
+
+**Therefore, the refactored code is:**
+
+**VALID**",VALID,none,False
+bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1,3,5,1,True,bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1_T03_cb5_a1,lassi_fresh,,0.2,success,success,2.452486276626587,0.0,0,PASS,"main_problem_sizes_valid,main_allocs_and_dims_valid,main_input_a_strictly_increasing,main_input_z_range_valid,main_device_ptrs_valid,main_output_indices_in_bounds,main_output_bracketing_valid,main_debug_verify_completed",7,7,0,True,,PASS,"witness_chain_state,final_search_indices",2,2,0,,0.0,PASS,query_permutation_sensitivity,1,1,0,,,VALID,"Let's evaluate the REFACTORED CODE against the SOURCE CODE for both (1) functional equivalence and (2) nearly equivalent standard output.
+
+---
+
+### 1. **Functional Equivalence**
+
+#### **Core Algorithm and Kernels**
+- **SOURCE CODE**: Four binary search kernels (`kernel_BS`, `kernel_BS2`, `kernel_BS3`, `kernel_BS4`) are launched with grid size `zSize/256` and block size `256`. No bounds check is present in the kernels, so if `zSize` is not divisible by 256, some elements may be skipped or out-of-bounds.
+- **REFACTORED CODE**: 
+  - Adds ""guarded"" versions of the kernels (e.g., `kernel_BS_guarded`) that check `if (i >= zSize) return;` to prevent out-of-bounds access.
+  - Grid size is computed as `ceil(zSize/256)`, ensuring all elements are covered.
+  - The logic inside each kernel is otherwise unchanged.
+  - The wrapper functions (`bs`, `bs2`, etc.) are updated to use the guarded kernels and the new grid/block size calculation.
+
+**Conclusion**: The REFACTORED CODE preserves the core binary search logic and fixes a potential bug in the original (out-of-bounds access when `zSize` is not a multiple of 256). This is a functional improvement and does not break equivalence.
+
+#### **Memory Management and Initialization**
+- Both codes allocate and initialize host and device arrays identically.
+- Both codes fill `a` with strictly ascending values and `z` with random values in the correct range.
+- Both codes copy data to the device and back as needed.
+
+#### **Verification**
+- The `verify` function is unchanged and only used if `DEBUG` is defined. Its presence and invocation are identical.
+
+#### **LASSI-VERIFY Instrumentation**
+- The REFACTORED CODE includes all LASSI-VERIFY blocks verbatim, as required.
+
+#### **Other Changes**
+- The REFACTORED CODE adds some unused legacy kernel definitions (the original unguarded kernels) but does not use them.
+- The main logic and flow are unchanged.
+
+---
+
+### 2. **Standard Output Equivalence**
+
+#### **Printed Output**
+- **SOURCE CODE**:
+  ```
+  Average kernel execution time (bs1) 0.00475801 (s)
+  Average kernel execution time (bs2) 0.00471314 (s)
+  Average kernel execution time (bs3) 0.00480496 (s)
+  Average kernel execution time (bs4) 0.00461426 (s)
+  ```
+- **REFACTORED CODE**:
+  ```
+  Average kernel execution time (bs1) 0.0046752 (s)
+  Average kernel execution time (bs2) 0.0046667 (s)
+  Average kernel execution time (bs3) 0.00478616 (s)
+  Average kernel execution time (bs4) 0.00462214 (s)
+  ```
+
+- The output format and content are nearly identical. Minor differences in the floating-point values are expected and acceptable, as they are within the range of normal timing variation and the code's intent.
+
+#### **Usage Message**
+- Both codes print the same usage message if arguments are missing.
+
+---
+
+### 3. **Performance Metrics**
+
+- **SOURCE CODE**: 2.4757 seconds
+- **REFACTORED CODE**: 2.4525 seconds
+
+The overall runtime is nearly identical, with the refactored version slightly faster, which is expected given the improved grid sizing and bounds checking.
+
+---
+
+### 4. **Summary and Conclusion**
+
+- **Functionality**: The REFACTORED CODE is functionally equivalent to the SOURCE CODE. It fixes a latent bug (out-of-bounds access) and does not remove or alter any intended behavior.
+- **Output**: The printed output is nearly identical in format and content, with only minor, acceptable differences in timing values.
+- **Instrumentation**: All LASSI-VERIFY blocks are preserved verbatim.
+
+---
+
+**Final Judgment:**  
+**VALID**",VALID,none,True
+bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1,3,6,1,True,bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1_T03_cb6_a1,lassi_fresh,,0.2,success,success,2.4968018531799316,0.0,0,PASS,"main_problem_sizes_valid,main_allocs_and_dims_valid,main_input_a_strictly_increasing,main_input_z_range_valid,main_device_ptrs_valid,main_output_indices_in_bounds,main_output_bracketing_valid,main_debug_verify_completed",7,7,0,True,,PASS,"witness_chain_state,final_search_indices",2,2,0,,0.0,PASS,query_permutation_sensitivity,1,1,0,,,VALID,"Let's analyze the two codes and their outputs step by step:
+
+---
+
+## 1. **Functionality Comparison**
+
+### **a. Core Algorithmic Logic**
+- **SOURCE CODE**: Implements four binary search CUDA kernels (`kernel_BS`, `kernel_BS2`, `kernel_BS3`, `kernel_BS4`), each with a corresponding host wrapper (`bs`, `bs2`, `bs3`, `bs4`). Each kernel is launched with `zSize/256` blocks of 256 threads, and each thread processes one element of `z` (search value) to find the correct interval in `a`.
+- **REFACTORED CODE**: Preserves all four kernels, but:
+  - Moves the computation of the highest power of two (`top_bit`) outside the kernels for `BS2`, `BS3`, and `BS4`, passing it as a kernel argument (optimization, not a functional change).
+  - Adds ""guarded"" kernels that check `if (i >= zSize) return;` to avoid out-of-bounds accesses (this is a safety improvement and does not change results for valid input).
+  - Launches kernels with a grid size that covers all `zSize` elements, not just multiples of 256.
+  - The main logic of each kernel is preserved.
+
+### **b. Memory Management and Data Preparation**
+- Both codes allocate and initialize host and device memory identically.
+- Both copy data to the device, launch kernels, and (optionally, under `DEBUG`) verify results.
+
+### **c. Output and Verification**
+- Both codes print the average kernel execution time for each kernel, with nearly identical formatting and content.
+- Both codes have the same verification logic under `DEBUG` (unchanged).
+
+### **d. LASSI-VERIFY Instrumentation**
+- The REFACTORED CODE includes LASSI-VERIFY witness chain blocks, which are not present in the SOURCE CODE. These are for operational verification and do not affect the functional output or correctness of the main computation.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **a. Output Content**
+- **SOURCE CODE:**
+  ```
+  Average kernel execution time (bs1) 0.00475801 (s)
+  Average kernel execution time (bs2) 0.00471314 (s)
+  Average kernel execution time (bs3) 0.00480496 (s)
+  Average kernel execution time (bs4) 0.00461426 (s)
+  ```
+- **REFACTORED CODE:**
+  ```
+  Average kernel execution time (bs1) 0.00469722 (s)
+  Average kernel execution time (bs2) 0.00463524 (s)
+  Average kernel execution time (bs3) 0.00468568 (s)
+  Average kernel execution time (bs4) 0.00464053 (s)
+  ```
+- The output is nearly identical in layout and content. The only differences are in the numerical values, which are very close and within the range expected for minor runtime fluctuations or small efficiency improvements.
+
+### **b. Output Formatting**
+- Both codes use the same formatting for output lines.
+
+---
+
+## 3. **Metrics Comparison**
+
+- **SOURCE CODE:** 2.4757 seconds
+- **REFACTORED CODE:** 2.4968 seconds
+
+The total runtime is essentially the same (within measurement noise).
+
+---
+
+## 4. **Potential Issues or Differences**
+
+- The REFACTORED CODE introduces out-of-bounds protection in the kernels, which is a safety improvement and does not change results for valid input.
+- The LASSI-VERIFY blocks are instrumentation for verification, not part of the functional output.
+- The main computation and output are preserved.
+- No changes to the verification logic or data preparation.
+
+---
+
+## 5. **Conclusion**
+
+- **Functionality is preserved:** All kernels perform the same computation, and the results will be the same for all valid inputs.
+- **Printed output is nearly identical:** Only minor, expected differences in timing values.
+- **No missing or altered output content.**
+- **No functional regression.**
+
+---
+
+**Final verdict:**  
+**VALID**",VALID,none,False
+bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1,3,7,1,True,bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1_T03_cb7_a1,lassi_fresh,,0.4,success,success,2.478778600692749,0.0,0,PASS,"main_problem_sizes_valid,main_allocs_and_dims_valid,main_input_a_strictly_increasing,main_input_z_range_valid,main_device_ptrs_valid,main_output_indices_in_bounds,main_output_bracketing_valid,main_debug_verify_completed",7,7,0,True,,PASS,"witness_chain_state,final_search_indices",2,2,0,,0.0,PASS,query_permutation_sensitivity,1,1,0,,,VALID,"Let's carefully compare the SOURCE CODE and the REFACTORED CODE for both functional equivalence and standard output similarity.
+
+---
+
+## 1. **Functional Equivalence**
+
+### **a. Core Algorithm**
+
+- **SOURCE CODE:**  
+  - Implements four binary search CUDA kernels (`kernel_BS`, `kernel_BS2`, `kernel_BS3`, `kernel_BS4`).
+  - Each kernel is launched via a corresponding host wrapper (`bs`, `bs2`, `bs3`, `bs4`).
+  - The kernels process `zSize` queries, each searching in an array `a` of size `aSize` (with `n = aSize-1`).
+  - The main function allocates, initializes, and copies data, then runs each kernel in turn.
+
+- **REFACTORED CODE:**  
+  - The same four algorithms are present, but the kernels are now split into ""guarded"" versions that check thread index bounds.
+  - The host wrappers now always launch the guarded kernels, with grid/block size computed to cover all `zSize` elements.
+  - The main function logic, memory allocation, initialization, and kernel invocation are preserved.
+  - The LASSI-VERIFY witness chain blocks are added, but these do not affect the computational result.
+
+**Conclusion:**  
+The core logic and data flow are unchanged. The only difference is that the REFACTORED CODE improves safety (guarded kernels) and efficiency (precomputing highest power of two for bitwise search), but does not alter the search result or output.
+
+---
+
+### **b. Output Verification**
+
+- Both codes include a `verify` function (enabled with `#ifdef DEBUG`) that checks the correctness of the search results.  
+- The REFACTORED CODE preserves this function verbatim.
+- The main function calls `verify` after each kernel, under the same conditions.
+
+**Conclusion:**  
+Result verification is preserved, ensuring functional correctness.
+
+---
+
+### **c. LASSI-VERIFY Instrumentation**
+
+- The REFACTORED CODE adds LASSI-VERIFY witness chain blocks before and after each kernel launch, as required.
+- These blocks do not affect the computational result or output, only operational verification.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **a. Output Content**
+
+- **SOURCE CODE:**  
+  ```
+  Average kernel execution time (bs1) 0.00475801 (s)
+  Average kernel execution time (bs2) 0.00471314 (s)
+  Average kernel execution time (bs3) 0.00480496 (s)
+  Average kernel execution time (bs4) 0.00461426 (s)
+  ```
+
+- **REFACTORED CODE:**  
+  ```
+  Average kernel execution time (bs1) 0.00468559 (s)
+  Average kernel execution time (bs2) 0.00462677 (s)
+  Average kernel execution time (bs3) 0.00469663 (s)
+  Average kernel execution time (bs4) 0.00463909 (s)
+  ```
+
+- The output format, wording, and ordering are **identical**.
+- The only difference is the numerical values, which are very close and within the expected range for repeated runs (and may even be slightly improved due to optimizations).
+
+### **b. Output Layout**
+
+- Both codes print the four kernel timings, one per line, in the same order and with the same formatting.
+
+---
+
+## 3. **Metrics**
+
+- **Execution duration** is nearly identical (2.4757s vs 2.4788s), indicating no major change in workload or output.
+
+---
+
+## 4. **Other Observations**
+
+- The REFACTORED CODE adds bounds checks in the kernels, which is a best practice for CUDA safety and does not affect output.
+- The REFACTORED CODE precomputes the highest power of two for the bitwise search kernels, which is a performance optimization and does not affect output.
+- All memory allocation, initialization, and cleanup logic is preserved.
+- The LASSI-VERIFY blocks are present and correctly placed.
+
+---
+
+## **Conclusion**
+
+- **Functionality:** The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.
+- **Standard Output:** The REFACTORED CODE produces nearly equivalent standard output, with only minor, expected differences in timing values.
+
+**Final verdict:**  
+**VALID**",VALID,none,False
+bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1,3,8,1,True,bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1_T03_cb8_a1,lassi_fresh,,0.6,success,success,2.4576213359832764,0.0,0,PASS,"main_problem_sizes_valid,main_allocs_and_dims_valid,main_input_a_strictly_increasing,main_input_z_range_valid,main_device_ptrs_valid,main_output_indices_in_bounds,main_output_bracketing_valid,main_debug_verify_completed",7,7,0,True,,PASS,"witness_chain_state,final_search_indices",2,2,0,,0.0,PASS,query_permutation_sensitivity,1,1,0,,,VALID,"Let's break down the comparison step by step, focusing on the two criteria:
+
+1. **Functional Equivalence**  
+2. **Printed Output Equivalence**
+
+---
+
+## 1. Functional Equivalence
+
+### **Source Code**
+- Implements four binary search CUDA kernels (`kernel_BS`, `kernel_BS2`, `kernel_BS3`, `kernel_BS4`), each with a corresponding wrapper (`bs`, `bs2`, `bs3`, `bs4`).
+- Each wrapper launches the kernel `repeat` times, synchronizes, and prints the average kernel execution time.
+- The main function initializes data, allocates memory, copies data to the device, runs all four wrappers, and (optionally, under `DEBUG`) verifies correctness.
+- All kernels process `zSize` elements, and the output is written to `d_r`.
+
+### **Refactored Code**
+- The four kernels are refactored to:
+  - Hoist the computation of the top search bit (`topBit`) out of the kernel and pass it as an argument (for BS2, BS3, BS4).
+  - Add ""guarded"" versions of all kernels, which check `i >= zSize` and return early to avoid out-of-bounds accesses.
+  - The wrappers now always launch the ""guarded"" kernels, with grid/block sizes calculated to cover all `zSize` elements.
+- The main function and memory management are functionally identical.
+- The LASSI-VERIFY witness chain blocks are present and unmodified, as required.
+- The optional `verify` function is unchanged and called in the same way under `DEBUG`.
+
+**Key Observations:**
+- The core logic of each binary search kernel is preserved.
+- The only functional change is the hoisting of the topBit computation, which is a safe optimization (removes redundant per-thread computation).
+- The addition of out-of-bounds guards in the kernels is a safety improvement and does not change the output for valid indices.
+- All memory allocation, data initialization, and kernel launches are equivalent.
+- The LASSI-VERIFY instrumentation is preserved exactly.
+
+**Conclusion:**  
+**The refactored code preserves all intended functionality of the source code.**
+
+---
+
+## 2. Printed Output Equivalence
+
+### **Source Code Output**
+```
+Average kernel execution time (bs1) 0.00475801 (s)
+Average kernel execution time (bs2) 0.00471314 (s)
+Average kernel execution time (bs3) 0.00480496 (s)
+Average kernel execution time (bs4) 0.00461426 (s)
+```
+
+### **Refactored Code Output**
+```
+Average kernel execution time (bs1) 0.00468464 (s)
+Average kernel execution time (bs2) 0.00461999 (s)
+Average kernel execution time (bs3) 0.00471284 (s)
+Average kernel execution time (bs4) 0.00463618 (s)
+```
+
+**Key Observations:**
+- The output format is identical: each line reports the average kernel execution time for each kernel, with the same kernel labels and units.
+- The numerical values are very close (within a few percent), which is expected due to minor timing fluctuations and the efficiency improvement from the refactoring.
+- The overall code execution duration is also nearly identical (2.4757s vs 2.4576s).
+
+**Conclusion:**  
+**The printed output is nearly exactly equivalent in layout and content, with only minor, reasonable differences in timing values.**
+
+---
+
+## Final Judgment
+
+- **Functionality is preserved.**
+- **Printed output is nearly exactly equivalent.**
+
+**Verdict:**  
+**VALID**",VALID,none,False
+bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1,3,9,1,True,bsearch-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_BSEARCH_1_T03_cb9_a1,lassi_fresh,,0.8,success,success,2.503309726715088,0.0,0,PASS,"main_problem_sizes_valid,main_allocs_and_dims_valid,main_input_a_strictly_increasing,main_input_z_range_valid,main_device_ptrs_valid,main_output_indices_in_bounds,main_output_bracketing_valid,main_debug_verify_completed",7,7,0,True,,PASS,"witness_chain_state,final_search_indices",2,2,0,,0.0,PASS,query_permutation_sensitivity,1,1,0,,,VALID,"Let's systematically compare the SOURCE CODE and the REFACTORED CODE for both (1) functional equivalence and (2) standard output similarity.
+
+---
+
+## 1. FUNCTIONAL EQUIVALENCE
+
+### a. Core Algorithm
+
+- **SOURCE CODE**: Implements four binary search CUDA kernels (BS1, BS2, BS3, BS4), each with a corresponding host wrapper. All kernels are launched with `zSize/256` blocks and 256 threads per block, and each kernel processes `zSize` elements, writing results to `d_r`.
+- **REFACTORED CODE**: The same four algorithms are present, but the kernels are refactored to:
+  - Hoist the computation of the ""top bit"" (used in BS2/BS3/BS4) out of the kernel and pass it as an argument, reducing per-thread redundant computation.
+  - Add ""guarded"" kernels that check `if (i >= zSize) return;` to avoid out-of-bounds accesses, and the host wrappers use a grid size that covers all of `zSize`.
+  - The main logic of each kernel is otherwise unchanged.
+
+### b. Memory Allocation and Data Initialization
+
+- Both codes allocate and initialize arrays `a`, `z`, and `r` identically.
+- Both allocate device memory and copy data in the same way.
+
+### c. Kernel Launches
+
+- Both codes launch each kernel `repeat` times, timing the execution.
+- The REFACTORED CODE adds LASSI-VERIFY witness chain blocks before and after each kernel launch, but these do not alter the functional output of the kernels.
+
+### d. Output Verification
+
+- Both codes have a `verify` function under `#ifdef DEBUG` that checks the correctness of the output.
+- The REFACTORED CODE does not change this logic.
+
+### e. Output Buffer Handling
+
+- Both codes copy the output buffer back to host after all kernels (in non-DEBUG mode in the refactored code, always in the source).
+- The REFACTORED CODE includes some extra `#ifdef DEBUG`/`#ifndef DEBUG` blocks, but these do not affect correctness.
+
+### f. LASSI-VERIFY Instrumentation
+
+- The REFACTORED CODE includes LASSI-VERIFY witness chain blocks, as required, but these do not interfere with the main computation.
+
+### g. Edge Cases
+
+- The REFACTORED CODE's guarded kernels are more robust to grid size not being a perfect multiple of block size, but this does not change the output for the input sizes used.
+
+**Conclusion:**  
+The REFACTORED CODE preserves all intended functionality of the SOURCE CODE. The only changes are optimizations (hoisting invariant computation, adding bounds guards) and the addition of verification instrumentation.
+
+---
+
+## 2. STANDARD OUTPUT SIMILARITY
+
+### a. Output Content
+
+- **SOURCE CODE:**
+  ```
+  Average kernel execution time (bs1) 0.00475801 (s)
+  Average kernel execution time (bs2) 0.00471314 (s)
+  Average kernel execution time (bs3) 0.00480496 (s)
+  Average kernel execution time (bs4) 0.00461426 (s)
+  ```
+- **REFACTORED CODE:**
+  ```
+  Average kernel execution time (bs1) 0.00487884 (s)
+  Average kernel execution time (bs2) 0.00465806 (s)
+  Average kernel execution time (bs3) 0.00469302 (s)
+  Average kernel execution time (bs4) 0.00464773 (s)
+  ```
+
+### b. Output Layout
+
+- Both codes print the average kernel execution time for each of the four kernels, in the same order and with the same formatting.
+- The only differences are the actual floating-point values, which are expected to vary slightly due to system load, timing granularity, and minor kernel changes (such as hoisting the top bit computation).
+
+### c. Acceptable Differences
+
+- The numerical differences are minor and within the expected range for timing measurements.
+- The output layout and content are otherwise identical.
+
+---
+
+## 3. METRICS
+
+- The total code execution duration is nearly identical (2.4757s vs 2.5033s), which is expected given the minor optimizations.
+
+---
+
+## 4. SUMMARY
+
+- **Functionality**: Fully preserved.
+- **Output**: Nearly identical in layout and content; only minor, expected timing differences.
+
+---
+
+**Conclusion:**  
+The REFACTORED CODE is **VALID**: it preserves all intended functionality and produces nearly equivalent standard output.",VALID,none,False

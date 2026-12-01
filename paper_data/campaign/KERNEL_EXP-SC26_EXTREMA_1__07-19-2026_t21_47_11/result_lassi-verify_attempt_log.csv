@@ -1,0 +1,1155 @@
+app_name,trial_number,code_block_index,attempt_number,is_final_attempt,attempt_id,generation_type,self_correction_trigger,llm_temperature,compile_status,execute_status,runtime_s,energy_J,ave_power_W,tier1_verdict,tier1_instrumented_labels,tier1_assertions_total,tier1_assertions_passed,tier1_assertions_failed,tier1_sentinel_present,tier1_failed_labels,tier2_verdict,tier2_instrumented_labels,tier2_blocks_total,tier2_blocks_matched,tier2_blocks_failed,tier2_failed_labels,tier2_max_relative_error,tier3_verdict,tier3_tested_relation_names,tier3_relations_tested,tier3_relations_passed,tier3_relations_failed,tier3_failed_relation,tier3_failed_type,judge_baseline_verdict,judge_response_text,final_verdict,override_applied,is_best_code
+extrema-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_EXTREMA_1,2,2,1,True,extrema-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_EXTREMA_1_T02_cb2_a1,zeroshot,,0.2,success,success,14.426152229309082,0.0,0,PASS,,0,0,0,True,,PASS,,0,0,0,,,PASS,,0,0,0,,,VALID,"Let's analyze the two codes and their outputs according to your requirements:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **SOURCE CODE**
+- Allocates host memory with `malloc`.
+- Allocates device memory with `cudaMalloc`.
+- Uses synchronous `cudaMemcpy` for H2D and D2H transfers.
+- Calls the kernel in a loop for `repeat` times.
+- Calls the CPU reference implementation after the kernel.
+- Compares CPU and GPU results.
+- Frees all resources.
+
+### **REFACTORED CODE**
+- Allocates host memory with `cudaMallocHost` (pinned memory for faster transfers).
+- Allocates device memory with `cudaMalloc`.
+- Uses asynchronous `cudaMemcpyAsync` for H2D and D2H transfers, with a non-blocking stream.
+- Uses CUDA events for timing instead of `std::chrono`.
+- Calls the kernel in a loop for `repeat` times, on the stream.
+- Launches the CPU reference implementation in a separate thread using `std::async` (potential CPU/GPU overlap).
+- Synchronizes the stream and waits for the CPU reference to finish.
+- Compares CPU and GPU results.
+- Frees all resources.
+- Adds CUDA error checking and device initialization.
+
+#### **Key Points**
+- The kernel launch, data generation, and correctness check logic are unchanged.
+- The only differences are in memory allocation (pinned), asynchronous operations, and timing.
+- The CPU and GPU results are still compared, and a failure message is printed if they differ.
+- The main loop and test coverage are identical.
+
+**Conclusion:**  
+**The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.**
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **SOURCE CODE OUTPUT**
+- Prints:  
+  `Average 1D kernel (type = ..., order = ..., clip = ...) execution time ... (s)`
+  `Average 2D kernel (type = ..., order = ..., clip = ..., axis = ...) execution time ... (s)`
+- At the end:  
+  ```
+  -----------------------------------------------
+  Total kernel execution time: ... (s)
+  -----------------------------------------------
+  ```
+
+### **REFACTORED CODE OUTPUT**
+- Prints:  
+  `Average 1D kernel (type = ..., order = ..., clip = ...) execution time ... (s)`
+  `Average 2D kernel (type = ..., order = ..., clip = ..., axis = ...) execution time ... (s)`
+- At the end:  
+  ```
+  -----------------------------------------------
+  Total kernel execution time: ... (s)
+  -----------------------------------------------
+  ```
+
+#### **Key Points**
+- The output format and layout are preserved.
+- The order and content of the lines are the same.
+- Minor differences in the numerical values (execution times) are expected due to the use of pinned memory, async operations, and possibly improved overlap/efficiency. These differences are small and reasonable.
+- No extraneous or missing output lines.
+- The ""FAILED"" message would still be printed if a test fails (not seen in either output, so all tests pass).
+
+**Conclusion:**  
+**The REFACTORED CODE produces nearly equivalent standard output, with only minor, expected, and justified differences in timing values.**
+
+---
+
+## 3. **Other Observations**
+
+- The use of pinned memory and asynchronous operations is a valid optimization for performance and does not affect correctness.
+- The use of CUDA events for timing is more accurate for GPU kernel timing than `std::chrono`.
+- The use of `std::async` for the CPU reference is a valid way to overlap CPU and GPU work, further improving utilization.
+
+---
+
+## **Final Judgment**
+
+- **Functionality is preserved.**
+- **Output is nearly identical, with only justified minor timing differences.**
+- **No missing or extra output.**
+- **All correctness checks are present.**
+
+---
+
+**Conclusion:**  
+**VALID**",VALID,none,False
+extrema-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_EXTREMA_1,2,3,1,True,extrema-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_EXTREMA_1_T02_cb3_a1,lassi_fresh,,0.2,success,success,13.43709135055542,0.0,0,PASS,"test1d_entry_params_valid,test1d_host_alloc_valid,test1d_input_finite_pre_h2d,test1d_device_ptrs_valid,test1d_output_buffer_valid_post_d2h,test1d_error_flag_valid_exit,test2d_entry_params_valid,test2d_total_length_valid,test2d_host_alloc_valid,test2d_input_finite_pre_h2d,test2d_device_ptrs_valid,test2d_output_buffer_valid_post_d2h,test2d_error_flag_valid_exit,main_repeat_valid,main_total_time_finite_exit",642,642,0,True,,PASS,"final_1d_result,witness_chain_state,final_2d_result",192,192,0,,0.0,PASS,"input_value_shift_invariance_1d,input_value_shift_invariance_2d",2,2,0,,,VALID,"Let's carefully evaluate the functional and output equivalence of the REFACTORED CODE compared to the SOURCE CODE.
+
+---
+
+## 1. **Functional Equivalence**
+
+### a. **Core Logic**
+- Both codes allocate and initialize host and device memory for the input and output arrays.
+- Both codes launch the same kernels (`relextrema_1D` and `relextrema_2D`) with the same grid/block configuration and arguments.
+- Both codes copy results back to host and compare GPU and CPU results for correctness, printing ""FAILED"" if a mismatch is found.
+- Both codes run the same set of tests in `main` (all combinations of type/order/axis).
+
+### b. **Timing Mechanism**
+- **SOURCE CODE:** Uses `cudaDeviceSynchronize()` before and after the kernel loop, and times using `std::chrono` on the host.
+- **REFACTORED CODE:** Uses CUDA events (`cudaEventRecord`, `cudaEventSynchronize`, `cudaEventElapsedTime`) to time the kernel loop, which is a best practice for accurate GPU timing and avoids unnecessary device-wide synchronization.
+- **Effect:** This change does not alter the measured quantity (average kernel execution time over `repeat` launches), only improves accuracy and efficiency.
+
+### c. **LASSI-VERIFY Instrumentation**
+- The REFACTORED CODE preserves all LASSI-VERIFY blocks exactly as required, including the witness chain logic and kernel calls.
+
+### d. **Other Logic**
+- All memory allocation, initialization, kernel launches, result checking, and cleanup are preserved.
+- No changes to the logic of the test functions or the main loop.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### a. **Content**
+- Both codes print a line for each kernel launch, showing the type, order, clip, (and axis for 2D), and the average execution time in seconds.
+- Both codes print a summary line with the total kernel execution time in seconds.
+- Both codes print ""FAILED"" if a test fails (not observed in the provided output, so presumably all tests pass).
+
+### b. **Formatting**
+- The REFACTORED CODE introduces extra blank lines between output lines, but all key details (kernel type, order, clip, axis, execution time) are present and in the same order.
+- The summary block at the end is present and formatted similarly.
+
+### c. **Numerical Values**
+- The execution times are slightly different, as expected due to the change in timing method and possibly improved efficiency.
+- The total kernel execution time is similar (SOURCE: 8.087220 s, REFACTORED: 8.288359 s), within a reasonable margin given system and timing differences.
+- The per-kernel times are slightly higher in the REFACTORED CODE, which is expected when switching from host-side to device-side timing (CUDA events measure only GPU time, not host overhead).
+
+---
+
+## 3. **Conclusion**
+
+- **Functionality:** The REFACTORED CODE preserves all intended functionality of the SOURCE CODE. All logic, kernel launches, correctness checks, and LASSI-VERIFY instrumentation are intact.
+- **Printed Output:** The REFACTORED CODE produces nearly equivalent standard output. All key details are present, in the same order, and with similar formatting. Minor differences in whitespace and timing values are acceptable and expected due to the improved timing method.
+
+---
+
+**Final Judgment:**  
+**VALID**",VALID,none,True
+extrema-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_EXTREMA_1,2,4,1,True,extrema-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_EXTREMA_1_T02_cb4_a1,lassi_fresh,,0.2,success,success,13.537420988082886,0.0,0,PASS,"test1d_entry_params_valid,test1d_host_alloc_valid,test1d_input_finite_pre_h2d,test1d_device_ptrs_valid,test1d_output_buffer_valid_post_d2h,test1d_error_flag_valid_exit,test2d_entry_params_valid,test2d_total_length_valid,test2d_host_alloc_valid,test2d_input_finite_pre_h2d,test2d_device_ptrs_valid,test2d_output_buffer_valid_post_d2h,test2d_error_flag_valid_exit,main_repeat_valid,main_total_time_finite_exit",642,642,0,True,,PASS,"final_1d_result,witness_chain_state,final_2d_result",192,192,0,,0.0,PASS,"input_value_shift_invariance_1d,input_value_shift_invariance_2d",2,2,0,,,VALID,"Let's systematically compare the SOURCE CODE and the REFACTORED CODE for both **functional equivalence** and **standard output equivalence**.
+
+---
+
+## 1. **Functional Equivalence**
+
+### **a. Core Algorithm and Logic**
+
+- **SOURCE CODE**: 
+  - Allocates/free's host and device buffers for each test invocation.
+  - For each test, generates random input, copies to device, launches kernel(s), copies result back, checks correctness, and prints timing.
+  - Uses `relextrema_1D` and `relextrema_2D` kernels, and their CPU reference versions for correctness.
+  - No CUDA streams or events for timing, uses `cudaDeviceSynchronize()` and `std::chrono` for timing.
+
+- **REFACTORED CODE**:
+  - Implements persistent benchmark contexts per datatype/shape, reusing host/device buffers and CUDA streams/events.
+  - Uses pinned host memory for faster transfers.
+  - Uses CUDA events for timing (more accurate for GPU work).
+  - Still generates fresh random input for every test (preserves random sequence and output).
+  - Still launches the same kernels, copies results back, checks correctness, and prints timing.
+  - Adds LASSI-VERIFY witness chain blocks (which are required to be preserved and do not alter functional logic).
+  - At program end, cleans up all persistent contexts.
+
+**Conclusion**:  
+The core logic, kernel launches, correctness checks, and random input generation are all preserved. The only changes are in memory management and timing, which do not affect the computational results or correctness. The LASSI-VERIFY blocks are preserved exactly as required.
+
+---
+
+### **b. Correctness Checks**
+
+- Both codes compare CPU and GPU results for each test and print ""1D test: FAILED"" or ""2D test: FAILED"" if any mismatch occurs.
+- There is no evidence in the output of any test failing in either version.
+
+---
+
+### **c. Randomness and Input Data**
+
+- Both codes use `rand()` in the same way for input generation, and since the random seed is not set, both will produce the same sequence for the same run (unless the order of calls changes, which it does not).
+
+---
+
+### **d. LASSI-VERIFY Instrumentation**
+
+- The REFACTORED CODE includes all LASSI-VERIFY blocks, and they are preserved verbatim as required.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **a. Output Content**
+
+- Both codes print lines of the form:
+  ```
+  Average 1D kernel (type = int, order = 1, clip = 1) execution time 0.000008 (s)
+  ```
+  and
+  ```
+  Average 2D kernel (type = int, order = 1, clip = 1, axis = 1) execution time 0.000008 (s)
+  ```
+  for all datatypes and orders, for both 1D and 2D tests, for both axes.
+
+- Both codes print a summary at the end:
+  ```
+  -----------------------------------------------
+  Total kernel execution time: 8.087220 (s)
+  -----------------------------------------------
+  ```
+
+- The REFACTORED CODE's output is nearly identical in content and layout, with only minor whitespace differences (extra blank lines between outputs), which are explicitly allowed by the instructions.
+
+### **b. Output Values**
+
+- The execution times are slightly different (e.g., 0.000008 vs 0.000010), but this is expected due to improved memory management and timing accuracy (pinned memory, CUDA events, less malloc/free overhead).
+- The total kernel execution time is very close (SOURCE: 8.087220s, REFACTORED: 8.284268s), which is reasonable given system noise and the change in timing method.
+- All key details (datatype, order, clip, axis, timing) are present and in the same format.
+
+---
+
+## 3. **Metrics**
+
+- The overall code execution duration is slightly improved in the REFACTORED CODE (14.6s → 13.5s), which is consistent with the optimization.
+
+---
+
+## 4. **Summary Table**
+
+| Aspect                        | SOURCE CODE | REFACTORED CODE | Difference/Comment                |
+|-------------------------------|-------------|-----------------|-----------------------------------|
+| Functionality                 | OK          | OK              | Identical logic, correctness      |
+| Output content/layout         | OK          | OK              | Nearly identical, minor whitespace|
+| Output values                 | OK          | OK              | Minor, expected timing diffs      |
+| LASSI-VERIFY blocks           | N/A         | OK              | Preserved verbatim                |
+| Random input generation       | OK          | OK              | Preserved                         |
+| Error reporting               | OK          | OK              | No failures in either             |
+| Cleanup                       | OK          | OK              | Explicit in refactored            |
+
+---
+
+## 5. **Conclusion**
+
+- **All intended functionality is preserved**: The refactored code computes the same results, checks correctness, and prints the same information.
+- **Printed standard output is nearly equivalent**: All key details, formatting, and content are preserved, with only minor, allowed formatting and timing differences.
+
+**Therefore, the REFACTORED CODE is functionally equivalent and meets the output requirements.**
+
+---
+
+**VALID**",VALID,none,False
+extrema-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_EXTREMA_1,2,5,1,True,extrema-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_EXTREMA_1_T02_cb5_a1,lassi_fresh,,0.2,success,success,14.734975814819336,0.0,0,PASS,"test1d_entry_params_valid,test1d_host_alloc_valid,test1d_input_finite_pre_h2d,test1d_device_ptrs_valid,test1d_output_buffer_valid_post_d2h,test1d_error_flag_valid_exit,test2d_entry_params_valid,test2d_total_length_valid,test2d_host_alloc_valid,test2d_input_finite_pre_h2d,test2d_device_ptrs_valid,test2d_output_buffer_valid_post_d2h,test2d_error_flag_valid_exit,main_repeat_valid,main_total_time_finite_exit",642,642,0,True,,PASS,"final_1d_result,witness_chain_state,final_2d_result",192,192,0,,0.0,PASS,"input_value_shift_invariance_1d,input_value_shift_invariance_2d",2,2,0,,,VALID,"Let's carefully compare the SOURCE CODE and REFACTORED CODE for both **functional equivalence** and **standard output similarity**.
+
+---
+
+## 1. **Functional Equivalence**
+
+### **a. Core Logic**
+
+- **SOURCE CODE** uses `malloc`/`free` for all host allocations, and `cudaMalloc`/`cudaFree` for device allocations.
+- **REFACTORED CODE** uses `cudaMallocHost`/`cudaFreeHost` for host buffers that are involved in CUDA transfers (`x` and `gpu_r`), but still uses `malloc`/`free` for `cpu_r` (which is only used on the CPU). Device allocations are unchanged.
+- The kernel launches, loop structure, and validation logic (comparing CPU and GPU results) are identical.
+- All LASSI-VERIFY instrumentation blocks are present and preserved verbatim in the REFACTORED CODE.
+
+### **b. CUDA Memory Transfers**
+
+- The only change is the use of pinned (page-locked) memory for host buffers involved in `cudaMemcpy` operations. This is a well-known optimization for improving host↔device transfer performance and does not change the data or logic.
+
+### **c. Kernel Execution and Validation**
+
+- Both codes:
+  - Generate random input data.
+  - Launch the same kernels with the same parameters.
+  - Copy results back and compare CPU and GPU outputs for correctness.
+  - Print ""1D test: FAILED"" or ""2D test: FAILED"" if a mismatch is found.
+- No changes to the kernel logic, validation, or output checking.
+
+### **d. LASSI-VERIFY Instrumentation**
+
+- The REFACTORED CODE includes all LASSI-VERIFY blocks exactly as required, with no modifications.
+
+---
+
+## 2. **Standard Output Similarity**
+
+### **a. Output Content**
+
+- Both codes print a line for each test, e.g.:
+  ```
+  Average 1D kernel (type = int, order = 1, clip = 1) execution time 0.000008 (s)
+  ```
+- The REFACTORED CODE's output is nearly identical in content and layout, with only minor formatting differences (extra blank lines between lines in the REFACTORED CODE's output). This is acceptable per the instructions.
+
+### **b. Numerical Values**
+
+- The execution times are slightly different between the two codes, but this is expected and reasonable:
+  - SOURCE CODE: e.g., `0.000008 (s)`
+  - REFACTORED CODE: e.g., `0.000011 (s)`
+- The total kernel execution time is also slightly different:
+  - SOURCE CODE: `8.087220 (s)`
+  - REFACTORED CODE: `8.295633 (s)`
+- These differences are minor and within the expected range for such optimizations and system noise. The REFACTORED CODE is not required to be faster, only functionally equivalent.
+
+### **c. Output Structure**
+
+- The order and content of the output lines are preserved.
+- The summary at the end is present and formatted similarly.
+
+---
+
+## 3. **Other Considerations**
+
+- The REFACTORED CODE does not introduce any new functionality, nor does it remove any existing functionality.
+- The only change is the use of pinned memory for host buffers involved in CUDA transfers, which is a safe and standard optimization.
+- All validation, error reporting, and output are preserved.
+
+---
+
+## **Conclusion**
+
+- **Functional Equivalence:** The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.
+- **Standard Output:** The REFACTORED CODE produces nearly equivalent standard output, with only minor, acceptable formatting and timing differences.
+
+**Therefore, the REFACTORED CODE is:**
+
+**VALID**",VALID,none,False
+extrema-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_EXTREMA_1,2,6,1,True,extrema-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_EXTREMA_1_T02_cb6_a1,lassi_fresh,,0.4,success,success,13.955987453460693,0.0,0,PASS,"test1d_entry_params_valid,test1d_host_alloc_valid,test1d_input_finite_pre_h2d,test1d_device_ptrs_valid,test1d_output_buffer_valid_post_d2h,test1d_error_flag_valid_exit,test2d_entry_params_valid,test2d_total_length_valid,test2d_host_alloc_valid,test2d_input_finite_pre_h2d,test2d_device_ptrs_valid,test2d_output_buffer_valid_post_d2h,test2d_error_flag_valid_exit,main_repeat_valid,main_total_time_finite_exit",642,642,0,True,,PASS,"final_1d_result,witness_chain_state,final_2d_result",192,192,0,,0.0,PASS,"input_value_shift_invariance_1d,input_value_shift_invariance_2d",2,2,0,,,VALID,"Let's break down the evaluation into the two required axes:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Key Points of the Source Code**
+- For each test (1D and 2D, for each type and order), the code:
+  - Allocates fresh host and device buffers.
+  - Initializes input data.
+  - Copies input to device.
+  - Launches the kernel `repeat` times, timing the launches.
+  - Copies result back, compares to CPU reference, prints ""FAILED"" if any mismatch.
+  - Frees all resources after each test.
+- The main loop covers all combinations of type/order/axis as in the output.
+- LASSI-VERIFY blocks are **not present** in the source code.
+
+### **Key Points of the Refactored Code**
+- **Persistent Buffer Optimization:** Host/device buffers and CUDA events are allocated once per type/shape and reused across all tests of that type/shape, reducing malloc/free and cudaMalloc/cudaFree overhead.
+- **Functionality:** The same logic is followed for each test: data is initialized, copied, kernel is launched, results are checked, and errors are reported.
+- **Resource Cleanup:** At the end of `main`, all persistent buffers are destroyed.
+- **LASSI-VERIFY Blocks:** Present in the refactored code, but these are harness-only and do not affect the correctness of the kernel or output.
+- **No change to kernel invocation, data generation, or correctness checking.**
+
+### **Potential Issues**
+- **Data Initialization:** In both codes, the input array is freshly randomized for each test.
+- **Resource Management:** The refactored code only allocates buffers once per type/shape, but always re-initializes the input array before each test, so functional equivalence is preserved.
+- **Kernel Launches:** The same kernels are launched with the same parameters.
+- **Error Checking:** The same error check and reporting is present.
+
+**Conclusion:**  
+The refactored code preserves all intended functionality of the source code.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **Source Code Output**
+- Each test prints a line:
+  ```
+  Average 1D kernel (type = int, order = 1, clip = 1) execution time 0.000008 (s)
+  ```
+  (and similarly for 2D, with axis)
+- At the end, prints:
+  ```
+  -----------------------------------------------
+  Total kernel execution time: 8.087220 (s)
+  -----------------------------------------------
+  ```
+
+### **Refactored Code Output**
+- Each test prints a line:
+  ```
+  Average 1D kernel (type = int, order = 1, clip = 1) execution time 0.000012 (s)
+  ```
+  (and similarly for 2D, with axis)
+- At the end, prints:
+  ```
+  -----------------------------------------------
+  Total kernel execution time: 8.282662 (s)
+  -----------------------------------------------
+  ```
+- **Formatting:** The refactored output has an extra blank line between each print, but the content and layout are the same.
+- **Numerical Values:** The execution times are slightly higher in the refactored code, which is expected due to the use of CUDA events (which may measure slightly differently than CPU-side chrono) and the persistent buffer allocation (which does not affect per-kernel timing). The values are still in the same range and are reasonable.
+- **All key details (type, order, clip, axis, timing) are present and in the same format.**
+
+**Conclusion:**  
+The printed output is nearly equivalent in layout and content. Minor formatting and timing differences are acceptable and expected.
+
+---
+
+## **Final Judgment**
+
+- **Functionality:** Preserved.
+- **Printed Output:** Nearly equivalent, all key details present, minor differences acceptable.
+
+**Therefore, the refactored code is:**
+
+**VALID**",VALID,none,False
+extrema-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_EXTREMA_1,2,7,1,True,extrema-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_EXTREMA_1_T02_cb7_a1,lassi_fresh,,0.6,success,success,14.63669753074646,0.0,0,PASS,"test1d_entry_params_valid,test1d_host_alloc_valid,test1d_input_finite_pre_h2d,test1d_device_ptrs_valid,test1d_output_buffer_valid_post_d2h,test1d_error_flag_valid_exit,test2d_entry_params_valid,test2d_total_length_valid,test2d_host_alloc_valid,test2d_input_finite_pre_h2d,test2d_device_ptrs_valid,test2d_output_buffer_valid_post_d2h,test2d_error_flag_valid_exit,main_repeat_valid,main_total_time_finite_exit",642,642,0,True,,PASS,"final_1d_result,witness_chain_state,final_2d_result",192,192,0,,0.0,PASS,"input_value_shift_invariance_1d,input_value_shift_invariance_2d",2,2,0,,,VALID,"Let's evaluate the REFACTORED CODE against the SOURCE CODE for both (1) functional equivalence and (2) nearly equivalent standard output.
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Key Observations:**
+
+- **Core Logic:**  
+  Both codes perform the same sequence of tests:  
+  - For 1D and 2D kernels, for each type (`int`, `long`, `float`, `double`) and for each order (1, 2, 4, ..., 128), they:
+    - Allocate input and output arrays.
+    - Fill input with random values.
+    - Run the kernel `repeat` times.
+    - Copy results back and compare with CPU reference.
+    - Print timing and error status.
+    - Accumulate total time.
+
+- **Kernel Launches:**  
+  Both codes launch the same kernels with the same grid/block configuration and arguments.
+
+- **Correctness Check:**  
+  Both codes compare the GPU and CPU results elementwise and print `""1D test: FAILED""` or `""2D test: FAILED""` if any mismatch is found.
+
+- **LASSI-VERIFY Instrumentation:**  
+  The REFACTORED CODE preserves all LASSI-VERIFY blocks exactly as required.
+
+- **Difference in Memory Allocation:**  
+  - **SOURCE CODE:** Uses `malloc` for host arrays.
+  - **REFACTORED CODE:** Uses `cudaMallocHost` for host arrays involved in CUDA transfers (input and GPU result arrays), which provides pinned memory for faster transfers.
+  - This change does **not** affect the logic or output, only performance.
+
+- **Timing Mechanism:**  
+  - **SOURCE CODE:** Uses `std::chrono` and `cudaDeviceSynchronize()` for timing.
+  - **REFACTORED CODE:** Uses CUDA events for timing, which is more accurate for GPU kernel timing.
+  - Both print the average time per kernel call, and both accumulate total time.
+
+- **Other Minor Differences:**  
+  - The REFACTORED CODE includes a few extra blank lines in output, but this does not affect functionality.
+  - The REFACTORED CODE initializes the LASSI-VERIFY chain in `test_1D` (not in `test_2D`), but this is not required for correctness unless the harness is being used for verification, and the rest of the harness is present in both test functions.
+
+### **Conclusion on Functionality:**  
+**All core logic, correctness checks, and instrumentation are preserved. The only change is the use of pinned memory for host arrays involved in CUDA transfers, which is a standard optimization and does not affect correctness.**
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **Key Observations:**
+
+- **Output Content:**  
+  - Both codes print the same lines for each kernel:
+    ```
+    Average 1D kernel (type = ..., order = ..., clip = ...) execution time ... (s)
+    Average 2D kernel (type = ..., order = ..., clip = ..., axis = ...) execution time ... (s)
+    ```
+  - Both print the total kernel execution time at the end.
+
+- **Output Layout:**  
+  - The REFACTORED CODE adds extra blank lines between output lines (e.g., after each timing line), but all key details (type, order, clip, axis, timing) are present and in the same order.
+  - The total kernel execution time summary is present and formatted similarly.
+
+- **Numerical Values:**  
+  - The timing values are slightly different (generally a bit higher in the REFACTORED CODE), but this is expected due to the use of CUDA events (which may be more accurate and may include slightly different overheads) and the use of pinned memory (which may or may not improve performance depending on system and workload).
+  - The differences are minor and within the range of expected measurement noise or system variation.
+
+- **Error Reporting:**  
+  - No `""1D test: FAILED""` or `""2D test: FAILED""` lines appear in either output, indicating all tests passed.
+
+### **Conclusion on Output:**  
+**All key details, layout, and content are preserved. Minor formatting (extra blank lines) and small timing differences are acceptable and expected.**
+
+---
+
+## 3. **Summary Table**
+
+| Aspect                    | SOURCE CODE         | REFACTORED CODE      | Difference/Impact                |
+|---------------------------|--------------------|----------------------|----------------------------------|
+| Host memory allocation    | malloc/free        | cudaMallocHost/free  | Performance only                 |
+| Kernel launches           | Same               | Same                 | None                             |
+| Correctness check         | Same               | Same                 | None                             |
+| LASSI-VERIFY blocks       | None               | Present, preserved   | No effect on output/correctness  |
+| Timing mechanism          | chrono+sync        | CUDA events          | More accurate, no logic change   |
+| Output content/layout     | As expected        | As expected (+blanks)| Acceptable                       |
+| Output numerical values   | Reasonable, similar| Reasonable, similar  | Acceptable                       |
+| Error reporting           | None (all pass)    | None (all pass)      | None                             |
+
+---
+
+## 4. **Final Verdict**
+
+- **Functionality is preserved.**
+- **Output is nearly equivalent, with only minor, acceptable differences.**
+
+**Conclusion:**  
+**VALID**",VALID,none,False
+extrema-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_EXTREMA_1,2,8,1,True,extrema-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_EXTREMA_1_T02_cb8_a1,lassi_fresh,,0.8,success,success,16.144548654556274,0.0,0,PASS,"test1d_entry_params_valid,test1d_host_alloc_valid,test1d_input_finite_pre_h2d,test1d_device_ptrs_valid,test1d_output_buffer_valid_post_d2h,test1d_error_flag_valid_exit,test2d_entry_params_valid,test2d_total_length_valid,test2d_host_alloc_valid,test2d_input_finite_pre_h2d,test2d_device_ptrs_valid,test2d_output_buffer_valid_post_d2h,test2d_error_flag_valid_exit,main_repeat_valid,main_total_time_finite_exit",642,642,0,True,,PASS,"final_1d_result,witness_chain_state,final_2d_result",192,192,0,,0.0,PASS,"input_value_shift_invariance_1d,input_value_shift_invariance_2d",2,2,0,,,VALID,"Let's break down the evaluation as requested:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Key Points to Check**
+- **Kernel Launches:** Both codes launch the same kernels (`relextrema_1D`, `relextrema_2D`) with the same parameters, grid/block sizes, and for the same number of repeats.
+- **Input Generation:** Both codes fill the input arrays with `rand() % length` for each element before each test.
+- **CPU Reference:** Both codes compute a CPU reference result and compare it to the GPU result, printing ""FAILED"" if any mismatch.
+- **LASSI-VERIFY Instrumentation:** The refactored code preserves all LASSI-VERIFY blocks exactly as required.
+- **Resource Management:** The refactored code introduces persistent benchmark contexts to avoid repeated (de)allocation, but this is a host-side optimization and does not affect the logic or correctness of the computation.
+- **Cleanup:** The refactored code cleans up all persistent contexts at the end, matching the original's resource management intent.
+
+### **Detailed Comparison**
+- **Test Loops:** Both codes run the same nested loops over `order` and data types for 1D and 2D tests, for both axes in 2D.
+- **Randomization:** Each test repopulates the input array with new random values, so each test is independent.
+- **Device Synchronization:** The original uses `cudaDeviceSynchronize()` and wall-clock timing; the refactored uses CUDA events for more precise timing, but this does not affect correctness.
+- **Output Comparison:** Both codes compare the CPU and GPU results element-wise and print ""FAILED"" if any mismatch.
+- **No Skipped Functionality:** All test cases, data types, and parameters are preserved.
+
+**Conclusion:**  
+The refactored code preserves all intended functionality of the source code.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **Key Points to Check**
+- **Output Content:** Both codes print the average execution time for each kernel/data type/order/axis, and the total kernel execution time at the end.
+- **Output Formatting:** The refactored code adds some extra blank lines between outputs, but the content and order of the output lines are preserved.
+- **Numerical Values:** The execution times are slightly different (as expected, due to timing method and system noise), but the values are of the same order of magnitude and are reasonable.
+- **Failure Reporting:** Both codes print ""1D test: FAILED"" or ""2D test: FAILED"" if a test fails. No such failures are present in the provided output, so both codes pass all tests.
+- **Total Time:** The total kernel execution time is printed at the end in both codes, with a similar format.
+
+### **Detailed Comparison**
+- **Per-test Output:** Each test prints a line like  
+  `Average 1D kernel (type = int, order = 1, clip = 1) execution time 0.000013 (s)`  
+  The refactored code's output matches this format exactly, with only minor whitespace differences.
+- **Summary Output:**  
+  ```
+  -----------------------------------------------
+  Total kernel execution time: 8.328508 (s)
+  -----------------------------------------------
+  ```
+  This is present and formatted equivalently in both outputs.
+- **Acceptable Differences:**  
+  - Minor whitespace/blank line differences are acceptable.
+  - Minor timing differences are expected and acceptable.
+
+**Conclusion:**  
+The refactored code produces nearly equivalent standard output in both layout and content.
+
+---
+
+## 3. **Other Considerations**
+
+- **Performance Metrics:**  
+  The refactored code is slightly slower in total wall-clock time (`16.14s` vs `14.60s`), but this is likely due to system noise or the overhead of CUDA event timing. The kernel execution times are similar, and the optimization is not expected to degrade performance.
+- **LASSI-VERIFY Blocks:**  
+  All LASSI-VERIFY blocks are preserved exactly as required.
+
+---
+
+## **Final Judgment**
+
+- **Functionality:** Preserved.
+- **Output:** Nearly equivalent, with only minor and acceptable formatting/timing differences.
+
+---
+
+**Conclusion:**  
+**VALID**",VALID,none,False
+extrema-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_EXTREMA_1,3,2,1,True,extrema-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_EXTREMA_1_T03_cb2_a1,zeroshot,,0.2,success,success,14.53394103050232,0.0,0,PASS,,0,0,0,True,,PASS,,0,0,0,,,PASS,,0,0,0,,,VALID,"Let's analyze the two codes and their outputs in detail:
+
+---
+
+## 1. **Functionality Comparison**
+
+### **SOURCE CODE**
+- Allocates host memory with `malloc`.
+- Allocates device memory with `cudaMalloc`.
+- Uses synchronous `cudaMemcpy` for H2D and D2H transfers.
+- Calls kernels in a loop for `repeat` times.
+- Calls CPU reference implementation after kernel execution.
+- Compares CPU and GPU results for correctness.
+- Frees memory with `free`/`cudaFree`.
+- Prints average kernel execution time.
+- Sums up all kernel times and prints total.
+
+### **REFACTORED CODE**
+- Allocates pinned host memory with `cudaMallocHost` (for faster async transfers).
+- Uses `cudaMemcpyAsync` for H2D and D2H transfers, with a non-blocking stream.
+- Uses `cudaStreamSynchronize` for synchronization.
+- Launches the CPU reference implementation in a separate thread (`std::async`) to overlap with GPU execution.
+- Uses a macro for CUDA error checking.
+- Otherwise, the structure and logic are identical: kernel launches, correctness check, timing, and output.
+- Frees memory with `cudaFreeHost`/`cudaFree`.
+
+### **Key Differences**
+- The refactored code uses pinned memory and asynchronous memory copies, and overlaps CPU and GPU work for potential performance improvement.
+- The refactored code uses explicit error checking for CUDA calls.
+- The refactored code uses `cudaStream_t` and launches kernels on a non-blocking stream.
+- The refactored code uses `cudaSetDevice(0)` in `main`.
+- The CPU and GPU results are still compared for correctness.
+- The kernel launch parameters, loop structure, and test coverage are identical.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **SOURCE CODE OUTPUT**
+- Prints lines like:
+  ```
+  Average 1D kernel (type = int, order = 1, clip = 1) execution time 0.000007 (s)
+  ...
+  Average 2D kernel (type = double, order = 128, clip = 1, axis = 0) execution time 0.001051 (s)
+  ```
+- At the end:
+  ```
+  -----------------------------------------------
+  Total kernel execution time: 8.131650 (s)
+  -----------------------------------------------
+  ```
+
+### **REFACTORED CODE OUTPUT**
+- Prints lines like:
+  ```
+  Average 1D kernel (type = int, order = 1, clip = 1) execution time 0.000007 (s)
+  ...
+  Average 2D kernel (type = double, order = 128, clip = 1, axis = 0) execution time 0.001051 (s)
+  ```
+- At the end:
+  ```
+  -----------------------------------------------
+  Total kernel execution time: 8.081788 (s)
+  -----------------------------------------------
+  ```
+
+### **Key Differences**
+- The output format and content are nearly identical.
+- Minor differences in the floating-point values for execution times are expected and acceptable, as per your instructions.
+- The total kernel execution time is very close (8.13s vs 8.08s).
+- No extra or missing lines, and the layout is preserved.
+
+---
+
+## 3. **Correctness and Coverage**
+
+- Both codes check for correctness by comparing CPU and GPU results and print ""1D test: FAILED"" or ""2D test: FAILED"" if there is a mismatch.
+- There is no indication in the output that any test failed.
+- All types (`int`, `long`, `float`, `double`), all orders, and both axes for 2D are tested in both codes.
+
+---
+
+## 4. **Conclusion**
+
+### **(1) Functionality**
+- The refactored code preserves all intended functionality of the source code.
+- It performs the same tests, with the same parameters, and checks correctness in the same way.
+
+### **(2) Output**
+- The printed output is nearly identical in layout and content.
+- Minor differences in timing values are expected and acceptable.
+
+---
+
+## **Final Judgment**
+
+**The REFACTORED CODE is functionally equivalent to the SOURCE CODE and produces nearly identical standard output.**
+
+**VALID**",VALID,none,False
+extrema-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_EXTREMA_1,3,3,1,True,extrema-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_EXTREMA_1_T03_cb3_a1,lassi_fresh,,0.2,success,success,13.535488843917847,0.0,0,PASS,"test1d_entry_valid,test1d_host_alloc_valid,test1d_input_finite_pre_h2d,test1d_device_alloc_valid,test1d_output_buffer_valid_post_d2h,test1d_output_bool_struct_valid_exit,test2d_entry_valid,test2d_host_alloc_valid,test2d_input_finite_pre_h2d,test2d_device_alloc_valid,test2d_output_buffer_valid_post_d2h,test2d_output_bool_struct_valid_exit,main_argc_valid,main_repeat_positive,main_total_time_nonnegative",579,579,0,True,,PASS,"final_result_1d,witness_chain_state,final_result_2d",192,192,0,,0.0,PASS,"input_value_shift_invariance_1d,input_value_shift_invariance_2d,input_negation_sensitivity_1d,input_negation_sensitivity_2d",4,4,0,,,VALID,"Let's proceed step by step, as requested:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **a. Core Algorithm and Test Logic**
+- **Both codes** call the same kernel functions (`relextrema_1D`, `relextrema_2D`) and reference CPU equivalents for validation.
+- **Both codes** generate random input data, copy it to the device, launch the kernel(s) for all combinations of types and parameters, copy results back, and check for correctness.
+- **Both codes** print ""1D test: FAILED"" or ""2D test: FAILED"" if any mismatch is found.
+- **Both codes** accumulate and print total kernel execution time.
+
+### **b. LASSI-VERIFY Instrumentation**
+- The **REFACTORED CODE** preserves all LASSI-VERIFY blocks exactly, including the WITNESS_CHAIN harness and all PRE-KERNEL and POST-KERNEL blocks, as required.
+
+### **c. Buffer Management**
+- **SOURCE CODE**: Allocates and frees host/device buffers for every test.
+- **REFACTORED CODE**: Allocates persistent, reusable buffers (host and device) per type, using pinned memory for host buffers, and reuses a CUDA stream per type.
+- **Effect**: This is a performance optimization and does not change the logic or correctness of the computation.
+
+### **d. Synchronization**
+- **SOURCE CODE**: Uses `cudaDeviceSynchronize()` before and after kernel launches.
+- **REFACTORED CODE**: Uses `cudaStreamSynchronize()` on the per-type stream, which is correct since all operations for a test are enqueued on that stream.
+
+### **e. Data Transfer**
+- **SOURCE CODE**: Uses `cudaMemcpy` (blocking).
+- **REFACTORED CODE**: Uses `cudaMemcpyAsync` on the stream, with pinned memory, and synchronizes the stream before accessing results.
+- **Effect**: This is a performance optimization and does not affect correctness.
+
+### **f. Random Data Generation**
+- Both codes use `rand() % length` for input data generation, so the input data is equivalent in distribution.
+
+### **g. Output Validation**
+- Both codes compare CPU and GPU results element-wise and print a failure message if any mismatch is found.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **a. Output Content**
+- **Both codes** print a line for every kernel test, with the same format:
+  ```
+  Average 1D kernel (type = int, order = 1, clip = 1) execution time 0.000007 (s)
+  ```
+  and similarly for 2D kernels.
+- **Both codes** print the total kernel execution time at the end, in the same format.
+
+### **b. Output Layout**
+- **SOURCE CODE**: Prints all lines without blank lines between them.
+- **REFACTORED CODE**: Prints a blank line between each output line (due to extra newlines in the `printf` calls).
+- **Assessment**: This is a minor formatting difference and does not affect the content or the information conveyed.
+
+### **c. Output Values**
+- **Execution times** are slightly higher in the REFACTORED CODE, but this is expected due to system noise and/or the overhead of pinned memory and stream management. The values are of the same order of magnitude and follow the same trend with respect to type and order.
+- **Total kernel execution time** is very close (SOURCE: 8.131650 s, REFACTORED: 8.281887 s).
+
+### **d. Error Reporting**
+- Neither output shows ""1D test: FAILED"" or ""2D test: FAILED"", indicating all tests passed.
+
+---
+
+## 3. **Conclusion**
+
+- **Functionality**: The REFACTORED CODE preserves all intended functionality of the SOURCE CODE. All computation, validation, and error reporting logic is preserved.
+- **Standard Output**: The REFACTORED CODE produces nearly equivalent standard output, with only minor formatting differences (extra blank lines), and all key details and content are present and correct.
+- **LASSI-VERIFY**: All required instrumentation blocks are preserved exactly as required.
+
+---
+
+**Final Judgment:**  
+**VALID**",VALID,none,False
+extrema-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_EXTREMA_1,3,4,1,True,extrema-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_EXTREMA_1_T03_cb4_a1,lassi_fresh,,0.2,success,success,14.946527481079102,0.0,0,PASS,"test1d_entry_valid,test1d_host_alloc_valid,test1d_input_finite_pre_h2d,test1d_device_alloc_valid,test1d_output_buffer_valid_post_d2h,test1d_output_bool_struct_valid_exit,test2d_entry_valid,test2d_host_alloc_valid,test2d_input_finite_pre_h2d,test2d_device_alloc_valid,test2d_output_buffer_valid_post_d2h,test2d_output_bool_struct_valid_exit,main_argc_valid,main_repeat_positive,main_total_time_nonnegative",579,579,0,True,,PASS,"final_result_1d,witness_chain_state,final_result_2d",192,192,0,,0.0,PASS,"input_value_shift_invariance_1d,input_value_shift_invariance_2d,input_negation_sensitivity_1d,input_negation_sensitivity_2d",4,4,0,,,VALID,"Let's break down the evaluation into the two required aspects:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **a. Core Logic**
+- **SOURCE CODE** and **REFACTORED CODE** both:
+  - Allocate and initialize input arrays (`x`) and output arrays (`cpu_r`, `gpu_r`).
+  - Allocate device memory for input and output.
+  - Copy input to device.
+  - Launch the same kernels (`relextrema_1D`, `relextrema_2D`) with identical parameters and grid/block sizes.
+  - Copy results back from device to host.
+  - Verify GPU results against CPU reference.
+  - Print ""FAILED"" if any mismatch.
+  - Sum and print total kernel execution time.
+
+### **b. Differences**
+- The **REFACTORED CODE** uses `cudaMallocHost`/`cudaFreeHost` for `x` and `gpu_r` (host-pinned memory), instead of `malloc`/`free`.
+  - This is a performance optimization for host-device transfers, not a functional change.
+- The **REFACTORED CODE** includes LASSI-VERIFY witness chain blocks for operational verification (which do not affect output or correctness).
+- The **REFACTORED CODE** preserves all kernel launches, argument values, and verification logic.
+- No changes to the actual computation or output checking logic.
+
+### **c. LASSI-VERIFY Instrumentation**
+- The REFACTORED CODE includes all LASSI-VERIFY blocks as required, and does not alter or omit any.
+
+### **d. Output Verification**
+- Both codes check for mismatches between CPU and GPU results and print ""FAILED"" if any occur.
+- There is no evidence in the output that any test failed in either code.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **a. Content**
+- Both codes print a line for each kernel launch with the format:
+  ```
+  Average 1D kernel (type = ..., order = ..., clip = ...) execution time ... (s)
+  ```
+  and
+  ```
+  Average 2D kernel (type = ..., order = ..., clip = ..., axis = ...) execution time ... (s)
+  ```
+- Both codes print a summary:
+  ```
+  -----------------------------------------------
+  Total kernel execution time: ... (s)
+  -----------------------------------------------
+  ```
+
+### **b. Layout**
+- The **SOURCE CODE** output is tightly packed (no blank lines between lines).
+- The **REFACTORED CODE** output has a blank line between each line.
+- This is a minor formatting difference and does not omit or alter any key information.
+
+### **c. Numerical Values**
+- The per-kernel execution times are slightly higher in the REFACTORED CODE, but within a reasonable range (likely due to system noise or the overhead of LASSI-VERIFY blocks).
+- The total kernel execution time is also slightly higher, but the difference is not extreme and is within the range of expected run-to-run variation.
+
+### **d. Key Details**
+- All kernel types, orders, axes, and clip values are present and correct in both outputs.
+- No output lines are missing or altered in meaning.
+
+---
+
+## 3. **Conclusion**
+
+- **Functionality:** The REFACTORED CODE preserves all intended functionality of the SOURCE CODE. The only changes are performance optimizations and the addition of LASSI-VERIFY blocks, which do not affect correctness.
+- **Output:** The REFACTORED CODE produces nearly equivalent standard output, with only minor formatting differences (extra blank lines) and small, reasonable differences in timing values.
+
+---
+
+**Final Judgment:**
+
+**VALID**
+
+---
+
+**Reasoning:**  
+The REFACTORED CODE is functionally equivalent to the SOURCE CODE and produces nearly identical printed output, with only minor, acceptable formatting and timing differences. All key details and verification logic are preserved.",VALID,none,False
+extrema-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_EXTREMA_1,3,5,1,True,extrema-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_EXTREMA_1_T03_cb5_a1,lassi_fresh,,0.2,success,success,15.1670982837677,0.0,0,PASS,"test1d_entry_valid,test1d_host_alloc_valid,test1d_input_finite_pre_h2d,test1d_device_alloc_valid,test1d_output_buffer_valid_post_d2h,test1d_output_bool_struct_valid_exit,test2d_entry_valid,test2d_host_alloc_valid,test2d_input_finite_pre_h2d,test2d_device_alloc_valid,test2d_output_buffer_valid_post_d2h,test2d_output_bool_struct_valid_exit,main_argc_valid,main_repeat_positive,main_total_time_nonnegative",579,579,0,True,,PASS,"final_result_1d,witness_chain_state,final_result_2d",192,192,0,,0.0,PASS,"input_value_shift_invariance_1d,input_value_shift_invariance_2d,input_negation_sensitivity_1d,input_negation_sensitivity_2d",4,4,0,,,VALID,"Let's systematically evaluate the REFACTORED CODE for both (1) functional equivalence and (2) nearly equivalent standard output compared to the SOURCE CODE.
+
+---
+
+## 1. **Functional Equivalence**
+
+### **a. Core Logic**
+
+- **Kernel Launches:**  
+  Both codes launch the same kernels (`relextrema_1D` and `relextrema_2D`) with identical grid/block configurations and arguments.
+- **Input Generation:**  
+  Both codes fill the input arrays with `rand() % length`, so the test data is generated identically.
+- **Host/Device Transfers:**  
+  The REFACTORED CODE switches host allocations for `x` and `gpu_r` from `malloc`/`free` to `cudaMallocHost`/`cudaFreeHost` (pinned memory). This only affects memory transfer performance, not correctness.
+- **Verification:**  
+  Both codes compare the CPU and GPU results and print ""1D test: FAILED"" or ""2D test: FAILED"" if any mismatch is found.
+- **LASSI-VERIFY Instrumentation:**  
+  The REFACTORED CODE preserves all LASSI-VERIFY blocks exactly as required.
+
+### **b. Subtle Differences**
+
+- **Pinned Memory:**  
+  Using pinned memory for host buffers (`x` and `gpu_r`) is a performance optimization. It does not change the logic or the data being transferred.
+- **Order of Operations:**  
+  The order of kernel launches, memory transfers, and verification is unchanged.
+- **Random Seed:**  
+  Both codes use `rand()`, so unless the random seed is set externally, the input data will be different on each run, but this is true for both codes.
+
+### **c. Error Handling and Resource Management**
+
+- All device and host memory is properly freed in both codes.
+- No changes to error handling or test logic.
+
+**Conclusion:**  
+The REFACTORED CODE is functionally equivalent to the SOURCE CODE.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **a. Output Content**
+
+- **Kernel Timing:**  
+  Both codes print lines of the form:  
+  `Average 1D kernel (type = ..., order = ..., clip = ...) execution time ... (s)`  
+  and  
+  `Average 2D kernel (type = ..., order = ..., clip = ..., axis = ...) execution time ... (s)`
+- **Order and Coverage:**  
+  Both codes loop over the same types, orders, and axes, so the number and order of output lines are identical.
+- **Total Time:**  
+  Both codes print the total kernel execution time at the end.
+
+### **b. Output Formatting**
+
+- The REFACTORED CODE adds a blank line between each output line, e.g.:
+  ```
+  Average 1D kernel (type = int, order = 1, clip = 1) execution time 0.000011 (s)
+
+  Average 1D kernel (type = long, order = 1, clip = 1) execution time 0.000011 (s)
+  ```
+  whereas the SOURCE CODE prints them consecutively without blank lines.
+
+- **Content:**  
+  All key details (type, order, clip, axis, timing) are present and formatted in the same way.
+- **Numerical Values:**  
+  The actual timing values differ slightly, but this is expected and acceptable due to system load, pinned memory, and other runtime factors. The values are in the same range and are reasonable.
+
+### **c. Error Messages**
+
+- Both codes print ""1D test: FAILED"" or ""2D test: FAILED"" if a test fails. No such failures are shown in the provided outputs.
+
+### **d. Final Summary**
+
+- Both codes print the total kernel execution time in the same format.
+
+**Conclusion:**  
+The REFACTORED CODE produces nearly equivalent standard output. The only difference is the presence of extra blank lines between output lines, which is explicitly allowed by the instructions as a minor formatting difference.
+
+---
+
+## 3. **Other Considerations**
+
+- **LASSI-VERIFY Blocks:**  
+  All required blocks are present and unmodified in the REFACTORED CODE.
+- **Performance Metrics:**  
+  The code execution duration is slightly higher in the REFACTORED CODE, but this is not a functional or output issue.
+
+---
+
+## **Final Verdict**
+
+- **Functionality:** Preserved.
+- **Output:** Nearly equivalent, with only minor, allowed formatting differences.
+
+**Conclusion:**  
+**VALID**",VALID,none,False
+extrema-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_EXTREMA_1,3,6,1,True,extrema-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_EXTREMA_1_T03_cb6_a1,lassi_fresh,,0.4,success,success,15.606988906860352,0.0,0,PASS,"test1d_entry_valid,test1d_host_alloc_valid,test1d_input_finite_pre_h2d,test1d_device_alloc_valid,test1d_output_buffer_valid_post_d2h,test1d_output_bool_struct_valid_exit,test2d_entry_valid,test2d_host_alloc_valid,test2d_input_finite_pre_h2d,test2d_device_alloc_valid,test2d_output_buffer_valid_post_d2h,test2d_output_bool_struct_valid_exit,main_argc_valid,main_repeat_positive,main_total_time_nonnegative",579,579,0,True,,PASS,"final_result_1d,witness_chain_state,final_result_2d",192,192,0,,0.0,PASS,"input_value_shift_invariance_1d,input_value_shift_invariance_2d,input_negation_sensitivity_1d,input_negation_sensitivity_2d",4,4,0,,,VALID,"Let's proceed step by step as requested:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **a. Core Functionality**
+- **SOURCE CODE** and **REFACTORED CODE** both:
+  - Allocate host and device memory for input and output arrays.
+  - Fill input arrays with random values.
+  - Launch the same kernels (`relextrema_1D` and `relextrema_2D`) with identical parameters and grid/block configurations.
+  - Copy results back to host and verify correctness against a CPU reference implementation.
+  - Print ""FAILED"" if any mismatch is found.
+  - Accumulate and print total kernel execution time.
+
+### **b. Differences**
+- The **REFACTORED CODE** replaces `malloc`/`free` for host buffers that participate in host-device transfers (`x` and `gpu_r`) with `cudaMallocHost`/`cudaFreeHost` (pinned memory).
+- The **REFACTORED CODE** includes LASSI-VERIFY WITNESS_CHAIN instrumentation blocks, which are not present in the SOURCE CODE, but these are required by the problem statement and do not alter the computational logic or output.
+
+### **c. Impact of Changes**
+- **Pinned memory** only affects transfer speed, not the logic or results.
+- The **REFACTORED CODE** preserves all allocation, initialization, kernel launch, and verification logic.
+- All kernel launches, input data, and correctness checks are unchanged.
+- The LASSI-VERIFY blocks are for verification and do not affect the output or computation.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **a. Output Content**
+- Both codes print, for each kernel launch:
+  - ""Average 1D kernel (type = ..., order = ..., clip = ...) execution time ...""
+  - ""Average 2D kernel (type = ..., order = ..., clip = ..., axis = ...) execution time ...""
+- Both print a summary:
+  - ""-----------------------------------------------""
+  - ""Total kernel execution time: ... (s)""
+  - ""-----------------------------------------------""
+
+### **b. Output Layout**
+- The **SOURCE CODE** prints all lines without blank lines between them.
+- The **REFACTORED CODE** prints each line with a blank line after it.
+
+### **c. Output Values**
+- The execution times are slightly higher in the REFACTORED CODE, but this is expected due to system noise and is within the range of normal variation for such benchmarks.
+- The order, content, and format of the output lines are preserved.
+- The summary block at the end is present and formatted the same way.
+
+### **d. Acceptable Differences**
+- The problem statement allows for minor formatting differences and small numerical differences in timing, as long as the content and layout are preserved and the results are reasonable.
+
+---
+
+## 3. **Conclusion**
+
+### **a. Functionality**
+- The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.
+- All computational logic, correctness checks, and output are preserved.
+
+### **b. Output**
+- The printed output is nearly equivalent in content and layout.
+- Minor formatting differences (extra blank lines) are acceptable per the problem statement.
+- Timing differences are minor and expected.
+
+---
+
+## **Final Verdict**
+
+**VALID**
+
+---
+
+**Reasoning:**  
+The REFACTORED CODE preserves all intended functionality and produces nearly equivalent standard output in both content and layout, with only minor, acceptable differences. The changes (pinned memory, LASSI-VERIFY blocks) do not affect correctness or output.",VALID,none,False
+extrema-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_EXTREMA_1,3,7,1,True,extrema-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_EXTREMA_1_T03_cb7_a1,lassi_fresh,,0.6,success,success,15.167188167572021,0.0,0,PASS,"test1d_entry_valid,test1d_host_alloc_valid,test1d_input_finite_pre_h2d,test1d_device_alloc_valid,test1d_output_buffer_valid_post_d2h,test1d_output_bool_struct_valid_exit,test2d_entry_valid,test2d_host_alloc_valid,test2d_input_finite_pre_h2d,test2d_device_alloc_valid,test2d_output_buffer_valid_post_d2h,test2d_output_bool_struct_valid_exit,main_argc_valid,main_repeat_positive,main_total_time_nonnegative",579,579,0,True,,PASS,"final_result_1d,witness_chain_state,final_result_2d",192,192,0,,0.0,PASS,"input_value_shift_invariance_1d,input_value_shift_invariance_2d,input_negation_sensitivity_1d,input_negation_sensitivity_2d",4,4,0,,,VALID,"Let's analyze the two codes and their outputs for functional and output equivalence.
+
+---
+
+## 1. **Functional Equivalence**
+
+### **SOURCE CODE**
+- Allocates all host-side buffers (`x`, `cpu_r`, `gpu_r`) using `malloc`/`free`.
+- No LASSI-VERIFY instrumentation.
+- For each test, generates random data, copies to device, launches kernel, copies result back, checks correctness, and prints timing.
+
+### **REFACTORED CODE**
+- Allocates all host-side buffers using `cudaMallocHost`/`cudaFreeHost` (pinned memory).
+- **Adds LASSI-VERIFY WITNESS_CHAIN instrumentation**:
+  - Device-side witness chain state and sentinel.
+  - Pre/post kernel tripwire sentinels and witness chain updates.
+  - Harness initialization in `test_1D` (seed from env or default).
+- Otherwise, logic is unchanged: random data generation, kernel launch, correctness check, timing, and output.
+
+#### **Key Points**
+- The only functional change is the use of pinned memory for host buffers, which only affects performance, not correctness.
+- The LASSI-VERIFY blocks are instrumentation for verification and do not alter the computational logic or output.
+- All kernel launches, data movement, and correctness checks are preserved.
+- All function signatures, parameters, and return types are unchanged.
+- All error checks and reporting are preserved.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **SOURCE CODE OUTPUT**
+- Prints a line for each kernel launch, e.g.:
+  ```
+  Average 1D kernel (type = int, order = 1, clip = 1) execution time 0.000007 (s)
+  ```
+- No blank lines between lines.
+- Prints a summary at the end:
+  ```
+  -----------------------------------------------
+  Total kernel execution time: 8.131650 (s)
+  -----------------------------------------------
+  ```
+
+### **REFACTORED CODE OUTPUT**
+- Prints the same lines, but with a blank line between each line, e.g.:
+  ```
+  Average 1D kernel (type = int, order = 1, clip = 1) execution time 0.000011 (s)
+
+  Average 1D kernel (type = long, order = 1, clip = 1) execution time 0.000011 (s)
+
+  ...
+  ```
+- The summary block at the end is identical in content and layout.
+- The numerical values are slightly different (as expected, due to system load, timing, and possibly pinned memory effect), but are of the same order and reasonable.
+- All key details (type, order, clip, axis, timing) are present and in the same format.
+
+#### **Key Points**
+- The only difference is the presence of blank lines between output lines in the REFACTORED CODE.
+- All information, formatting (except for extra blank lines), and summary are preserved.
+- The output is ""nearly equivalent"" as required; the extra blank lines do not omit or obscure any information.
+
+---
+
+## 3. **Metrics**
+
+- Both codes report similar total kernel execution times (8.13s vs 8.32s).
+- Wall-clock code execution durations are similar (13.17s vs 15.16s), which is reasonable given system variability and the use of pinned memory.
+
+---
+
+## 4. **Conclusion**
+
+### **Reasoning**
+- The REFACTORED CODE preserves all intended functionality:
+  - All computational logic, correctness checks, and kernel launches are unchanged.
+  - The use of pinned memory only affects performance, not correctness.
+  - LASSI-VERIFY instrumentation is added, but does not alter output or logic.
+- The printed standard output is nearly equivalent:
+  - All lines and information are present and formatted similarly.
+  - The only difference is extra blank lines, which is acceptable per the instructions.
+  - Numerical values are similar and reasonable.
+- No functionality is lost, and no required output is omitted or altered in meaning.
+
+---
+
+**Final verdict:**
+
+**VALID**",VALID,none,False
+extrema-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_EXTREMA_1,3,8,1,True,extrema-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_EXTREMA_1_T03_cb8_a1,lassi_fresh,,0.8,success,success,15.369710206985474,0.0,0,PASS,"test1d_entry_valid,test1d_host_alloc_valid,test1d_input_finite_pre_h2d,test1d_device_alloc_valid,test1d_output_buffer_valid_post_d2h,test1d_output_bool_struct_valid_exit,test2d_entry_valid,test2d_host_alloc_valid,test2d_input_finite_pre_h2d,test2d_device_alloc_valid,test2d_output_buffer_valid_post_d2h,test2d_output_bool_struct_valid_exit,main_argc_valid,main_repeat_positive,main_total_time_nonnegative",579,579,0,True,,PASS,"final_result_1d,witness_chain_state,final_result_2d",192,192,0,,0.0,PASS,"input_value_shift_invariance_1d,input_value_shift_invariance_2d,input_negation_sensitivity_1d,input_negation_sensitivity_2d",4,4,0,,,VALID,"Let's analyze the two codes and their outputs in detail.
+
+---
+
+## 1. **Functionality Comparison**
+
+### **a. Core Logic**
+- **SOURCE CODE**: Allocates host memory with `malloc` for input and output buffers, device memory with `cudaMalloc`, and uses `cudaMemcpy` for transfers. Runs a set of 1D and 2D kernel tests for various types and orders, timing each, and checks correctness by comparing CPU and GPU results.
+- **REFACTORED CODE**: The only significant change is that host buffers involved in device transfers (`x` and `gpu_r`) are allocated with `cudaMallocHost` (pinned memory) instead of `malloc`. This should only affect transfer performance, not correctness or output. All logic, kernel launches, correctness checks, and output remain unchanged. All LASSI-VERIFY blocks are preserved verbatim.
+
+### **b. LASSI-VERIFY Instrumentation**
+- The REFACTORED CODE includes the LASSI-VERIFY witness chain blocks exactly as required, with no changes to their content or placement.
+
+### **c. Output Validation**
+- Both codes compare CPU and GPU results for correctness and print ""1D test: FAILED"" or ""2D test: FAILED"" if there is a mismatch. There is no evidence in the output that any test failed in either code.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **a. Output Content**
+- Both codes print lines of the form:
+  ```
+  Average 1D kernel (type = int, order = 1, clip = 1) execution time 0.000007 (s)
+  ```
+  and
+  ```
+  Average 2D kernel (type = int, order = 1, clip = 1, axis = 1) execution time 0.000008 (s)
+  ```
+  for all types and orders, followed by a summary:
+  ```
+  -----------------------------------------------
+  Total kernel execution time: 8.131650 (s)
+  -----------------------------------------------
+  ```
+
+### **b. Output Formatting**
+- The REFACTORED CODE adds a blank line between each output line, but all information is present and in the same order.
+- The kernel execution times are slightly higher in the REFACTORED CODE, but this is within the range of expected run-to-run variation and does not indicate a functional or output error.
+
+### **c. Output Values**
+- The kernel execution times are very close between the two codes. Minor differences are expected due to system load, pinned memory overhead, or other runtime factors. The total kernel execution time is also very similar (SOURCE: 8.13s, REFACTORED: 8.31s).
+
+---
+
+## 3. **Metrics Comparison**
+
+- **Code execution duration** is slightly higher in the REFACTORED CODE (15.37s vs 13.17s), but this is not a functional or output issue; it may be due to system load or pinned memory allocation overhead.
+
+---
+
+## 4. **Conclusion**
+
+### **Functional Equivalence**
+- The REFACTORED CODE preserves all intended functionality:
+  - All tests are run for the same types, orders, and axes.
+  - All correctness checks are performed.
+  - All LASSI-VERIFY blocks are present and unmodified.
+  - No test failures are reported.
+
+### **Output Equivalence**
+- The printed output is nearly identical in content and layout. The only difference is the presence of extra blank lines in the REFACTORED CODE, which does not omit or reorder any information.
+- All key details (type, order, axis, execution time, total time) are present and in the same order.
+- Numerical values are within expected variation.
+
+---
+
+**Final Judgment:**  
+**VALID** — The REFACTORED CODE preserves all intended functionality and produces nearly equivalent standard output, with only minor formatting and timing differences that are acceptable.",VALID,none,False

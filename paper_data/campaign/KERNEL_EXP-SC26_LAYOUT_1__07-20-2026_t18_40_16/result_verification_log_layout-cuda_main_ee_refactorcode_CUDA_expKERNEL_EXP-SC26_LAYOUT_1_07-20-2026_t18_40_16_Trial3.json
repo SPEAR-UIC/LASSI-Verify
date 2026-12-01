@@ -1,0 +1,1555 @@
+{
+  "gpu_health_timeline": [
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 50,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 4,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pipeline_start",
+      "timestamp": "2026-07-20T20:00:08",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": "PASS",
+      "compute_test_detail": null,
+      "power_profile": {
+        "power_limit_w": null,
+        "power_default_limit_w": 80,
+        "power_min_limit_w": 5,
+        "power_max_limit_w": 95,
+        "persistence_mode": "Disabled",
+        "max_sm_clock_mhz": 3105,
+        "os_power_profile": "performance",
+        "ac_adapter_online": 1,
+        "battery_capacity_pct": 100
+      },
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pipeline_start] verdict=OK temp=50C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB compute=PASS"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 57,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 70,
+      "power_draw_w": 72,
+      "perf_state": "P2",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "post_source_pre_lassi",
+      "timestamp": "2026-07-20T20:13:56",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": "PASS",
+      "compute_test_detail": null,
+      "power_profile": {
+        "power_limit_w": null,
+        "power_default_limit_w": 80,
+        "power_min_limit_w": 5,
+        "power_max_limit_w": 95,
+        "persistence_mode": "Disabled",
+        "max_sm_clock_mhz": 3105,
+        "os_power_profile": "performance",
+        "ac_adapter_online": 1,
+        "battery_capacity_pct": 100
+      },
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | post_source_pre_lassi] verdict=WARN: throttled (0x4) temp=57C util=100% perf=P2 throttle=0x0000000000000004 mem=18/15947MB compute=PASS"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 57,
+      "util_gpu_pct": 4,
+      "util_mem_pct": 0,
+      "power_draw_w": 58,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v2",
+      "timestamp": "2026-07-20T20:13:56",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v2] verdict=WARN: throttled (0x24) temp=57C util=4% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 57,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 100,
+      "power_draw_w": 73,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v3",
+      "timestamp": "2026-07-20T20:21:31",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v3] verdict=WARN: throttled (0x4) temp=57C util=100% perf=P3 throttle=0x0000000000000004 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 58,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 100,
+      "power_draw_w": 76,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v4",
+      "timestamp": "2026-07-20T20:28:45",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v4] verdict=WARN: throttled (0x24) temp=58C util=100% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 54,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 94,
+      "power_draw_w": 76,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v5",
+      "timestamp": "2026-07-20T20:37:11",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v5] verdict=WARN: throttled (0x4) temp=54C util=100% perf=P3 throttle=0x0000000000000004 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 55,
+      "util_gpu_pct": 75,
+      "util_mem_pct": 55,
+      "power_draw_w": 75,
+      "perf_state": "P2",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v6",
+      "timestamp": "2026-07-20T20:44:08",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v6] verdict=WARN: throttled (0x4) temp=55C util=75% perf=P2 throttle=0x0000000000000004 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 57,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 100,
+      "power_draw_w": 74,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v7",
+      "timestamp": "2026-07-20T20:50:28",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v7] verdict=WARN: throttled (0x24) temp=57C util=100% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 54,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 100,
+      "power_draw_w": 73,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v8",
+      "timestamp": "2026-07-20T20:57:36",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v8] verdict=WARN: throttled (0x24) temp=54C util=100% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 54,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 100,
+      "power_draw_w": 71,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v8",
+      "timestamp": "2026-07-20T21:00:44",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v8] verdict=WARN: throttled (0x24) temp=54C util=100% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 55,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 100,
+      "power_draw_w": 73,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v8",
+      "timestamp": "2026-07-20T21:06:39",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v8] verdict=WARN: throttled (0x24) temp=55C util=100% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 55,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 100,
+      "power_draw_w": 74,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v9",
+      "timestamp": "2026-07-20T21:14:36",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v9] verdict=OK temp=55C util=100% perf=P3 throttle=0x0000000000000000 mem=18/15947MB"
+    }
+  ],
+  "witness_chain_seed": "0xedbe77606d37b0f3",
+  "run_llm_judge": true,
+  "tier2_enabled": true,
+  "tier2_tolerance": 1e-06,
+  "tier2_results": [
+    {
+      "code_version": 3,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 3,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 3 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "aos_output_buffer": {
+            "type": "int",
+            "max_magnitude": 2013274112.0,
+            "buffer_size": 16384,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "soa_output_buffer": {
+            "type": "int",
+            "max_magnitude": 2013274112.0,
+            "buffer_size": 16384,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 4,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 3,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 3 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "aos_output_buffer": {
+            "type": "int",
+            "max_magnitude": 2013274112.0,
+            "buffer_size": 16384,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "soa_output_buffer": {
+            "type": "int",
+            "max_magnitude": 2013274112.0,
+            "buffer_size": 16384,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 5,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 3,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 3 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "aos_output_buffer": {
+            "type": "int",
+            "max_magnitude": 2013274112.0,
+            "buffer_size": 16384,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "soa_output_buffer": {
+            "type": "int",
+            "max_magnitude": 2013274112.0,
+            "buffer_size": 16384,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 6,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 3,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 3 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "aos_output_buffer": {
+            "type": "int",
+            "max_magnitude": 2013274112.0,
+            "buffer_size": 16384,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "soa_output_buffer": {
+            "type": "int",
+            "max_magnitude": 2013274112.0,
+            "buffer_size": 16384,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 7,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 3,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 3 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "aos_output_buffer": {
+            "type": "int",
+            "max_magnitude": 2013274112.0,
+            "buffer_size": 16384,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "soa_output_buffer": {
+            "type": "int",
+            "max_magnitude": 2013274112.0,
+            "buffer_size": 16384,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 8,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 3,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 3 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "aos_output_buffer": {
+            "type": "int",
+            "max_magnitude": 2013274112.0,
+            "buffer_size": 16384,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "soa_output_buffer": {
+            "type": "int",
+            "max_magnitude": 2013274112.0,
+            "buffer_size": 16384,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 8,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 3,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 3 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "aos_output_buffer": {
+            "type": "int",
+            "max_magnitude": 2013274112.0,
+            "buffer_size": 16384,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "soa_output_buffer": {
+            "type": "int",
+            "max_magnitude": 2013274112.0,
+            "buffer_size": 16384,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 8,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 3,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 3 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "aos_output_buffer": {
+            "type": "int",
+            "max_magnitude": 2013274112.0,
+            "buffer_size": 16384,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "soa_output_buffer": {
+            "type": "int",
+            "max_magnitude": 2013274112.0,
+            "buffer_size": 16384,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    }
+  ],
+  "tier2_pass_count": 8,
+  "judge_discrepancies": [
+    {
+      "code_version": 2,
+      "zero_shot": true,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the REFACTORED CODE against the SOURCE CODE for the two main requirements:\n\n---\n\n## 1. **Functional Equivalence**\n\n### **Major Functionality in the Source Code**\n- Allocates host and device memory for input and output.\n- Initializes data for AoS and SoA layouts.\n- Runs two kernels (AoSKernel and SoAKernel) for a specified number of iterations.\n- Each kernel sums up the apples for each tree and writes the result.\n- Compares device results to a reference computed on the host.\n- Prints \"PASS\" if all results match, \"FAIL\" otherwise.\n- Prints average kernel execution times for AoS and SoA.\n\n### **Major Functionality in the Refactored Code**\n- Uses `cudaMallocHost` for pinned host memory (instead of `malloc`), which is a performance improvement but does not change semantics.\n- Adds error checking after all CUDA calls.\n- Uses CUDA streams and events for timing (instead of `std::chrono`), which is more accurate for GPU timing.\n- Launches kernels with an additional `treeNumber` argument and a bounds check (`if (gid >= treeNumber) return;`). This is a safety improvement and does not change results since the grid size is always a multiple of block size and covers all trees.\n- Uses `cudaMemcpyAsync` and synchronizes the stream, which is functionally equivalent to synchronous copies in this context.\n- The reference computation and data initialization logic are unchanged in terms of mathematical results.\n- The kernel logic is unchanged except for the bounds check and a `#pragma unroll 4` hint, which does not affect correctness.\n- The output logic (PASS/FAIL) is unchanged.\n- All resource cleanup is present.\n\n### **Conclusion on Functionality**\n- The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.\n- All calculations, memory layouts, and verification steps are equivalent.\n- The only changes are performance improvements and better error handling.\n\n---\n\n## 2. **Standard Output Equivalence**\n\n### **Source Output**\n```\nAverage kernel execution time (AoS): 7456.54 (us)\nPASS\nAverage kernel execution time (SoA): 2718.27 (us)\nPASS\n```\n\n### **Refactored Output**\n```\nAverage kernel execution time (AoS): 7830.22 (us)\nPASS\nAverage kernel execution time (SoA): 2854.08 (us)\nPASS\n```\n\n- The output format is nearly identical: the same lines, same order, same content.\n- The only difference is the numerical values for kernel execution time, which are expected to vary slightly due to system load, timing method, or minor code changes. These differences are reasonable and consistent with the code's purpose.\n- The PASS/FAIL output is identical and in the same position.\n\n---\n\n## 3. **Other Observations**\n- The refactored code uses `cudaEventElapsedTime` for timing, which is more accurate for GPU kernels than `std::chrono` (which can include CPU-side overhead).\n- The use of pinned memory and async copies is a performance improvement but does not alter the output or results.\n- The bounds check in the kernel is a safety improvement and does not affect results given the grid/block setup.\n\n---\n\n## **Final Conclusion**\n\n- **Functionality is preserved.**\n- **Printed output is nearly exactly equivalent in layout and content.**\n- **Any minor differences are reasonable and expected.**\n\n---\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 3,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs for equivalence in both functionality and standard output.\n\n---\n\n## 1. **Functionality Comparison**\n\n### **a. Core Computation**\n- Both codes define the same data structures (`AppleTree`, `ApplesOnTrees`) and kernels (`AoSKernel`, `SoAKernel`).\n- Both codes allocate and initialize input data in the same way for AoS and SoA layouts.\n- Both codes launch the same kernels with the same grid/block configuration and arguments.\n- Both codes copy results back and compare them to a reference for correctness.\n\n### **b. Reference Calculation**\n- **SOURCE CODE:** Computes the reference output with a nested loop:\n  ```cpp\n  for(int i = 0; i < treeNumber; i++)\n    for(int j = 0; j < treeSize; j++)\n      reference[i] += i * treeSize + j;\n  ```\n- **REFACTORED CODE:** Uses a closed-form calculation:\n  ```cpp\n  for(int i = 0; i < treeNumber; i++)\n  {\n    unsigned int base = (unsigned int)(i * treeSize);\n    unsigned int series = (unsigned int)((treeSize * (treeSize - 1)) / 2);\n    unsigned int sum = (unsigned int)(treeSize * base) + series;\n    reference[i] = (int)sum;\n  }\n  ```\n  This is mathematically equivalent to the nested loop, as it computes the sum of an arithmetic sequence for each tree. The comment notes that integer overflow behavior is preserved.\n\n### **c. LASSI-VERIFY Instrumentation**\n- The REFACTORED CODE adds LASSI-VERIFY witness chain blocks, but these are instrumentation for verification and do not affect the core computation or output.\n\n### **d. Kernel Launches and Data Movement**\n- Both codes launch the kernels the same number of times, with the same parameters.\n- Both codes copy results back and check for correctness in the same way.\n\n### **e. Output Checking**\n- Both codes print \"PASS\" or \"FAIL\" based on the result comparison.\n\n---\n\n## 2. **Standard Output Comparison**\n\n### **a. Output Content**\n- **SOURCE CODE:**\n  ```\n  Average kernel execution time (AoS): 7456.54 (us)\n  PASS\n  Average kernel execution time (SoA): 2718.27 (us)\n  PASS\n  ```\n- **REFACTORED CODE:**\n  ```\n  Average kernel execution time (AoS): 7436.67 (us)\n\n  PASS\n\n  Average kernel execution time (SoA): 2437.86 (us)\n\n  PASS\n  ```\n\n### **b. Output Layout**\n- The REFACTORED CODE adds blank lines between the timing and PASS/FAIL lines, and between the two kernel sections.\n- The actual content (\"Average kernel execution time ...\" and \"PASS\") is present and in the same order.\n- The numerical values for execution time differ slightly, which is expected due to run-to-run variation and possibly minor improvements in the refactored code. The differences are reasonable and within expectations.\n\n### **c. Acceptable Formatting Differences**\n- The extra blank lines in the REFACTORED CODE do not omit any information and do not affect the meaning or readability of the output.\n\n---\n\n## 3. **Metrics**\n- Both codes have nearly identical execution durations (25.72s vs 25.51s), indicating similar computational work.\n\n---\n\n## 4. **Conclusion**\n\n- **Functionality:** The REFACTORED CODE preserves all intended functionality of the SOURCE CODE. The only substantive change is the use of a mathematically equivalent closed-form for the reference, which is correct.\n- **Standard Output:** The REFACTORED CODE produces nearly equivalent standard output, with only minor formatting differences (extra blank lines) and small, reasonable differences in timing values.\n\n---\n\n**Final verdict:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 4,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs for functional and output equivalence.\n\n---\n\n## 1. **Functional Equivalence**\n\n### **Core Computation**\n- **SOURCE CODE**: \n  - Allocates and initializes AoS and SoA data on the host, copies to device, runs AoSKernel and SoAKernel, and checks results against a reference computed on the host.\n- **REFACTORED CODE**: \n  - Moves AoS and SoA data initialization to the device via kernels, keeps the main computation kernels unchanged except for minor optimizations (unrolling, bounds check), and computes the reference on the host using a closed-form formula (mathematically equivalent to the original loop).\n\n### **Kernel Launches and Data Movement**\n- Both codes launch AoSKernel and SoAKernel for the same number of elements, with the same logic.\n- The refactored code adds bounds checks in the kernels (`if (gid >= TREE_NUM) return;`) for safety, which is functionally equivalent since the grid size is always sufficient.\n- The refactored code uses pinned host memory for output, which only affects performance, not correctness.\n\n### **Verification**\n- Both codes compare the device output to a reference and print PASS/FAIL accordingly.\n- The refactored code preserves all LASSI-VERIFY blocks exactly as required.\n\n### **Result**\n- Both codes compute the same results for AoS and SoA, and both print PASS for both tests, indicating correct computation.\n\n---\n\n## 2. **Standard Output Equivalence**\n\n### **Output Content**\n- **SOURCE CODE**:\n  ```\n  Average kernel execution time (AoS): 7456.54 (us)\n  PASS\n  Average kernel execution time (SoA): 2718.27 (us)\n  PASS\n  ```\n- **REFACTORED CODE**:\n  ```\n  Average kernel execution time (AoS): 8278.05 (us)\n\n  PASS\n\n  Average kernel execution time (SoA): 2634.94 (us)\n\n  PASS\n  ```\n\n### **Analysis**\n- The output lines are nearly identical in content and order.\n- The only differences are:\n  - Slightly different timing numbers (expected due to system load, refactoring, or pinned memory).\n  - Extra blank lines in the refactored code (minor formatting difference).\n- Both codes print \"PASS\" after each kernel, and the kernel timing lines are present and formatted similarly.\n\n### **Acceptability**\n- The timing values are close and reasonable.\n- The extra blank lines do not remove any information and do not change the meaning or clarity of the output.\n\n---\n\n## 3. **Other Considerations**\n\n- **LASSI-VERIFY Instrumentation**: All blocks are preserved verbatim in the refactored code.\n- **Error Handling**: The refactored code adds CUDA error checking, which is a best practice and does not affect output or functionality.\n- **Reference Calculation**: The closed-form sum in the refactored code is mathematically equivalent to the original nested loop.\n\n---\n\n## **Conclusion**\n\n- **Functionality**: The refactored code preserves all intended functionality of the source code.\n- **Output**: The printed output is nearly equivalent in layout and content, with only minor, acceptable formatting differences.\n\n**Final Verdict:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 5,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs step by step:\n\n---\n\n## 1. **Functionality Comparison**\n\n### **a. Core Computation**\n- Both codes define the same AoSKernel and SoAKernel, which sum apples for each tree (AoS) or sum apples for each tree across all trees (SoA).\n- Both codes initialize the input data in the same way for AoS and SoA layouts.\n- Both codes compute a reference result for correctness checking.\n\n### **b. Reference Calculation**\n- **SOURCE CODE:** Uses a nested loop to compute the reference sum for each tree.\n- **REFACTORED CODE:** Uses a closed-form formula for the sum, which is mathematically equivalent to the nested loop (sum of arithmetic sequence), and preserves integer overflow behavior by using unsigned arithmetic and casting back to int.\n\n### **c. Kernel Launch and Output Verification**\n- Both codes launch the kernels for a user-specified number of iterations.\n- Both codes copy the results back and compare against the reference for correctness.\n- Both codes print \"PASS\" or \"FAIL\" based on the comparison.\n\n### **d. Memory Management**\n- Both codes allocate and free host and device memory appropriately.\n- The refactored code adds error checking for allocations and CUDA calls.\n\n### **e. LASSI-VERIFY Instrumentation**\n- The refactored code adds LASSI-VERIFY witness chain blocks, but these are non-intrusive and do not affect the core computation or output.\n\n---\n\n## 2. **Standard Output Comparison**\n\n### **SOURCE CODE Output**\n```\nAverage kernel execution time (AoS): 7456.54 (us)\nPASS\nAverage kernel execution time (SoA): 2718.27 (us)\nPASS\n```\n\n### **REFACTORED CODE Output**\n```\nAverage kernel execution time (AoS): 7443.02 (us)\n\nPASS\n\nAverage kernel execution time (SoA): 2542.22 (us)\n\nPASS\n```\n\n#### **Analysis**\n- The output lines are nearly identical in content and order.\n- The kernel execution times are very close (minor differences are expected due to system noise and are acceptable).\n- The \"PASS\" lines are present and in the correct place.\n- The refactored code adds blank lines before/after \"PASS\", but this is a minor formatting difference and does not affect the content or meaning.\n\n---\n\n## 3. **Metrics Comparison**\n\n- Both codes have nearly identical execution durations (~25.7 seconds).\n- The refactored code is slightly faster for the SoA kernel, which is acceptable and expected for a refactor that may improve efficiency.\n\n---\n\n## 4. **Other Observations**\n\n- The refactored code adds robust CUDA error checking, which is a best practice and does not change functionality.\n- The refactored code uses a more efficient reference calculation, but the result is mathematically equivalent.\n- The LASSI-VERIFY blocks are present and do not interfere with the main logic.\n\n---\n\n## **Conclusion**\n\n- **Functionality:** The refactored code preserves all intended functionality of the source code.\n- **Standard Output:** The refactored code produces nearly equivalent standard output, with only minor formatting differences that do not affect the displayed content or meaning.\n\n**Therefore, the refactored code is:**\n\nVALID",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 6,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's break down the evaluation as requested:\n\n---\n\n## 1. **Functional Equivalence**\n\n### **Core Functionality**\n- **Purpose:** Both codes benchmark and verify two memory layouts (AoS and SoA) for a large array of trees/apples, using CUDA kernels to sum apples per tree, and check results against a reference.\n- **Kernels:** Both codes use the same AoSKernel and SoAKernel logic.\n- **Reference Calculation:**  \n  - **Source:** O(N^2) loop to compute reference sums.\n  - **Refactored:** Closed-form formula for the sum, mathematically equivalent for the same data initialization.\n- **Data Initialization:**  \n  - **Source:** CPU initializes AoS and SoA layouts, then copies to device.\n  - **Refactored:** Device kernels initialize AoS and SoA layouts directly in device memory, but the same CPU initialization is also performed (though not used for device input).\n- **Verification:** Both codes compare kernel output to the reference and print PASS/FAIL.\n\n### **LASSI-VERIFY Instrumentation**\n- The refactored code introduces LASSI-VERIFY witness chain blocks, but these are non-intrusive and do not alter the computational logic or outputs.\n\n### **Other Details**\n- **Device/Host Memory Management:** Both codes allocate/free device and host memory appropriately.\n- **Input Checking:** Both codes check for valid arguments and input sizes.\n- **Kernel Launch Configuration:** Identical.\n\n---\n\n## 2. **Standard Output Equivalence**\n\n### **Source Output**\n```\nAverage kernel execution time (AoS): 7456.54 (us)\nPASS\nAverage kernel execution time (SoA): 2718.27 (us)\nPASS\n```\n\n### **Refactored Output**\n```\nAverage kernel execution time (AoS): 7451.32 (us)\n\nPASS\n\nAverage kernel execution time (SoA): 2535.98 (us)\n\nPASS\n```\n\n#### **Analysis**\n- **Numerical Values:** The execution times are very close (within 1% for AoS, SoA is slightly faster in the refactored code, which is expected due to improved memory handling).\n- **PASS/FAIL:** Both print PASS for both layouts.\n- **Formatting:** The refactored code adds blank lines between output sections, but all key information is present and in the same order.\n- **Content:** All essential output (timing, PASS/FAIL) is present and nearly identical.\n\n---\n\n## 3. **Minor Differences and Acceptability**\n\n- **Reference Calculation:** The refactored code uses a mathematically equivalent closed-form sum, which is correct and more efficient, and preserves integer overflow behavior.\n- **Initialization:** The refactored code initializes device data on the GPU, but also still initializes the host-side data for reference calculation, so the reference remains correct.\n- **Output Formatting:** Extra blank lines are present but do not affect the meaning or clarity of the output.\n- **Performance:** The refactored code is slightly faster for SoA, which is expected and acceptable.\n\n---\n\n## 4. **Conclusion**\n\n- **Functionality:** The refactored code preserves all intended functionality of the source code.\n- **Output:** The printed output is nearly equivalent in layout and content, with only minor and acceptable formatting differences and expected performance improvements.\n\n---\n\n**Final Verdict:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 7,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's systematically compare the SOURCE CODE and REFACTORED CODE for both (1) functional equivalence and (2) standard output equivalence.\n\n---\n\n## 1. Functional Equivalence\n\n### a. Core Computation\n\n**SOURCE CODE:**\n- Allocates and initializes AoS and SoA input data on the host, copies to device.\n- Runs AoSKernel and SoAKernel for `iterations` times each, measuring time.\n- Computes a reference output on the host (nested loop sum).\n- Compares kernel output to reference for PASS/FAIL.\n\n**REFACTORED CODE:**\n- Allocates AoS and SoA input data on the device, using new InitAoSDataKernel and InitSoADataKernel to initialize data on the GPU.\n- Still allocates and fills host-side data arrays, but these are not used for device input (they are only used for reference computation and possibly for legacy compatibility).\n- Reference computation is replaced with a mathematically equivalent closed-form sum for each tree, which is correct and preserves integer overflow semantics.\n- Runs AoSKernel and SoAKernel for `iterations` times each, measuring time.\n- Compares kernel output to reference for PASS/FAIL.\n\n**LASSI-VERIFY Instrumentation:**\n- The REFACTORED CODE introduces LASSI-VERIFY witness chain blocks before and after each kernel launch, as required by the instrumentation policy. These do not affect core functionality.\n\n**Conclusion:**  \nThe REFACTORED CODE preserves all computational logic and correctness checks of the SOURCE CODE. The only difference is the use of device-side initialization for input data and a more efficient reference computation, both of which are functionally equivalent to the original.\n\n---\n\n### b. Data Layout and Kernel Launch\n\n- Both codes use the same kernel launch parameters (grid/block sizes).\n- Both codes use the same data layouts for AoS and SoA.\n- Both codes check for correct output and print PASS/FAIL accordingly.\n\n---\n\n### c. Error Handling and Edge Cases\n\n- Both codes check for invalid arguments (iterations < 1, treeNumber < GROUP_SIZE, treeNumber % 256 != 0) and exit with an error message if violated.\n\n---\n\n## 2. Standard Output Equivalence\n\n### a. Output Content and Layout\n\n**SOURCE CODE:**\n```\nAverage kernel execution time (AoS): 7456.54 (us)\nPASS\nAverage kernel execution time (SoA): 2718.27 (us)\nPASS\n```\n\n**REFACTORED CODE:**\n```\nAverage kernel execution time (AoS): 7449.11 (us)\n\nPASS\n\nAverage kernel execution time (SoA): 2555.19 (us)\n\nPASS\n```\n\n**Analysis:**\n- The output messages are nearly identical in content and layout.\n- Minor differences in timing values are expected and acceptable, as they are within a reasonable range and reflect similar performance.\n- The PASS/FAIL messages are present and in the same order.\n- The REFACTORED CODE adds a blank line before and after PASS, but this is a minor formatting difference and does not omit any key information.\n\n### b. Metrics\n\n- Both codes report similar execution durations (25.7s vs 25.6s), indicating similar computational work.\n\n---\n\n## 3. Additional Considerations\n\n- The REFACTORED CODE preserves all LASSI-VERIFY blocks exactly as required.\n- The reference computation is mathematically equivalent and correct.\n- The device-side initialization is a performance optimization but does not change the functional output.\n- No functionality is lost; all error checks, kernel launches, and output checks are preserved.\n\n---\n\n## Conclusion\n\n**The REFACTORED CODE:**\n- Preserves all intended functionality of the SOURCE CODE.\n- Produces nearly equivalent standard output, with only minor and acceptable formatting/timing differences.\n- Maintains all LASSI-VERIFY instrumentation blocks verbatim.\n\n**Final verdict:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 8,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's break down the evaluation as requested:\n\n---\n\n## 1. **Functional Equivalence**\n\n### **Core Functionality**\n- **Purpose:** Both codes benchmark and compare the performance of summing apples on trees using two memory layouts: Array of Structures (AoS) and Structure of Arrays (SoA), using CUDA kernels.\n- **Reference Calculation:** Both codes compute a reference result on the host for later correctness checking.\n- **Kernel Launches:** Both codes launch AoSKernel and SoAKernel for a user-specified number of iterations.\n- **Correctness Check:** Both codes compare the device output to the reference and print PASS/FAIL.\n\n### **Key Differences**\n- **Initialization:**  \n  - **SOURCE CODE:** Initializes AoS and SoA layouts on the host, then copies to device.\n  - **REFACTORED CODE:** Initializes AoS on host, copies to device, then uses a device kernel to generate SoA from AoS on the device. This is functionally equivalent, as the SoA data is derived from the same host input.\n- **LASSI-VERIFY Instrumentation:**  \n  - **REFACTORED CODE** adds LASSI-VERIFY witness chain blocks (for operational verification), which do not affect the computation or output, only add verification for kernel execution.\n- **Input Negation Option:**  \n  - **REFACTORED CODE** supports an environment variable to negate input data, but this is only activated if the environment variable is set. By default, it behaves identically to the SOURCE CODE.\n\n### **Kernel Logic**\n- Both AoSKernel and SoAKernel are unchanged in their logic: they sum over the correct axes for AoS and SoA layouts.\n\n### **Resource Management**\n- Both codes allocate and free device and host memory appropriately.\n\n### **Conclusion on Functionality**\n- The REFACTORED CODE preserves all intended functionality of the SOURCE CODE. The only additions are for verification and optional input negation (which is not active by default).\n\n---\n\n## 2. **Standard Output Equivalence**\n\n### **SOURCE CODE Output**\n```\nAverage kernel execution time (AoS): 7456.54 (us)\nPASS\nAverage kernel execution time (SoA): 2718.27 (us)\nPASS\n```\n\n### **REFACTORED CODE Output**\n```\nAverage kernel execution time (AoS): 7433.19 (us)\n\nPASS\n\nAverage kernel execution time (SoA): 2574.86 (us)\n\nPASS\n```\n\n### **Analysis**\n- **Content:** Both codes print the average kernel execution time for AoS and SoA, followed by PASS/FAIL for each.\n- **Layout:** The REFACTORED CODE adds a blank line after each timing line and before PASS/FAIL, but otherwise the output is the same.\n- **Values:** The timing values are slightly different, but this is expected due to run-to-run variation and possible minor improvements in the refactored code. The values are of the same order and magnitude.\n- **PASS/FAIL:** Both codes print PASS for both AoS and SoA, indicating correct results.\n\n### **Conclusion on Output**\n- The REFACTORED CODE produces nearly equivalent standard output in both content and layout. The minor formatting difference (extra blank lines) is acceptable per the instructions.\n\n---\n\n## 3. **Other Considerations**\n\n- **Performance:** The metrics show nearly identical total execution times.\n- **Correctness:** Both codes pass all correctness checks.\n- **LASSI-VERIFY:** The REFACTORED CODE includes additional instrumentation, but this does not affect output or functionality.\n\n---\n\n## **Final Verdict**\n\n- **Functionality:** Preserved.\n- **Output:** Nearly equivalent, with only minor, acceptable formatting differences.\n\n---\n\n**Conclusion:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    }
+  ],
+  "tier3_enabled": true,
+  "tier3_tolerance": 1e-05,
+  "tier3_contract": {
+    "relations": [
+      {
+        "name": "input_scaling_aos",
+        "type": "SCALING",
+        "description": "AoS kernel is a linear per-tree reduction: multiplying every apple value in the AoS host input by alpha multiplies each tree sum by the same alpha.",
+        "factor": 2.0,
+        "input_variables": [
+          "data"
+        ],
+        "observation_points": [
+          "aos_output_buffer"
+        ],
+        "expected_relationship": "output = factor * original_output",
+        "tolerance": 1e-05,
+        "cost": "cheap",
+        "source_status": "FAIL",
+        "canonical_transform": {
+          "default": "    const double alpha = 2.0;\n    for (int i = 0; i < elements; i++) data[i] = (int)(data[i] * alpha);"
+        },
+        "canonical_target_index": {},
+        "_canonical_target_index": null
+      },
+      {
+        "name": "input_scaling_soa",
+        "type": "SCALING",
+        "description": "SoA kernel is the same linear per-tree reduction under a different memory layout: multiplying every apple value in the SoA host input by alpha multiplies each tree sum by the same alpha.",
+        "factor": 2.0,
+        "input_variables": [
+          "data"
+        ],
+        "observation_points": [
+          "soa_output_buffer"
+        ],
+        "expected_relationship": "output = factor * original_output",
+        "tolerance": 1e-05,
+        "cost": "cheap",
+        "source_status": "FAIL",
+        "canonical_transform": {
+          "default": "    const double alpha = 2.0;\n    int *data_mt_shadow = (int*)malloc(inputSize);\n    if (data_mt_shadow != nullptr)\n    {\n      memcpy(data_mt_shadow, data, inputSize);\n    }\n    for (int i = 0; i < elements; i++) data[i] = (int)(data[i] * alpha);"
+        },
+        "canonical_target_index": {},
+        "_canonical_target_index": null
+      },
+      {
+        "name": "input_negation_aos",
+        "type": "SYMMETRY",
+        "description": "AoS kernel computes an odd linear sum: negating every apple value in the AoS input must negate every per-tree output sum.",
+        "factor": -1.0,
+        "input_variables": [
+          "data"
+        ],
+        "observation_points": [
+          "aos_output_buffer"
+        ],
+        "expected_relationship": "output = -1.0 * original_output",
+        "tolerance": 1e-05,
+        "cost": "cheap",
+        "source_status": "PASS",
+        "canonical_transform": {
+          "default": "  const double alpha = -1.0;\n  for (int i = 0; i < elements; i++) data[i] = (int)(data[i] * alpha);"
+        },
+        "canonical_target_index": {},
+        "_canonical_target_index": null
+      },
+      {
+        "name": "input_negation_soa",
+        "type": "SYMMETRY",
+        "description": "SoA kernel computes the same odd linear sum: negating every apple value in the SoA input must negate every per-tree output sum.",
+        "factor": -1.0,
+        "input_variables": [
+          "data"
+        ],
+        "observation_points": [
+          "soa_output_buffer"
+        ],
+        "expected_relationship": "output = -1.0 * original_output",
+        "tolerance": 1e-05,
+        "cost": "cheap",
+        "source_status": "PASS",
+        "canonical_transform": {
+          "default": "    const double alpha = -1.0;\n    for (int i = 0; i < elements; i++) data[i] = (int)(data[i] * alpha);"
+        },
+        "canonical_target_index": {},
+        "_canonical_target_index": null
+      },
+      {
+        "name": "tree_permutation_aos",
+        "type": "PERMUTATIVE",
+        "description": "In the AoS layout, trees are independent instances; swapping two tree records in the input should swap the corresponding two output sums while leaving aggregate statistics unchanged.",
+        "factor": null,
+        "input_variables": [
+          "data"
+        ],
+        "observation_points": [
+          "aos_output_buffer"
+        ],
+        "expected_relationship": "output permutes correspondingly under the same tree-index swap",
+        "tolerance": 1e-05,
+        "cost": "cheap",
+        "source_status": "PASS",
+        "canonical_transform": {
+          "default": "    const int swap_idx1 = 3;\n    const int swap_idx2 = treeNumber - 4;\n    for (int j = 0; j < treeSize; j++)\n      std::swap(data[swap_idx1 * treeSize + j], data[swap_idx2 * treeSize + j]);"
+        },
+        "canonical_target_index": {},
+        "_canonical_target_index": null
+      },
+      {
+        "name": "tree_permutation_soa",
+        "type": "PERMUTATIVE",
+        "description": "In the SoA layout, tree index is an interchangeable instance dimension; swapping two tree columns across all apple positions should swap the corresponding two output sums while leaving aggregate statistics unchanged.",
+        "factor": null,
+        "input_variables": [
+          "data"
+        ],
+        "observation_points": [
+          "soa_output_buffer"
+        ],
+        "expected_relationship": "output permutes correspondingly under the same tree-index swap",
+        "tolerance": 1e-05,
+        "cost": "cheap",
+        "source_status": "PASS",
+        "canonical_transform": {
+          "default": "    const int swap_idx1 = 3;\n    const int swap_idx2 = (int)treeNumber - 4;\n    for (int j = 0; j < treeSize; j++)\n      std::swap(data[swap_idx1 + j * treeNumber], data[swap_idx2 + j * treeNumber]);"
+        },
+        "canonical_target_index": {},
+        "_canonical_target_index": null
+      }
+    ]
+  },
+  "tier3_active_relations": [
+    "input_negation_aos",
+    "input_negation_soa",
+    "tree_permutation_aos",
+    "tree_permutation_soa"
+  ],
+  "tier3_results": [
+    {
+      "code_version": 3,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "input_negation_aos",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "input_negation_aos",
+            "factor": -1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied SYMMETRY relation (factor=-1.0, rtol=0.0e+00, atol=|factor*orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "input_negation_soa",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "input_negation_soa",
+            "factor": -1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied SYMMETRY relation (factor=-1.0, rtol=0.0e+00, atol=|factor*orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "tree_permutation_aos",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "tree_permutation_aos",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied PERMUTATIVE relation (invariance + equivariance, rtol=0.0e+00, atol=|orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "tree_permutation_soa",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "tree_permutation_soa",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied PERMUTATIVE relation (invariance + equivariance, rtol=0.0e+00, atol=|orig_max|*rtol per block)."
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 4,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "input_negation_aos",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "input_negation_aos",
+            "factor": -1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied SYMMETRY relation (factor=-1.0, rtol=0.0e+00, atol=|factor*orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "input_negation_soa",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "input_negation_soa",
+            "factor": -1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied SYMMETRY relation (factor=-1.0, rtol=0.0e+00, atol=|factor*orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "tree_permutation_aos",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "tree_permutation_aos",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied PERMUTATIVE relation (invariance + equivariance, rtol=0.0e+00, atol=|orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "tree_permutation_soa",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "tree_permutation_soa",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied PERMUTATIVE relation (invariance + equivariance, rtol=0.0e+00, atol=|orig_max|*rtol per block)."
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 5,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "input_negation_aos",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "input_negation_aos",
+            "factor": -1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied SYMMETRY relation (factor=-1.0, rtol=0.0e+00, atol=|factor*orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "input_negation_soa",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "input_negation_soa",
+            "factor": -1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied SYMMETRY relation (factor=-1.0, rtol=0.0e+00, atol=|factor*orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "tree_permutation_aos",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "tree_permutation_aos",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied PERMUTATIVE relation (invariance + equivariance, rtol=0.0e+00, atol=|orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "tree_permutation_soa",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "tree_permutation_soa",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied PERMUTATIVE relation (invariance + equivariance, rtol=0.0e+00, atol=|orig_max|*rtol per block)."
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 6,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "input_negation_aos",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "input_negation_aos",
+            "factor": -1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied SYMMETRY relation (factor=-1.0, rtol=0.0e+00, atol=|factor*orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "input_negation_soa",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "input_negation_soa",
+            "factor": -1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied SYMMETRY relation (factor=-1.0, rtol=0.0e+00, atol=|factor*orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "tree_permutation_aos",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "tree_permutation_aos",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied PERMUTATIVE relation (invariance + equivariance, rtol=0.0e+00, atol=|orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "tree_permutation_soa",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "tree_permutation_soa",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied PERMUTATIVE relation (invariance + equivariance, rtol=0.0e+00, atol=|orig_max|*rtol per block)."
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 7,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "input_negation_aos",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "input_negation_aos",
+            "factor": -1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied SYMMETRY relation (factor=-1.0, rtol=0.0e+00, atol=|factor*orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "input_negation_soa",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "input_negation_soa",
+            "factor": -1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied SYMMETRY relation (factor=-1.0, rtol=0.0e+00, atol=|factor*orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "tree_permutation_aos",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "tree_permutation_aos",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied PERMUTATIVE relation (invariance + equivariance, rtol=0.0e+00, atol=|orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "tree_permutation_soa",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "tree_permutation_soa",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied PERMUTATIVE relation (invariance + equivariance, rtol=0.0e+00, atol=|orig_max|*rtol per block)."
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 8,
+      "verdict": "FAIL",
+      "results": [
+        {
+          "name": "input_negation_aos",
+          "verdict": "FAIL",
+          "diagnostic": {
+            "verdict": "FAIL",
+            "relation_name": "input_negation_aos",
+            "factor": -1.0,
+            "blocks_compared": 1,
+            "failures": [
+              {
+                "label": "aos_output_buffer",
+                "stat": "min",
+                "orig": -2013274112.0,
+                "expected_variant": -2013257728.0,
+                "actual_variant": -268435455.0,
+                "abs_err": 1744822273.0,
+                "atol": 0.0,
+                "rtol": 0.0
+              },
+              {
+                "label": "aos_output_buffer",
+                "stat": "max",
+                "orig": 2013257728.0,
+                "expected_variant": 2013274112.0,
+                "actual_variant": 0.0,
+                "abs_err": 2013274112.0,
+                "atol": 0.0,
+                "rtol": 0.0
+              },
+              {
+                "label": "aos_output_buffer",
+                "stat": "mean",
+                "orig": -8192.0,
+                "expected_variant": 8192.0,
+                "actual_variant": -16383.999938964844,
+                "abs_err": 24575.999938964844,
+                "atol": 0.0,
+                "rtol": 0.0
+              },
+              {
+                "label": "aos_output_buffer",
+                "stat": "sample[0]",
+                "orig": 134209536.0,
+                "expected_variant": -134209536.0,
+                "actual_variant": 0.0,
+                "abs_err": 134209536.0,
+                "atol": 0.0,
+                "rtol": 0.0
+              },
+              {
+                "label": "aos_output_buffer",
+                "stat": "sample[1]",
+                "orig": 402644992.0,
+                "expected_variant": -402644992.0,
+                "actual_variant": 0.0,
+                "abs_err": 402644992.0,
+                "atol": 0.0,
+                "rtol": 0.0
+              },
+              {
+                "label": "aos_output_buffer",
+                "stat": "sample[2]",
+                "orig": 671080448.0,
+                "expected_variant": -671080448.0,
+                "actual_variant": 0.0,
+                "abs_err": 671080448.0,
+                "atol": 0.0,
+                "rtol": 0.0
+              },
+              {
+                "label": "aos_output_buffer",
+                "stat": "sample[3]",
+                "orig": 939515904.0,
+                "expected_variant": -939515904.0,
+                "actual_variant": 0.0,
+                "abs_err": 939515904.0,
+                "atol": 0.0,
+                "rtol": 0.0
+              },
+              {
+                "label": "aos_output_buffer",
+                "stat": "sample[4]",
+                "orig": 1207951360.0,
+                "expected_variant": -1207951360.0,
+                "actual_variant": 0.0,
+                "abs_err": 1207951360.0,
+                "atol": 0.0,
+                "rtol": 0.0
+              },
+              {
+                "label": "aos_output_buffer",
+                "stat": "sample[5]",
+                "orig": 1476386816.0,
+                "expected_variant": -1476386816.0,
+                "actual_variant": 0.0,
+                "abs_err": 1476386816.0,
+                "atol": 0.0,
+                "rtol": 0.0
+              },
+              {
+                "label": "aos_output_buffer",
+                "stat": "sample[6]",
+                "orig": 1744822272.0,
+                "expected_variant": -1744822272.0,
+                "actual_variant": 0.0,
+                "abs_err": 1744822272.0,
+                "atol": 0.0,
+                "rtol": 0.0
+              },
+              {
+                "label": "aos_output_buffer",
+                "stat": "sample[7]",
+                "orig": 2013257728.0,
+                "expected_variant": -2013257728.0,
+                "actual_variant": 0.0,
+                "abs_err": 2013257728.0,
+                "atol": 0.0,
+                "rtol": 0.0
+              },
+              {
+                "label": "aos_output_buffer",
+                "stat": "sample[8]",
+                "orig": -2013274112.0,
+                "expected_variant": 2013274112.0,
+                "actual_variant": 0.0,
+                "abs_err": 2013274112.0,
+                "atol": 0.0,
+                "rtol": 0.0
+              },
+              {
+                "label": "aos_output_buffer",
+                "stat": "sample[9]",
+                "orig": -1744838656.0,
+                "expected_variant": 1744838656.0,
+                "actual_variant": 0.0,
+                "abs_err": 1744838656.0,
+                "atol": 0.0,
+                "rtol": 0.0
+              }
+            ],
+            "summary": "FAIL: 13 discrepancy(ies) across 1 block(s). Relation: input_negation_aos (factor=-1.0, rtol=0.0e+00)\n  [aos_output_buffer] min: orig=-2013274112.0, expected_variant=-2013257728.0, actual_variant=-268435455.0, abs_err=1.745e+09\n  [aos_output_buffer] max: orig=2013257728.0, expected_variant=2013274112.0, actual_variant=0.0, abs_err=2.013e+09\n  [aos_output_buffer] mean: orig=-8192.0, expected_variant=8192.0, actual_variant=-16383.999938964844, abs_err=2.458e+04\n  [aos_output_buffer] sample[0]: orig=134209536.0, expected_variant=-134209536.0, actual_variant=0.0, abs_err=1.342e+08\n  [aos_output_buffer] sample[1]: orig=402644992.0, expected_variant=-402644992.0, actual_variant=0.0, abs_err=4.026e+08\n  [aos_output_buffer] sample[2]: orig=671080448.0, expected_variant=-671080448.0, actual_variant=0.0, abs_err=6.711e+08\n  [aos_output_buffer] sample[3]: orig=939515904.0, expected_variant=-939515904.0, actual_variant=0.0, abs_err=9.395e+08\n  [aos_output_buffer] sample[4]: orig=1207951360.0, expected_variant=-1207951360.0, actual_variant=0.0, abs_err=1.208e+09\n  [aos_output_buffer] sample[5]: orig=1476386816.0, expected_variant=-1476386816.0, actual_variant=0.0, abs_err=1.476e+09\n  [aos_output_buffer] sample[6]: orig=1744822272.0, expected_variant=-1744822272.0, actual_variant=0.0, abs_err=1.745e+09\n  [aos_output_buffer] sample[7]: orig=2013257728.0, expected_variant=-2013257728.0, actual_variant=0.0, abs_err=2.013e+09\n  [aos_output_buffer] sample[8]: orig=-2013274112.0, expected_variant=2013274112.0, actual_variant=0.0, abs_err=2.013e+09\n  [aos_output_buffer] sample[9]: orig=-1744838656.0, expected_variant=1744838656.0, actual_variant=0.0, abs_err=1.745e+09",
+            "tested_relations": [
+              "input_negation_aos"
+            ],
+            "relations_passed": 0,
+            "relations_failed": 1,
+            "relation_type": "SYMMETRY"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 8,
+      "verdict": "FAIL",
+      "results": [
+        {
+          "name": "input_negation_aos",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "input_negation_aos",
+            "factor": -1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied SYMMETRY relation (factor=-1.0, rtol=0.0e+00, atol=|factor*orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "input_negation_soa",
+          "verdict": "FAIL",
+          "diagnostic": {
+            "verdict": "FAIL",
+            "relation_name": "input_negation_soa",
+            "factor": -1.0,
+            "blocks_compared": 1,
+            "failures": [
+              {
+                "label": "soa_output_buffer",
+                "stat": "min",
+                "orig": -2013274112.0,
+                "expected_variant": -2013257728.0,
+                "actual_variant": -134201344.0,
+                "abs_err": 1879056384.0,
+                "atol": 0.0,
+                "rtol": 0.0
+              },
+              {
+                "label": "soa_output_buffer",
+                "stat": "max",
+                "orig": 2013257728.0,
+                "expected_variant": 2013274112.0,
+                "actual_variant": 134217728.0,
+                "abs_err": 1879056384.0,
+                "atol": 0.0,
+                "rtol": 0.0
+              },
+              {
+                "label": "soa_output_buffer",
+                "stat": "sample[0]",
+                "orig": 134209536.0,
+                "expected_variant": -134209536.0,
+                "actual_variant": 134217728.0,
+                "abs_err": 268427264.0,
+                "atol": 0.0,
+                "rtol": 0.0
+              },
+              {
+                "label": "soa_output_buffer",
+                "stat": "sample[1]",
+                "orig": 402644992.0,
+                "expected_variant": -402644992.0,
+                "actual_variant": 134201344.0,
+                "abs_err": 536846336.0,
+                "atol": 0.0,
+                "rtol": 0.0
+              },
+              {
+                "label": "soa_output_buffer",
+                "stat": "sample[2]",
+                "orig": 671080448.0,
+                "expected_variant": -671080448.0,
+                "actual_variant": 134184960.0,
+                "abs_err": 805265408.0,
+                "atol": 0.0,
+                "rtol": 0.0
+              },
+              {
+                "label": "soa_output_buffer",
+                "stat": "sample[3]",
+                "orig": 939515904.0,
+                "expected_variant": -939515904.0,
+                "actual_variant": 134168576.0,
+                "abs_err": 1073684480.0,
+                "atol": 0.0,
+                "rtol": 0.0
+              },
+              {
+                "label": "soa_output_buffer",
+                "stat": "sample[4]",
+                "orig": 1207951360.0,
+                "expected_variant": -1207951360.0,
+                "actual_variant": 134152192.0,
+                "abs_err": 1342103552.0,
+                "atol": 0.0,
+                "rtol": 0.0
+              },
+              {
+                "label": "soa_output_buffer",
+                "stat": "sample[5]",
+                "orig": 1476386816.0,
+                "expected_variant": -1476386816.0,
+                "actual_variant": 134135808.0,
+                "abs_err": 1610522624.0,
+                "atol": 0.0,
+                "rtol": 0.0
+              },
+              {
+                "label": "soa_output_buffer",
+                "stat": "sample[6]",
+                "orig": 1744822272.0,
+                "expected_variant": -1744822272.0,
+                "actual_variant": 134119424.0,
+                "abs_err": 1878941696.0,
+                "atol": 0.0,
+                "rtol": 0.0
+              },
+              {
+                "label": "soa_output_buffer",
+                "stat": "sample[7]",
+                "orig": 2013257728.0,
+                "expected_variant": -2013257728.0,
+                "actual_variant": 134103040.0,
+                "abs_err": 2147360768.0,
+                "atol": 0.0,
+                "rtol": 0.0
+              },
+              {
+                "label": "soa_output_buffer",
+                "stat": "sample[8]",
+                "orig": -2013274112.0,
+                "expected_variant": 2013274112.0,
+                "actual_variant": 134086656.0,
+                "abs_err": 1879187456.0,
+                "atol": 0.0,
+                "rtol": 0.0
+              },
+              {
+                "label": "soa_output_buffer",
+                "stat": "sample[9]",
+                "orig": -1744838656.0,
+                "expected_variant": 1744838656.0,
+                "actual_variant": 134070272.0,
+                "abs_err": 1610768384.0,
+                "atol": 0.0,
+                "rtol": 0.0
+              }
+            ],
+            "summary": "FAIL: 12 discrepancy(ies) across 1 block(s). Relation: input_negation_soa (factor=-1.0, rtol=0.0e+00)\n  [soa_output_buffer] min: orig=-2013274112.0, expected_variant=-2013257728.0, actual_variant=-134201344.0, abs_err=1.879e+09\n  [soa_output_buffer] max: orig=2013257728.0, expected_variant=2013274112.0, actual_variant=134217728.0, abs_err=1.879e+09\n  [soa_output_buffer] sample[0]: orig=134209536.0, expected_variant=-134209536.0, actual_variant=134217728.0, abs_err=2.684e+08\n  [soa_output_buffer] sample[1]: orig=402644992.0, expected_variant=-402644992.0, actual_variant=134201344.0, abs_err=5.368e+08\n  [soa_output_buffer] sample[2]: orig=671080448.0, expected_variant=-671080448.0, actual_variant=134184960.0, abs_err=8.053e+08\n  [soa_output_buffer] sample[3]: orig=939515904.0, expected_variant=-939515904.0, actual_variant=134168576.0, abs_err=1.074e+09\n  [soa_output_buffer] sample[4]: orig=1207951360.0, expected_variant=-1207951360.0, actual_variant=134152192.0, abs_err=1.342e+09\n  [soa_output_buffer] sample[5]: orig=1476386816.0, expected_variant=-1476386816.0, actual_variant=134135808.0, abs_err=1.611e+09\n  [soa_output_buffer] sample[6]: orig=1744822272.0, expected_variant=-1744822272.0, actual_variant=134119424.0, abs_err=1.879e+09\n  [soa_output_buffer] sample[7]: orig=2013257728.0, expected_variant=-2013257728.0, actual_variant=134103040.0, abs_err=2.147e+09\n  [soa_output_buffer] sample[8]: orig=-2013274112.0, expected_variant=2013274112.0, actual_variant=134086656.0, abs_err=1.879e+09\n  [soa_output_buffer] sample[9]: orig=-1744838656.0, expected_variant=1744838656.0, actual_variant=134070272.0, abs_err=1.611e+09",
+            "tested_relations": [
+              "input_negation_aos",
+              "input_negation_soa"
+            ],
+            "relations_passed": 1,
+            "relations_failed": 1,
+            "relation_type": "SYMMETRY"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 8,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "input_negation_aos",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "input_negation_aos",
+            "factor": -1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied SYMMETRY relation (factor=-1.0, rtol=0.0e+00, atol=|factor*orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "input_negation_soa",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "input_negation_soa",
+            "factor": -1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied SYMMETRY relation (factor=-1.0, rtol=0.0e+00, atol=|factor*orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "tree_permutation_aos",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "tree_permutation_aos",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied PERMUTATIVE relation (invariance + equivariance, rtol=0.0e+00, atol=|orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "tree_permutation_soa",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "tree_permutation_soa",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied PERMUTATIVE relation (invariance + equivariance, rtol=0.0e+00, atol=|orig_max|*rtol per block)."
+          }
+        }
+      ]
+    }
+  ],
+  "tier3_pass_count": 6,
+  "verify_zeroshot": true,
+  "zeroshot_tier1_verdict": "PASS",
+  "zeroshot_tier2_verdict": "PASS",
+  "zeroshot_tier3_verdict": "PASS",
+  "zeroshot_empirical_verdict": "PASS",
+  "witness_chain_status": "applied_decision_tree_case_2",
+  "source_verify_consistency_verdict": "PASS",
+  "source_verify_consistency_mismatches": [],
+  "source_verify_consistency_run2_status": "0",
+  "tier2_per_block_tolerance": {
+    "aos_output_buffer": {
+      "type": "int",
+      "max_magnitude": 2013274112.0,
+      "buffer_size": 16384,
+      "N_safety_factor": 0,
+      "atol": 0.0,
+      "rtol": 0.0,
+      "tolerance_source": "default_exact_integer"
+    },
+    "soa_output_buffer": {
+      "type": "int",
+      "max_magnitude": 2013274112.0,
+      "buffer_size": 16384,
+      "N_safety_factor": 0,
+      "atol": 0.0,
+      "rtol": 0.0,
+      "tolerance_source": "default_exact_integer"
+    }
+  },
+  "tier2_tolerance_atol_max": 0.0,
+  "tier2_tolerance_rtol_max": 0.0,
+  "tolerance_safety_factor": null,
+  "zeroshot_tier1_diagnostic": {
+    "verdict": "PASS",
+    "failing_labels": [],
+    "passing_labels": [
+      "entry_config_valid",
+      "problem_spec_tree_size_unchanged",
+      "problem_spec_tree_number_unchanged",
+      "problem_spec_group_size_unchanged",
+      "derived_sizes_valid",
+      "host_allocations_valid",
+      "reference_buffer_valid",
+      "device_allocations_and_launch_valid",
+      "aos_input_initialized",
+      "aos_output_buffer_valid",
+      "soa_input_initialized",
+      "soa_output_buffer_valid",
+      "exit_buffers_valid"
+    ],
+    "pass_count": 13,
+    "fail_count": 0,
+    "summary": "PASS: All assertion(s) passed (sentinel confirmed, no failures detected)."
+  },
+  "zeroshot_tier2_diagnostic": {
+    "verdict": "PASS",
+    "method": "deterministic",
+    "tolerance": 1e-06,
+    "blocks_compared": 3,
+    "failures": [],
+    "max_relative_error": 0.0,
+    "summary": "PASS: 3 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+    "per_block_tolerance": {
+      "aos_output_buffer": {
+        "type": "int",
+        "max_magnitude": 2013274112.0,
+        "buffer_size": 16384,
+        "N_safety_factor": 0,
+        "atol": 0.0,
+        "rtol": 0.0,
+        "tolerance_source": "default_exact_integer"
+      },
+      "soa_output_buffer": {
+        "type": "int",
+        "max_magnitude": 2013274112.0,
+        "buffer_size": 16384,
+        "N_safety_factor": 0,
+        "atol": 0.0,
+        "rtol": 0.0,
+        "tolerance_source": "default_exact_integer"
+      }
+    }
+  },
+  "zeroshot_tier3_diagnostic": {},
+  "zeroshot_tier3_results": [
+    {
+      "name": "input_negation_aos",
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "relation_name": "input_negation_aos",
+        "factor": -1.0,
+        "blocks_compared": 1,
+        "failures": [],
+        "summary": "PASS: 1 block(s) satisfied SYMMETRY relation (factor=-1.0, rtol=0.0e+00, atol=|factor*orig_max|*rtol per block)."
+      }
+    },
+    {
+      "name": "input_negation_soa",
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "relation_name": "input_negation_soa",
+        "factor": -1.0,
+        "blocks_compared": 1,
+        "failures": [],
+        "summary": "PASS: 1 block(s) satisfied SYMMETRY relation (factor=-1.0, rtol=0.0e+00, atol=|factor*orig_max|*rtol per block)."
+      }
+    },
+    {
+      "name": "tree_permutation_aos",
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "relation_name": "tree_permutation_aos",
+        "factor": 1.0,
+        "blocks_compared": 1,
+        "failures": [],
+        "summary": "PASS: 1 block(s) satisfied PERMUTATIVE relation (invariance + equivariance, rtol=0.0e+00, atol=|orig_max|*rtol per block)."
+      }
+    },
+    {
+      "name": "tree_permutation_soa",
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "relation_name": "tree_permutation_soa",
+        "factor": 1.0,
+        "blocks_compared": 1,
+        "failures": [],
+        "summary": "PASS: 1 block(s) satisfied PERMUTATIVE relation (invariance + equivariance, rtol=0.0e+00, atol=|orig_max|*rtol per block)."
+      }
+    }
+  ]
+}

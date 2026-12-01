@@ -1,0 +1,791 @@
+{
+  "gpu_health_timeline": [
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 39,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pipeline_start",
+      "timestamp": "2026-07-23T00:31:21",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": "PASS",
+      "compute_test_detail": null,
+      "power_profile": {
+        "power_limit_w": null,
+        "power_default_limit_w": 80,
+        "power_min_limit_w": 5,
+        "power_max_limit_w": 95,
+        "persistence_mode": "Disabled",
+        "max_sm_clock_mhz": 3105,
+        "os_power_profile": "performance",
+        "ac_adapter_online": 1,
+        "battery_capacity_pct": 100
+      },
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pipeline_start] verdict=OK temp=39C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB compute=PASS"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 44,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 25,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "post_source_pre_lassi",
+      "timestamp": "2026-07-23T00:39:18",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": "PASS",
+      "compute_test_detail": null,
+      "power_profile": {
+        "power_limit_w": null,
+        "power_default_limit_w": 80,
+        "power_min_limit_w": 5,
+        "power_max_limit_w": 95,
+        "persistence_mode": "Disabled",
+        "max_sm_clock_mhz": 3105,
+        "os_power_profile": "performance",
+        "ac_adapter_online": 1,
+        "battery_capacity_pct": 100
+      },
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | post_source_pre_lassi] verdict=WARN: throttled (0x24) temp=44C util=0% perf=P3 throttle=0x0000000000000024 mem=18/15947MB compute=PASS"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 44,
+      "util_gpu_pct": 4,
+      "util_mem_pct": 0,
+      "power_draw_w": 25,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v2",
+      "timestamp": "2026-07-23T00:39:18",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v2] verdict=WARN: throttled (0x24) temp=44C util=4% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 44,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 25,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v3",
+      "timestamp": "2026-07-23T00:43:13",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v3] verdict=WARN: throttled (0x24) temp=44C util=0% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 44,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 25,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v4",
+      "timestamp": "2026-07-23T00:47:47",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v4] verdict=WARN: throttled (0x24) temp=44C util=0% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 38,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v4",
+      "timestamp": "2026-07-23T00:50:56",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v4] verdict=OK temp=38C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 41,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 25,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v5",
+      "timestamp": "2026-07-23T00:58:45",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v5] verdict=WARN: throttled (0x24) temp=41C util=0% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 42,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 25,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v6",
+      "timestamp": "2026-07-23T01:03:50",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v6] verdict=WARN: throttled (0x24) temp=42C util=0% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 41,
+      "util_gpu_pct": 1,
+      "util_mem_pct": 0,
+      "power_draw_w": 25,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v7",
+      "timestamp": "2026-07-23T01:13:04",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v7] verdict=WARN: throttled (0x24) temp=41C util=1% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 42,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 25,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v8",
+      "timestamp": "2026-07-23T01:17:00",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v8] verdict=WARN: throttled (0x24) temp=42C util=0% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 42,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 25,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v9",
+      "timestamp": "2026-07-23T01:20:59",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v9] verdict=WARN: throttled (0x24) temp=42C util=0% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 42,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 25,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v10",
+      "timestamp": "2026-07-23T01:24:41",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v10] verdict=WARN: throttled (0x24) temp=42C util=0% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    }
+  ],
+  "witness_chain_seed": "0xcc9ad82b53530517",
+  "run_llm_judge": true,
+  "tier2_enabled": true,
+  "tier2_tolerance": 1e-06,
+  "tier2_results": [
+    {
+      "code_version": 3,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_path_distance_matrix": {
+            "type": "unsigned int",
+            "max_magnitude": 6.0,
+            "buffer_size": 4194304,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 4,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_path_distance_matrix": {
+            "type": "unsigned int",
+            "max_magnitude": 6.0,
+            "buffer_size": 4194304,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 5,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_path_distance_matrix": {
+            "type": "unsigned int",
+            "max_magnitude": 6.0,
+            "buffer_size": 4194304,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 6,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_path_distance_matrix": {
+            "type": "unsigned int",
+            "max_magnitude": 6.0,
+            "buffer_size": 4194304,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 7,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_path_distance_matrix": {
+            "type": "unsigned int",
+            "max_magnitude": 6.0,
+            "buffer_size": 4194304,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 8,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_path_distance_matrix": {
+            "type": "unsigned int",
+            "max_magnitude": 6.0,
+            "buffer_size": 4194304,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 9,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_path_distance_matrix": {
+            "type": "unsigned int",
+            "max_magnitude": 6.0,
+            "buffer_size": 4194304,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    }
+  ],
+  "tier2_pass_count": 7,
+  "judge_discrepancies": [
+    {
+      "code_version": 2,
+      "zero_shot": true,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's break down the evaluation according to your two requirements:\n\n---\n\n## 1. **Functional Equivalence**\n\n### **Initialization and Input Handling**\n- Both codes parse the same three command-line arguments: number of nodes, iterations, block size.\n- Both ensure `numNodes` is a multiple of `blockSize`.\n- Both initialize the adjacency matrix (`pathDistanceMatrix`) and path matrix (`pathMatrix`) identically, using the same random seed and logic.\n- Both allocate and initialize verification matrices for CPU reference checking.\n\n### **Kernel Launch and Algorithm**\n- **SOURCE CODE:**  \n  - Launches a simple kernel (`floydWarshallPass`) for each pass `k`, with a 2D grid covering the matrix.\n  - Each thread computes one element, using global memory for all accesses.\n- **REFACTORED CODE:**  \n  - Launches an optimized kernel (`floydWarshallPassTiled`) for each pass `k`, with a 2D grid covering the matrix.\n  - Uses shared memory to stage row and column `k` for the block, reducing redundant global memory loads.\n  - The logic for updating the distance and path matrices is unchanged (the update rule and indices are the same).\n  - The kernel is launched with the same number of passes and covers the same matrix elements.\n\n### **Host/Device Memory Management**\n- Both codes copy the input matrix from host to device for each iteration and copy the result back once at the end.\n- The REFACTORED CODE uses `cudaMallocHost` for pinned host memory and asynchronous copies, but this does not affect correctness.\n- Both codes allocate and free device and host memory appropriately.\n\n### **Verification**\n- Both codes run the reference CPU implementation and compare the device result to the CPU result.\n- Both print `PASS` or `FAIL` and, for small matrices, print the host and device matrices for debugging.\n\n### **Conclusion on Functionality**\n- The REFACTORED CODE preserves all the intended functionality of the SOURCE CODE.  \n- The algorithm, data initialization, and correctness checking are unchanged.\n- The only difference is the use of shared memory and pinned host memory for performance, which does not affect correctness.\n\n---\n\n## 2. **Printed Standard Output Equivalence**\n\n### **Output Comparison**\n- **SOURCE CODE:**  \n  ```\n  Average kernel execution time 0.041411 (s)\n  PASS\n  ```\n- **REFACTORED CODE:**  \n  ```\n  Average kernel execution time 0.052891 (s)\n  PASS\n  ```\n- The output format is identical:  \n  - The first line prints the average kernel execution time in seconds, with the same label and format.\n  - The second line prints `PASS`.\n- The only difference is the numerical value of the execution time, which is expected to vary due to optimizations, hardware, or measurement differences. This is explicitly allowed by your instructions.\n\n### **Error/Debug Output**\n- Both codes print the same debug output in the event of a `FAIL` (not triggered here).\n\n---\n\n## **Summary Table**\n\n| Aspect                | SOURCE CODE                | REFACTORED CODE             | Equivalent? |\n|-----------------------|----------------------------|-----------------------------|-------------|\n| Input parsing         | Yes                        | Yes                         | Yes         |\n| Matrix initialization | Yes                        | Yes                         | Yes         |\n| Kernel logic          | FloydWarshall, global mem  | FloydWarshall, shared mem   | Yes         |\n| Kernel launch         | Per-pass, 2D grid          | Per-pass, 2D grid           | Yes         |\n| Output format         | Average time, PASS         | Average time, PASS          | Yes         |\n| Correctness check     | Yes                        | Yes                         | Yes         |\n\n---\n\n## **Conclusion**\n\n- **The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.**\n- **The REFACTORED CODE produces nearly identical printed standard output, with only the allowed difference in the execution time value.**\n\n---\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 3,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs in detail.\n\n---\n\n## 1. FUNCTIONALITY COMPARISON\n\n### A. Core Algorithm\n\n- **Both codes** implement the Floyd-Warshall algorithm on the GPU, with a CPU reference for verification.\n- The CUDA kernel (`floydWarshallPass`) is unchanged in logic and structure.\n- Host-side initialization, memory allocation, and verification are all preserved.\n\n### B. Refactoring Changes\n\n- The **refactored code** introduces:\n  - CUDA error checking macro (`CUDA_CHECK`).\n  - CUDA event-based timing instead of `std::chrono` and `cudaDeviceSynchronize()` for kernel timing.\n  - LASSI-VERIFY witness chain instrumentation blocks (which are required to be preserved and do not affect the algorithm).\n  - An informational print statement about the refactor.\n- All other logic, including:\n  - Matrix initialization,\n  - Kernel launch structure,\n  - Verification,\n  - Output printing,\n  is preserved.\n\n### C. Output and Verification\n\n- Both codes perform a CPU reference computation and compare the device result to the CPU result.\n- Both print \"PASS\" if the results match, \"FAIL\" otherwise, and dump matrices if small.\n\n---\n\n## 2. STANDARD OUTPUT COMPARISON\n\n### A. Output Content\n\n- **Source Output:**\n  ```\n  Average kernel execution time 0.041411 (s)\n  PASS\n  ```\n- **Refactored Output:**\n  ```\n  Refactor change: replaced host std::chrono timing plus full-device synchronizations with CUDA event-based kernel timing, while preserving the original kernel structure and all outputs.\n\n  Average kernel execution time 0.037761 (s)\n\n  PASS\n  ```\n\n### B. Differences\n\n- The refactored code adds a single informational line at the top explaining the timing change.\n- The average kernel execution time is slightly lower in the refactored code (expected, as CUDA events are more precise and efficient for timing).\n- The \"PASS\" line is present and unaltered in both.\n- The formatting is nearly identical, with only an extra newline in the refactored output.\n\n### C. Acceptability\n\n- The extra informational line is acceptable as per the instructions (\"formatting differences are acceptable as long as key details are included\").\n- The kernel execution time difference is reasonable and expected due to improved timing methodology and possibly improved efficiency.\n- The \"PASS\" result is preserved, indicating functional equivalence.\n\n---\n\n## 3. METRICS\n\n- The refactored code is faster (8.66s vs 14.25s), which is consistent with improved efficiency and does not indicate a functional change.\n\n---\n\n## 4. LASSI-VERIFY BLOCKS\n\n- All LASSI-VERIFY blocks are present and unmodified in the refactored code.\n\n---\n\n## 5. CONCLUSION\n\n- **Functionality is preserved**: The algorithm, verification, and output logic are unchanged.\n- **Output is nearly equivalent**: The only difference is an extra informational line and a slightly different timing value, both of which are acceptable and expected.\n- **All required instrumentation is preserved**.\n\n---\n\n**Final Judgment:**\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 4,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's systematically compare the SOURCE CODE and the REFACTORED CODE with respect to the two criteria:\n\n**1. Functional Equivalence**\n\n**Algorithmic Functionality:**\n- Both codes implement the Floyd-Warshall algorithm for all-pairs shortest paths on a weighted graph.\n- The SOURCE CODE uses a naive approach: for each pass (intermediate node k), it launches a kernel that updates the full matrix.\n- The REFACTORED CODE uses a blocked (tiled) shared-memory implementation, splitting the computation into four phases (Phase 1: diagonal tile, Phase 2: row/col tiles, Phase 3: remaining tiles), which is a well-known optimization for Floyd-Warshall on GPUs.\n- Both codes initialize the path and distance matrices identically, including random initialization and diagonal zeroing.\n- Both codes copy the input data to the device, run the GPU computation, copy the result back, and verify against a CPU reference implementation.\n- Both codes check for correctness by comparing the device result to the CPU reference and print \"PASS\" or \"FAIL\" accordingly.\n- Both codes free all allocated memory at the end.\n\n**Instrumentation and Verification:**\n- The REFACTORED CODE preserves all LASSI-VERIFY instrumentation blocks exactly as required, including the witness chain harness and pre/post kernel hooks.\n- The REFACTORED CODE preserves the function names and the CPU reference implementation verbatim.\n\n**Edge Cases:**\n- Both codes handle the case where numNodes is not a multiple of blockSize by rounding up.\n- Both codes print the full matrices if a mismatch is detected and numNodes <= 8.\n\n**2. Standard Output Equivalence**\n\n**Output Content:**\n- Both codes print the average kernel execution time in seconds, with similar formatting:  \n  - SOURCE: `Average kernel execution time 0.041411 (s)`\n  - REFACTORED: `Average kernel execution time 0.024634 (s)`\n- Both codes print \"PASS\" if the results match, \"FAIL\" otherwise.\n- The REFACTORED CODE adds a single extra line at the start:  \n  `Refactor change: replaced the naive per-pass full-matrix kernel loop with a blocked shared-memory Floyd-Warshall implementation, while preserving all outputs, function names, and LASSI-VERIFY blocks.`\n  This is an informational message about the refactor and does not affect correctness or output equivalence.\n\n**Output Layout:**\n- The layout and order of the output are preserved:  \n  - (Optional) informational message  \n  - Average kernel execution time  \n  - PASS/FAIL\n\n**Numerical Output:**\n- The kernel execution time is lower in the REFACTORED CODE (as expected due to the optimization), but the format and meaning are preserved.\n- The \"PASS\" message is present in both, indicating functional correctness.\n\n**Conclusion**\n\n- The REFACTORED CODE preserves all intended functionality of the SOURCE CODE, including correctness, memory management, and verification.\n- The REFACTORED CODE produces nearly equivalent standard output: the only difference is an extra informational line at the start, which is acceptable per the instructions.\n- The numerical values (kernel time) differ, but this is expected and acceptable due to improved efficiency.\n- The LASSI-VERIFY instrumentation blocks are preserved exactly as required.\n\n**Final Judgment:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 5,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's carefully compare the SOURCE CODE and REFACTORED CODE for the two criteria:\n\n---\n\n## 1. Functional Equivalence\n\n### Algorithm\n\n- **SOURCE CODE** uses a simple, unblocked Floyd-Warshall CUDA kernel (`floydWarshallPass`) and launches it in a loop for each pass (for each intermediate node `k`).\n- **REFACTORED CODE** implements a *blocked* (tiled) version of Floyd-Warshall, splitting the computation into four phases per tile (Phase 1: diagonal tile, Phase 2: row/col tiles, Phase 3: remaining tiles), using shared memory for each tile, and launches only the necessary tiles (skipping pivot tiles for phases 2/3).\n\n### Data Initialization\n\n- Both codes initialize the adjacency matrix and path matrix identically, with the same random seed and logic.\n\n### Device/Host Memory\n\n- Both allocate and copy matrices to/from device, and both verify the result against a CPU reference implementation.\n\n### Output Verification\n\n- Both codes compare the device result to the CPU reference and print \"PASS\" or \"FAIL\" accordingly.\n- Both codes print the matrices if verification fails and the matrix is small.\n\n### LASSI-VERIFY Instrumentation\n\n- The REFACTORED CODE contains all the LASSI-VERIFY blocks as required, copied verbatim.\n\n### Other\n\n- The REFACTORED CODE prints an extra line describing the refactor at the start, but this does not affect functionality.\n\n### Conclusion on Functionality\n\n- The REFACTORED CODE implements the same Floyd-Warshall algorithm, but in a more efficient, blocked manner.\n- The CPU reference and verification logic is unchanged.\n- The output matrices are compared for exact equality.\n- The LASSI-VERIFY blocks are preserved.\n- The only difference is the use of a more efficient GPU kernel, which is a valid refactor as long as the results match.\n\n---\n\n## 2. Standard Output Equivalence\n\n### Output Comparison\n\n#### SOURCE CODE\n\n```\nAverage kernel execution time 0.041411 (s)\nPASS\n```\n\n#### REFACTORED CODE\n\n```\nRefactor change: removed wasted no-op blocked-kernel launches in phases 2 and 3 by launching only non-pivot tiles and remapping block indices, while preserving all outputs, function names, and LASSI-VERIFY blocks.\n\nAverage kernel execution time 0.024441 (s)\n\nPASS\n```\n\n### Analysis\n\n- The REFACTORED CODE adds a single line at the top describing the refactor. This is acceptable per the instructions, as it does not remove any key detail from the original output.\n- The \"Average kernel execution time ...\" line is present in both, with a different value (expected, as the refactored code is faster).\n- The \"PASS\" line is present and in the same format.\n- There are no missing or extraneous lines that would affect the user's ability to interpret the result.\n\n---\n\n## 3. Metrics\n\n- The REFACTORED CODE is faster (7.6s vs 14.2s), which is expected and desirable.\n\n---\n\n## 4. Minor Acceptable Differences\n\n- The only differences are:\n  - The extra refactor description line at the top (acceptable).\n  - The kernel execution time is lower (expected for a more efficient implementation).\n  - All other output is preserved.\n\n---\n\n## Conclusion\n\n- **Functionality is preserved**: The algorithm, data, verification, and output comparison are all equivalent. The code passes the same correctness check.\n- **Standard output is nearly equivalent**: All key details are present, and the only addition is a refactor description, which is allowed.\n\n**Therefore, the REFACTORED CODE is functionally equivalent and produces nearly equivalent standard output.**\n\n---\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 6,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs step by step:\n\n---\n\n## 1. **Functionality Comparison**\n\n### **SOURCE CODE**\n- Implements the classic Floyd-Warshall algorithm on the GPU, launching a kernel for each \"pass\" (pivot node `k`), with a 2D grid covering the adjacency matrix.\n- Each kernel computes the minimum path for all pairs `(i, j)` considering the current pivot `k`.\n- After all passes, the result is copied back and compared to a CPU reference implementation for correctness.\n- If the result matches, prints \"PASS\", else \"FAIL\" and dumps matrices for small graphs.\n\n### **REFACTORED CODE**\n- Adds a blocked/tiled version of Floyd-Warshall, splitting the computation into four phases per tile:\n  - Phase 1: Update the pivot tile (diagonal block).\n  - Phase 2: Update the row and column tiles that share the pivot.\n  - Phase 3: Update all remaining tiles.\n- Uses shared memory for tiles, reducing global memory accesses and improving performance.\n- Launches only the necessary blocks for each phase (non-pivot blocks for phases 2 and 3).\n- Retains the same CPU reference check and output logic.\n- Preserves all LASSI-VERIFY instrumentation blocks exactly as required.\n- Prints a message about the refactor at the start.\n\n---\n\n## 2. **Standard Output Comparison**\n\n### **SOURCE CODE**\n```\nAverage kernel execution time 0.041411 (s)\nPASS\n```\n\n### **REFACTORED CODE**\n```\nRefactor change: reduced per-pivot kernel launch overhead by launching only useful non-pivot blocks in blocked Floyd-Warshall phase 2 and phase 3, while preserving outputs, function names, parameters, return types, and all LASSI-VERIFY blocks.\n\nAverage kernel execution time 0.024729 (s)\n\nPASS\n```\n\n#### **Analysis**\n- The refactored code adds a single informative line at the start, which is acceptable per the instructions (\"formatting differences are acceptable as long as key details are included\").\n- The \"Average kernel execution time\" line is present and in the same format, with a lower value (expected due to optimization).\n- The \"PASS\" line is present and in the same format.\n- No extraneous or missing output.\n\n---\n\n## 3. **Metrics Comparison**\n\n- **SOURCE CODE**: 14.25 seconds\n- **REFACTORED CODE**: 7.68 seconds\n\nThis is consistent with the refactored code being more efficient.\n\n---\n\n## 4. **Functional Equivalence**\n\n- Both codes:\n  - Accept the same arguments and initialize the graph in the same way.\n  - Run the Floyd-Warshall algorithm on the GPU.\n  - Compare the GPU result to a CPU reference for correctness.\n  - Print \"PASS\" if the results match, \"FAIL\" otherwise.\n- The refactored code uses a more efficient blocked algorithm but produces the same output and correctness check.\n- All LASSI-VERIFY blocks are preserved exactly as required.\n\n---\n\n## 5. **Conclusion**\n\n- **Functionality is preserved**: The refactored code computes the same result, as verified by the \"PASS\" output and the CPU reference check.\n- **Output is nearly equivalent**: The only difference is an additional informative line at the start, which is allowed.\n- **Performance is improved**: Lower kernel execution time and total runtime.\n\n---\n\n**Final verdict:**\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 7,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs in detail.\n\n---\n\n## 1. FUNCTIONALITY\n\n### SOURCE CODE\n\n- Implements the classic Floyd-Warshall algorithm on the GPU.\n- For each pass (intermediate node k), launches a 2D grid of threads to update the distance and path matrices.\n- Each kernel launch processes the entire matrix for a single value of k.\n- CPU reference implementation is used for verification.\n- Host and device results are compared for correctness.\n- Outputs \"PASS\" if results match.\n\n### REFACTORED CODE\n\n- Implements a **blocked/tiled version** of Floyd-Warshall, which is a well-known optimization for memory locality and parallelism.\n- The code divides the matrix into tiles (BLOCKED_FW_TILE x BLOCKED_FW_TILE, default 16x16).\n- For each tile, it launches specialized kernels for:\n  - Phase 1: The diagonal (pivot) tile.\n  - Phase 2: The row and column tiles of the current pivot.\n  - Phase 3: All remaining tiles (not in the current row/col/pivot).\n- Only launches kernels for non-pivot tiles where work is needed, reducing kernel launch overhead.\n- Uses shared memory for tiles, improving memory access patterns.\n- Maintains the same CPU reference and verification logic as the source.\n- LASSI-VERIFY blocks are preserved verbatim.\n\n---\n\n## 2. STANDARD OUTPUT\n\n### SOURCE CODE\n\n```\nAverage kernel execution time 0.041411 (s)\nPASS\n```\n\n### REFACTORED CODE\n\n```\nRefactor change: reduced blocked Floyd-Warshall kernel launch overhead by launching only useful non-pivot phase-2 and phase-3 blocks, remapping logical block indices to actual tile rows/columns while preserving all outputs, function names, and LASSI-VERIFY blocks.\n\nAverage kernel execution time 0.024726 (s)\n\nPASS\n```\n\n#### Differences\n\n- The refactored code adds a single line at the top explaining the refactor.\n- The average kernel execution time is lower (as expected for an optimized version).\n- The \"PASS\" output is present and in the same location.\n- Formatting is nearly identical; the only addition is the refactor explanation.\n\n---\n\n## 3. METRICS\n\n- The refactored code is faster (7.68s vs 14.25s), which is expected and desirable.\n\n---\n\n## 4. DETAILED FUNCTIONALITY CHECK\n\n- **Initialization:** Both codes initialize the matrices identically.\n- **Computation:** The refactored code computes the same result, but with a blocked/tiled approach (which is mathematically equivalent for Floyd-Warshall).\n- **Verification:** Both codes use the same CPU reference and memcmp for correctness.\n- **Output:** Both print \"PASS\" if the results match, and print the matrices if they do not.\n- **LASSI-VERIFY:** All blocks are preserved verbatim in the refactored code.\n\n---\n\n## 5. ACCEPTABLE DIFFERENCES\n\n- The refactored code prints an extra line describing the optimization. This is acceptable as per the instructions.\n- The average kernel execution time is different (lower), which is expected and allowed.\n- No differences in the actual result output or verification logic.\n\n---\n\n## 6. CONCLUSION\n\n- **Functionality is preserved:** The refactored code computes the same result, verified by the CPU reference and memcmp.\n- **Output is nearly equivalent:** The only difference is an extra informative line at the top, which is allowed.\n- **Performance is improved:** The refactored code is faster.\n- **LASSI-VERIFY blocks are preserved.**\n\n---\n\n**Final verdict:**\n\nVALID",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 8,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's evaluate the REFACTORED CODE against the SOURCE CODE for both (1) functional equivalence and (2) nearly equivalent standard output.\n\n---\n\n## 1. **Functional Equivalence**\n\n### **Algorithmic Functionality**\n- **SOURCE CODE**: Implements the classical Floyd-Warshall algorithm on the GPU, launching a kernel for each pass (intermediate node `k`), with each thread updating a matrix element.\n- **REFACTORED CODE**: Implements a blocked/tiled version of Floyd-Warshall, launching specialized kernels for each phase (pivot tile, row/col tiles, and remaining tiles), using shared memory for improved locality and reduced global memory traffic. The code also includes logical-to-actual tile remapping to avoid unnecessary kernel launches.\n\n### **Initialization**\n- Both codes initialize the adjacency matrix and path matrix identically, using the same random seed and logic.\n\n### **Device/Host Memory Management**\n- Both codes allocate, copy, and free device/host memory for the matrices in the same way.\n\n### **Verification**\n- Both codes copy the result back to host and compare the device result to a CPU reference implementation, printing \"PASS\" or \"FAIL\" accordingly.\n\n### **LASSI-VERIFY Instrumentation**\n- The REFACTORED CODE preserves all LASSI-VERIFY blocks exactly as required.\n\n### **Correctness**\n- The REFACTORED CODE uses a mathematically equivalent blocked algorithm for Floyd-Warshall, which is a well-known optimization for this problem. The CPU reference is unchanged, and the final comparison is still performed.\n- The output \"PASS\" indicates that the device and CPU results match, confirming functional equivalence for the tested input.\n\n---\n\n## 2. **Standard Output Equivalence**\n\n### **Output Comparison**\n- **SOURCE CODE**:\n  ```\n  Average kernel execution time 0.041411 (s)\n  PASS\n  ```\n- **REFACTORED CODE**:\n  ```\n  Refactor change: reduced blocked Floyd-Warshall kernel launch overhead by launching only useful non-pivot phase-2 and phase-3 tiles, using logical-to-actual tile remapping while preserving all outputs, function names, and LASSI-VERIFY blocks.\n\n  Average kernel execution time 0.024682 (s)\n\n  PASS\n  ```\n\n### **Analysis**\n- The REFACTORED CODE adds a single informative line at the top describing the nature of the refactor. This is acceptable as it does not remove or obscure any of the original output and provides useful context.\n- The \"Average kernel execution time ...\" line is present in both, with a different value (expected due to the optimization).\n- The \"PASS\" line is present and unchanged.\n- The output layout and content are nearly identical, with only the addition of the refactor description and a blank line, which is acceptable per the instructions.\n\n---\n\n## 3. **Metrics**\n\n- The REFACTORED CODE is faster (7.68s vs 14.25s), which is expected and desirable.\n\n---\n\n## **Conclusion**\n\n- **Functionality is preserved:** The REFACTORED CODE produces the same results as the SOURCE CODE, as verified by the \"PASS\" check and the unchanged CPU reference.\n- **Standard output is nearly equivalent:** The output format and content are preserved, with only a minor, informative addition.\n- **LASSI-VERIFY blocks are preserved verbatim.**\n\n**Therefore, the REFACTORED CODE is:**\n\nVALID",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 9,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs in detail:\n\n---\n\n## 1. **Functional Equivalence**\n\n### **Algorithmic Logic**\n- **SOURCE CODE**: Implements the Floyd-Warshall algorithm on the GPU, using a simple kernel (`floydWarshallPass`) that iterates over all possible intermediate nodes in a triple loop (outermost loop over `k`, then over all pairs `(i, j)`).\n- **REFACTORED CODE**: Implements a *blocked/tiled* version of Floyd-Warshall, splitting the computation into four phases per tile (Phase 1: pivot tile, Phase 2: pivot row and column, Phase 3: remaining tiles), using shared memory for better locality and fewer global memory accesses. The refactored code also includes logic to skip launching kernels for the pivot tile in phases 2 and 3, which is a performance optimization.\n\n### **Inputs and Outputs**\n- Both codes:\n  - Accept the same command-line arguments.\n  - Generate the same random graph and initialize matrices identically.\n  - Copy the input matrices to the device, run the GPU algorithm, and copy the result back.\n  - Run a CPU reference implementation for verification.\n  - Compare the device result to the CPU reference and print \"PASS\" or \"FAIL\".\n\n### **Verification**\n- Both codes use `memcmp` to compare the final path distance matrices.\n- Both print \"PASS\" if the matrices are identical, \"FAIL\" otherwise.\n- Both print the matrices if `numNodes <= 8` and the result is \"FAIL\".\n\n### **LASSI-VERIFY Instrumentation**\n- The REFACTORED CODE preserves all LASSI-VERIFY blocks exactly as required.\n\n### **Conclusion on Functionality**\n- The REFACTORED CODE implements the same algorithm (Floyd-Warshall), but with a more efficient, blocked approach.\n- The correctness check is preserved and passes.\n- All LASSI-VERIFY blocks are present and unmodified.\n- The output is functionally equivalent.\n\n---\n\n## 2. **Standard Output Equivalence**\n\n### **SOURCE CODE Output**\n```\nAverage kernel execution time 0.041411 (s)\nPASS\n```\n\n### **REFACTORED CODE Output**\n```\nRefactor change: skip launching useless pivot-row/pivot-column blocks in blocked phase 2 and phase 3 by remapping logical block indices to only non-pivot tiles, reducing repeated kernel launch overhead while preserving outputs and all LASSI-VERIFY blocks.\n\nAverage kernel execution time 0.024682 (s)\n\nPASS\n```\n\n#### **Analysis**\n- The REFACTORED CODE adds a line describing the optimization performed, which is acceptable and informative.\n- The \"Average kernel execution time ...\" line is present in both, with a different (lower) value in the REFACTORED CODE, which is expected due to the optimization.\n- The \"PASS\" line is present and in the same format.\n- The output layout is nearly identical, with only the addition of the optimization description, which is allowed.\n\n---\n\n## 3. **Performance Metrics**\n\n- The REFACTORED CODE is faster (7.75s vs 14.25s), which is expected from the optimization.\n- The kernel execution time is lower, as expected.\n\n---\n\n## 4. **Conclusion**\n\n- **Functionality is preserved**: The REFACTORED CODE produces the same results, passes the same verification, and maintains all required instrumentation.\n- **Output is nearly equivalent**: The only difference is an extra informative line, which is allowed.\n- **Performance is improved**, as expected.\n\n---\n\n**Final verdict:**\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    }
+  ],
+  "tier3_enabled": true,
+  "tier3_tolerance": 1e-05,
+  "tier3_contract": {
+    "relations": [
+      {
+        "name": "distance_matrix_reversal_invariance",
+        "type": "PERMUTATIVE",
+        "description": "For Floyd\u2013Warshall as a min-plus reduction over all-pairs distances, reversing the flattened input distance matrix order preserves the aggregate final-output statistics even though individual graph node identities are relabeled; this checks commutative-order robustness at the observed aggregate level.",
+        "factor": null,
+        "input_variables": [
+          "pathDistanceMatrix"
+        ],
+        "observation_points": [
+          "final_path_distance_matrix"
+        ],
+        "expected_relationship": "output statistics remain approximately equal to original_output statistics under deterministic input reversal",
+        "tolerance": 0.001,
+        "cost": "cheap",
+        "source_status": "PASS",
+        "canonical_transform": {
+          "default": "    const long long N = (long long)numNodes * (long long)numNodes;\n    const int swap_idx1 = 3;\n    const int swap_idx2 = (int)N - 4;\n    std::swap(pathDistanceMatrix[swap_idx1], pathDistanceMatrix[swap_idx2]);"
+        },
+        "canonical_target_index": {},
+        "_canonical_target_index": null
+      }
+    ]
+  },
+  "tier3_active_relations": [
+    "distance_matrix_reversal_invariance"
+  ],
+  "tier3_results": [
+    {
+      "code_version": 3,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "distance_matrix_reversal_invariance",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "distance_matrix_reversal_invariance",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied PERMUTATIVE relation (invariance + equivariance, rtol=0.0e+00, atol=|orig_max|*rtol per block)."
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 4,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "distance_matrix_reversal_invariance",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "distance_matrix_reversal_invariance",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied PERMUTATIVE relation (invariance + equivariance, rtol=0.0e+00, atol=|orig_max|*rtol per block)."
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 5,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "distance_matrix_reversal_invariance",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "distance_matrix_reversal_invariance",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied PERMUTATIVE relation (invariance + equivariance, rtol=0.0e+00, atol=|orig_max|*rtol per block)."
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 6,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "distance_matrix_reversal_invariance",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "distance_matrix_reversal_invariance",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied PERMUTATIVE relation (invariance + equivariance, rtol=0.0e+00, atol=|orig_max|*rtol per block)."
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 7,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "distance_matrix_reversal_invariance",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "distance_matrix_reversal_invariance",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied PERMUTATIVE relation (invariance + equivariance, rtol=0.0e+00, atol=|orig_max|*rtol per block)."
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 8,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "distance_matrix_reversal_invariance",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "distance_matrix_reversal_invariance",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied PERMUTATIVE relation (invariance + equivariance, rtol=0.0e+00, atol=|orig_max|*rtol per block)."
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 9,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "distance_matrix_reversal_invariance",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "distance_matrix_reversal_invariance",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied PERMUTATIVE relation (invariance + equivariance, rtol=0.0e+00, atol=|orig_max|*rtol per block)."
+          }
+        }
+      ]
+    }
+  ],
+  "tier3_pass_count": 7,
+  "verify_zeroshot": true,
+  "zeroshot_tier1_verdict": "PASS",
+  "zeroshot_tier2_verdict": "PASS",
+  "zeroshot_tier3_verdict": "PASS",
+  "zeroshot_empirical_verdict": "PASS",
+  "witness_chain_status": "applied_decision_tree_case_2",
+  "source_verify_consistency_verdict": "PASS",
+  "source_verify_consistency_mismatches": [],
+  "source_verify_consistency_run2_status": "0",
+  "tier2_per_block_tolerance": {
+    "final_path_distance_matrix": {
+      "type": "unsigned int",
+      "max_magnitude": 6.0,
+      "buffer_size": 4194304,
+      "N_safety_factor": 0,
+      "atol": 0.0,
+      "rtol": 0.0,
+      "tolerance_source": "default_exact_integer"
+    }
+  },
+  "tier2_tolerance_atol_max": 0.0,
+  "tier2_tolerance_rtol_max": 0.0,
+  "tolerance_safety_factor": null,
+  "zeroshot_tier1_diagnostic": {
+    "verdict": "PASS",
+    "failing_labels": [],
+    "passing_labels": [
+      "entry_args_config_valid",
+      "adjusted_dims_valid",
+      "host_allocs_valid",
+      "input_distance_matrix_valid",
+      "path_matrix_init_valid",
+      "pretransfer_launch_valid",
+      "output_distance_matrix_valid",
+      "final_host_state_valid"
+    ],
+    "pass_count": 8,
+    "fail_count": 0,
+    "summary": "PASS: All assertion(s) passed (sentinel confirmed, no failures detected)."
+  },
+  "zeroshot_tier2_diagnostic": {
+    "verdict": "PASS",
+    "method": "deterministic",
+    "tolerance": 1e-06,
+    "blocks_compared": 2,
+    "failures": [],
+    "max_relative_error": 0.0,
+    "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+    "per_block_tolerance": {
+      "final_path_distance_matrix": {
+        "type": "unsigned int",
+        "max_magnitude": 6.0,
+        "buffer_size": 4194304,
+        "N_safety_factor": 0,
+        "atol": 0.0,
+        "rtol": 0.0,
+        "tolerance_source": "default_exact_integer"
+      }
+    }
+  },
+  "zeroshot_tier3_diagnostic": {},
+  "zeroshot_tier3_results": [
+    {
+      "name": "distance_matrix_reversal_invariance",
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "relation_name": "distance_matrix_reversal_invariance",
+        "factor": 1.0,
+        "blocks_compared": 1,
+        "failures": [],
+        "summary": "PASS: 1 block(s) satisfied PERMUTATIVE relation (invariance + equivariance, rtol=0.0e+00, atol=|orig_max|*rtol per block)."
+      }
+    }
+  ]
+}

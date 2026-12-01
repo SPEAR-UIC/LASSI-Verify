@@ -1,0 +1,4 @@
+app_name,trial_number,code_version,generation_type,oracle_class,oracle_method,oracle_verdict,class1_verdict,class2_verdict,oracle_detail,strip_status,run_args,source_fingerprint,variant_fingerprint,source_signal,variant_signal,tolerance
+lid-driven-cavity,1,2,zeroshot,class2,fingerprint_tol,PASS,,PASS,|delta|=0.000e+00 tol=2.000e-10,ok,,,,0.0009999808,0.0009999808,2e-10
+lid-driven-cavity,2,2,zeroshot,class2,fingerprint_tol,PASS,,PASS,|delta|=0.000e+00 tol=2.000e-10,ok,,,,0.0009999808,0.0009999808,2e-10
+lid-driven-cavity,3,2,zeroshot,class2,fingerprint_tol,FAIL,,FAIL,|delta|=5.190e-08 tol=2.000e-10,ok,,,,0.0009999808,0.0009999289,2e-10

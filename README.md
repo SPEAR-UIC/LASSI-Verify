@@ -19,22 +19,23 @@ A **witness chain** — a seeded, cheat-resistant instrumentation mechanism — 
 
 See the paper for the full design and preliminary results (citation below).
 
-> **Scope of this release.** The code and kernels here are what is needed to reproduce the paper's CUDA runtime-performance experiment. Energy/power-aware refactoring (see [LASSI-EE](#related-projects)), other target languages (OpenMP, HIP, SYCL), and further kernels will be added in future updates. The raw per-trial experiment data behind the paper's numbers will also be released separately.
+> **Scope of this release.** This repository reproduces the paper's CUDA runtime-performance experiment: the pipeline, the kernels, and the per-trial data and analysis scripts behind every number in the paper (see [Reproducing the Paper](#reproducing-the-paper)). Energy-aware refactoring is in [LASSI-EE](#related-projects). Further development, including merging code translation, optimization and verification into one pipeline, continues in [LASSI](https://github.com/SPEAR-UIC/LASSI).
 
 ## Repository Layout
 
 - `run_lassi.py` — CLI entry point for running the pipeline (config via `config.yaml`)
 - `lassiapp.py` — Streamlit GUI launcher
 - `lassi/` — core package: `pipeline_v4.py` (orchestration), `verify.py` (Tier 1/2/3 instrumentation + witness chain), `prompt_dictionary.py` (LLM prompts), `context/` (property catalogs)
-- `source_codes/HeCBench/` — the vendored CUDA kernels used in the reported experiment (see `source_apps.json` for per-kernel build parameters)
-- `lassi_verify_analysis/` — post-hoc analysis package that computes the paper's tables/figures from raw per-trial logs
-- `scripts/` — standalone utility/validation scripts
+- `source_codes/HeCBench/` — the vendored CUDA kernels: the 16 analyzed in the paper plus five more that appear elsewhere in it (see `source_apps.json` for per-kernel build parameters)
+- `lassi_verify_analysis/` — post-hoc analysis package: the scripts that compute the paper's tables, figures and statistics from the per-trial data, and some later analysis tooling
+- `paper_data/` — the per-trial records behind the paper's numbers (see [Reproducing the Paper](#reproducing-the-paper))
+- `scripts/` — `reproduce_paper.py`, which checks every reproducible number in the paper, and other utility/validation scripts
 - `config.yaml.example` — experiment configuration template (copy to `config.yaml`)
 
 ## Benchmark Kernels
 
-`source_codes/HeCBench/` contains exactly the 16 HeCBench kernels used in the reported experiment (exec params are the positional
-arguments passed to each benchmark binary, from `source_apps.json`). The kernels are vendored from [HeCBench](https://github.com/zjin-lcf/HeCBench) and keep their original authorship and license terms:
+`source_codes/HeCBench/` contains the 16 HeCBench kernels analyzed in the paper (exec params are the positional
+arguments passed to each benchmark binary, from `source_apps.json`), and five more listed below the table. The kernels are vendored from [HeCBench](https://github.com/zjin-lcf/HeCBench) and keep their original authorship and license terms:
 
 | Kernel | Lines of Code | Exec Params | Local Header |
 |---|---|---|---|
@@ -54,6 +55,16 @@ arguments passed to each benchmark binary, from `source_apps.json`). The kernels
 | randomaccess | 158 | `10` | — |
 | segment-reduce | 95 | `16384 100` | — |
 | threadfence | 139 | `100 250000000` | — |
+
+Five more kernels are included but are not among the 16 analyzed in the paper's tables, for the reasons the paper gives:
+
+| Kernel | Lines of Code | Exec Params | Local Header | Role in the paper |
+|---|---|---|---|---|
+| jacobi | 235 | (none) | — | Cheat-detection exhibit from a development-phase pipeline version (Sec. VI-D) |
+| matrix-rotate | 107 | `5000 101` | — | In-place kernel that violates the witness-sentinel assumption (Sec. VIII) |
+| marchingCubes | 574 | `100` | `tables.h` | Order-nondeterministic output fails the determinism gate |
+| dense-embedding | 193 | `100000 128 100` | — | Near-zero kernel time on the paper's GPU |
+| keogh | 143 | `256 22500000 100` | `reference.h` | Its own tolerance check fails correct variants; a judge-failure exhibit (Sec. VI-C) |
 
 Kernels with a local header compile correctly via the `-I` flag described in
 [Adding a New Kernel](#adding-a-new-kernel). The header's contents are not part of the
@@ -128,7 +139,7 @@ Each run writes to `generated_codes/` (gitignored): per-trial refactored code, t
 
 ## Analysis
 
-The `lassi_verify_analysis/` package computes the paper's metrics and figures (verified pass@k, verification effectiveness, ablations, oracle-anchored confusion matrix) from those CSVs:
+The `lassi_verify_analysis/` package computes verified pass@k, verification-effectiveness and per-trial evidence summaries from those CSVs. This is separate from the oracle-anchored analysis and the per-layer ablation behind the paper's tables, which are described under [Reproducing the Paper](#reproducing-the-paper).
 
 ```bash
 python -m lassi_verify_analysis.run_all \
@@ -137,6 +148,27 @@ python -m lassi_verify_analysis.run_all \
 ```
 
 Point `--data-dir` at a run's `generated_codes/experiment/<label>__<timestamp>/` folder, or at a folder you've collected CSVs into. It must contain `lassi-verify_pipeline_data.csv` (required) and `lassi-verify_attempt_log.csv` (optional); the pipeline's `result_` filename prefix is also recognized.
+
+## Reproducing the Paper
+
+The per-trial records behind the paper's results are in [`paper_data/`](paper_data/): the oracle results, attempt logs, pipeline data and verification logs of the 17 experiment folders that make up the 16 kernels, 350 LASSI variants and 37 zero-shot variants (see [`paper_data/README.md`](paper_data/README.md)). To check every reproducible number in the paper against them, with no GPU and no LLM:
+
+```bash
+python scripts/reproduce_paper.py        # tables and figures go to ./paper_results
+```
+
+| Paper element | Script | Result |
+|---|---|---|
+| Table III, four axes (framework and LLM judge, LASSI and zero-shot) | `lassi_verify_analysis/oracle_confusion.py` | 318 / 0 / 19 / 13 (LASSI), 25 / 1 / 8 / 3 (zero-shot) |
+| Table III, Fig. 2, and the per-kernel counts in Sec. VI-A | `lassi_verify_analysis/paper_oracle_results.py` | Per-kernel outcomes |
+| Sec. VI-B: 546 attempts, Tier 1 failed 19, Tier 3 failed 62 (81 in-flight corrections) | `lassi_verify_analysis/ablation.py` | 546 / 19 and 380 / 62 |
+| Sec. VI-C: the judge matched the printed check token on 250 of 278 variants (89.9%) | `lassi_verify_analysis/judge_token_agreement.py` | 278 / 250 |
+
+`oracle_harness.py` produced the `oracle_results*.csv` files by compiling and running each variant independently of the framework's tiers. Table II's oracle grades are a one-time manual audit of each kernel's built-in check, recorded in [`paper_data/README.md`](paper_data/README.md). Re-running `oracle_harness.py` needs a GPU and the generated variants, which are not included (about 1.7 GB for the full campaign).
+
+**The code that generated the data.** The experiment ran on the pipeline as of commit [`7aaff6c`](https://github.com/SPEAR-UIC/LASSI-Verify/commit/7aaff6c) (2026-07-19). This repository has changed since, mainly to make it usable outside Argonne: a generic OpenAI-compatible LLM backend was added (the Argonne-internal backend remains only as a legacy option, and the Cerebras and LM Studio options were removed), the CUDA architecture is configurable, and the repository was cleaned up for release. Pipeline work after the experiment also added an exhaustive Tier 2 checksum for integer and byte buffers, buffer-classification tolerances, and in-place support for the witness chain. None of these changes existed when the data was generated, and the later analysis tooling (`defect_injection/`, `buffer_*`, `inflight_catch_regrade.py` and the regrade scripts) is post-paper work too. To re-run the exact generation code, check out `7aaff6c`; its default endpoint is Argonne-internal, so everyone else should use `main` with any OpenAI-compatible endpoint.
+
+**What a re-run will and won't reproduce.** LLM output is non-deterministic, so a new run produces different variants and different counts. The result to look for is the qualitative pattern: no false accepts from the three tiers, and false accepts from the LLM judge. The reported experiment used an NVIDIA RTX 5000 Ada (`sm_89`), GPT-5.4 for refactoring and instrumentation, and GPT-4.1 as the judge. One result is not reproducible from the shipped data: the development-phase `jacobi` cheat detection of Sec. VI-D came from a superseded pipeline version.
 
 ## Adding a New Kernel
 
@@ -165,7 +197,7 @@ See the Citation section below for references to all three.
 
 If you use LASSI-Verify in your research, please cite:
 
-> M. T. Dearing, X. Wu, V. Taylor, and Z. Lan, "LASSI-Verify: Adaptive Empirical Verification of LLM-Generated Parallel Scientific Code Transformations," in *SC26 Workshops (Correctness 2026)*, Chicago, IL, USA, Nov. 2026.
+> M. T. Dearing, X. Wu, Z. Lan, and V. Taylor, "LASSI-Verify: Adaptive empirical verification of LLM-generated parallel scientific code transformations," in *Proceedings of the 10th International Workshop on Software Correctness for HPC Applications (Correctness '26), held with SC26: The International Conference for High Performance Computing, Networking, Storage and Analysis*, Nov. 2026 (to appear).
 
 See [`CITATION.cff`](CITATION.cff) for a machine-readable version.
 
@@ -173,7 +205,7 @@ See [`CITATION.cff`](CITATION.cff) for a machine-readable version.
 
 > M. T. Dearing, Y. Tao, X. Wu, Z. Lan, and V. Taylor, "LASSI: An LLM-based Automated Self-Correcting Pipeline for Translating Parallel Scientific Codes," in *International Workshop on Large Language Models and HPC (LLMxHPC), IEEE International Conference on Cluster Computing (CLUSTER)*, 2024. DOI: [10.1109/CLUSTERWorkshops61563.2024.00029](https://doi.org/10.1109/CLUSTERWorkshops61563.2024.00029)
 
-> M. T. Dearing, Y. Tao, X. Wu, Z. Lan, and V. Taylor, "LASSI-EE: LLM-based Automated Refactoring of Parallel Scientific Codes for Energy Efficiency," in *Proceedings of the 3rd International Workshop on Energy Efficiency with Sustainable Performance (EESP '26)*, held with *SC26: The International Conference for High Performance Computing, Networking, Storage and Analysis*, Nov. 2026.
+> M. T. Dearing, Y. Tao, X. Wu, Z. Lan, and V. Taylor, "LASSI-EE: LLM-based automated refactoring of parallel scientific codes for energy efficiency," in *Proceedings of the 3rd International Workshop on Energy Efficiency with Sustainable Performance (EESP '26), held with SC26: The International Conference for High Performance Computing, Networking, Storage and Analysis*, Nov. 2026 (to appear).
 
 ## License
 

@@ -1,0 +1,7 @@
+app_name,trial_number,code_version,generation_type,oracle_class,oracle_method,oracle_verdict,class1_verdict,class2_verdict,oracle_detail,strip_status,run_args,source_fingerprint,variant_fingerprint,source_signal,variant_signal,tolerance
+bsearch,1,2,zeroshot,class1,builtin_check,UNTESTABLE_COMPILE,,,"unction call
+        kernel<<<gridSize, blockSize, 0, stream>>>(d_a, d_z, d_r, n, zSize, k_init);
+                                                                            ^
+          detected durin",ok,8388608 100,,,,,
+bsearch,2,2,zeroshot,class1,builtin_check,PASS,PASS,,,ok,8388608 100,,,,,
+bsearch,3,2,zeroshot,class1,builtin_check,PASS,PASS,,,ok,8388608 100,,,,,

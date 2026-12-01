@@ -12,17 +12,17 @@ authors:
     given-names: Xingfu
     affiliation: "Argonne National Laboratory"
     email: xingfu.wu@anl.gov
-  - family-names: Taylor
-    given-names: Valerie
-    affiliation: "Argonne National Laboratory"
-    email: vtaylor@anl.gov
   - family-names: Lan
     given-names: Zhiling
     affiliation: "University of Illinois Chicago"
     email: zlan@uic.edu
+  - family-names: Taylor
+    given-names: Valerie
+    affiliation: "Argonne National Laboratory"
+    email: vtaylor@anl.gov
 preferred-citation:
   type: conference-paper
-  title: "LASSI-Verify: Adaptive Empirical Verification of LLM-Generated Parallel Scientific Code Transformations"
+  title: "LASSI-Verify: Adaptive empirical verification of LLM-generated parallel scientific code transformations"
   authors:
     - family-names: Dearing
       given-names: "Matthew T."
@@ -30,15 +30,17 @@ preferred-citation:
     - family-names: Wu
       given-names: Xingfu
       affiliation: "Argonne National Laboratory"
-    - family-names: Taylor
-      given-names: Valerie
-      affiliation: "Argonne National Laboratory"
     - family-names: Lan
       given-names: Zhiling
       affiliation: "University of Illinois Chicago"
+    - family-names: Taylor
+      given-names: Valerie
+      affiliation: "Argonne National Laboratory"
+  collection-title: "Proceedings of the 10th International Workshop on Software Correctness for HPC Applications (Correctness '26), held with SC26: The International Conference for High Performance Computing, Networking, Storage and Analysis"
   conference:
-    name: "SC26 Workshops (Correctness 2026)"
+    name: "Correctness '26 (SC26 Workshops)"
   location: "Chicago, Illinois, USA"
   year: 2026
   month: 11
+  notes: "To appear."
   # DOI not yet assigned; proceedings are not indexed until around the conference date.

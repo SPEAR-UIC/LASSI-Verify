@@ -1,0 +1,6 @@
+app_name,trial_number,code_version,generation_type,oracle_class,oracle_method,oracle_verdict,class1_verdict,class2_verdict,oracle_detail,strip_status,run_args,source_fingerprint,variant_fingerprint,source_signal,variant_signal,tolerance
+all-pairs-distance,1,2,zeroshot,class1,builtin_check,UNTESTABLE_COMPILE,,,"/usr/bin/ld: /tmp/tmpxft_000b0642_00000000-11_variant.o: in function `main':
+tmpxft_000b0642_00000000-6_variant.cudafe1.cpp:(.text.startup+0x11b): undefined reference to `omp_get_thread_num'
+collect2:",ok,10000,,,,,
+all-pairs-distance,2,2,zeroshot,class1,builtin_check,UNTESTABLE_RUN,,,nonzero_exit,ok,10000,,,,,
+all-pairs-distance,3,2,zeroshot,class1,builtin_check,PASS,PASS,,,ok,10000,,,,,

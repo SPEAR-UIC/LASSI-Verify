@@ -1,0 +1,874 @@
+{
+  "gpu_health_timeline": [
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 39,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pipeline_start",
+      "timestamp": "2026-07-24T10:49:40",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": "PASS",
+      "compute_test_detail": null,
+      "power_profile": {
+        "power_limit_w": null,
+        "power_default_limit_w": 80,
+        "power_min_limit_w": 5,
+        "power_max_limit_w": 95,
+        "persistence_mode": "Disabled",
+        "max_sm_clock_mhz": 3105,
+        "os_power_profile": "performance",
+        "ac_adapter_online": 1,
+        "battery_capacity_pct": 100
+      },
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pipeline_start] verdict=OK temp=39C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB compute=PASS"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 51,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 0,
+      "power_draw_w": 67,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "post_source_pre_lassi",
+      "timestamp": "2026-07-24T10:58:59",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": "PASS",
+      "compute_test_detail": null,
+      "power_profile": {
+        "power_limit_w": null,
+        "power_default_limit_w": 80,
+        "power_min_limit_w": 5,
+        "power_max_limit_w": 95,
+        "persistence_mode": "Disabled",
+        "max_sm_clock_mhz": 3105,
+        "os_power_profile": "performance",
+        "ac_adapter_online": 1,
+        "battery_capacity_pct": 100
+      },
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | post_source_pre_lassi] verdict=OK temp=51C util=100% perf=P3 throttle=0x0000000000000000 mem=18/15947MB compute=PASS"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 51,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 0,
+      "power_draw_w": 56,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v2",
+      "timestamp": "2026-07-24T10:58:59",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v2] verdict=OK temp=51C util=100% perf=P3 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 41,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v3",
+      "timestamp": "2026-07-24T10:59:28",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v3] verdict=OK temp=41C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 49,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 0,
+      "power_draw_w": 74,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v4",
+      "timestamp": "2026-07-24T11:05:15",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v4] verdict=WARN: throttled (0x4) temp=49C util=100% perf=P4 throttle=0x0000000000000004 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 49,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 0,
+      "power_draw_w": 78,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v5",
+      "timestamp": "2026-07-24T11:10:04",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v5] verdict=WARN: throttled (0x4) temp=49C util=100% perf=P4 throttle=0x0000000000000004 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 49,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 0,
+      "power_draw_w": 78,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v6",
+      "timestamp": "2026-07-24T11:14:02",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v6] verdict=WARN: throttled (0x4) temp=49C util=100% perf=P4 throttle=0x0000000000000004 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 48,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 0,
+      "power_draw_w": 76,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v7",
+      "timestamp": "2026-07-24T11:20:22",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v7] verdict=WARN: throttled (0x4) temp=48C util=100% perf=P4 throttle=0x0000000000000004 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 49,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 0,
+      "power_draw_w": 78,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v8",
+      "timestamp": "2026-07-24T11:26:10",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v8] verdict=WARN: throttled (0x4) temp=49C util=100% perf=P4 throttle=0x0000000000000004 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 49,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 0,
+      "power_draw_w": 77,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v9",
+      "timestamp": "2026-07-24T11:31:18",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v9] verdict=WARN: throttled (0x4) temp=49C util=100% perf=P4 throttle=0x0000000000000004 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 49,
+      "util_gpu_pct": 52,
+      "util_mem_pct": 0,
+      "power_draw_w": 77,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v10",
+      "timestamp": "2026-07-24T11:34:59",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v10] verdict=OK temp=49C util=52% perf=P4 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 45,
+      "util_gpu_pct": 34,
+      "util_mem_pct": 1,
+      "power_draw_w": 76,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v11",
+      "timestamp": "2026-07-24T11:41:46",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v11] verdict=OK temp=45C util=34% perf=P4 throttle=0x0000000000000000 mem=18/15947MB"
+    }
+  ],
+  "witness_chain_seed": "0x8f013d2040c4e658",
+  "run_llm_judge": true,
+  "tier2_enabled": true,
+  "tier2_tolerance": 1e-06,
+  "tier2_results": [
+    {
+      "code_version": 3,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 4,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 4 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_weight_j#1": {
+            "type": "float",
+            "max_magnitude": 4.140003204345703,
+            "buffer_size": 471824,
+            "N_safety_factor": 19,
+            "atol": 9.377009973832173e-06,
+            "rtol": 2.2649765014648438e-06,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_weight_j#2": {
+            "type": "float",
+            "max_magnitude": 4.139999866485596,
+            "buffer_size": 471824,
+            "N_safety_factor": 19,
+            "atol": 9.377002413657465e-06,
+            "rtol": 2.2649765014648438e-06,
+            "tolerance_source": "default_log2_derived"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 4,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 4,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 4 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_weight_j#1": {
+            "type": "float",
+            "max_magnitude": 4.140003204345703,
+            "buffer_size": 471824,
+            "N_safety_factor": 19,
+            "atol": 9.377009973832173e-06,
+            "rtol": 2.2649765014648438e-06,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_weight_j#2": {
+            "type": "float",
+            "max_magnitude": 4.139999866485596,
+            "buffer_size": 471824,
+            "N_safety_factor": 19,
+            "atol": 9.377002413657465e-06,
+            "rtol": 2.2649765014648438e-06,
+            "tolerance_source": "default_log2_derived"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 5,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 4,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 4 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_weight_j#1": {
+            "type": "float",
+            "max_magnitude": 4.140003204345703,
+            "buffer_size": 471824,
+            "N_safety_factor": 19,
+            "atol": 9.377009973832173e-06,
+            "rtol": 2.2649765014648438e-06,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_weight_j#2": {
+            "type": "float",
+            "max_magnitude": 4.139999866485596,
+            "buffer_size": 471824,
+            "N_safety_factor": 19,
+            "atol": 9.377002413657465e-06,
+            "rtol": 2.2649765014648438e-06,
+            "tolerance_source": "default_log2_derived"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 6,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 4,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 4 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_weight_j#1": {
+            "type": "float",
+            "max_magnitude": 4.140003204345703,
+            "buffer_size": 471824,
+            "N_safety_factor": 19,
+            "atol": 9.377009973832173e-06,
+            "rtol": 2.2649765014648438e-06,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_weight_j#2": {
+            "type": "float",
+            "max_magnitude": 4.139999866485596,
+            "buffer_size": 471824,
+            "N_safety_factor": 19,
+            "atol": 9.377002413657465e-06,
+            "rtol": 2.2649765014648438e-06,
+            "tolerance_source": "default_log2_derived"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 7,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 4,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 4 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_weight_j#1": {
+            "type": "float",
+            "max_magnitude": 4.140003204345703,
+            "buffer_size": 471824,
+            "N_safety_factor": 19,
+            "atol": 9.377009973832173e-06,
+            "rtol": 2.2649765014648438e-06,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_weight_j#2": {
+            "type": "float",
+            "max_magnitude": 4.139999866485596,
+            "buffer_size": 471824,
+            "N_safety_factor": 19,
+            "atol": 9.377002413657465e-06,
+            "rtol": 2.2649765014648438e-06,
+            "tolerance_source": "default_log2_derived"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 8,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 4,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 4 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_weight_j#1": {
+            "type": "float",
+            "max_magnitude": 4.140003204345703,
+            "buffer_size": 471824,
+            "N_safety_factor": 19,
+            "atol": 9.377009973832173e-06,
+            "rtol": 2.2649765014648438e-06,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_weight_j#2": {
+            "type": "float",
+            "max_magnitude": 4.139999866485596,
+            "buffer_size": 471824,
+            "N_safety_factor": 19,
+            "atol": 9.377002413657465e-06,
+            "rtol": 2.2649765014648438e-06,
+            "tolerance_source": "default_log2_derived"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 9,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 4,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 4 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_weight_j#1": {
+            "type": "float",
+            "max_magnitude": 4.140003204345703,
+            "buffer_size": 471824,
+            "N_safety_factor": 19,
+            "atol": 9.377009973832173e-06,
+            "rtol": 2.2649765014648438e-06,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_weight_j#2": {
+            "type": "float",
+            "max_magnitude": 4.139999866485596,
+            "buffer_size": 471824,
+            "N_safety_factor": 19,
+            "atol": 9.377002413657465e-06,
+            "rtol": 2.2649765014648438e-06,
+            "tolerance_source": "default_log2_derived"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 10,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 4,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 4 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_weight_j#1": {
+            "type": "float",
+            "max_magnitude": 4.140003204345703,
+            "buffer_size": 471824,
+            "N_safety_factor": 19,
+            "atol": 9.377009973832173e-06,
+            "rtol": 2.2649765014648438e-06,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_weight_j#2": {
+            "type": "float",
+            "max_magnitude": 4.139999866485596,
+            "buffer_size": 471824,
+            "N_safety_factor": 19,
+            "atol": 9.377002413657465e-06,
+            "rtol": 2.2649765014648438e-06,
+            "tolerance_source": "default_log2_derived"
+          }
+        }
+      }
+    }
+  ],
+  "tier2_pass_count": 8,
+  "judge_discrepancies": [
+    {
+      "code_version": 3,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs for functional and output equivalence.\n\n---\n\n## 1. **Functional Equivalence**\n\n### **a. Algorithmic Steps**\n\n- **SOURCE CODE** and **REFACTORED CODE** both:\n  - Accept the same input and matrix generation logic.\n  - Convert the dense matrix to CSR format.\n  - Run `jaccard_weight<true>` and `jaccard_weight<false>` for the same number of iterations.\n  - Allocate, fill, and use device memory in the same way.\n  - Launch the same sequence of kernels: `fill`, `jaccard_row_sum`, `jaccard_is_opt`, and `jaccard_jw`.\n  - Copy back and (optionally, under DEBUG) check the results.\n\n### **b. Kernel Changes**\n\n- The **main difference** is in the implementation of `jaccard_is_opt`:\n  - **SOURCE CODE**: Each thread block processes a row and its neighbors, using a two-pointer merge for intersection, but only `threadIdx.x == 0` does the intersection and atomicAdd.\n  - **REFACTORED CODE**: Each thread processes a unique edge (nonzero entry) by binary searching for its row, then performing the two-pointer merge for intersection, and writes the result directly to `weight_i[j]` (no atomics needed since each thread writes a unique index).\n  - This is a **valid optimization**: it increases parallelism, removes atomics, and is correct as each edge is processed exactly once.\n\n- All other kernels and host logic are unchanged except for the addition of LASSI-VERIFY blocks (which are instrumentation and do not affect computation).\n\n### **c. Output Calculation**\n\n- Both codes compute the same Jaccard weights using the same formulas and data.\n- The refactored code's change to `jaccard_is_opt` does not alter the mathematical result, only the parallelization strategy.\n\n---\n\n## 2. **Standard Output Equivalence**\n\n### **a. Output Content**\n\n- **SOURCE CODE**:\n  ```\n  Number of matrix rows and cols: 1024 512\n  Average execution time of kernels: 0.00542741 (s)\n  Average execution time of kernels: 0.00460969 (s)\n  ```\n\n- **REFACTORED CODE**:\n  ```\n  Number of matrix rows and cols: 1024 512\n\n  Average execution time of kernels: 0.00322247 (s)\n\n  Average execution time of kernels: 0.00311582 (s)\n  ```\n\n### **b. Output Layout**\n\n- Both codes print the matrix size, followed by two lines of average execution time (one for weighted, one for unweighted).\n- The refactored code adds an extra blank line before each \"Average execution time...\" line, but all key content is present and in the same order.\n\n### **c. Output Values**\n\n- The execution times are different (refactored code is faster), but this is expected and acceptable as per instructions.\n- No other output is present (no DEBUG, no error/warning).\n\n---\n\n## 3. **Other Considerations**\n\n- **LASSI-VERIFY blocks** are present in the refactored code and do not interfere with computation.\n- The refactored code preserves all original functionality, including the matrix generation, CSR conversion, kernel launches, and result computation.\n- The output is nearly identical in content and layout, with only minor formatting differences (extra blank lines).\n\n---\n\n## **Conclusion**\n\n- **Functionality**: Fully preserved. The refactored code computes the same results, just more efficiently.\n- **Output**: Nearly identical; all key details and layout are preserved, with only minor formatting differences that do not affect meaning.\n\n**Therefore, the refactored code is:**\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 4,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs step by step:\n\n## 1. Functional Equivalence\n\n### Core Algorithm\n- **Both codes** implement the same Jaccard weight computation on a sparse matrix in CSR format, with support for both weighted and unweighted modes.\n- The **main difference** is that the REFACTORED CODE precomputes an edge-to-row mapping (`edge_row`) on the host and copies it to the device, then uses it in the `jaccard_is_opt` kernel to avoid a per-edge binary search over `csrPtr`. This is a well-known optimization for CSR traversal and does not change the mathematical result.\n- The REFACTORED CODE also replaces the zeroing of `d_weight_i` from a kernel call to `cudaMemset`, which is functionally equivalent for zero-initialization.\n\n### Kernel Launches and Data Flow\n- Both codes allocate and copy the same data to the device.\n- Both codes launch the same sequence of kernels (with the only change being the improved parallelization and memory access in `jaccard_is_opt`).\n- Both codes copy the results back and (optionally, under DEBUG) check correctness.\n\n### LASSI-VERIFY Instrumentation\n- The REFACTORED CODE preserves all LASSI-VERIFY blocks exactly as required.\n\n### Output and Verification\n- The REFACTORED CODE preserves all output and verification logic, including the DEBUG checks and the output of the final result.\n\n## 2. Standard Output Equivalence\n\n### Output Comparison\n\n#### SOURCE CODE\n```\nNumber of matrix rows and cols: 1024 512\nAverage execution time of kernels: 0.00542741 (s)\nAverage execution time of kernels: 0.00460969 (s)\n```\n\n#### REFACTORED CODE\n```\nNumber of matrix rows and cols: 1024 512\n\nAverage execution time of kernels: 0.00317682 (s)\n\nAverage execution time of kernels: 0.00314762 (s)\n```\n\n#### Analysis\n- The **layout** is nearly identical: both print the matrix size, then two lines for the average execution time of kernels.\n- The **content** is equivalent: the only difference is the actual timing numbers, which are lower in the REFACTORED CODE (as expected from the optimization).\n- There is an extra blank line before each \"Average execution time...\" in the REFACTORED CODE, but this is a minor formatting difference and does not omit any key detail.\n\n### Metrics\n- The total code execution duration is lower in the REFACTORED CODE, which is expected and desirable.\n\n## 3. Acceptable Differences\n\n- **Numerical differences** in the timing output are expected and acceptable, as the REFACTORED CODE is more efficient.\n- **Formatting differences** (extra blank lines) are minor and do not affect the presence or clarity of key output details.\n\n## 4. Conclusion\n\n- The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.\n- The REFACTORED CODE produces nearly equivalent printed standard output, with only minor, acceptable formatting differences and improved timing values.\n\n**Therefore, the REFACTORED CODE is functionally equivalent and meets the requirements.**\n\n---\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 5,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's break down the evaluation in detail:\n\n## 1. Functional Equivalence\n\n### Core Algorithm\n- **SOURCE CODE** and **REFACTORED CODE** both implement the same Jaccard weight computation for a sparse matrix in CSR format, running both weighted and unweighted variants.\n- The main difference is that the REFACTORED CODE precomputes an `edge_row` array on the host, mapping each edge (nonzero entry) to its source row, and passes this to the kernel. The kernel then uses this mapping directly, rather than recovering the row index via binary search or indirect means.\n- All other logic, including kernel launches, memory allocations, and the sequence of operations, is preserved.\n\n### Kernel Changes\n- The refactored `jaccard_is_opt` kernel now uses a flat parallelization over edges (nonzeros), each thread handling one edge at a time, using the precomputed `edge_row` mapping. This is a valid and often more efficient approach for edge-centric graph computations.\n- The computation of intersection and union volumes, and the final Jaccard weights, is otherwise unchanged.\n- All other kernels (`fill`, `jaccard_row_sum`, `jaccard_jw`) are unchanged.\n\n### Memory Management\n- The REFACTORED CODE allocates and frees all necessary device and host memory, including the new `d_edge_row` array.\n- No memory leaks or missing frees are introduced.\n\n### LASSI-VERIFY Instrumentation\n- All LASSI-VERIFY blocks are present, unmodified, and in the correct locations.\n\n### Output and Verification\n- The code still runs both weighted and unweighted Jaccard computations.\n- The DEBUG verification block is unchanged and would still check the output for correctness if enabled.\n\n## 2. Standard Output Equivalence\n\n### Output Comparison\n\n#### SOURCE CODE\n```\nNumber of matrix rows and cols: 1024 512\nAverage execution time of kernels: 0.00542741 (s)\nAverage execution time of kernels: 0.00460969 (s)\n```\n\n#### REFACTORED CODE\n```\nNumber of matrix rows and cols: 1024 512\n\nAverage execution time of kernels: 0.00320212 (s)\n\nAverage execution time of kernels: 0.00316671 (s)\n```\n\n#### Differences\n- The REFACTORED CODE adds a blank line before and after each \"Average execution time...\" line. This is a minor formatting difference and does not affect the content.\n- The numerical values for execution time are lower in the REFACTORED CODE, which is expected and reasonable given the optimization (precomputing edge-to-row mapping reduces per-edge work).\n- The output still includes the number of rows and columns, and two execution time lines (for weighted and unweighted runs), matching the SOURCE CODE in content and layout.\n\n### Acceptability of Output Differences\n- Minor formatting (extra blank lines) is acceptable per the instructions.\n- Minor numerical differences are acceptable if they are consistent with improved efficiency, which is the case here.\n\n## 3. Conclusion\n\n- **Functionality is preserved:** The refactored code computes the same results, with the same sequence of operations, and all correctness checks and instrumentation are intact.\n- **Output is nearly equivalent:** All key details are present, with only minor formatting and expected timing differences.\n\n**Therefore, the REFACTORED CODE is functionally equivalent and produces nearly equivalent standard output.**\n\n---\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 6,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs for functional and output equivalence.\n\n---\n\n## 1. **Functional Equivalence**\n\n### **Key Operations in SOURCE CODE**\n- Builds a random dense matrix, converts to CSR.\n- For both weighted and unweighted cases, runs `jaccard_weight`:\n  - Fills edge weights.\n  - Computes row sums.\n  - Computes intersection and neighbor volumes (via `jaccard_is_opt`).\n  - Computes Jaccard weights.\n- Prints average kernel execution time for both cases.\n\n### **Key Operations in REFACTORED CODE**\n- **All major logic is preserved.**\n- The only substantive change:  \n  - Precomputes an `edge_row` mapping on the host, uploads it to device.\n  - Passes `edge_row` to `jaccard_is_opt`, which now launches one thread per edge (rather than per row/column block), and uses the mapping to avoid a search for the row index.\n- All other logic, kernel launches, and output structure are unchanged.\n- **LASSI-VERIFY instrumentation is present and unmodified.**\n\n### **Potential for Functional Divergence**\n- The only change is the elimination of a per-edge search for the row index in `jaccard_is_opt`, replaced by a precomputed mapping. This is a safe, semantics-preserving optimization.\n- All other kernel logic, memory management, and output handling is unchanged.\n- No changes to the math, data layout, or output routines.\n\n---\n\n## 2. **Standard Output Equivalence**\n\n### **SOURCE CODE Output**\n```\nNumber of matrix rows and cols: 1024 512\nAverage execution time of kernels: 0.00542741 (s)\nAverage execution time of kernels: 0.00460969 (s)\n```\n\n### **REFACTORED CODE Output**\n```\nNumber of matrix rows and cols: 1024 512\n\nAverage execution time of kernels: 0.00318349 (s)\n\nAverage execution time of kernels: 0.00315794 (s)\n```\n\n#### **Analysis**\n- The output structure is identical: matrix size, then two lines for average kernel execution time.\n- The only difference is the actual timing values, which are **lower** in the refactored code (as expected, since the optimization reduces unnecessary work).\n- There are extra blank lines in the refactored output, but all key information is present and in the same order.\n- The timing values are reasonable and consistent with the optimization.\n\n---\n\n## 3. **Conclusion**\n\n- **Functionality:** All computational steps and outputs are preserved. The only change is a safe, semantics-preserving optimization.\n- **Output:** The printed output is nearly identical in structure and content, with only expected timing improvements and minor formatting differences (extra blank lines), which are acceptable per the instructions.\n\n---\n\n**Final Judgment:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 7,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs for functional and output equivalence.\n\n---\n\n## 1. **Functional Equivalence**\n\n### **Core Algorithm**\n- Both codes implement the same Jaccard-weighted computation on a sparse matrix in CSR format, with two runs: one weighted, one unweighted.\n- All CUDA kernels (`fill`, `jaccard_row_sum`, `jaccard_is_opt`, `jaccard_jw`) are present and unchanged in their logic.\n- The main difference is **resource management**: the refactored code hoists device memory allocation and data upload for the CSR arrays and workspace out of the per-mode execution path, reusing a shared workspace for both weighted and unweighted runs.\n- The refactored code introduces a `SharedGpuWorkspace` struct and associated `init_shared_workspace` and `free_shared_workspace` functions to manage device memory, but the algorithmic steps and kernel launches are unchanged.\n- The refactored code also introduces an `edge_row` array for efficient edge-to-row mapping, which is precomputed and uploaded once, and used in the optimized `jaccard_is_opt` kernel. This is a standard optimization and does not change the algorithm's result.\n\n### **LASSI-VERIFY Instrumentation**\n- The refactored code preserves all LASSI-VERIFY blocks exactly as required.\n\n### **Kernel Launch Parameters**\n- The kernel launch parameters are preserved, except for `jaccard_is_opt`, which is now always launched with a 1D grid over edges (using `edge_row`), instead of a 3D grid over rows/edges. This is a performance optimization and does not affect correctness.\n\n### **Resource Management**\n- The refactored code avoids redundant device memory allocation and data upload by sharing the workspace between the two runs. This is a performance improvement and does not affect correctness.\n\n### **Summary**\n- **No algorithmic changes** have been made.\n- **All outputs are computed in the same way.**\n- **All LASSI-VERIFY blocks are preserved.**\n- **All expected CUDA kernel launches and memory operations are present.**\n\n---\n\n## 2. **Standard Output Equivalence**\n\n### **SOURCE CODE Output**\n```\n Number of matrix rows and cols: 1024 512\nAverage execution time of kernels: 0.00542741 (s)\nAverage execution time of kernels: 0.00460969 (s)\n```\n\n### **REFACTORED CODE Output**\n```\n Number of matrix rows and cols: 1024 512\n\nAverage execution time of kernels: 0.00320081 (s)\n\nAverage execution time of kernels: 0.00315909 (s)\n```\n\n#### **Analysis**\n- The output lines are nearly identical in content and order:\n  - Matrix size is printed first.\n  - Each run prints the average execution time of kernels.\n- The only differences are:\n  - The refactored code has an extra blank line between the matrix size and the first timing, and between the two timings.\n  - The execution times are lower in the refactored code, which is expected and acceptable due to the performance optimization.\n- **No information is missing** in the refactored code's output.\n- **No extra information** is present that would confuse or alter the meaning.\n\n---\n\n## 3. **Metrics**\n\n- The total code execution duration is lower in the refactored code (6.56s vs 10.27s), which is expected and desirable.\n\n---\n\n## 4. **Conclusion**\n\n- **Functionality is preserved**: All computations, kernel launches, and outputs are present and correct.\n- **Printed output is nearly equivalent**: All key details are present, with only minor formatting differences (extra blank lines) and improved timings.\n- **Performance is improved** as intended.\n\n---\n\n**Final verdict:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 8,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's break down the comparison according to your criteria:\n\n---\n\n## 1. **Functional Equivalence**\n\n### **Major Algorithmic Steps in Both Codes**\n- Both codes:\n  - Generate a random dense matrix, convert it to CSR format.\n  - For both weighted and unweighted cases, run a Jaccard similarity computation using several CUDA kernels:\n    - Fill initial weights.\n    - Zero out intersection weights.\n    - Compute row sums.\n    - Compute intersection and neighbor sums.\n    - Compute final Jaccard weights.\n  - Print the number of rows and columns.\n  - Print the average execution time for both weighted and unweighted runs.\n\n### **Key Differences**\n- **Zeroing d_weight_i**:\n  - **Source:** Uses a `fill<false, T>` kernel to zero `d_weight_i`.\n  - **Refactored:** Uses `cudaMemset` to zero `d_weight_i`.\n  - **Effect:** This is a safe, standard CUDA optimization for zeroing device memory, and does not affect correctness.\n\n- **jaccard_is_opt kernel signature and launch:**\n  - **Source:** The kernel is launched with a grid over `n` (rows), and each thread block processes a subset of rows and their edges.\n  - **Refactored:** The kernel is launched with a grid over `e` (edges), and each thread processes a single edge, using a precomputed `edge_row` array to map each edge to its source row.\n  - **Effect:** This is a change in parallelization strategy. The logic inside the kernel is equivalent: for each edge, it computes the intersection and neighbor sums for that edge. The use of `weight_i[j] = local_sum;` (instead of atomicAdd) is correct because each thread is responsible for a unique edge (no race conditions).\n\n- **Witness Chain Instrumentation:** The refactored code includes LASSI-VERIFY blocks, but these are harness/instrumentation and do not affect the computation or output.\n\n### **Other Observations**\n- All other kernels and host logic are functionally identical.\n- The refactored code introduces an `edge_row` array to map each edge to its source row, which is a standard optimization for edge-parallel graph algorithms.\n- The output memory allocations, kernel launches, and result copying are all preserved.\n\n---\n\n## 2. **Standard Output Equivalence**\n\n### **Printed Output**\n- **SOURCE:**\n  ```\n  Number of matrix rows and cols: 1024 512\n  Average execution time of kernels: 0.00542741 (s)\n  Average execution time of kernels: 0.00460969 (s)\n  ```\n- **REFACTORED:**\n  ```\n  Number of matrix rows and cols: 1024 512\n\n  Average execution time of kernels: 0.00318496 (s)\n\n  Average execution time of kernels: 0.00315437 (s)\n  ```\n\n#### **Analysis**\n- The output lines are the same in content and order.\n- The only difference is the execution time, which is expected to improve in the refactored code due to better parallelization and kernel launch overhead reduction.\n- The extra blank lines in the refactored output are minor formatting differences and do not affect the information conveyed.\n\n### **Numerical Results**\n- The actual Jaccard weights are not printed in either output (unless DEBUG is enabled).\n- The only numerical values printed are the execution times, which are lower in the refactored code (as expected).\n\n---\n\n## 3. **Conclusion**\n\n- **Functionality:** The refactored code preserves all intended functionality. The change to edge-parallelism in `jaccard_is_opt` is correct and standard for this type of computation, and the use of `cudaMemset` for zeroing is a safe optimization.\n- **Output:** The printed output is nearly identical, with only minor formatting differences and improved execution times.\n\n---\n\n**Final Verdict:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 9,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's carefully evaluate the functional and output equivalence of the REFACTORED CODE compared to the SOURCE CODE, based on the code, outputs, and metrics provided.\n\n---\n\n### 1. **Functional Equivalence**\n\n#### **Key Operations in Both Codes**\n- Both codes implement a Jaccard-weight computation on a sparse matrix in CSR format, with both weighted and unweighted variants.\n- Both codes:\n  - Construct the matrix and its CSR representation.\n  - Launch a sequence of CUDA kernels to fill/initialize buffers, compute row sums, compute intersections, and finally compute the Jaccard weights.\n  - Run the computation for a specified number of iterations, timing only the kernel region.\n  - Print the average kernel execution time for both the weighted and unweighted cases.\n\n#### **Refactoring Changes**\n- The refactored code:\n  - Precomputes and uploads the weighted seed buffer (`d_weight_seed`) once, and copies it to `d_weight_j` at each iteration instead of launching the `fill` kernel every time in the weighted case.\n  - Uses `cudaMemset` to zero-initialize `d_weight_i` instead of launching a kernel.\n  - Changes the parallelization of the `jaccard_is_opt` kernel: it now parallelizes over edges (using a precomputed `edge_row` array), rather than over rows and columns as in the original. This is a valid optimization for this type of computation and does not change the mathematical result.\n  - Adds LASSI-VERIFY instrumentation blocks, which do not affect computation or output.\n\n#### **Potential Functional Risks**\n- The main risk is whether the new parallelization and use of `edge_row` in `jaccard_is_opt` produces the same results as the original. However, the logic inside the kernel is mathematically equivalent: for each edge (nonzero), it computes the intersection and union for the corresponding row/col pair, and writes the result to the correct index.\n- The initialization of `d_weight_j` in the weighted case is now a device-to-device copy from a precomputed buffer, which is functionally identical to the original kernel's result.\n- The use of `cudaMemset` for zeroing `d_weight_i` is correct for POD types like `float`.\n\n#### **Conclusion on Functionality**\n- The refactored code preserves all the mathematical operations, data movement, and kernel launches of the original, with only the parallelization and initialization methods changed for efficiency.\n- No functionality is lost or altered.\n\n---\n\n### 2. **Standard Output Equivalence**\n\n#### **SOURCE CODE Output**\n```\nNumber of matrix rows and cols: 1024 512\nAverage execution time of kernels: 0.00542741 (s)\nAverage execution time of kernels: 0.00460969 (s)\n```\n\n#### **REFACTORED CODE Output**\n```\nNumber of matrix rows and cols: 1024 512\n\nAverage execution time of kernels: 0.00322771 (s)\n\nAverage execution time of kernels: 0.00315588 (s)\n```\n\n#### **Comparison**\n- The output lines are nearly identical in content and order:\n  - Both print the matrix size.\n  - Both print the average kernel execution time for the weighted and unweighted cases, in the same format.\n- The only difference is that the refactored code has an extra blank line before each \"Average execution time...\" line. This is a minor formatting difference and does not affect the content or clarity of the output.\n- The numerical values for execution time are lower in the refactored code, which is expected and acceptable due to the optimizations (fewer kernel launches, more efficient parallelization).\n- No output content is missing or reordered.\n\n---\n\n### 3. **Metrics**\n\n- The refactored code has a significantly lower total execution duration (6.63s vs 10.26s), which is consistent with the intended optimizations and does not indicate any loss of functionality.\n\n---\n\n### 4. **Summary Table**\n\n| Aspect                  | SOURCE CODE         | REFACTORED CODE      | Equivalent? |\n|-------------------------|--------------------|----------------------|-------------|\n| Matrix size print       | Yes                | Yes                  | Yes         |\n| Kernel timing print     | Yes (2 lines)      | Yes (2 lines)        | Yes         |\n| Output content/order    | Identical          | Identical            | Yes         |\n| Output formatting       | Compact            | Extra blank lines    | Acceptable  |\n| Numerical output        | Reasonable, close  | Lower (faster)       | Acceptable  |\n| Functionality           | Full               | Full                 | Yes         |\n\n---\n\n### **Final Verdict**\n\n- **Functionality is fully preserved.**\n- **Printed output is nearly equivalent, with only minor formatting differences and improved timing values.**\n\n**Conclusion:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 10,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze both the SOURCE CODE and the REFACTORED CODE for functional and output equivalence.\n\n---\n\n## 1. **Functional Equivalence**\n\n### **Major Operations in Both Codes**\n- Both codes:\n  - Accept the same matrix input, convert to CSR format, and run two variants of the Jaccard weight computation (weighted and unweighted).\n  - Allocate and manage device memory for all relevant buffers.\n  - Launch the same sequence of kernels: fill (for weights), jaccard_row_sum, jaccard_is_opt, and jaccard_jw.\n  - Use the same logic for constructing the matrix and CSR arrays.\n  - Print the same summary information and timing.\n\n### **Key Differences**\n- **Refactored Code:**\n  - **Weighted fill optimization:** Instead of launching `fill<weighted>` every iteration, it precomputes the deterministic weighted buffer on the host, uploads it once, and then copies it device-to-device each iteration. This is a performance optimization and does not alter the computed values.\n  - **jaccard_is_opt kernel launch:** The refactored code changes the parallelization strategy for `jaccard_is_opt` to be edge-parallel (one thread per edge, using a precomputed `edge_row` array), which is a valid and often more efficient approach for sparse matrix operations. The logic for computing intersections and sums is unchanged.\n  - **Witness chain instrumentation:** The refactored code adds LASSI-VERIFY blocks, but these do not affect the computation or output.\n\n### **Correctness of Results**\n- The refactored code does not change any mathematical logic, only how the work is distributed and how the weighted buffer is initialized. The output values for the Jaccard weights should be identical (modulo floating point noise, which is not expected here since the operations are deterministic and the same as the original).\n\n---\n\n## 2. **Standard Output Equivalence**\n\n### **SOURCE CODE Output**\n```\nNumber of matrix rows and cols: 1024 512\nAverage execution time of kernels: 0.00542741 (s)\nAverage execution time of kernels: 0.00460969 (s)\n```\n\n### **REFACTORED CODE Output**\n```\nNumber of matrix rows and cols: 1024 512\n\nAverage execution time of kernels: 0.00323809 (s)\n\nAverage execution time of kernels: 0.00315781 (s)\n```\n\n#### **Analysis**\n- **Content:** Both print the number of rows and columns, and the average execution time for each of the two Jaccard weight runs (weighted and unweighted).\n- **Layout:** The refactored code has an extra blank line before and after the timing lines, but the key information is present and in the same order.\n- **Numerical values:** The refactored code is faster (as expected from the optimization), but the output format and content are equivalent.\n\n---\n\n## 3. **Other Considerations**\n- **Metrics:** The refactored code is faster (6.66s vs 10.26s), which is expected and desirable.\n- **No missing or extra output:** No output is omitted or added that would confuse a user or break downstream parsing.\n- **No functional regression:** All kernels are still launched, all results are computed, and the output is as expected.\n\n---\n\n## **Conclusion**\n\n- **Functionality:** The refactored code preserves all intended functionality of the source code.\n- **Output:** The printed output is nearly equivalent in both layout and content, with only minor formatting differences (blank lines) and improved timing values.\n\n**Therefore, the refactored code is:**\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    }
+  ],
+  "tier3_enabled": true,
+  "tier3_tolerance": 1e-05,
+  "tier3_contract": {
+    "relations": [
+      {
+        "name": "csr_value_scaling",
+        "type": "SCALING",
+        "description": "For fixed CSR sparsity structure and fixed weighted/unweighted initialization, the final Jaccard weight formula is linear in csr_val, so scaling all host CSR values by alpha scales every final_weight_j entry by the same alpha.",
+        "factor": 2.0,
+        "input_variables": [
+          "csr_val"
+        ],
+        "observation_points": [
+          "final_weight_j"
+        ],
+        "expected_relationship": "output = factor * original_output",
+        "tolerance": 1e-05,
+        "cost": "cheap",
+        "source_status": "FAIL",
+        "canonical_transform": {
+          "default": "    const T alpha = (T)2.0;\n    for (int i = 0; i < e; i++) csr_val[i] *= alpha;"
+        },
+        "canonical_target_index": {},
+        "_canonical_target_index": null
+      },
+      {
+        "name": "csr_value_negation",
+        "type": "SYMMETRY",
+        "description": "The final Jaccard weight is odd in csr_val because weight_i and weight_s depend only on structure and initialization weights, so negating all host CSR values should negate final_weight_j.",
+        "factor": -1.0,
+        "input_variables": [
+          "csr_val"
+        ],
+        "observation_points": [
+          "final_weight_j"
+        ],
+        "expected_relationship": "output = -1.0 * original_output",
+        "tolerance": 1e-05,
+        "cost": "cheap",
+        "source_status": "PASS",
+        "canonical_transform": {
+          "default": "    if (weighted) {\n      const double alpha = -1.0;\n      for (int i = 0; i < e; i++) csr_val[i] = (T)(csr_val[i] * (T)alpha);\n    }"
+        },
+        "canonical_target_index": {},
+        "_canonical_target_index": null
+      }
+    ]
+  },
+  "tier3_active_relations": [
+    "csr_value_negation"
+  ],
+  "tier3_results": [
+    {
+      "code_version": 3,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "csr_value_negation",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "csr_value_negation",
+            "factor": -1.0,
+            "blocks_compared": 2,
+            "failures": [],
+            "summary": "PASS: 2 block(s) satisfied SYMMETRY relation (factor=-1.0, rtol=2.3e-06, atol=|factor*orig_max|*rtol per block)."
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 4,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "csr_value_negation",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "csr_value_negation",
+            "factor": -1.0,
+            "blocks_compared": 2,
+            "failures": [],
+            "summary": "PASS: 2 block(s) satisfied SYMMETRY relation (factor=-1.0, rtol=2.3e-06, atol=|factor*orig_max|*rtol per block)."
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 5,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "csr_value_negation",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "csr_value_negation",
+            "factor": -1.0,
+            "blocks_compared": 2,
+            "failures": [],
+            "summary": "PASS: 2 block(s) satisfied SYMMETRY relation (factor=-1.0, rtol=2.3e-06, atol=|factor*orig_max|*rtol per block)."
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 6,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "csr_value_negation",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "csr_value_negation",
+            "factor": -1.0,
+            "blocks_compared": 2,
+            "failures": [],
+            "summary": "PASS: 2 block(s) satisfied SYMMETRY relation (factor=-1.0, rtol=2.3e-06, atol=|factor*orig_max|*rtol per block)."
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 7,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "csr_value_negation",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "csr_value_negation",
+            "factor": -1.0,
+            "blocks_compared": 2,
+            "failures": [],
+            "summary": "PASS: 2 block(s) satisfied SYMMETRY relation (factor=-1.0, rtol=2.3e-06, atol=|factor*orig_max|*rtol per block)."
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 8,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "csr_value_negation",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "csr_value_negation",
+            "factor": -1.0,
+            "blocks_compared": 2,
+            "failures": [],
+            "summary": "PASS: 2 block(s) satisfied SYMMETRY relation (factor=-1.0, rtol=2.3e-06, atol=|factor*orig_max|*rtol per block)."
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 9,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "csr_value_negation",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "csr_value_negation",
+            "factor": -1.0,
+            "blocks_compared": 2,
+            "failures": [],
+            "summary": "PASS: 2 block(s) satisfied SYMMETRY relation (factor=-1.0, rtol=2.3e-06, atol=|factor*orig_max|*rtol per block)."
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 10,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "csr_value_negation",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "csr_value_negation",
+            "factor": -1.0,
+            "blocks_compared": 2,
+            "failures": [],
+            "summary": "PASS: 2 block(s) satisfied SYMMETRY relation (factor=-1.0, rtol=2.3e-06, atol=|factor*orig_max|*rtol per block)."
+          }
+        }
+      ]
+    }
+  ],
+  "tier3_pass_count": 8,
+  "verify_zeroshot": true,
+  "zeroshot_tier1_verdict": "SKIP",
+  "zeroshot_tier2_verdict": "SKIP",
+  "zeroshot_tier3_verdict": "SKIP",
+  "zeroshot_empirical_verdict": "SKIP",
+  "witness_chain_status": "applied_creative",
+  "source_verify_consistency_verdict": "PASS",
+  "source_verify_consistency_mismatches": [],
+  "source_verify_consistency_run2_status": "0",
+  "tier2_per_block_tolerance": {
+    "final_weight_j": {
+      "type": "float",
+      "max_magnitude": 4.139999866485596,
+      "buffer_size": 471824,
+      "N_safety_factor": 19,
+      "atol": 9.377002413657465e-06,
+      "rtol": 2.2649765014648438e-06,
+      "tolerance_source": "default_log2_derived"
+    }
+  },
+  "tier2_tolerance_atol_max": 9.377009973832173e-06,
+  "tier2_tolerance_rtol_max": 2.2649765014648438e-06,
+  "tolerance_safety_factor": null
+}

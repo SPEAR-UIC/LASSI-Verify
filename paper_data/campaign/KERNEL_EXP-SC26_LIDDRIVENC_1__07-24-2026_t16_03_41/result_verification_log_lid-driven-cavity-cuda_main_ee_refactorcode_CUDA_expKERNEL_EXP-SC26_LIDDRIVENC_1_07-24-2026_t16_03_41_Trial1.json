@@ -1,0 +1,1033 @@
+{
+  "gpu_health_timeline": [
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 39,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 4,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pipeline_start",
+      "timestamp": "2026-07-24T16:03:41",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": "PASS",
+      "compute_test_detail": null,
+      "power_profile": {
+        "power_limit_w": null,
+        "power_default_limit_w": 80,
+        "power_min_limit_w": 5,
+        "power_max_limit_w": 95,
+        "persistence_mode": "Disabled",
+        "max_sm_clock_mhz": 3105,
+        "os_power_profile": "performance",
+        "ac_adapter_online": 1,
+        "battery_capacity_pct": 100
+      },
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pipeline_start] verdict=OK temp=39C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB compute=PASS"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 50,
+      "util_gpu_pct": 83,
+      "util_mem_pct": 0,
+      "power_draw_w": 50,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "post_source_pre_lassi",
+      "timestamp": "2026-07-24T16:25:29",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": "PASS",
+      "compute_test_detail": null,
+      "power_profile": {
+        "power_limit_w": null,
+        "power_default_limit_w": 80,
+        "power_min_limit_w": 5,
+        "power_max_limit_w": 95,
+        "persistence_mode": "Disabled",
+        "max_sm_clock_mhz": 3105,
+        "os_power_profile": "performance",
+        "ac_adapter_online": 1,
+        "battery_capacity_pct": 100
+      },
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | post_source_pre_lassi] verdict=OK temp=50C util=83% perf=P4 throttle=0x0000000000000000 mem=18/15947MB compute=PASS"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 48,
+      "util_gpu_pct": 5,
+      "util_mem_pct": 1,
+      "power_draw_w": 44,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v2",
+      "timestamp": "2026-07-24T16:25:29",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v2] verdict=OK temp=48C util=5% perf=P4 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 50,
+      "util_gpu_pct": 88,
+      "util_mem_pct": 0,
+      "power_draw_w": 58,
+      "perf_state": "P2",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v3",
+      "timestamp": "2026-07-24T16:31:59",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v3] verdict=OK temp=50C util=88% perf=P2 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 38,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v3",
+      "timestamp": "2026-07-24T16:36:31",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v3] verdict=OK temp=38C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 50,
+      "util_gpu_pct": 87,
+      "util_mem_pct": 0,
+      "power_draw_w": 53,
+      "perf_state": "P2",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v4",
+      "timestamp": "2026-07-24T16:41:37",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v4] verdict=OK temp=50C util=87% perf=P2 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 50,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 64,
+      "perf_state": "P2",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v5",
+      "timestamp": "2026-07-24T16:50:54",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v5] verdict=OK temp=50C util=0% perf=P2 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 50,
+      "util_gpu_pct": 59,
+      "util_mem_pct": 0,
+      "power_draw_w": 67,
+      "perf_state": "P2",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v6",
+      "timestamp": "2026-07-24T17:04:29",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v6] verdict=OK temp=50C util=59% perf=P2 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 50,
+      "util_gpu_pct": 26,
+      "util_mem_pct": 0,
+      "power_draw_w": 68,
+      "perf_state": "P2",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v7",
+      "timestamp": "2026-07-24T17:17:37",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v7] verdict=OK temp=50C util=26% perf=P2 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 50,
+      "util_gpu_pct": 50,
+      "util_mem_pct": 0,
+      "power_draw_w": 65,
+      "perf_state": "P2",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v8",
+      "timestamp": "2026-07-24T17:27:50",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v8] verdict=OK temp=50C util=50% perf=P2 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 53,
+      "util_gpu_pct": 86,
+      "util_mem_pct": 0,
+      "power_draw_w": 67,
+      "perf_state": "P2",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v9",
+      "timestamp": "2026-07-24T17:35:27",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v9] verdict=OK temp=53C util=86% perf=P2 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 52,
+      "util_gpu_pct": 86,
+      "util_mem_pct": 0,
+      "power_draw_w": 68,
+      "perf_state": "P2",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v10",
+      "timestamp": "2026-07-24T17:42:14",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v10] verdict=OK temp=52C util=86% perf=P2 throttle=0x0000000000000000 mem=18/15947MB"
+    }
+  ],
+  "witness_chain_seed": "0xc64cc33aec7b2f4a",
+  "run_llm_judge": true,
+  "tier2_enabled": true,
+  "tier2_tolerance": 1e-06,
+  "tier2_results": [
+    {
+      "code_version": 3,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 5,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 5 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_u_field": {
+            "type": "real",
+            "max_magnitude": 2.0,
+            "buffer_size": 264196,
+            "N_safety_factor": 38,
+            "atol": 9.059906005859375e-06,
+            "rtol": 4.5299530029296875e-06,
+            "tolerance_source": "fallback_unknown_type"
+          },
+          "final_v_field": {
+            "type": "real",
+            "max_magnitude": 0.19033555046800563,
+            "buffer_size": 264196,
+            "N_safety_factor": 38,
+            "atol": 8.622110984068172e-07,
+            "rtol": 4.5299530029296875e-06,
+            "tolerance_source": "fallback_unknown_type"
+          },
+          "final_pressure_red": {
+            "type": "real",
+            "max_magnitude": 2.824709690829267,
+            "buffer_size": 132612,
+            "N_safety_factor": 36,
+            "atol": 1.21223388755147e-05,
+            "rtol": 4.291534423828125e-06,
+            "tolerance_source": "fallback_unknown_type"
+          },
+          "final_pressure_black": {
+            "type": "real",
+            "max_magnitude": 2.824709691601001,
+            "buffer_size": 132612,
+            "N_safety_factor": 36,
+            "atol": 1.2122338878826622e-05,
+            "rtol": 4.291534423828125e-06,
+            "tolerance_source": "fallback_unknown_type"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 4,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 5,
+        "failures": [],
+        "max_relative_error": 6.719041819994233e-10,
+        "summary": "PASS: 5 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_u_field": {
+            "type": "real",
+            "max_magnitude": 2.0,
+            "buffer_size": 264196,
+            "N_safety_factor": 38,
+            "atol": 9.059906005859375e-06,
+            "rtol": 4.5299530029296875e-06,
+            "tolerance_source": "fallback_unknown_type"
+          },
+          "final_v_field": {
+            "type": "real",
+            "max_magnitude": 0.19033555046800563,
+            "buffer_size": 264196,
+            "N_safety_factor": 38,
+            "atol": 8.622110984068172e-07,
+            "rtol": 4.5299530029296875e-06,
+            "tolerance_source": "fallback_unknown_type"
+          },
+          "final_pressure_red": {
+            "type": "real",
+            "max_magnitude": 2.824709690829267,
+            "buffer_size": 132612,
+            "N_safety_factor": 36,
+            "atol": 1.21223388755147e-05,
+            "rtol": 4.291534423828125e-06,
+            "tolerance_source": "fallback_unknown_type"
+          },
+          "final_pressure_black": {
+            "type": "real",
+            "max_magnitude": 2.824709691601001,
+            "buffer_size": 132612,
+            "N_safety_factor": 36,
+            "atol": 1.2122338878826622e-05,
+            "rtol": 4.291534423828125e-06,
+            "tolerance_source": "fallback_unknown_type"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 5,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 5,
+        "failures": [],
+        "max_relative_error": 6.719041819994233e-10,
+        "summary": "PASS: 5 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_u_field": {
+            "type": "real",
+            "max_magnitude": 2.0,
+            "buffer_size": 264196,
+            "N_safety_factor": 38,
+            "atol": 9.059906005859375e-06,
+            "rtol": 4.5299530029296875e-06,
+            "tolerance_source": "fallback_unknown_type"
+          },
+          "final_v_field": {
+            "type": "real",
+            "max_magnitude": 0.19033555046800563,
+            "buffer_size": 264196,
+            "N_safety_factor": 38,
+            "atol": 8.622110984068172e-07,
+            "rtol": 4.5299530029296875e-06,
+            "tolerance_source": "fallback_unknown_type"
+          },
+          "final_pressure_red": {
+            "type": "real",
+            "max_magnitude": 2.824709690829267,
+            "buffer_size": 132612,
+            "N_safety_factor": 36,
+            "atol": 1.21223388755147e-05,
+            "rtol": 4.291534423828125e-06,
+            "tolerance_source": "fallback_unknown_type"
+          },
+          "final_pressure_black": {
+            "type": "real",
+            "max_magnitude": 2.824709691601001,
+            "buffer_size": 132612,
+            "N_safety_factor": 36,
+            "atol": 1.2122338878826622e-05,
+            "rtol": 4.291534423828125e-06,
+            "tolerance_source": "fallback_unknown_type"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 6,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 5,
+        "failures": [],
+        "max_relative_error": 6.719041819994233e-10,
+        "summary": "PASS: 5 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_u_field": {
+            "type": "real",
+            "max_magnitude": 2.0,
+            "buffer_size": 264196,
+            "N_safety_factor": 38,
+            "atol": 9.059906005859375e-06,
+            "rtol": 4.5299530029296875e-06,
+            "tolerance_source": "fallback_unknown_type"
+          },
+          "final_v_field": {
+            "type": "real",
+            "max_magnitude": 0.19033555046800563,
+            "buffer_size": 264196,
+            "N_safety_factor": 38,
+            "atol": 8.622110984068172e-07,
+            "rtol": 4.5299530029296875e-06,
+            "tolerance_source": "fallback_unknown_type"
+          },
+          "final_pressure_red": {
+            "type": "real",
+            "max_magnitude": 2.824709690829267,
+            "buffer_size": 132612,
+            "N_safety_factor": 36,
+            "atol": 1.21223388755147e-05,
+            "rtol": 4.291534423828125e-06,
+            "tolerance_source": "fallback_unknown_type"
+          },
+          "final_pressure_black": {
+            "type": "real",
+            "max_magnitude": 2.824709691601001,
+            "buffer_size": 132612,
+            "N_safety_factor": 36,
+            "atol": 1.2122338878826622e-05,
+            "rtol": 4.291534423828125e-06,
+            "tolerance_source": "fallback_unknown_type"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 7,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 5,
+        "failures": [],
+        "max_relative_error": 6.719041819994233e-10,
+        "summary": "PASS: 5 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_u_field": {
+            "type": "real",
+            "max_magnitude": 2.0,
+            "buffer_size": 264196,
+            "N_safety_factor": 38,
+            "atol": 9.059906005859375e-06,
+            "rtol": 4.5299530029296875e-06,
+            "tolerance_source": "fallback_unknown_type"
+          },
+          "final_v_field": {
+            "type": "real",
+            "max_magnitude": 0.19033555046800563,
+            "buffer_size": 264196,
+            "N_safety_factor": 38,
+            "atol": 8.622110984068172e-07,
+            "rtol": 4.5299530029296875e-06,
+            "tolerance_source": "fallback_unknown_type"
+          },
+          "final_pressure_red": {
+            "type": "real",
+            "max_magnitude": 2.824709690829267,
+            "buffer_size": 132612,
+            "N_safety_factor": 36,
+            "atol": 1.21223388755147e-05,
+            "rtol": 4.291534423828125e-06,
+            "tolerance_source": "fallback_unknown_type"
+          },
+          "final_pressure_black": {
+            "type": "real",
+            "max_magnitude": 2.824709691601001,
+            "buffer_size": 132612,
+            "N_safety_factor": 36,
+            "atol": 1.2122338878826622e-05,
+            "rtol": 4.291534423828125e-06,
+            "tolerance_source": "fallback_unknown_type"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 8,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 5,
+        "failures": [],
+        "max_relative_error": 6.719041819994233e-10,
+        "summary": "PASS: 5 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_u_field": {
+            "type": "real",
+            "max_magnitude": 2.0,
+            "buffer_size": 264196,
+            "N_safety_factor": 38,
+            "atol": 9.059906005859375e-06,
+            "rtol": 4.5299530029296875e-06,
+            "tolerance_source": "fallback_unknown_type"
+          },
+          "final_v_field": {
+            "type": "real",
+            "max_magnitude": 0.19033555046800563,
+            "buffer_size": 264196,
+            "N_safety_factor": 38,
+            "atol": 8.622110984068172e-07,
+            "rtol": 4.5299530029296875e-06,
+            "tolerance_source": "fallback_unknown_type"
+          },
+          "final_pressure_red": {
+            "type": "real",
+            "max_magnitude": 2.824709690829267,
+            "buffer_size": 132612,
+            "N_safety_factor": 36,
+            "atol": 1.21223388755147e-05,
+            "rtol": 4.291534423828125e-06,
+            "tolerance_source": "fallback_unknown_type"
+          },
+          "final_pressure_black": {
+            "type": "real",
+            "max_magnitude": 2.824709691601001,
+            "buffer_size": 132612,
+            "N_safety_factor": 36,
+            "atol": 1.2122338878826622e-05,
+            "rtol": 4.291534423828125e-06,
+            "tolerance_source": "fallback_unknown_type"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 9,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 5,
+        "failures": [],
+        "max_relative_error": 6.719041819994233e-10,
+        "summary": "PASS: 5 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_u_field": {
+            "type": "real",
+            "max_magnitude": 2.0,
+            "buffer_size": 264196,
+            "N_safety_factor": 38,
+            "atol": 9.059906005859375e-06,
+            "rtol": 4.5299530029296875e-06,
+            "tolerance_source": "fallback_unknown_type"
+          },
+          "final_v_field": {
+            "type": "real",
+            "max_magnitude": 0.19033555046800563,
+            "buffer_size": 264196,
+            "N_safety_factor": 38,
+            "atol": 8.622110984068172e-07,
+            "rtol": 4.5299530029296875e-06,
+            "tolerance_source": "fallback_unknown_type"
+          },
+          "final_pressure_red": {
+            "type": "real",
+            "max_magnitude": 2.824709690829267,
+            "buffer_size": 132612,
+            "N_safety_factor": 36,
+            "atol": 1.21223388755147e-05,
+            "rtol": 4.291534423828125e-06,
+            "tolerance_source": "fallback_unknown_type"
+          },
+          "final_pressure_black": {
+            "type": "real",
+            "max_magnitude": 2.824709691601001,
+            "buffer_size": 132612,
+            "N_safety_factor": 36,
+            "atol": 1.2122338878826622e-05,
+            "rtol": 4.291534423828125e-06,
+            "tolerance_source": "fallback_unknown_type"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 10,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 5,
+        "failures": [],
+        "max_relative_error": 6.719041819994233e-10,
+        "summary": "PASS: 5 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_u_field": {
+            "type": "real",
+            "max_magnitude": 2.0,
+            "buffer_size": 264196,
+            "N_safety_factor": 38,
+            "atol": 9.059906005859375e-06,
+            "rtol": 4.5299530029296875e-06,
+            "tolerance_source": "fallback_unknown_type"
+          },
+          "final_v_field": {
+            "type": "real",
+            "max_magnitude": 0.19033555046800563,
+            "buffer_size": 264196,
+            "N_safety_factor": 38,
+            "atol": 8.622110984068172e-07,
+            "rtol": 4.5299530029296875e-06,
+            "tolerance_source": "fallback_unknown_type"
+          },
+          "final_pressure_red": {
+            "type": "real",
+            "max_magnitude": 2.824709690829267,
+            "buffer_size": 132612,
+            "N_safety_factor": 36,
+            "atol": 1.21223388755147e-05,
+            "rtol": 4.291534423828125e-06,
+            "tolerance_source": "fallback_unknown_type"
+          },
+          "final_pressure_black": {
+            "type": "real",
+            "max_magnitude": 2.824709691601001,
+            "buffer_size": 132612,
+            "N_safety_factor": 36,
+            "atol": 1.2122338878826622e-05,
+            "rtol": 4.291534423828125e-06,
+            "tolerance_source": "fallback_unknown_type"
+          }
+        }
+      }
+    }
+  ],
+  "tier2_pass_count": 8,
+  "judge_discrepancies": [
+    {
+      "code_version": 2,
+      "zero_shot": true,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's evaluate the REFACTORED CODE for the two requirements:\n\n## 1. Functional Equivalence\n\n### Core Algorithm\n\n- The refactored code preserves all the original algorithmic steps:\n  - The same finite difference method for the 2D lid-driven cavity problem is used.\n  - The same boundary conditions, SOR pressure solve, and velocity updates are present.\n  - The same time stepping, SOR loop, and convergence criteria are used.\n  - The same output file is written with the same data layout and content.\n\n### GPU/CPU Utilization\n\n- The refactored code moves all reductions (sum, max) to the GPU, eliminating repeated device-to-host transfers inside the time/SOR loops.\n- The only device-to-host transfers inside the main loop are for the final reduction result (a single value), which is necessary for convergence checking.\n- The kernels are launched with grid-stride loops and bounds checking, ensuring correctness and safety.\n- The code maintains all original CUDA kernel launches and logic, just with more efficient reduction and boundary condition handling.\n\n### Output File\n\n- The output file writing logic is unchanged and produces the same data as the source code.\n\n### Error Handling\n\n- The refactored code adds CUDA error checking, which does not affect functionality but improves robustness.\n\n## 2. Standard Output Equivalence\n\n### Output Comparison\n\n#### SOURCE CODE\n\n```\nProblem size: 512 x 512 \nTime = 0.000477, delt = 4.768372e-04, iter = 92522, res = 9.999751e-04\nTime = 0.000954, delt = 4.768372e-04, iter = 88410, res = 9.999561e-04\nTime = 0.001000, delt = 4.632568e-05, iter = 86674, res = 9.999808e-04\n\nTotal execution time of the iteration loop: 21.915054 (s)\n```\n\n#### REFACTORED CODE\n\n```\nProblem size: 512 x 512 \nTime = 0.000477, delt = 4.768372e-04, iter = 92522, res = 9.999751e-04\nTime = 0.000954, delt = 4.768372e-04, iter = 88410, res = 9.999561e-04\nTime = 0.001000, delt = 4.632568e-05, iter = 86674, res = 9.999808e-04\n\nTotal execution time of the iteration loop: 21.625706 (s)\n```\n\n- The output is **identical** in all lines except for the total execution time, which is expected to differ slightly due to improved performance and system noise.\n- The time step, delta, iteration count, and residuals are all identical to the original code, indicating the same numerical results and convergence behavior.\n- The output file is written in the same format.\n\n## Minor Acceptable Differences\n\n- The only difference is the total execution time, which is slightly lower in the refactored code (as expected).\n- No formatting or content differences are present in the standard output.\n\n## Conclusion\n\n- **All intended functionality is preserved.**\n- **Printed standard output is nearly exactly equivalent, with only the expected difference in execution time.**\n\n**VALID**",
+      "tier1_verdict": "FAIL",
+      "tier2_verdict": "SKIP",
+      "tier3_verdict": "SKIP",
+      "final_verdict": "INVALID"
+    },
+    {
+      "code_version": 3,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's break down the evaluation according to your requirements:\n\n## 1. Functional Equivalence\n\n### Core Algorithm and Kernels\n- The REFACTORED CODE preserves all CUDA kernels and their logic exactly as in the SOURCE CODE.\n- The main computational loop, boundary conditions, pressure/velocity update, and file output are all present and unchanged in their core logic.\n- The only major change is the replacement of host-side reductions (sum/max over arrays) with device-side CUB reductions for:\n    - Pressure norm (L2)\n    - Residual norm (L2)\n    - Maximum velocities (u, v)\n- These reductions are mathematically equivalent and, in fact, more efficient and numerically stable (as they avoid repeated host-device transfers and use parallel reduction).\n\n### LASSI-VERIFY Instrumentation\n- All LASSI-VERIFY blocks are preserved verbatim, as required.\n\n### Output File\n- The output file writing logic is unchanged.\n\n### Minor Details\n- The REFACTORED CODE adds bounds checks to CUDA kernels (e.g., `if (row > NUM_2 || col > NUM) return;`), which is a best practice and does not alter the results.\n- The grid/block size calculations are slightly more robust in the REFACTORED CODE (using `(NUM + BLOCK_SIZE - 1) / BLOCK_SIZE`), which ensures all elements are covered even if NUM is not a multiple of BLOCK_SIZE. For NUM=512 and BLOCK_SIZE=128, this is equivalent.\n\n## 2. Standard Output Equivalence\n\n### Output Comparison\n\n#### SOURCE CODE\n```\nProblem size: 512 x 512 \nTime = 0.000477, delt = 4.768372e-04, iter = 92522, res = 9.999751e-04\nTime = 0.000954, delt = 4.768372e-04, iter = 88410, res = 9.999561e-04\nTime = 0.001000, delt = 4.632568e-05, iter = 86674, res = 9.999808e-04\n\nTotal execution time of the iteration loop: 21.915054 (s)\n```\n\n#### REFACTORED CODE\n```\nProblem size: 512 x 512 \n\nTime = 0.000477, delt = 4.768372e-04, iter = 92522, res = 9.999751e-04\nTime = 0.000954, delt = 4.768372e-04, iter = 88410, res = 9.999561e-04\nTime = 0.001000, delt = 4.632568e-05, iter = 86674, res = 9.999808e-04\n\nTotal execution time of the iteration loop: 21.657381 (s)\n```\n\n- The output is nearly identical in layout and content.\n- The only difference is a blank line after the problem size in the REFACTORED CODE, which is a trivial formatting difference.\n- The numerical values for time, delta, iter, and residual are identical to the last digit.\n- The total execution time is slightly lower in the REFACTORED CODE, which is expected due to the improved reduction strategy.\n\n## 3. Metrics\n\n- SOURCE CODE: 22.1692 seconds\n- REFACTORED CODE: 21.9801 seconds\n\nThe execution time is slightly improved, as expected.\n\n## 4. Reasoning and Conclusion\n\n- All core functionality is preserved.\n- All outputs (both file and standard output) are equivalent in content and layout, with only trivial formatting differences.\n- The use of CUB for reductions is a best practice and does not change the mathematical results.\n- LASSI-VERIFY blocks are preserved exactly.\n- The REFACTORED CODE is a strict improvement in performance and maintainability, with no loss of correctness or output fidelity.\n\n**Conclusion:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 4,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's carefully evaluate the REFACTORED CODE against the SOURCE CODE for both (1) functional equivalence and (2) nearly identical standard output.\n\n---\n\n## 1. Functional Equivalence\n\n### a. Algorithmic Structure\n\n- **Numerical Method**: Both codes implement the same 2D lid-driven cavity solver using finite differences, Red-Black Gauss-Seidel SOR for pressure, and explicit time-stepping for velocity.\n- **Boundary Conditions**: Both codes set the same velocity and pressure boundary conditions, using the same logic and formulas.\n- **Kernels**: All CUDA kernels (set_BCs, calculate_F, calculate_G, sum_pressure, set_horz_pres_BCs, set_vert_pres_BCs, red_kernel, black_kernel, calc_residual, calculate_u, calculate_v) are present and perform the same operations.\n- **Host/Device Data Movement**: Both codes allocate, initialize, and copy data between host and device in the same way.\n- **Time Stepping and Iteration**: The main time loop, SOR iteration, and convergence checks are identical in logic and stopping criteria.\n- **Output File**: Both codes write the same velocity data to \"velocity_gpu.dat\" in the same format.\n\n### b. Refactoring Changes\n\n- **Kernel Launch Geometry**: The refactored code uses true 2D CUDA blocks and grids for the main stencil and reduction kernels, improving GPU occupancy and memory access patterns. This does not change the algorithm, only the mapping of threads to data.\n- **Reductions**: The refactored code replaces manual shared-memory reductions with warp-level reductions and CUB's DeviceReduce for global reductions. This is a performance optimization and does not alter the computed results.\n- **Precomputed Reciprocals**: The refactored code precomputes 1/dx, 1/dy, etc., to reduce division operations. This is numerically safe and does not change the results.\n- **LASSI-VERIFY Blocks**: All LASSI-VERIFY instrumentation blocks are preserved verbatim, as required.\n- **Error Handling**: No changes that would affect error handling or correctness are introduced.\n\n### c. Potential Issues\n\n- **Indexing and Bounds**: The refactored code adds bounds checks (e.g., `if (row > NUM_2 || col > NUM) return;`), which are correct and prevent out-of-bounds accesses.\n- **Reduction Results**: The use of CUB for reductions is mathematically equivalent to the original manual reductions.\n- **Kernel Launch Parameters**: The new launch parameters are chosen to cover the same data ranges as the original code.\n\n**Conclusion**: The refactored code preserves all intended functionality.\n\n---\n\n## 2. Standard Output Equivalence\n\n### a. Output Content\n\n- **Problem Size Print**: Both codes print `Problem size: 512 x 512`.\n- **Time Step Output**: Both codes print three lines of the form:\n  ```\n  Time = <float>, delt = <float>, iter = <int>, res = <float>\n  ```\n  The values of `Time`, `delt`, `iter`, and `res` are numerically identical (to the last digit) between the two codes for each time step.\n- **Total Execution Time**: Both codes print the total execution time in seconds, with the refactored code being faster (as expected).\n\n### b. Output Formatting\n\n- The formatting (spacing, line breaks, field widths) is nearly identical.\n- The only difference is the presence of a blank line before the first time step output in the refactored code, which is not significant.\n\n### c. Output File\n\n- Both codes write the velocity data to \"velocity_gpu.dat\" in the same format.\n\n---\n\n## 3. Metrics\n\n- The refactored code is faster (18.07s vs 22.17s), which is expected and desirable.\n\n---\n\n## 4. Minor Acceptable Differences\n\n- The only minor difference is a blank line before the first time step output in the refactored code. This does not affect the content or meaning of the output.\n\n---\n\n## 5. LASSI-VERIFY Instrumentation\n\n- All LASSI-VERIFY blocks are preserved verbatim and in the correct locations.\n\n---\n\n## Conclusion\n\n**The REFACTORED CODE:**\n- Preserves all intended functionality of the SOURCE CODE.\n- Produces printed standard output that is nearly identical in layout and content, with only a trivial formatting difference.\n- Improves performance as expected.\n\n**Therefore, the refactored code is:**\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 5,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's carefully evaluate the REFACTORED CODE against the SOURCE CODE for both (1) functional equivalence and (2) nearly identical printed standard output.\n\n---\n\n## 1. **Functional Equivalence**\n\n### **Algorithmic Structure**\n- **Core Algorithm:** Both codes implement the same 2D lid-driven cavity Navier-Stokes solver using the finite difference method, Red-Black Gauss-Seidel SOR for pressure, and explicit time stepping for velocity.\n- **Boundary Conditions:** Both codes use the same host and device boundary condition logic.\n- **Kernels:** All major computational kernels (`calculate_F`, `calculate_G`, `red_kernel`, `black_kernel`, `calc_residual`, `calculate_u`, `calculate_v`, and pressure BC kernels) are present and have the same mathematical structure.\n- **Pressure and Velocity Update:** The update logic for pressure and velocities is unchanged in mathematical intent, though the refactored code uses more explicit reciprocal calculations for efficiency.\n\n### **Refactoring Changes**\n- **Block/Thread Layout:** The refactored code generalizes the block/grid dimensions for better occupancy and flexibility, but the logical coverage of the domain is unchanged.\n- **Reductions:** The refactored code replaces manual shared-memory reductions with warp-level reductions and uses CUB's `DeviceReduce` for global reductions, which is a best practice for performance but does not change the result.\n- **Initialization:** The redundant zeroing of arrays after `calloc` is removed (no effect on correctness).\n- **Kernel Launches:** The order and number of kernel launches are preserved.\n- **LASSI-VERIFY Instrumentation:** The REFACTORED CODE preserves all LASSI-VERIFY blocks exactly as required.\n\n### **Numerical Results**\n- **Time Stepping:** Both codes use the same CFL and viscous time step logic.\n- **Stopping Criteria:** Both codes use the same residual norm and tolerance.\n- **Output Data:** Both codes write the same velocity data to file in the same format.\n\n### **Potential Issues**\n- **No Algorithmic Changes:** There are no changes to the mathematical operations or the update order.\n- **No Loss of Functionality:** All features (including file output, pressure/velocity update, and boundary conditions) are preserved.\n\n---\n\n## 2. **Printed Standard Output Equivalence**\n\n### **Output Comparison**\n#### SOURCE CODE:\n```\nProblem size: 512 x 512 \nTime = 0.000477, delt = 4.768372e-04, iter = 92522, res = 9.999751e-04\nTime = 0.000954, delt = 4.768372e-04, iter = 88410, res = 9.999561e-04\nTime = 0.001000, delt = 4.632568e-05, iter = 86674, res = 9.999808e-04\n\nTotal execution time of the iteration loop: 21.915054 (s)\n```\n\n#### REFACTORED CODE:\n```\nProblem size: 512 x 512 \n\nTime = 0.000477, delt = 4.768372e-04, iter = 92522, res = 9.999751e-04\nTime = 0.000954, delt = 4.768372e-04, iter = 88410, res = 9.999561e-04\nTime = 0.001000, delt = 4.632568e-05, iter = 86674, res = 9.999808e-04\n\nTotal execution time of the iteration loop: 17.787512 (s)\n```\n\n### **Analysis**\n- **Content:** All key lines are present: problem size, three time-step summaries (with time, delta, iter, res), and total execution time.\n- **Formatting:** The layout is nearly identical; the only difference is an extra blank line after the problem size in the refactored code, which is acceptable.\n- **Numerical Values:** The time, delta, iter, and res values are identical to the last digit, indicating that the numerical results are unchanged.\n- **Execution Time:** The refactored code is faster (as expected), but this is an improvement and does not affect correctness.\n\n---\n\n## 3. **Conclusion**\n\n- **Functionality:** The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.\n- **Printed Output:** The REFACTORED CODE produces nearly identical printed standard output, with only trivial formatting differences and identical numerical results.\n\n**Therefore, the REFACTORED CODE is:**\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 6,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs for functional and output equivalence.\n\n---\n\n## 1. **Functional Equivalence**\n\n### **Key Observations:**\n\n- **Numerical Algorithm:**  \n  Both codes implement the same 2D lid-driven cavity solver using the finite difference method and Red-Black Gauss-Seidel SOR for the pressure Poisson equation. The mathematical operations, update equations, and boundary conditions are unchanged.\n\n- **Kernel Logic:**  \n  All CUDA kernels (for F, G, pressure, residual, velocity, and boundary conditions) are present in both codes. The refactored code fuses the two pressure boundary condition kernels into one (`set_pres_BCs`), but the logic is preserved.\n\n- **Reduction Operations:**  \n  The refactored code replaces manual block-level reductions and host-side summations with CUB's `DeviceReduce::Sum` and `DeviceReduce::Max` for pressure norm, residual, and velocity maxima. This is a performance optimization but does not change the computed results.\n\n- **Boundary Conditions:**  \n  The boundary conditions for velocity and pressure are set identically, with the only change being the fusion of two pressure BC kernels into one for efficiency.\n\n- **LASSI-VERIFY Instrumentation:**  \n  The refactored code preserves all LASSI-VERIFY blocks exactly as required.\n\n- **Host/Device Memory Management:**  \n  Both codes allocate, initialize, and free memory in the same way, with the refactored code adding some extra device memory for CUB reductions.\n\n- **File Output:**  \n  The output file writing logic is unchanged.\n\n---\n\n## 2. **Standard Output Equivalence**\n\n### **Key Observations:**\n\n- **Printed Output:**\n  - Both codes print:\n    ```\n    Problem size: 512 x 512 \n    Time = 0.000477, delt = 4.768372e-04, iter = 92522, res = 9.999751e-04\n    Time = 0.000954, delt = 4.768372e-04, iter = 88410, res = 9.999561e-04\n    Time = 0.001000, delt = 4.632568e-05, iter = 86674, res = 9.999808e-04\n\n    Total execution time of the iteration loop: XX.XXXXXX (s)\n    ```\n  - The time steps, delta t, iteration counts, and residuals are **identical** in both outputs.\n  - The only difference is the **total execution time**:\n    - Source: 21.915054 (s)\n    - Refactored: 17.198168 (s)\n  - This is expected and desirable, as the refactored code is optimized for performance.\n\n- **Formatting:**  \n  The output formatting and content are identical, except for the improved execution time.\n\n---\n\n## 3. **Metrics**\n\n- **Execution Duration:**  \n  - Source: 22.1692 seconds\n  - Refactored: 17.5526 seconds\n- The refactored code is faster, as expected.\n\n---\n\n## 4. **Conclusion**\n\n- **Functionality:**  \n  The refactored code preserves all intended functionality, including numerical results, boundary conditions, and file output.\n- **Printed Output:**  \n  The printed output is nearly exactly equivalent, with only the execution time differing (as expected for a performance optimization).\n- **Instrumentation:**  \n  All LASSI-VERIFY blocks are preserved verbatim.\n\n---\n\n**Final Verdict:**  \n**VALID** \u2014 The refactored code is functionally equivalent to the source code and produces nearly identical standard output, with only the expected improvement in execution time.",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 7,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's systematically evaluate the REFACTORED CODE for the two required criteria:\n\n---\n\n## 1. **Functional Equivalence**\n\n### **Algorithmic Structure**\n- **Core Algorithm**: Both codes implement the same 2D lid-driven cavity solver using the finite difference method, with Red-Black Gauss-Seidel SOR for pressure, and explicit time stepping for velocity.\n- **Boundary Conditions**: The boundary condition logic is unchanged.\n- **Kernels**: All main computational kernels (calculate_F, calculate_G, red_kernel, black_kernel, calc_residual, calculate_u, calculate_v, sum_pressure, set_BCs, set_horz_pres_BCs, set_vert_pres_BCs) are present and perform the same roles.\n- **Pressure and Velocity Update**: The update logic for pressure and velocities is unchanged in mathematical content; the refactored code only optimizes memory access and kernel launch parameters.\n\n### **Refactoring Changes**\n- **Precomputed Constants in Constant Memory**: The refactored code moves invariant coefficients (e.g., 1/dx, 1/dx^2, etc.) to __constant__ memory, reducing per-thread recomputation.\n- **Kernel Launch Parameters**: The refactored code uses 2D thread blocks for main kernels, which is a best practice for 2D stencils and improves occupancy.\n- **Reduction Operations**: The refactored code uses CUB's DeviceReduce for global reductions (sum, max), which is more efficient and robust than manual host-side reductions.\n- **Async Data Transfers**: The refactored code uses cudaMemcpyAsync and pinned host memory for scalar reductions, reducing host-GPU synchronization overhead.\n- **Fused Pressure BCs**: The refactored code fuses pressure boundary condition kernels into a single set_pres_BCs kernel, which is functionally equivalent to the two separate kernels.\n- **LASSI-VERIFY Instrumentation**: All LASSI-VERIFY blocks are preserved verbatim, as required.\n\n### **Output Data**\n- **File Output**: Both codes write the same velocity data to \"velocity_gpu.dat\" in the same format.\n- **No changes to the mathematical operations or output logic**.\n\n---\n\n## 2. **Standard Output Equivalence**\n\n### **Printed Output Comparison**\n#### **SOURCE CODE**\n```\nProblem size: 512 x 512 \nTime = 0.000477, delt = 4.768372e-04, iter = 92522, res = 9.999751e-04\nTime = 0.000954, delt = 4.768372e-04, iter = 88410, res = 9.999561e-04\nTime = 0.001000, delt = 4.632568e-05, iter = 86674, res = 9.999808e-04\n\nTotal execution time of the iteration loop: 21.915054 (s)\n```\n\n#### **REFACTORED CODE**\n```\nProblem size: 512 x 512 \n\nTime = 0.000477, delt = 4.768372e-04, iter = 92522, res = 9.999751e-04\nTime = 0.000954, delt = 4.768372e-04, iter = 88410, res = 9.999561e-04\nTime = 0.001000, delt = 4.632568e-05, iter = 86674, res = 9.999808e-04\n\nTotal execution time of the iteration loop: 17.207561 (s)\n```\n\n- **Content**: All key details (problem size, time steps, delta t, iteration count, residual, total execution time) are present and in the same order.\n- **Numerical Values**: The time, delta t, iteration count, and residual values are identical to the source code, indicating that the numerical results are unchanged.\n- **Formatting**: The only difference is an extra blank line after the problem size, which is inconsequential.\n- **Execution Time**: The refactored code is faster (17.2s vs 21.9s), which is expected and desirable.\n\n---\n\n## 3. **Conclusion**\n\n- **Functional Equivalence**: The refactored code preserves all intended functionality, with only performance-oriented changes.\n- **Standard Output**: The printed output is nearly identical, with only trivial formatting differences and identical numerical results.\n\n**Therefore, the refactored code is functionally equivalent and meets all requirements.**\n\n---\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 8,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's evaluate the REFACTORED CODE against the SOURCE CODE for both (1) functional equivalence and (2) nearly equivalent standard output.\n\n---\n\n## 1. Functional Equivalence\n\n### a. Algorithmic Structure\n\n- **Numerical Method**: Both codes implement the same 2D lid-driven cavity problem using the finite difference method and Red-Black Gauss-Seidel SOR for the pressure Poisson equation.\n- **Boundary Conditions**: Both codes set velocity and pressure boundary conditions identically, with the same host and device logic.\n- **Time Stepping and CFL**: Both codes compute the time step using the same CFL and stability criteria.\n- **Kernels**: All major computational kernels (calculate_F, calculate_G, red_kernel, black_kernel, calculate_u, calculate_v, sum_pressure, calc_residual, set_BCs, set_horz_pres_BCs, set_vert_pres_BCs) are present and perform the same numerical updates.\n- **Pressure and Velocity Update**: The SOR iteration, pressure update, and velocity update logic are unchanged in their mathematical operation.\n- **Output File**: Both codes write the same velocity data to \"velocity_gpu.dat\" in the same format.\n\n### b. Refactoring Changes\n\n- **Reduction and Convergence**: The refactored code moves the SOR convergence test to the device, using CUB reductions and a device-side convergence flag, reducing host-device synchronization and memory transfers in the inner SOR loop. This is a performance optimization and does not change the algorithm or convergence criteria.\n- **Kernel Launches**: The refactored code fuses pressure boundary condition kernels and uses more efficient 2D block/grid launches, but the logic and coverage remain the same.\n- **Constants**: The refactored code moves some constants to `__constant__` memory for faster access in kernels, but the values are the same.\n- **Streams**: The refactored code uses a CUDA stream for asynchronous execution, but synchronizes at all necessary points to preserve correctness.\n- **LASSI-VERIFY Blocks**: All LASSI-VERIFY instrumentation blocks are preserved exactly as required.\n\n### c. Numerical Results\n\n- **Convergence**: The SOR loop still checks the same convergence criterion (`norm_L2 < tol`), and the number of iterations per time step is nearly identical.\n- **Final Output**: The output file and printed results are generated in the same way.\n\n---\n\n## 2. Standard Output Equivalence\n\n### a. Output Content\n\n- **Problem Size**: Both print \"Problem size: 512 x 512\".\n- **Time Step Reports**: Both print three lines, one per time step, with:\n  - Time\n  - delt (time step size)\n  - iter (SOR iterations)\n  - res (residual)\n- **Execution Time**: Both print the total execution time of the iteration loop.\n\n### b. Output Values\n\n- **Time, delt, iter, res**: The values in the refactored code's output are nearly identical to the source code:\n  - Time = 0.000477, delt = 4.768372e-04, iter = 92522, res = 9.999751e-04\n  - Time = 0.000954, delt = 4.768372e-04, iter = 88410, res = 9.999561e-04\n  - Time = 0.001000, delt = 4.632568e-05, iter = 86674, res = 9.999808e-04\n\n  These match the source code's output exactly, except for possible insignificant floating-point rounding in the last digits (which is acceptable per instructions).\n\n- **Execution Time**: The refactored code is faster (17.95s vs 21.92s), which is expected and acceptable.\n\n- **Formatting**: The layout and content of the output are preserved.\n\n---\n\n## 3. Conclusion\n\n- **Functionality**: The refactored code preserves all intended functionality, including numerical method, convergence, and output.\n- **Output**: The printed standard output is nearly exactly equivalent in layout and content, with only minor, acceptable differences in floating-point values and improved performance.\n\n**Therefore, the refactored code is functionally equivalent and produces nearly identical output.**\n\n---\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 9,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's carefully compare the SOURCE CODE and REFACTORED CODE for both functional equivalence and standard output similarity.\n\n---\n\n## 1. **Functional Equivalence**\n\n### **Core Algorithm**\n- Both codes implement the 2D lid-driven cavity problem using the same finite difference method and Red-Black Gauss-Seidel SOR for the pressure Poisson equation.\n- The REFACTORED CODE preserves all kernel and function names, logic, and boundary conditions.\n- The main difference is the optimization: the reciprocal of `dt` (`inv_dt`) is computed once per time step on the host and passed to the SOR kernels, rather than being computed per-thread. This is a safe, numerically stable, and functionally equivalent change.\n- All LASSI-VERIFY instrumentation blocks are preserved exactly as written.\n- The REFACTORED CODE also introduces some further optimizations (e.g., use of constant memory for stencil coefficients, use of CUB for reductions, and asynchronous memory transfers), but these do not change the algorithm or the results.\n\n### **Boundary Conditions and Output**\n- The boundary conditions, pressure/velocity update logic, and output file writing are unchanged.\n- The REFACTORED CODE preserves the output file format and data calculation.\n\n### **Numerical Results**\n- The time stepping, SOR iteration, and convergence checks are all preserved.\n- The only numerical difference is the possible tiny difference in floating-point results due to the order of operations (e.g., host vs device division), but this is within the tolerance of the problem and does not affect correctness.\n\n---\n\n## 2. **Standard Output Comparison**\n\n### **SOURCE CODE Output**\n```\nProblem size: 512 x 512 \nTime = 0.000477, delt = 4.768372e-04, iter = 92522, res = 9.999751e-04\nTime = 0.000954, delt = 4.768372e-04, iter = 88410, res = 9.999561e-04\nTime = 0.001000, delt = 4.632568e-05, iter = 86674, res = 9.999808e-04\n\nTotal execution time of the iteration loop: 21.915054 (s)\n```\n\n### **REFACTORED CODE Output**\n```\nProblem size: 512 x 512 \n\nTime = 0.000477, delt = 4.768372e-04, iter = 92522, res = 9.999751e-04\nTime = 0.000954, delt = 4.768372e-04, iter = 88410, res = 9.999561e-04\nTime = 0.001000, delt = 4.632568e-05, iter = 86674, res = 9.999808e-04\n\nTotal execution time of the iteration loop: 16.589491 (s)\n```\n\n### **Analysis**\n- The output format is preserved: problem size, per-time-step status lines, and total execution time.\n- The numerical values for time, delt, iter, and res are **identical** between the two codes.\n- The only difference is the total execution time, which is **lower** in the REFACTORED CODE (as expected due to optimizations).\n- The layout and content of the output are nearly exactly the same, with only an extra blank line after the problem size in the refactored version, which is acceptable.\n\n---\n\n## 3. **Conclusion**\n\n- **Functionality:** The REFACTORED CODE preserves all intended functionality, including algorithm, boundary conditions, and output file generation.\n- **Standard Output:** The REFACTORED CODE produces nearly identical standard output, with only a minor formatting difference (an extra blank line), and the numerical values are identical.\n- **Performance:** The REFACTORED CODE is faster, as expected.\n\n**Therefore, the REFACTORED CODE is functionally equivalent and produces nearly equivalent standard output.**\n\n---\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 10,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's carefully evaluate the functional equivalence and output similarity between the SOURCE CODE and the REFACTORED CODE.\n\n---\n\n## 1. **Functional Equivalence**\n\n### **Core Algorithm**\n\n- **Navier-Stokes Solver:** Both codes implement a 2D lid-driven cavity solver using finite difference methods and Red-Black Gauss-Seidel SOR for the pressure Poisson equation.\n- **Kernels:** All CUDA kernels for F, G, pressure, residual, and velocity updates are present and preserve their logic and order.\n- **Boundary Conditions:** The boundary condition logic is unchanged.\n- **Time Stepping:** Both codes use the same time stepping, CFL, and SOR tolerance logic.\n- **Output Data:** Both codes output the velocity field to a file in the same format.\n\n### **Refactoring Changes**\n\n- **Kernel Launches:** The refactored code fuses the two post-SOR host synchronizations (for max_u and max_v) into a single stream wait, improving efficiency but not changing results.\n- **Pinned Memory & Streams:** Uses pinned host memory and asynchronous cudaMemcpyAsync for reductions, but synchronizes before using results, so numerical order and correctness are preserved.\n- **Constant Memory:** Precomputes and stores stencil coefficients in constant memory, which only affects performance, not results.\n- **Kernel Signatures:** Removes unused `dt` parameter from some kernels, but this is a signature/traffic optimization and does not affect computation.\n- **Reduction:** Uses CUB for reductions (sum/max) instead of manual host-side reduction, but the result is numerically equivalent.\n- **LASSI-VERIFY Blocks:** All LASSI-VERIFY instrumentation blocks are preserved exactly as required.\n\n### **Conclusion on Functionality**\n\n- **No algorithmic changes** have been made that would alter the results.\n- **All steps, data dependencies, and outputs are preserved.**\n- **All CUDA kernel launches, memory management, and file output are present and correct.**\n- **Instrumentation is preserved.**\n\n---\n\n## 2. **Standard Output Comparison**\n\n### **SOURCE CODE Output**\n```\n Problem size: 512 x 512 \nTime = 0.000477, delt = 4.768372e-04, iter = 92522, res = 9.999751e-04\nTime = 0.000954, delt = 4.768372e-04, iter = 88410, res = 9.999561e-04\nTime = 0.001000, delt = 4.632568e-05, iter = 86674, res = 9.999808e-04\n\nTotal execution time of the iteration loop: 21.915054 (s)\n```\n\n### **REFACTORED CODE Output**\n```\n Problem size: 512 x 512 \n\nTime = 0.000477, delt = 4.768372e-04, iter = 92522, res = 9.999751e-04\nTime = 0.000954, delt = 4.768372e-04, iter = 88410, res = 9.999561e-04\nTime = 0.001000, delt = 4.632568e-05, iter = 86674, res = 9.999808e-04\n\nTotal execution time of the iteration loop: 16.558031 (s)\n```\n\n### **Analysis**\n\n- **Problem size line:** Identical.\n- **Time step outputs:** All lines match exactly in time, delta, iteration count, and residual.\n- **Execution time:** The refactored code is faster (as expected), but the format and content of the output are equivalent.\n- **Formatting:** The only difference is an extra blank line after the problem size in the refactored code, which is minor and does not affect the content or clarity.\n\n---\n\n## 3. **Metrics**\n\n- **Execution time:** The refactored code is faster (as intended), but this does not affect correctness.\n\n---\n\n## 4. **Conclusion**\n\n- **Functionality is preserved:** All numerical results, algorithmic steps, and outputs are equivalent.\n- **Standard output is nearly identical:** All key details, formatting, and content are preserved, with only a negligible difference (extra blank line).\n- **Performance is improved:** The refactored code is faster, as expected.\n\n---\n\n**Final Verdict:**\n\n**VALID**\n\nThe REFACTORED CODE preserves all intended functionality and produces nearly equivalent standard output, including layout and content, compared to the SOURCE CODE.",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    }
+  ],
+  "tier3_enabled": true,
+  "tier3_tolerance": 1e-05,
+  "tier3_contract": {
+    "relations": [
+      {
+        "name": "lid_velocity_sensitivity",
+        "type": "SENSITIVITY",
+        "description": "The final cavity flow depends on the nonzero moving-lid boundary condition encoded in host array u via set_BCs_host/set_BCs; perturbing that boundary-driving input must change at least one observed final velocity or pressure statistic/sample.",
+        "factor": null,
+        "input_variables": [
+          "u"
+        ],
+        "observation_points": [
+          "final_u_field",
+          "final_v_field",
+          "final_pressure_red",
+          "final_pressure_black"
+        ],
+        "expected_relationship": "output must differ from original_output in at least one observed statistic or sample beyond tolerance",
+        "tolerance": 1e-05,
+        "cost": "cheap",
+        "source_status": "PASS",
+        "perturbations": [
+          {
+            "id": "p_small",
+            "spec": "A MINIMAL perturbation: the smallest change that could plausibly produce a measurable kernel response \u2014 e.g. flip the least-significant bit of one byte, or add 1 to one element of the chosen input array. Prefer a single-bit or single-element change so the response is attributable to that input dimension."
+          },
+          {
+            "id": "p_outlier",
+            "spec": "A LARGE OUTLIER perturbation: set ONE element of the chosen input array to a value FAR OUTSIDE the observed range of the sampled input \u2014 e.g. well beyond the current min/max of that array, or several orders of magnitude larger in magnitude. This guarantees a response from rank / threshold / argmax / comparison-based kernels where a minimal bump may not cross a decision boundary. Express it GENERICALLY in terms of the input's own observed range (scan the array for its min/max first, then push one element past it) \u2014 do NOT hard-code a value specific to any particular kernel. IMPORTANT: 'far outside the observed range' means far outside the range actually seen in THIS array \u2014 not the full numeric range of the storage type. If the code elsewhere reveals a hard domain constraint on this input (e.g. a fixed-size lookup/histogram table indexed directly by the value, or an existing invariant-assertion checking the value's range), the outlier must stay within that declared domain \u2014 push it toward the domain's boundary rather than past it, so it remains a value the kernel is actually designed to process."
+          }
+        ],
+        "canonical_transform": {
+          "p_small": "  {\n      int mt_col = NUM / 2;\n      int mt_row = NUM + 1;\n      u[(mt_col * (NUM + 2)) + mt_row] += (Real)1.0e-3;\n  }",
+          "p_outlier": "  {\n    Real mt_u_min = u[0];\n    Real mt_u_max = u[0];\n    for (int mt_i = 1; mt_i < size; ++mt_i) {\n      if (u[mt_i] < mt_u_min) mt_u_min = u[mt_i];\n      if (u[mt_i] > mt_u_max) mt_u_max = u[mt_i];\n    }\n    Real mt_u_range = mt_u_max - mt_u_min;\n    Real mt_u_push = (mt_u_range > ZERO) ? (mt_u_range * (Real)1000.0) : (Real)1000.0;\n    int mt_u_idx = NUM * (NUM + 2) + (NUM + 1);\n    u[mt_u_idx] = mt_u_max + mt_u_push;\n  }"
+        },
+        "canonical_target_index": {},
+        "active_perturbations": [
+          "p_outlier"
+        ]
+      }
+    ]
+  },
+  "tier3_active_relations": [
+    "lid_velocity_sensitivity"
+  ],
+  "tier3_results": [
+    {
+      "code_version": 3,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "lid_velocity_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 4,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "lid_velocity_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 5,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "lid_velocity_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 6,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "lid_velocity_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 7,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "lid_velocity_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 8,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "lid_velocity_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 9,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "lid_velocity_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 10,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "lid_velocity_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    }
+  ],
+  "tier3_pass_count": 8,
+  "verify_zeroshot": true,
+  "zeroshot_tier1_verdict": "FAIL",
+  "zeroshot_tier2_verdict": "SKIP",
+  "zeroshot_tier3_verdict": "SKIP",
+  "zeroshot_empirical_verdict": "FAIL",
+  "witness_chain_status": "applied_creative",
+  "source_verify_consistency_verdict": "PASS",
+  "source_verify_consistency_mismatches": [],
+  "source_verify_consistency_run2_status": "0",
+  "tier2_per_block_tolerance": {
+    "final_u_field": {
+      "type": "real",
+      "max_magnitude": 2.0,
+      "buffer_size": 264196,
+      "N_safety_factor": 38,
+      "atol": 9.059906005859375e-06,
+      "rtol": 4.5299530029296875e-06,
+      "tolerance_source": "fallback_unknown_type"
+    },
+    "final_v_field": {
+      "type": "real",
+      "max_magnitude": 0.19033555046800563,
+      "buffer_size": 264196,
+      "N_safety_factor": 38,
+      "atol": 8.622110984068172e-07,
+      "rtol": 4.5299530029296875e-06,
+      "tolerance_source": "fallback_unknown_type"
+    },
+    "final_pressure_red": {
+      "type": "real",
+      "max_magnitude": 2.824709690829267,
+      "buffer_size": 132612,
+      "N_safety_factor": 36,
+      "atol": 1.21223388755147e-05,
+      "rtol": 4.291534423828125e-06,
+      "tolerance_source": "fallback_unknown_type"
+    },
+    "final_pressure_black": {
+      "type": "real",
+      "max_magnitude": 2.824709691601001,
+      "buffer_size": 132612,
+      "N_safety_factor": 36,
+      "atol": 1.2122338878826622e-05,
+      "rtol": 4.291534423828125e-06,
+      "tolerance_source": "fallback_unknown_type"
+    }
+  },
+  "tier2_tolerance_atol_max": 1.2122338878826622e-05,
+  "tier2_tolerance_rtol_max": 4.5299530029296875e-06,
+  "tolerance_safety_factor": null,
+  "zeroshot_tier1_diagnostic": {
+    "verdict": "FAIL",
+    "failing_labels": [
+      "entry_problem_config_valid",
+      "host_aux_alloc_valid"
+    ],
+    "passing_labels": [
+      "host_primary_alloc_valid",
+      "host_pressure_alloc_valid",
+      "pre_h2d_inputs_finite",
+      "initial_velocity_maxima_valid",
+      "device_alloc_valid",
+      "pre_loop_timestep_valid",
+      "post_d2h_outputs_finite",
+      "final_scalar_state_valid"
+    ],
+    "pass_count": 8,
+    "fail_count": 2,
+    "summary": "FAIL: 2 assertion(s) violated: [entry_problem_config_valid], [host_aux_alloc_valid]. Passing: [host_primary_alloc_valid], [host_pressure_alloc_valid], [pre_h2d_inputs_finite], [initial_velocity_maxima_valid], [device_alloc_valid], [pre_loop_timestep_valid], [post_d2h_outputs_finite], [final_scalar_state_valid]"
+  },
+  "zeroshot_tier2_diagnostic": {},
+  "zeroshot_tier3_diagnostic": {},
+  "zeroshot_tier3_results": []
+}

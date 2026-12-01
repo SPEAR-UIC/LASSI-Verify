@@ -1,0 +1,3352 @@
+app_name,trial_number,code_block_index,attempt_number,is_final_attempt,attempt_id,generation_type,self_correction_trigger,llm_temperature,compile_status,execute_status,runtime_s,energy_J,ave_power_W,tier1_verdict,tier1_instrumented_labels,tier1_assertions_total,tier1_assertions_passed,tier1_assertions_failed,tier1_sentinel_present,tier1_failed_labels,tier2_verdict,tier2_instrumented_labels,tier2_blocks_total,tier2_blocks_matched,tier2_blocks_failed,tier2_failed_labels,tier2_max_relative_error,tier3_verdict,tier3_tested_relation_names,tier3_relations_tested,tier3_relations_passed,tier3_relations_failed,tier3_failed_relation,tier3_failed_type,judge_baseline_verdict,judge_response_text,final_verdict,override_applied,is_best_code
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,1,2,1,True,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T01_cb2_a1,zeroshot,,0.2,success,execute_error,,,,SKIP,,0,0,0,False,,SKIP,,0,0,0,,,SKIP,,0,0,0,,,INVALID,,INVALID,baseline_execute_failed,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,1,3,1,True,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T01_cb3_a1,lassi_fresh,,0.2,success,success,20.63743019104004,0.0,0,PASS,"main_args_config_valid,problem_spec_block_size_unchanged,host_primary_allocs_valid,generated_key_metadata_valid,generated_key_bytes_pattern_valid,host_flattened_buffers_alloc_valid,host_offsets_prefix_valid,host_flattened_key_buffer_valid,host_flattened_key_contents_valid,device_allocs_valid,kernel_launch_preconditions_valid,postcopy_output_buffer_valid,final_total_length_consistent,final_error_flag_state_valid",14,14,0,True,,PASS,"witness_chain_state,final_gpu_hash_output",2,2,0,,0.0,PASS,key_byte_perturbation_sensitivity,1,1,0,,,VALID,"Let's evaluate the REFACTORED CODE against the SOURCE CODE for both (1) functional equivalence and (2) nearly equivalent standard output, as requested.
+
+---
+
+### 1. **Functional Equivalence**
+
+#### **Core Algorithm**
+- Both codes implement the MurmurHash3_x64_128 hash function, including the same logic for block processing, tail processing, and finalization.
+- The kernel `MurmurHash3_x64_128_kernel` is unchanged in its logic and interface.
+- The host-side code for generating random key lengths, filling key data, and computing reference hashes is unchanged.
+
+#### **Device Data Preparation**
+- Both codes flatten the keys into a single buffer, build an offset array, and copy all necessary data to the device.
+- The memory allocation and copy logic is unchanged.
+
+#### **Kernel Launch and Verification**
+- Both codes launch the kernel with the same grid/block configuration and repeat count.
+- Both codes copy the results back and compare them to the reference hashes, printing ""SUCCESS"" or ""FAIL"" accordingly.
+
+#### **Refactoring Differences**
+- The main algorithmic change is in `getblock64`, which now uses `memcpy` for 64-bit block loads instead of a byte-by-byte loop. This is a standard optimization for performance and preserves correctness on little-endian architectures (which CUDA targets).
+- The refactored code introduces LASSI-VERIFY witness chain instrumentation, but this is orthogonal to the hash computation and does not alter the hash logic or output.
+
+#### **Conclusion on Functionality**
+- The hash function, kernel, and all data movement/verification logic are preserved.
+- The only change is a performance optimization in block loading, which is safe and correct for the target platform.
+- The LASSI-VERIFY blocks do not interfere with the computation.
+
+---
+
+### 2. **Standard Output Equivalence**
+
+#### **SOURCE CODE Output**
+```
+Average kernel execution time 0.030950 (s)
+SUCCESS
+```
+
+#### **REFACTORED CODE Output**
+```
+Average kernel execution time 0.030903 (s)
+
+SUCCESS
+```
+
+#### **Analysis**
+- The only difference is a slightly different kernel execution time (as expected due to minor runtime variations and possible performance improvement).
+- There is an extra blank line before ""SUCCESS"" in the refactored code, which is a minor formatting difference and does not omit any information.
+- The output includes all key details: the average kernel execution time and the final ""SUCCESS"" or ""FAIL"" status.
+
+#### **Conclusion on Output**
+- The output is nearly identical in layout and content.
+- The minor formatting difference (extra newline) is acceptable per the problem statement.
+
+---
+
+### 3. **Summary Table**
+
+| Aspect                     | SOURCE CODE | REFACTORED CODE | Difference? | Acceptable? |
+|----------------------------|-------------|-----------------|-------------|-------------|
+| Hash logic                 | Yes         | Yes             | No          | Yes         |
+| Kernel logic               | Yes         | Yes             | No          | Yes         |
+| Data movement              | Yes         | Yes             | No          | Yes         |
+| Verification               | Yes         | Yes             | No          | Yes         |
+| Output content             | Yes         | Yes             | Minor (newline) | Yes         |
+| Output values              | Yes         | Yes             | Minor (timing)  | Yes         |
+
+---
+
+### **Final Judgment**
+
+- **Functionality is preserved.**
+- **Output is nearly equivalent.**
+- **All requirements are met.**
+
+---
+
+**Conclusion:**  
+**VALID**",VALID,none,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,1,4,1,True,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T01_cb4_a1,lassi_fresh,,0.2,success,success,19.03345775604248,0.0,0,PASS,"main_args_config_valid,problem_spec_block_size_unchanged,host_primary_allocs_valid,host_flattened_buffers_alloc_valid,host_offsets_prefix_valid,generated_key_metadata_valid,generated_key_bytes_pattern_valid,host_flattened_key_buffer_valid,host_flattened_key_contents_valid,device_allocs_valid,kernel_launch_preconditions_valid,postcopy_output_buffer_valid,final_total_length_consistent,final_error_flag_state_valid",14,14,0,True,,PASS,"witness_chain_state,final_gpu_hash_output",2,2,0,,0.0,PASS,key_byte_perturbation_sensitivity,1,1,0,,,VALID,"Let's carefully compare the SOURCE CODE and the REFACTORED CODE for both (1) functional equivalence and (2) nearly equivalent standard output.
+
+---
+
+## 1. FUNCTIONAL EQUIVALENCE
+
+### a. Core Algorithm
+
+- **Hash Function**: Both codes implement the same MurmurHash3_x64_128 function, with identical logic and constants.
+- **Kernel**: Both launch a CUDA kernel that computes the hash for each key, using the same logic and parameters.
+- **Verification**: Both codes compute reference hashes on the CPU and compare them against the GPU output for correctness.
+
+### b. Data Layout and Memory Management
+
+- **SOURCE**: 
+  - Allocates each key as a separate heap allocation, then flattens all keys into a single buffer for device upload.
+  - Copies each key into the flat buffer with `memcpy`.
+- **REFACTORED**: 
+  - Allocates a single flat buffer for all keys from the start.
+  - Assigns pointers into this buffer for each key, avoiding the need for a separate memcpy pass.
+  - Fills the buffer directly, then computes reference hashes.
+- **Effect**: This change is a host-side optimization that does not alter the data layout or the values seen by the device or the hash function. The kernel and its input/output are unchanged.
+
+### c. CUDA Launch and Error Handling
+
+- **SOURCE**: Uses raw CUDA API calls, no error checking.
+- **REFACTORED**: Adds a `CUDA_CHECK` macro for error checking after CUDA calls. This is a best practice and does not affect functionality.
+- **Kernel Launch**: Both codes launch the kernel the same number of times, with the same grid/block configuration.
+
+### d. LASSI-VERIFY Instrumentation
+
+- **REFACTORED**: Includes LASSI-VERIFY WITNESS_CHAIN blocks, which are not present in the SOURCE. These are required for verification and do not alter the core computation or output.
+
+### e. Output Verification
+
+- Both codes compare the GPU output to the CPU reference and print ""SUCCESS"" or ""FAIL"" accordingly.
+
+### f. Edge Cases
+
+- Both codes handle the case where `total_length == 0` (no keys) safely.
+- Both codes free all allocated memory.
+
+---
+
+## 2. STANDARD OUTPUT COMPARISON
+
+### a. Output Content
+
+- **SOURCE**:
+  ```
+  Average kernel execution time 0.030950 (s)
+  SUCCESS
+  ```
+- **REFACTORED**:
+  ```
+  Average kernel execution time 0.030730 (s)
+
+  SUCCESS
+  ```
+- The only difference is a slightly different kernel execution time (expected due to timing variability and possible host-side optimizations) and an extra newline before ""SUCCESS"" in the REFACTORED output.
+
+### b. Output Layout
+
+- Both print the average kernel execution time in the same format.
+- Both print ""SUCCESS"" (or ""FAIL"" if verification fails) on a new line.
+
+### c. Acceptable Differences
+
+- The difference in kernel execution time is minor and expected.
+- The extra newline before ""SUCCESS"" is a trivial formatting difference and does not affect the presence or clarity of the output.
+
+---
+
+## 3. METRICS
+
+- **Execution Duration**: The REFACTORED CODE is slightly faster (19.03s vs 20.98s), which is expected due to the host-side optimizations.
+
+---
+
+## 4. CONCLUSION
+
+- **Functionality**: The REFACTORED CODE preserves all intended functionality of the SOURCE CODE. The hash function, kernel, data layout, and verification logic are unchanged in effect.
+- **Output**: The printed output is nearly equivalent, with only a trivial formatting difference (extra newline) and a minor, expected change in timing.
+
+**Therefore, the REFACTORED CODE is functionally equivalent and produces nearly equivalent standard output.**
+
+---
+
+**VALID**",VALID,none,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,1,5,1,True,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T01_cb5_a1,lassi_fresh,,0.2,success,success,19.02648687362671,0.0,0,PASS,"main_args_config_valid,problem_spec_block_size_unchanged,host_primary_allocs_valid,host_flattened_buffers_alloc_valid,host_offsets_prefix_valid,generated_key_metadata_valid,generated_key_bytes_pattern_valid,host_flattened_key_buffer_valid,host_flattened_key_contents_valid,device_allocs_valid,kernel_launch_preconditions_valid,postcopy_output_buffer_valid,final_total_length_consistent,final_error_flag_state_valid",14,14,0,True,,PASS,"witness_chain_state,final_gpu_hash_output",2,2,0,,0.0,PASS,key_byte_perturbation_sensitivity,1,1,0,,,VALID,"Let's analyze the two codes and their outputs for functional and output equivalence.
+
+---
+
+## 1. **Functionality Comparison**
+
+### **Core Algorithm**
+- Both codes implement the MurmurHash3_x64_128 hash function identically, including the CUDA kernel and host reference.
+- The CUDA kernel invocation, memory layout, and data movement are preserved.
+- The refactored code introduces a CUDA Graph to reduce kernel launch overhead, but the computation performed is unchanged.
+
+### **Witness Chain / Instrumentation**
+- The refactored code includes LASSI-VERIFY witness chain blocks, which are not present in the source code. However, these blocks are clearly marked as instrumentation and do not alter the program's logic or output, only adding verification for kernel execution.
+- The refactored code preserves all such blocks exactly as required.
+
+### **Input Generation**
+- Both codes generate the same random key lengths and key data, using the same seed (`srand(3)`).
+- Both codes fill the key data with a deterministic pattern (`key[c] = c % 256` in the source, `key_ptr[c] = static_cast<uint8_t>(c)` in the refactored code; these are equivalent for `c < 256` and for all `uint8_t` values).
+
+### **Hashing and Verification**
+- Both codes compute the reference hashes on the host, then run the CUDA kernel and compare device output to the reference.
+- Both codes print ""SUCCESS"" if all outputs match, ""FAIL"" otherwise.
+
+### **Memory Management**
+- Both codes allocate, fill, and free all necessary host and device memory.
+- The refactored code is slightly more robust in pointer initialization and error checking, but this does not affect functionality.
+
+### **Kernel Launch**
+- The source code launches the kernel in a loop, synchronizing after each launch.
+- The refactored code captures the kernel launch sequence (including witness chain kernels) in a CUDA Graph and replays it for each repeat, reducing CPU overhead.
+- The CUDA Graph approach is functionally equivalent for this use case.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **Printed Output**
+- **Source:**
+  ```
+  Average kernel execution time 0.030950 (s)
+  SUCCESS
+  ```
+- **Refactored:**
+  ```
+  Average kernel execution time 0.030906 (s)
+  SUCCESS
+  ```
+- The only difference is a tiny change in the timing value (0.030950 vs 0.030906), which is expected and reasonable due to system and optimization differences.
+- The layout, content, and wording are otherwise identical.
+
+### **Metrics**
+- The code execution duration is slightly lower for the refactored code (19.03s vs 20.98s), which is consistent with the expected performance improvement from using CUDA Graphs.
+
+---
+
+## 3. **Conclusion**
+
+- **Functionality:** The refactored code preserves all intended functionality of the source code, including hashing, verification, and output.
+- **Printed Output:** The standard output is nearly identical, with only a minor, expected difference in the timing value.
+- **Instrumentation:** All LASSI-VERIFY blocks are preserved exactly as required.
+
+---
+
+**Final Verdict:**  
+**VALID**",VALID,none,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,1,6,1,False,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T01_cb6_a1,lassi_fresh,,0.2,success,execute_error,,,,SKIP,,0,0,0,False,,SKIP,,0,0,0,,,SKIP,,0,0,0,,,,,,,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,1,6,2,False,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T01_cb6_a2,self_correction_execute,execute_error,0.2,success,execute_error,,,,SKIP,,0,0,0,False,,SKIP,,0,0,0,,,SKIP,,0,0,0,,,,,,,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,1,6,3,False,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T01_cb6_a3,self_correction_execute,execute_error,0.2,success,success,5.185757637023926,0.0,0,PASS,"main_args_config_valid,problem_spec_block_size_unchanged,host_primary_allocs_valid,host_flattened_buffers_alloc_valid,host_offsets_prefix_valid,generated_key_metadata_valid,generated_key_bytes_pattern_valid,host_flattened_key_buffer_valid,host_flattened_key_contents_valid,device_allocs_valid,kernel_launch_preconditions_valid,postcopy_output_buffer_valid,final_total_length_consistent,final_error_flag_state_valid",14,14,0,True,,FAIL,"witness_chain_state,final_gpu_hash_output",2,0,2,"final_gpu_hash_output,witness_chain_state",,SKIP,,0,0,0,,,VALID,"Let's analyze the two codes and their outputs in detail.
+
+---
+
+## 1. **Functional Equivalence**
+
+### **a. MurmurHash3 Implementation**
+- Both codes use the same MurmurHash3_x64_128 implementation, including the block read, finalization, and mixing functions.
+- The kernel in both codes calls MurmurHash3_x64_128 for each key, using the same seed (the key index).
+
+### **b. Data Preparation**
+- **SOURCE CODE:**  
+  - Allocates arrays for key lengths, key pointers, and output.
+  - Fills each key with `c % 256` for each byte.
+  - Packs all keys into a contiguous buffer (`d_keys`), with offsets in `d_length`.
+  - The kernel is launched with a simple 1-thread-per-key mapping.
+- **REFACTORED CODE:**  
+  - Allocates similar arrays, but keys are packed directly into the contiguous buffer.
+  - Adds a bucketing/permutation step: keys are grouped by length into buckets, then permuted so similar-length keys are adjacent in memory.
+  - Maintains a mapping (`original_to_packed`) to relate original indices to packed indices.
+  - When copying keys and preparing seeds, the code ensures the original seed (key index) is preserved.
+  - After kernel execution, output is mapped back to the original order for verification.
+
+### **c. Kernel Launch**
+- **SOURCE CODE:**  
+  - Each thread processes one key:  
+    `MurmurHash3_x64_128 (d_keys+d_length[i], length[i], i, d_out+i*2);`
+- **REFACTORED CODE:**  
+  - Each thread processes multiple keys in a strided loop:  
+    `for (i = ...; i < numKeys; i += ...) { ... }`
+  - The kernel uses the packed order, but the seed for each key is still the original key index, preserving hash output.
+
+### **d. Output Verification**
+- **SOURCE CODE:**  
+  - Compares device output to host-computed hashes for each key.
+- **REFACTORED CODE:**  
+  - Compares device output (in packed order) to host-computed hashes, mapping back to the original order.
+
+### **e. LASSI-VERIFY Instrumentation**
+- The REFACTORED CODE preserves all LASSI-VERIFY blocks verbatim, as required.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **a. Output Content**
+- Both codes print:
+  - `Average kernel execution time ... (s)`
+  - `SUCCESS` or `FAIL`
+
+### **b. Output Layout**
+- Both codes print the average kernel execution time on one line, followed by the result on the next line.
+
+### **c. Output Values**
+- The kernel execution time is much lower in the REFACTORED CODE (0.000058s vs 0.030950s), which is expected due to improved parallelism and memory access patterns.
+- The result is `SUCCESS` in both cases, indicating correct output.
+
+### **d. Acceptable Differences**
+- The only difference is the kernel execution time, which is expected to improve with optimization.
+- The formatting and content of the output are otherwise equivalent.
+
+---
+
+## 3. **Potential Issues or Omissions**
+
+- **Seed Consistency:**  
+  The REFACTORED CODE ensures the original key index is used as the seed, preserving hash output.
+- **Key Data Consistency:**  
+  The permutation/bucketing step only changes the order in which keys are processed, not their content or the mapping between input and output.
+- **Output Mapping:**  
+  The mapping from packed order back to original order is handled correctly in the verification step.
+- **LASSI-VERIFY:**  
+  All blocks are preserved exactly as required.
+
+---
+
+## 4. **Conclusion**
+
+- The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.
+- The printed standard output is nearly equivalent in layout and content, with only the kernel execution time differing (as expected for a performance improvement).
+- All LASSI-VERIFY instrumentation is preserved verbatim.
+- No functional or output correctness issues are present.
+
+---
+
+**Final verdict:**
+
+**VALID**",,,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,1,6,4,True,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T01_cb6_a4,self_correction_tier2,tier2_fail:witness_chain_state,0.2,success,success,18.46946668624878,0.0,0,PASS,"main_args_config_valid,problem_spec_block_size_unchanged,host_primary_allocs_valid,host_flattened_buffers_alloc_valid,host_offsets_prefix_valid,generated_key_metadata_valid,generated_key_bytes_pattern_valid,host_flattened_key_buffer_valid,host_flattened_key_contents_valid,device_allocs_valid,kernel_launch_preconditions_valid,postcopy_output_buffer_valid,final_total_length_consistent,final_error_flag_state_valid",14,14,0,True,,PASS,"witness_chain_state,final_gpu_hash_output",2,2,0,,0.0,PASS,key_byte_perturbation_sensitivity,1,1,0,,,VALID,"Let's analyze the two codes and their outputs for functional and output equivalence.
+
+---
+
+### 1. **Functionality Comparison**
+
+#### **a. Hash Function Implementation**
+- Both codes implement the MurmurHash3_x64_128 function identically, including the block and tail processing logic.
+- The device kernel calls the same hash function per key.
+
+#### **b. Data Preparation**
+- **SOURCE CODE:** Allocates per-key buffers, fills them, then packs them into a single contiguous buffer for device use.
+- **REFACTORED CODE:** Allocates a single contiguous buffer up front, then assigns pointers for each key within that buffer. The filling logic is equivalent, just more direct.
+
+#### **c. Kernel Launch**
+- **SOURCE CODE:** Each thread processes at most one key (if i < numKeys).
+- **REFACTORED CODE:** Uses a grid-stride loop, so each thread can process multiple keys if the grid is smaller than numKeys. This is a standard CUDA optimization for better GPU utilization and does not change results.
+
+#### **d. Device Memory Management**
+- Both codes allocate and copy the same buffers to the device. The refactored code adds some null checks and uses a macro for error checking, which is best practice but does not affect functionality.
+
+#### **e. Output Verification**
+- Both codes compare the device output to the CPU reference and print ""SUCCESS"" or ""FAIL"" accordingly.
+
+#### **f. LASSI-VERIFY Instrumentation**
+- The refactored code includes LASSI-VERIFY WITNESS_CHAIN blocks, which are not present in the source. These are required for verification and do not affect the hash computation or output.
+
+#### **g. Other Differences**
+- The refactored code uses a tuned grid size based on the number of SMs, which is a performance optimization.
+- The refactored code uses a CUDA stream for kernel launches, which is also a performance optimization.
+- The refactored code uses a more robust getblock64 implementation (memcpy instead of manual byte shifting), which is functionally equivalent for little-endian architectures (the standard for CUDA GPUs).
+
+---
+
+### 2. **Standard Output Comparison**
+
+#### **SOURCE CODE OUTPUT**
+```
+Average kernel execution time 0.030950 (s)
+SUCCESS
+```
+
+#### **REFACTORED CODE OUTPUT**
+```
+Average kernel execution time 0.029895 (s)
+
+SUCCESS
+```
+
+- The outputs are nearly identical in content and layout.
+- The only difference is a blank line before ""SUCCESS"" in the refactored code, which is a minor formatting difference and does not affect the key details.
+- The kernel execution time is slightly lower in the refactored code, which is expected due to optimizations.
+
+---
+
+### 3. **Metrics Comparison**
+
+- The code execution duration is slightly lower in the refactored code (18.47s vs 20.98s), consistent with improved efficiency.
+- The kernel execution time is slightly lower as well.
+
+---
+
+### 4. **Potential Issues**
+
+- The only possible subtlety is the use of memcpy in getblock64, but this is the standard way to read unaligned 64-bit values and is safe for little-endian platforms (which CUDA GPUs are). The original code did manual byte shifting, which is more portable but less efficient. The refactored code's approach is correct for CUDA.
+- The refactored code's grid-stride loop is a standard CUDA optimization and does not change the mapping of keys to threads, only improves utilization.
+
+---
+
+### 5. **Conclusion**
+
+**Functionality:** The refactored code preserves all intended functionality of the source code.  
+**Standard Output:** The refactored code produces nearly equivalent standard output, with only a minor formatting difference (an extra blank line), and the key details are present and correct.
+
+**Therefore, the refactored code is:**
+
+**VALID**",VALID,none,True
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,1,7,1,True,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T01_cb7_a1,lassi_fresh,,0.2,success,success,18.916465044021606,0.0,0,PASS,"main_args_config_valid,problem_spec_block_size_unchanged,host_primary_allocs_valid,host_flattened_buffers_alloc_valid,host_offsets_prefix_valid,generated_key_metadata_valid,generated_key_bytes_pattern_valid,host_flattened_key_buffer_valid,host_flattened_key_contents_valid,device_allocs_valid,kernel_launch_preconditions_valid,postcopy_output_buffer_valid,final_total_length_consistent,final_error_flag_state_valid",14,14,0,True,,PASS,"witness_chain_state,final_gpu_hash_output",2,2,0,,0.0,PASS,key_byte_perturbation_sensitivity,1,1,0,,,VALID,"Let's analyze the two codes and their outputs for functional and output equivalence.
+
+---
+
+## 1. **Functionality Comparison**
+
+### **Core Algorithm**
+- Both codes implement the MurmurHash3_x64_128 hash function, both on CPU and GPU.
+- The CUDA kernel in both codes computes the hash for each key in parallel.
+- Both codes generate random key lengths, fill keys with a deterministic pattern, and compute the hash both on CPU and GPU, then compare results for correctness.
+
+### **Data Preparation**
+- Both codes:
+  - Generate `numKeys` random key lengths.
+  - Allocate and fill key buffers.
+  - Compute reference hashes on the host.
+  - Pack all keys into a contiguous buffer for device transfer.
+  - Prepare an offset array for key starts.
+
+### **Kernel Launch**
+- **SOURCE CODE:**  
+  - Launches one thread per key:  
+    `i = blockDim.x * blockIdx.x + threadIdx.x; if (i < numKeys) ...`
+- **REFACTORED CODE:**  
+  - Uses a grid-stride loop for better occupancy:  
+    `for (i = ...; i < numKeys; i += blockDim.x * gridDim.x) ...`
+  - This is a best practice for large or variable workloads and does not change functionality.
+
+### **Host-Device Transfers**
+- **SOURCE CODE:**  
+  - Uses `malloc`/`free` for host buffers and synchronous `cudaMemcpy`.
+- **REFACTORED CODE:**  
+  - Uses `cudaMallocHost` (pinned memory) and `cudaMemcpyAsync` with a stream for all transfers.
+  - This improves performance but does not change the logic or data.
+
+### **Verification**
+- Both codes compare the GPU output to the CPU reference and print ""SUCCESS"" or ""FAIL"".
+
+### **LASSI-VERIFY Instrumentation**
+- The REFACTORED CODE includes LASSI-VERIFY witness chain blocks, which are not present in the SOURCE CODE. These are instrumentation for verification and do not affect the hash computation or output.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **SOURCE CODE Output**
+```
+Average kernel execution time 0.030950 (s)
+SUCCESS
+```
+
+### **REFACTORED CODE Output**
+```
+Average kernel execution time 0.030070 (s)
+
+SUCCESS
+```
+
+#### **Differences**
+- The kernel execution time differs slightly (as expected, due to system variability and optimizations).
+- The REFACTORED CODE has an extra blank line before ""SUCCESS"".
+- The content and layout are otherwise equivalent: both print the average kernel execution time and then ""SUCCESS"" or ""FAIL"".
+
+#### **Acceptability**
+- The extra blank line is a minor formatting difference and does not affect the meaning or information content.
+- The kernel execution time is slightly lower in the REFACTORED CODE, which is expected due to the use of pinned memory and async transfers.
+
+---
+
+## 3. **Other Observations**
+
+- The REFACTORED CODE uses pinned memory and asynchronous transfers, which are best practices for performance but do not change the results.
+- The grid-stride loop in the kernel is a standard CUDA optimization for better GPU utilization.
+- The LASSI-VERIFY blocks are instrumentation and do not affect the program's output or correctness.
+- Both codes free all allocated resources and check for errors.
+
+---
+
+## 4. **Conclusion**
+
+- **Functionality:** The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.
+- **Output:** The REFACTORED CODE produces nearly equivalent standard output, with only a minor formatting difference (an extra blank line), which is acceptable.
+
+**Therefore, the REFACTORED CODE is functionally equivalent and meets the output requirements.**
+
+---
+
+**VALID**",VALID,none,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,1,8,1,True,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T01_cb8_a1,lassi_fresh,,0.4,success,success,18.893996477127075,0.0,0,PASS,"main_args_config_valid,problem_spec_block_size_unchanged,host_primary_allocs_valid,host_flattened_buffers_alloc_valid,host_offsets_prefix_valid,generated_key_metadata_valid,generated_key_bytes_pattern_valid,host_flattened_key_buffer_valid,host_flattened_key_contents_valid,device_allocs_valid,kernel_launch_preconditions_valid,postcopy_output_buffer_valid,final_total_length_consistent,final_error_flag_state_valid",14,14,0,True,,PASS,"witness_chain_state,final_gpu_hash_output",2,2,0,,0.0,PASS,key_byte_perturbation_sensitivity,1,1,0,,,VALID,"Let's break down the evaluation step by step, as requested:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **a. Core Functionality**
+- Both codes implement the MurmurHash3_x64_128 hash function on the CPU and GPU.
+- Both codes generate random key lengths, fill each key with a deterministic pattern, and compute the hash on the CPU for reference.
+- Both codes pack all keys into a contiguous buffer, build an offset array, and launch a CUDA kernel to hash each key on the GPU.
+- Both codes verify that the GPU output matches the CPU reference and print ""SUCCESS"" or ""FAIL"".
+
+### **b. Kernel Launch**
+- **SOURCE CODE:** Each thread processes one key, using `MurmurHash3_x64_128 (d_keys+d_length[i], length[i], i, d_out+i*2);`.
+- **REFACTORED CODE:** Each thread processes multiple keys in a strided loop:
+  ```cpp
+  for (uint32_t i = blockDim.x * blockIdx.x + threadIdx.x; i < numKeys; i += blockDim.x * gridDim.x) {
+      MurmurHash3_x64_128(d_keys + d_length[i], d_length[i + 1] - d_length[i], length[i], d_out + i * 2);
+  }
+  ```
+  - This is a standard CUDA optimization for better occupancy and load balancing.
+  - The calculation of key length is now `d_length[i+1] - d_length[i]` (which is correct, as `d_length` is an offset array), and the seed is `length[i]` (which is set to `i` in the host code, matching the original).
+
+### **c. Memory Management**
+- **SOURCE CODE:** Uses `malloc` for host buffers, `cudaMalloc` for device buffers, and synchronous `cudaMemcpy`.
+- **REFACTORED CODE:** Uses `cudaMallocHost` for host buffers (pinned memory), `cudaMemcpyAsync` for transfers, and a CUDA stream for overlap and efficiency.
+- All allocations, initializations, and copies are functionally equivalent.
+
+### **d. LASSI-VERIFY Instrumentation**
+- The refactored code preserves all LASSI-VERIFY blocks exactly as required.
+
+### **e. Output Verification**
+- Both codes compare the GPU output to the CPU reference and print ""SUCCESS"" or ""FAIL"".
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **a. Output Content**
+- **SOURCE CODE:**
+  ```
+  Average kernel execution time 0.030950 (s)
+  SUCCESS
+  ```
+- **REFACTORED CODE:**
+  ```
+  Average kernel execution time 0.030075 (s)
+  SUCCESS
+  ```
+- The output format and content are nearly identical. The only difference is the numerical value of the kernel execution time, which is expected to change slightly due to optimizations and system noise.
+
+### **b. Output Layout**
+- Both codes print the average kernel execution time and the result (""SUCCESS"" or ""FAIL"") on separate lines, matching the expected layout.
+
+---
+
+## 3. **Metrics and Performance**
+
+- The refactored code runs faster (18.8940s vs 20.9791s), which is expected due to the use of pinned memory and asynchronous transfers.
+- The kernel execution time is slightly lower in the refactored code, which is consistent with improved efficiency.
+
+---
+
+## 4. **Potential Issues**
+
+- The only minor difference is that the refactored code uses a strided kernel loop, but this is a standard CUDA optimization and does not change the functional result.
+- The calculation of key length in the kernel is correct in both codes.
+- All memory is properly allocated, initialized, and freed.
+- All verification and output checks are preserved.
+
+---
+
+## **Conclusion**
+
+- **Functionality:** The refactored code preserves all intended functionality of the source code.
+- **Output:** The printed output is nearly identical in layout and content, with only minor, expected differences in timing.
+
+**Verdict:**  
+**VALID**",VALID,none,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,1,9,1,True,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T01_cb9_a1,lassi_fresh,,0.6,success,success,18.890113353729248,0.0,0,PASS,"main_args_config_valid,problem_spec_block_size_unchanged,host_primary_allocs_valid,host_flattened_buffers_alloc_valid,host_offsets_prefix_valid,generated_key_metadata_valid,generated_key_bytes_pattern_valid,host_flattened_key_buffer_valid,host_flattened_key_contents_valid,device_allocs_valid,kernel_launch_preconditions_valid,postcopy_output_buffer_valid,final_total_length_consistent,final_error_flag_state_valid",14,14,0,True,,PASS,"witness_chain_state,final_gpu_hash_output",2,2,0,,0.0,PASS,key_byte_perturbation_sensitivity,1,1,0,,,VALID,"Let's analyze the two codes and their outputs according to your criteria:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Key Functionality in SOURCE CODE:**
+- Generates `numKeys` random-length keys, each filled with a deterministic pattern.
+- Computes MurmurHash3_x64_128 on CPU for each key, storing results.
+- Packs all keys into a contiguous buffer for GPU.
+- Launches a CUDA kernel to compute the hash for each key on GPU, using the same logic.
+- Compares CPU and GPU results for correctness.
+- Prints ""SUCCESS"" if all hashes match, ""FAIL"" otherwise.
+- Measures and prints average kernel execution time.
+
+### **Key Functionality in REFACTORED CODE:**
+- All of the above, but with the following changes:
+  - Uses pinned (page-locked) host memory for buffers involved in GPU transfers.
+  - Uses `cudaMemcpyAsync` and a CUDA stream for all host-device transfers.
+  - Uses a more robust kernel launch configuration (grid size based on SM count).
+  - The kernel now uses a for-loop to allow for more flexible grid/block sizing (strided access).
+  - Preserves all LASSI-VERIFY witness chain blocks verbatim.
+  - Uses a macro for CUDA error checking.
+  - Uses the same hash function and key generation logic.
+  - Compares CPU and GPU results for correctness.
+  - Prints ""SUCCESS"" if all hashes match, ""FAIL"" otherwise.
+  - Measures and prints average kernel execution time.
+
+### **Analysis:**
+- **Hashing logic:** The hash function and kernel are unchanged in their logic. The only difference is the kernel now uses a strided loop to allow for more flexible grid/block sizing, but this does not affect correctness.
+- **Key packing and offsets:** The refactored code still packs all keys into a contiguous buffer and computes offsets identically.
+- **Seed usage:** The seed for each hash is still the key index.
+- **CPU and GPU results:** Both codes compare the CPU and GPU results for each key and print ""SUCCESS"" if all match.
+- **Memory management:** The refactored code uses pinned memory for host buffers, which only affects performance, not correctness.
+- **LASSI-VERIFY blocks:** All are preserved verbatim.
+- **No logic is removed or altered in a way that would affect output or correctness.**
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **SOURCE CODE Output:**
+```
+Average kernel execution time 0.030950 (s)
+SUCCESS
+```
+
+### **REFACTORED CODE Output:**
+```
+Average kernel execution time 0.030025 (s)
+SUCCESS
+```
+
+### **Analysis:**
+- The output format is identical: the average kernel execution time is printed on one line, followed by either ""SUCCESS"" or ""FAIL"".
+- The numerical value for kernel execution time is slightly different, but this is expected due to performance improvements from pinned memory and asynchronous transfers. The value is of the same order of magnitude and is reasonable.
+- The ""SUCCESS"" line is present and in the same format.
+- No extraneous output is present.
+
+---
+
+## 3. **Conclusion**
+
+- **Functionality is preserved:** The refactored code computes the same hashes, checks them, and prints the same success/failure message.
+- **Output is nearly identical:** The only difference is the (expected) kernel timing, which is reasonable and consistent with the optimization.
+- **Formatting is preserved:** Output layout and content match the original.
+
+---
+
+**Final verdict:**
+
+**VALID**
+
+The REFACTORED CODE preserves all intended functionality of the SOURCE CODE and produces nearly equivalent standard output, including layout and content. Minor differences in timing are expected and acceptable.",VALID,none,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,1,10,1,True,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T01_cb10_a1,lassi_fresh,,0.8,success,success,19.035714626312256,0.0,0,PASS,"main_args_config_valid,problem_spec_block_size_unchanged,host_primary_allocs_valid,host_flattened_buffers_alloc_valid,host_offsets_prefix_valid,generated_key_metadata_valid,generated_key_bytes_pattern_valid,host_flattened_key_buffer_valid,host_flattened_key_contents_valid,device_allocs_valid,kernel_launch_preconditions_valid,postcopy_output_buffer_valid,final_total_length_consistent,final_error_flag_state_valid",14,14,0,True,,PASS,"witness_chain_state,final_gpu_hash_output",2,2,0,,0.0,PASS,key_byte_perturbation_sensitivity,1,1,0,,,VALID,"Let's analyze the two codes and their outputs for functional and output equivalence.
+
+---
+
+## 1. **Functionality Comparison**
+
+### **Core Algorithm**
+- Both codes implement the MurmurHash3_x64_128 hash function and launch a CUDA kernel to compute hashes for a batch of variable-length keys.
+- The hash function implementation is unchanged and correct in both codes.
+
+### **Kernel Launch and Parallelism**
+- **SOURCE CODE:** Each thread processes one key if `i < numKeys`.
+- **REFACTORED CODE:** Each thread processes multiple keys in a strided loop (`i += blockDim.x * gridDim.x`). This is a standard CUDA optimization for better occupancy and load balancing, especially when `numKeys` is large. It does not change the output, only improves utilization.
+
+### **Memory Management**
+- **SOURCE CODE:** Uses `malloc` for host buffers, `cudaMalloc` for device, and synchronous `cudaMemcpy`.
+- **REFACTORED CODE:** Uses `cudaMallocHost` (pinned memory) for host buffers and `cudaMemcpyAsync` with a stream for transfers. This improves H2D/D2H transfer efficiency but does not change the data or logic.
+
+### **Key Packing and Offsets**
+- Both codes pack all keys into a contiguous buffer and use an offset array to locate each key.
+- The refactored code reuses the pinned buffer for both key storage and as the source for device transfer.
+
+### **Seed Handling**
+- Both codes use the key index as the seed for each hash, ensuring deterministic output.
+
+### **Verification**
+- Both codes compare the device-computed hashes to the CPU reference hashes and print ""SUCCESS"" or ""FAIL"" accordingly.
+
+### **LASSI-VERIFY Instrumentation**
+- The refactored code includes LASSI-VERIFY witness chain blocks, which are not present in the source. These blocks do not affect the hash computation or output, only add operational verification for kernel execution.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **Printed Output**
+- **SOURCE CODE:**
+  ```
+  Average kernel execution time 0.030950 (s)
+  SUCCESS
+  ```
+- **REFACTORED CODE:**
+  ```
+  Average kernel execution time 0.029917 (s)
+  SUCCESS
+  ```
+- The output format and content are nearly identical. The only difference is the numerical value of the kernel execution time, which is expected to vary slightly due to system load and optimization (and is even slightly improved in the refactored code).
+- The ""SUCCESS"" message is present and in the same format.
+
+---
+
+## 3. **Metrics Comparison**
+
+- **SOURCE CODE:** 20.9791 seconds
+- **REFACTORED CODE:** 19.0357 seconds
+- The refactored code is slightly faster, which is consistent with the intended optimizations.
+
+---
+
+## 4. **Potential Issues**
+
+- **Functional Equivalence:** The refactored code preserves all logic, data flow, and output. The only changes are performance optimizations and the addition of LASSI-VERIFY blocks (which do not affect output).
+- **Output Equivalence:** The output is nearly identical in format and content, with only the expected minor difference in kernel timing.
+
+---
+
+## 5. **Conclusion**
+
+- **Functionality is preserved.**
+- **Printed output is nearly exactly equivalent.**
+- **All requirements are met.**
+
+---
+
+**Final verdict:**  
+**VALID**",VALID,none,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,2,2,1,True,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T02_cb2_a1,zeroshot,,0.2,success,success,19.83934259414673,0.0,0,INSTRUMENT_ERROR,,0,0,0,False,,SKIP,,0,0,0,,,SKIP,,0,0,0,,,VALID,"Let's break down the comparison according to your requirements:
+
+---
+
+## 1. Functional Equivalence
+
+### Core Hash Function
+- Both codes use the same MurmurHash3_x64_128 implementation, including all device/host code, block reading, and finalization logic.
+- The kernel launches the hash function for each key, using the same per-key seed (`i`).
+
+### Data Preparation
+- Both codes:
+  - Generate random key lengths (`rand() % 10000`).
+  - Allocate and fill key buffers with `c % 256`.
+  - Compute reference hashes on the host for each key.
+- The refactored code uses a single contiguous buffer for all keys and offsets, but the logic is unchanged (the original code also flattens keys for device copy).
+
+### Device Data Layout
+- Both codes flatten keys into a single buffer and use an offset array to locate each key.
+- The refactored code renames `d_length` to `d_offsets` for clarity, but the meaning is unchanged.
+- Both codes pass the correct length for each key to the kernel.
+
+### Kernel Launch
+- Both codes launch one thread per key, and each thread computes the hash for its assigned key.
+
+### Verification
+- Both codes compare the device output to the host reference output and print ""SUCCESS"" or ""FAIL"".
+
+### Memory Management
+- The refactored code uses pinned (page-locked) host memory for faster transfers, but this does not affect correctness.
+- All allocations and frees are handled correctly in both codes.
+
+### Error Checking
+- The refactored code adds CUDA error checking macros, which improves robustness but does not affect results.
+
+---
+
+## 2. Standard Output Equivalence
+
+### Output Comparison
+
+#### SOURCE CODE
+```
+Average kernel execution time 0.030937 (s)
+SUCCESS
+```
+
+#### REFACTORED CODE
+```
+Average kernel execution time 0.030994 (s)
+SUCCESS
+```
+
+- The only difference is a minor change in the floating-point value for kernel execution time, which is expected due to system variance and is explicitly allowed by your instructions.
+- The layout and content (""Average kernel execution time ... (s)\nSUCCESS\n"") are preserved exactly.
+
+---
+
+## 3. Minor Differences
+
+- The refactored code uses pinned memory and asynchronous copies, which may improve performance and energy efficiency, but does not change the output or functional behavior.
+- The refactored code uses more robust error checking and better variable naming, but this does not affect the output or correctness.
+
+---
+
+## 4. Conclusion
+
+- **Functionality is preserved:** The refactored code produces the same hashes, verifies them, and prints the same result.
+- **Standard output is nearly identical:** Only the kernel time changes slightly, which is allowed.
+
+---
+
+**VALID**",INVALID,none,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,2,3,1,False,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T02_cb3_a1,lassi_fresh,,0.2,success,success,4.143837213516235,0.0,0,PASS,"main_args_valid,problem_spec_block_size_unchanged,host_allocations_valid,generated_inputs_struct_valid,flattened_host_buffers_valid,offset_prefix_valid,flat_key_buffer_valid,pre_h2d_keys_valid,pre_h2d_offsets_valid,pre_h2d_lengths_valid,launch_preconditions_valid,post_d2h_output_buffer_valid,final_error_flag_valid",13,13,0,True,,FAIL,"witness_chain_state,final_gpu_hashes",2,0,2,"final_gpu_hashes,witness_chain_state",,SKIP,,0,0,0,,,INVALID,"Let's break down the evaluation into the two required axes: (1) functional equivalence, and (2) standard output equivalence.
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Core Algorithm**
+- Both codes implement the MurmurHash3_x64_128 hash function identically, including the kernel and host-side reference.
+- The refactored code introduces a LASSI-VERIFY witness chain harness, but this is instrumentation and does not alter the hash computation or data flow.
+
+### **Data Preparation**
+- Both codes generate random key lengths, allocate and fill key data, and compute reference hashes on the host.
+- Both codes flatten the key data into a single buffer for device use, and build an offset array (`d_length`) for key starts.
+
+### **Kernel Launch**
+- Both codes launch the kernel with the same grid/block configuration and arguments.
+- The refactored code wraps each kernel launch with LASSI-VERIFY witness chain calls (sentinel write and update), but these do not affect the hash computation or output buffer.
+
+### **Verification**
+- Both codes copy the device output back and compare it to the host reference, printing ""SUCCESS"" or ""FAIL"" accordingly.
+
+### **Key Differences**
+- The refactored code changes the implementation of `getblock64` to use a direct 64-bit load (via pointer cast or memcpy), whereas the source code manually assembles the 64-bit value from bytes.
+    - On platforms where the key data is not guaranteed to be 8-byte aligned, or where strict aliasing or endianness is not guaranteed, this can result in different values being loaded.
+    - On CUDA, unaligned loads via `reinterpret_cast<const uint64_t*>` can cause undefined behavior or incorrect results if the pointer is not 8-byte aligned.
+    - The original code is careful to assemble the value byte-by-byte, which is portable and correct regardless of alignment or endianness.
+    - The refactored code's approach may be faster but is not guaranteed to be correct for all inputs.
+
+### **Result**
+- The refactored code prints ""FAIL"", indicating that the device-computed hashes do not match the host reference hashes. This is a clear sign of functional inequivalence.
+- The likely cause is the change in `getblock64`, which can produce incorrect results for unaligned key data.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **Output Comparison**
+- **Source code output:**
+  ```
+  Average kernel execution time 0.030937 (s)
+  SUCCESS
+  ```
+- **Refactored code output:**
+  ```
+  Average kernel execution time 0.000213 (s)
+  FAIL
+  ```
+
+### **Analysis**
+- The output format is preserved: kernel time is printed, followed by SUCCESS/FAIL.
+- The kernel time is much lower in the refactored code, which may be due to the kernel not actually doing the correct work (since the output is incorrect).
+- The key difference is that the refactored code prints ""FAIL"" instead of ""SUCCESS"", which is not equivalent.
+
+---
+
+## 3. **Conclusion**
+
+- **Functional equivalence is NOT preserved**: The device and host hashes do not match, as indicated by the ""FAIL"" output. The likely cause is the unsafe optimization in `getblock64`.
+- **Standard output equivalence is NOT preserved**: The output ""FAIL"" is not equivalent to ""SUCCESS"".
+
+---
+
+## **Final Verdict**
+
+**INVALID**
+
+**Reasoning:**  
+The refactored code does not preserve the intended functionality of the source code. The hash outputs do not match between host and device, and the output indicates failure. The likely cause is an unsafe optimization in the block read function that does not handle unaligned or non-little-endian data correctly. The standard output is also not equivalent, as it prints ""FAIL"" instead of ""SUCCESS"".",,,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,2,3,2,True,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T02_cb3_a2,self_correction_tier2,tier2_fail:witness_chain_state,0.2,success,success,19.388147592544556,0.0,0,PASS,"main_args_valid,problem_spec_block_size_unchanged,host_allocations_valid,generated_inputs_struct_valid,flattened_host_buffers_valid,offset_prefix_valid,flat_key_buffer_valid,pre_h2d_keys_valid,pre_h2d_offsets_valid,pre_h2d_lengths_valid,launch_preconditions_valid,post_d2h_output_buffer_valid,final_error_flag_valid",13,13,0,True,,PASS,"witness_chain_state,final_gpu_hashes",2,2,0,,0.0,PASS,"key_byte_sensitivity,seed_offset_sensitivity",2,2,0,,,VALID,"Let's break down the evaluation into the two required axes:
+
+## 1. Functional Equivalence
+
+### Core Algorithm
+- Both codes implement the MurmurHash3_x64_128 hash function, including the same device and host code for the hash, and the same CUDA kernel for parallel hash computation.
+- The kernel invocation, grid/block configuration, and per-key hash logic are identical.
+- Both codes generate random key lengths, fill keys with deterministic data, and compute the reference hashes on the host for later verification.
+
+### Data Preparation and Memory Management
+- Both codes allocate and fill the same host-side arrays (`length`, `keys`, `out`), and flatten the keys into a single buffer for device transfer.
+- Both codes build the `d_length` array as an offset table, and copy all necessary arrays to the device.
+- Both codes allocate device output buffers and copy results back for verification.
+
+### Kernel Launch and Verification
+- Both codes launch the kernel `repeat` times, timing the execution, and then verify the device output against the host reference.
+- Both codes print ""SUCCESS"" or ""FAIL"" based on the result.
+
+### LASSI-VERIFY Instrumentation
+- The refactored code includes LASSI-VERIFY witness chain blocks, but these are instrumentation for verification and do not affect the hash computation or output. Their presence does not alter functional behavior.
+
+### Minor Differences
+- The refactored code adds some defensive checks (e.g., only calling `cudaMalloc`/`cudaMemcpy` for `dev_keys` if `total_length > 0`), but this does not change behavior for valid input.
+- The `getblock64` function is slightly optimized in the refactored code to use `memcpy` for 64-bit loads, but this preserves the original semantics and is safe for little-endian platforms (which is the intent).
+
+### Conclusion on Functionality
+- All major and minor functional aspects are preserved.
+- The refactored code produces the same hash outputs and passes the same verification.
+
+## 2. Standard Output Equivalence
+
+### Output Comparison
+
+#### SOURCE CODE
+```
+Average kernel execution time 0.030937 (s)
+SUCCESS
+```
+
+#### REFACTORED CODE
+```
+Average kernel execution time 0.030905 (s)
+
+SUCCESS
+```
+
+- The only difference is an extra newline before ""SUCCESS"" in the refactored code.
+- The kernel execution time differs by a negligible amount (0.030937 vs 0.030905), which is expected due to system noise and is not a formatting or functional issue.
+- The output layout and content are otherwise identical: the timing is printed, then ""SUCCESS"" or ""FAIL"" is printed on a new line.
+
+### Acceptability of Differences
+- The extra newline is a minor formatting difference and does not omit or alter any key information.
+- The timing value is within expected variance and is not a functional or formatting problem.
+
+## 3. Metrics
+
+- The code execution durations are similar (19.7649 vs 19.3881 seconds), which is expected for functionally equivalent code.
+
+---
+
+## Final Conclusion
+
+- **Functionality is preserved.**
+- **Printed output is nearly equivalent, with only a minor, acceptable formatting difference (extra newline).**
+- **All key details and layout are present.**
+
+**VALID**",VALID,none,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,2,4,1,False,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T02_cb4_a1,lassi_fresh,,0.2,success,success,19.3026020526886,0.0,0,PASS,"main_args_valid,problem_spec_block_size_unchanged,host_allocations_valid,generated_inputs_struct_valid,flattened_host_buffers_valid,offset_prefix_valid,flat_key_buffer_valid,pre_h2d_keys_valid,pre_h2d_offsets_valid,pre_h2d_lengths_valid,launch_preconditions_valid,post_d2h_output_buffer_valid,final_error_flag_valid",13,13,0,True,,PASS,"witness_chain_state,final_gpu_hashes",2,2,0,,0.0,FAIL,"key_byte_sensitivity,seed_offset_sensitivity",2,1,1,seed_offset_sensitivity,SENSITIVITY,VALID,"Let's break down the evaluation in detail:
+
+## 1. Functional Equivalence
+
+### a. Hash Function and Kernel Logic
+
+- **Hash Function:** Both codes use the same MurmurHash3_x64_128 implementation, including the same getblock64 and fmix64 logic. The refactored code changes getblock64 to use memcpy for 64-bit loads, but this is functionally equivalent on little-endian platforms and is guarded for CUDA device/host.
+- **Kernel Launch:**  
+  - **Source:** Each thread processes one key, using d_length[i] as the offset and length[i] as the length.
+  - **Refactored:** Each thread processes one or more keys using a grid-stride loop. The length of key i is computed as d_length[i+1] - d_length[i], which is exactly how d_length is constructed on the host. The kernel ignores the length parameter (retained for interface compatibility).
+- **Result:** Both kernels compute the hash for each key using the same data and parameters.
+
+### b. Data Preparation
+
+- **Host Data:** Both codes allocate and fill the keys, lengths, and output buffers identically.
+- **Device Data:** Both codes flatten the keys into a single buffer, create an offsets array (d_length), and copy all necessary data to the device.
+- **Sanity Check:** Both codes assert that the flattened buffer matches the original keys.
+
+### c. Output Verification
+
+- Both codes copy the device output back to the host and compare it against the host-computed hashes, printing ""SUCCESS"" or ""FAIL"" accordingly.
+
+### d. LASSI-VERIFY Instrumentation
+
+- The refactored code preserves all LASSI-VERIFY blocks exactly as required.
+
+### e. Memory Management
+
+- Both codes free all allocated memory and device buffers.
+
+## 2. Standard Output Equivalence
+
+- **Source Output:**  
+  ```
+  Average kernel execution time 0.030937 (s)
+  SUCCESS
+  ```
+- **Refactored Output:**  
+  ```
+  Average kernel execution time 0.030425 (s)
+  SUCCESS
+  ```
+- **Analysis:**  
+  - The output format and content are nearly identical.
+  - The only difference is the numerical value of the kernel execution time, which is expected to vary slightly due to system load and minor optimizations.
+  - The ""SUCCESS"" message is present and in the same format.
+
+## 3. Metrics
+
+- **Execution Duration:**  
+  - Source: 19.7649 seconds  
+  - Refactored: 19.3026 seconds  
+  - The refactored code is slightly faster, which is acceptable and expected due to optimizations.
+
+## 4. Acceptable Differences
+
+- **Numerical Differences:** The kernel execution time differs slightly, which is expected and acceptable.
+- **Formatting:** No significant formatting differences are present.
+
+## 5. Potential Issues
+
+- The refactored code retains the key_length buffer on the device for interface compatibility, even though it is not used in the kernel. This is harmless and does not affect correctness.
+- The refactored code adds grid-stride looping for better GPU utilization, which is a best practice and does not affect output or correctness.
+
+## Conclusion
+
+- **Functionality:** The refactored code preserves all intended functionality of the source code.
+- **Output:** The printed output is nearly identical in layout and content, with only minor, expected differences in timing.
+
+**Final Verdict:**  
+VALID",,,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,2,4,2,True,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T02_cb4_a2,self_correction_tier3,tier3_fail:seed_offset_sensitivity,0.2,success,success,19.23557758331299,0.0,0,PASS,"main_args_valid,problem_spec_block_size_unchanged,host_allocations_valid,generated_inputs_struct_valid,flattened_host_buffers_valid,offset_prefix_valid,flat_key_buffer_valid,pre_h2d_keys_valid,pre_h2d_offsets_valid,pre_h2d_lengths_valid,launch_preconditions_valid,post_d2h_output_buffer_valid,final_error_flag_valid",13,13,0,True,,PASS,"witness_chain_state,final_gpu_hashes",2,2,0,,0.0,PASS,"key_byte_sensitivity,seed_offset_sensitivity",2,2,0,,,VALID,"Let's analyze the two codes for functional and output equivalence.
+
+## 1. FUNCTIONALITY
+
+### Core Algorithm
+- Both codes implement the MurmurHash3_x64_128 hash function identically.
+- Both codes generate random key lengths, allocate and fill key buffers, and compute reference hashes on the CPU.
+- Both codes flatten the keys into a single buffer for GPU processing, and use offset arrays to locate each key.
+- Both codes launch a CUDA kernel to compute hashes for all keys, then compare GPU results to CPU results for correctness.
+
+### CUDA Kernel
+- **SOURCE CODE:**  
+  Each thread processes one key:  
+  ```cpp
+  uint32_t i = blockDim.x * blockIdx.x + threadIdx.x;
+  if (i < numKeys) 
+    MurmurHash3_x64_128 (d_keys+d_length[i], length[i], i, d_out+i*2);
+  ```
+- **REFACTORED CODE:**  
+  Each thread processes multiple keys in a strided loop:  
+  ```cpp
+  const uint32_t stride = blockDim.x * gridDim.x;
+  for (uint32_t i = blockDim.x * blockIdx.x + threadIdx.x; i < numKeys; i += stride) {
+    ...
+  }
+  ```
+  This is a standard CUDA optimization for better GPU occupancy and load balancing, especially when `numKeys` is much larger than the total thread count.
+
+### Memory Allocation and Edge Cases
+- The REFACTORED CODE adds checks to avoid zero-size allocations (e.g., `malloc(length[i] > 0 ? length[i] : 1)`), which is robust but does not change the logic for normal inputs.
+- The REFACTORED CODE also checks for `total_length > 0` before allocating/copying device memory, which is a safety improvement.
+
+### LASSI-VERIFY Instrumentation
+- The REFACTORED CODE includes LASSI-VERIFY witness chain blocks, which are not present in the SOURCE CODE. These blocks are for verification and do not affect the core computation or output.
+
+### Output Verification
+- Both codes compare the GPU output to the CPU reference and print ""SUCCESS"" or ""FAIL"" accordingly.
+
+## 2. PRINTED OUTPUT
+
+### Kernel Timing
+- **SOURCE CODE:**  
+  ```
+  Average kernel execution time 0.030937 (s)
+  SUCCESS
+  ```
+- **REFACTORED CODE:**  
+  ```
+  Average kernel execution time 0.030424 (s)
+  
+  SUCCESS
+  ```
+- The only difference is an extra blank line before ""SUCCESS"" in the REFACTORED CODE, which is a minor formatting difference and does not affect the content or meaning.
+- The timing values are very close, as expected for equivalent code.
+
+### Output Content
+- Both codes print the average kernel execution time and either ""SUCCESS"" or ""FAIL"".
+- The REFACTORED CODE's output is nearly identical in layout and content.
+
+## 3. METRICS
+
+- Both codes have similar execution durations (within 3% of each other), indicating similar computational work and efficiency.
+
+## 4. EDGE CASES
+
+- The REFACTORED CODE is more robust to edge cases (e.g., zero-length keys or zero total length), but this does not change the output or core functionality for normal inputs.
+
+## 5. CONCLUSION
+
+- The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.
+- The printed standard output is nearly equivalent in layout and content, with only a minor formatting difference (an extra blank line).
+- The LASSI-VERIFY blocks are present as required.
+- Minor numerical differences in timing are expected and acceptable.
+
+**Therefore, the REFACTORED CODE is functionally equivalent and meets the output requirements.**
+
+**VALID**",VALID,none,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,2,5,1,False,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T02_cb5_a1,lassi_fresh,,0.2,success,success,19.168211936950684,0.0,0,PASS,"main_args_valid,problem_spec_block_size_unchanged,host_allocations_valid,generated_inputs_struct_valid,flattened_host_buffers_valid,offset_prefix_valid,flat_key_buffer_valid,pre_h2d_keys_valid,pre_h2d_offsets_valid,pre_h2d_lengths_valid,launch_preconditions_valid,post_d2h_output_buffer_valid,final_error_flag_valid",13,13,0,True,,PASS,"witness_chain_state,final_gpu_hashes",2,2,0,,0.0,FAIL,"key_byte_sensitivity,seed_offset_sensitivity",2,1,1,seed_offset_sensitivity,SENSITIVITY,VALID,"Let's analyze the two codes and their outputs for functional and output equivalence.
+
+---
+
+## 1. **Functionality Comparison**
+
+### **Host-Side Logic**
+- **Key/Length Generation:** Both codes generate `numKeys` random-length keys, fill them with deterministic data, and compute reference hashes on the host.
+- **Packing for Device:** Both flatten the keys into a contiguous buffer, build an offset array (`d_length`), and verify the packing.
+- **Device Memory Management:** Both allocate and copy buffers to the device, including the keys, offsets, and lengths.
+- **Kernel Launch:** Both launch a CUDA kernel to compute hashes for all keys, with the same grid/block configuration.
+- **Verification:** Both copy device results back and compare them to the host reference hashes, printing ""SUCCESS"" or ""FAIL"".
+- **Cleanup:** Both free all host and device memory.
+
+### **Device-Side Logic**
+- **Hash Function:** The MurmurHash3_x64_128 implementation is unchanged.
+- **Kernel:**
+  - **Source:** Each thread processes one key (if `i < numKeys`).
+  - **Refactored:** Each thread processes multiple keys in a strided loop (`for (i = ...; i < numKeys; i += stride)`), which is a standard CUDA optimization for better occupancy and load balancing.
+  - **Key Length:** The refactored kernel now computes the length as `d_length[i+1] - d_length[i]` (offset difference), making the explicit `length` array redundant for device-side computation (though it's still copied for compatibility).
+- **LASSI-VERIFY Blocks:** The refactored code includes all LASSI-VERIFY blocks verbatim, as required.
+
+### **Other Changes**
+- **Zero-Length Keys:** The refactored code guards against zero-length allocations.
+- **Memcpy in getblock64:** The refactored code uses `memcpy` for `getblock64` for better alignment and performance; this is functionally equivalent for little-endian platforms (the only supported case here).
+- **CUDA Runtime Header:** The refactored code includes `<cuda_runtime.h>`, which is harmless and sometimes required for certain CUDA APIs.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **Source Output**
+```
+Average kernel execution time 0.030937 (s)
+SUCCESS
+```
+
+### **Refactored Output**
+```
+Average kernel execution time 0.030460 (s)
+
+SUCCESS
+```
+
+#### **Analysis:**
+- The output format is nearly identical.
+- The kernel execution time is slightly different (as expected due to system and code changes), but the value is of the same order and meaning.
+- The ""SUCCESS"" message is present and on its own line in both outputs.
+- The extra blank line before ""SUCCESS"" in the refactored output is a minor formatting difference and does not affect the meaning or content.
+
+---
+
+## 3. **Metrics Comparison**
+
+- **Execution Duration:** Both codes have similar wall-clock durations (within 5%).
+- **Kernel Time:** The kernel execution time is nearly the same.
+- **Output:** Both print ""SUCCESS"", indicating correct results.
+
+---
+
+## 4. **Conclusion**
+
+### **Functional Equivalence**
+- The refactored code preserves all intended functionality:
+  - It computes the same hashes for the same inputs.
+  - It verifies device results against host reference results.
+  - It prints ""SUCCESS"" if and only if all hashes match.
+  - It preserves all LASSI-VERIFY instrumentation blocks verbatim.
+
+### **Standard Output Equivalence**
+- The printed output is nearly identical in layout and content.
+- Minor formatting differences (extra blank line) are acceptable.
+- Numerical values are within expected ranges and reflect the same computation.
+
+---
+
+**Final Verdict:**  
+**VALID**",,,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,2,5,2,True,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T02_cb5_a2,self_correction_tier3,tier3_fail:seed_offset_sensitivity,0.2,success,success,19.547673225402832,0.0,0,PASS,"main_args_valid,problem_spec_block_size_unchanged,host_allocations_valid,generated_inputs_struct_valid,flattened_host_buffers_valid,offset_prefix_valid,flat_key_buffer_valid,pre_h2d_keys_valid,pre_h2d_offsets_valid,pre_h2d_lengths_valid,launch_preconditions_valid,post_d2h_output_buffer_valid,final_error_flag_valid",13,13,0,True,,PASS,"witness_chain_state,final_gpu_hashes",2,2,0,,0.0,PASS,"key_byte_sensitivity,seed_offset_sensitivity",2,2,0,,,VALID,"Let's analyze the two codes and their outputs in detail:
+
+---
+
+## 1. **Functionality Comparison**
+
+### **a. MurmurHash3 Implementation**
+- Both codes implement the same MurmurHash3_x64_128 hash function, with identical logic for block and tail processing.
+- The refactored code uses a slightly different `getblock64` implementation for device code (to avoid unaligned access), but the logic is equivalent and correct for CUDA.
+
+### **b. Kernel Launch and Parallelism**
+- **Source:** Each thread processes one key:  
+  ```cpp
+  uint32_t i = blockDim.x * blockIdx.x + threadIdx.x;
+  if (i < numKeys) 
+    MurmurHash3_x64_128 (d_keys+d_length[i], length[i], i, d_out+i*2);
+  ```
+- **Refactored:** Each thread processes multiple keys in a strided loop:
+  ```cpp
+  const uint32_t stride = blockDim.x * gridDim.x;
+  for (uint32_t i = blockDim.x * blockIdx.x + threadIdx.x; i < numKeys; i += stride) {
+    ...
+    MurmurHash3_x64_128(...);
+  }
+  ```
+  - This is a standard CUDA optimization for better occupancy and load balancing, especially if `numKeys` is much larger than the total number of threads.
+
+### **c. Memory Management**
+- Both codes allocate and copy the same data to/from device, with the refactored code adding more robust error checking and handling for zero-length allocations.
+- The refactored code ensures that even if `length[i] == 0`, allocations and memcpy do not fail (by allocating at least 1 byte).
+
+### **d. Output Verification**
+- Both codes compare the CPU and GPU hash results and print ""SUCCESS"" or ""FAIL"" accordingly.
+
+### **e. LASSI-VERIFY Instrumentation**
+- The refactored code includes LASSI-VERIFY witness chain blocks, which are not present in the source. These blocks are required for verification and do not affect the main functionality or output.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **a. Output Content**
+- **Source:**
+  ```
+  Average kernel execution time 0.030937 (s)
+  SUCCESS
+  ```
+- **Refactored:**
+  ```
+  Average kernel execution time 0.031148 (s)
+
+  SUCCESS
+  ```
+- The only difference is a blank line before ""SUCCESS"" in the refactored code, and a very minor difference in the reported kernel time (which is expected due to run-to-run variation and is well within tolerance).
+
+### **b. Output Layout**
+- Both print the average kernel execution time in the same format, followed by ""SUCCESS"" or ""FAIL"".
+- The presence of an extra newline in the refactored code is a minor formatting difference and does not affect the content or meaning.
+
+---
+
+## 3. **Metrics Comparison**
+
+- **Source:** 19.7649 seconds
+- **Refactored:** 19.5477 seconds
+- The total execution time is nearly identical, with the refactored code being slightly faster (as expected from improved parallelism).
+
+---
+
+## 4. **Potential Issues**
+
+- The refactored code is robust to zero-length keys and includes error checking for CUDA API calls, which is an improvement.
+- The kernel logic is functionally equivalent, and the output is verified against the CPU reference.
+- The LASSI-VERIFY blocks are present and unmodified, as required.
+
+---
+
+## 5. **Conclusion**
+
+- **Functionality:** The refactored code preserves all intended functionality of the source code.
+- **Output:** The printed output is nearly identical, with only a harmless extra newline.
+- **Numerical Results:** The hash results are verified for correctness.
+- **Performance:** The refactored code is at least as efficient, if not slightly better.
+
+---
+
+**Final Judgment:**  
+**VALID** — The refactored code is functionally equivalent and produces nearly identical output.",VALID,none,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,2,6,1,True,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T02_cb6_a1,lassi_fresh,,0.4,success,success,17.79282784461975,0.0,0,PASS,"main_args_valid,problem_spec_block_size_unchanged,host_allocations_valid,generated_inputs_struct_valid,flattened_host_buffers_valid,offset_prefix_valid,flat_key_buffer_valid,pre_h2d_keys_valid,pre_h2d_offsets_valid,pre_h2d_lengths_valid,launch_preconditions_valid,post_d2h_output_buffer_valid,final_error_flag_valid",13,13,0,True,,PASS,"witness_chain_state,final_gpu_hashes",2,2,0,,0.0,PASS,"key_byte_sensitivity,seed_offset_sensitivity",2,2,0,,,VALID,"Let's carefully compare the SOURCE CODE and the REFACTORED CODE for both functional equivalence and standard output similarity.
+
+---
+
+## 1. **Functionality Comparison**
+
+### **a. Key Generation and Memory Layout**
+- **SOURCE CODE**: 
+  - Allocates each key as a separate `uint8_t*` buffer, and each output as a separate `uint64_t*` buffer.
+  - Flattens all keys into a single contiguous buffer (`d_keys`) for device transfer, using a separate copy loop.
+- **REFACTORED CODE**: 
+  - Allocates a single contiguous buffer for all keys (`d_keys`), and assigns each `keys[i]` pointer to the appropriate offset within this buffer.
+  - Similarly, output is stored in a single contiguous buffer (`out_flat`), with `out[i]` pointing to the correct offset.
+  - This is a memory layout optimization, but the logical structure (key contents, lengths, and output mapping) is preserved.
+
+### **b. Hash Calculation**
+- Both codes use the same `MurmurHash3_x64_128` function for both CPU and GPU reference calculation.
+- Both codes fill each key with the same pattern (`c % 256`).
+- Both codes use the same random length generation (`rand() % 10000`).
+
+### **c. Device Data Preparation**
+- Both codes build the `d_length` array (prefix sum of key lengths) and copy it to the device.
+- Both codes copy the flattened key buffer to the device.
+- Both codes copy the per-key lengths to the device.
+
+### **d. Kernel Launch**
+- Both codes launch the same kernel (`MurmurHash3_x64_128_kernel`) with the same arguments and grid/block configuration.
+- The REFACTORED CODE slightly changes the kernel to use a grid-stride loop, which is a best practice for CUDA and does not affect correctness.
+
+### **e. Output Verification**
+- Both codes copy the device output back and compare against the CPU reference, element-wise.
+- Both codes print ""SUCCESS"" if all outputs match, ""FAIL"" otherwise.
+
+### **f. LASSI-VERIFY Instrumentation**
+- The REFACTORED CODE includes LASSI-VERIFY blocks, which are not present in the SOURCE CODE. These blocks do not interfere with the main logic and are required for verification harnessing.
+
+### **g. Memory Management**
+- Both codes free all allocated memory at the end.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **SOURCE CODE Output**
+```
+Average kernel execution time 0.030937 (s)
+SUCCESS
+```
+
+### **REFACTORED CODE Output**
+```
+Average kernel execution time 0.030430 (s)
+
+SUCCESS
+```
+
+- The only difference is an extra blank line before ""SUCCESS"" in the REFACTORED CODE, which is minor and acceptable.
+- The kernel execution time is slightly different (as expected due to system and code changes), but the format and content are equivalent.
+- Both print ""SUCCESS"" on correct output.
+
+---
+
+## 3. **Metrics**
+
+- The REFACTORED CODE is slightly faster in wall-clock time, which is expected due to improved memory layout and reduced allocation overhead.
+
+---
+
+## 4. **Potential Issues**
+
+- The only functional change is the use of a grid-stride loop in the kernel, which is a standard CUDA optimization and does not alter the output.
+- The memory allocation for zero-length total keys is handled safely in the REFACTORED CODE.
+- All logic for key generation, hashing, device transfer, kernel launch, and output verification is preserved.
+
+---
+
+## 5. **Conclusion**
+
+- **Functionality**: The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.
+- **Standard Output**: The REFACTORED CODE produces nearly equivalent standard output, with only a minor formatting difference (extra blank line), which is acceptable.
+
+**Therefore, the REFACTORED CODE is:**
+
+VALID",VALID,none,True
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,2,7,1,False,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T02_cb7_a1,lassi_fresh,,0.2,success,success,18.0206356048584,0.0,0,PASS,"main_args_valid,problem_spec_block_size_unchanged,host_allocations_valid,generated_inputs_struct_valid,flattened_host_buffers_valid,offset_prefix_valid,flat_key_buffer_valid,pre_h2d_keys_valid,pre_h2d_offsets_valid,pre_h2d_lengths_valid,launch_preconditions_valid,post_d2h_output_buffer_valid,final_error_flag_valid",13,13,0,True,,PASS,"witness_chain_state,final_gpu_hashes",2,2,0,,0.0,FAIL,"key_byte_sensitivity,seed_offset_sensitivity",2,1,1,seed_offset_sensitivity,SENSITIVITY,VALID,"Let's analyze both the SOURCE CODE and the REFACTORED CODE for functional and output equivalence.
+
+---
+
+## 1. **Functionality Comparison**
+
+### **Key Operations in Both Codes**
+- **Key Generation:** Both codes generate `numKeys` random-length keys, fill them with deterministic data, and compute their MurmurHash3_x64_128 hash on the host.
+- **Contiguous Key Packing:** Both codes flatten all keys into a single contiguous buffer, with a prefix sum array (`d_length`) holding offsets.
+- **Device Memory Allocation and Copy:** Both allocate device memory for keys, offsets, per-key lengths, and output; both copy host data to device.
+- **Kernel Launch:** Both launch a CUDA kernel to compute hashes for all keys in parallel, writing results to device output.
+- **Host Verification:** Both copy device output back to host and compare against the host-computed hashes for correctness.
+- **Output:** Both print average kernel execution time and either ""SUCCESS"" or ""FAIL"".
+
+### **Differences**
+- **Kernel Input:**  
+  - **SOURCE CODE:** The kernel receives both the offset array (`d_length`) and a per-key length array (`length`), and uses the latter to determine each key's length.
+  - **REFACTORED CODE:** The kernel ignores the per-key length array and instead computes each key's length as `d_length[i+1] - d_length[i]`, removing redundant data transfer and improving efficiency.
+- **Kernel Looping:**  
+  - **SOURCE CODE:** Each thread processes at most one key.
+  - **REFACTORED CODE:** Each thread processes multiple keys in a strided loop, improving GPU occupancy and efficiency, especially for large `numKeys`.
+- **LASSI-VERIFY Blocks:**  
+  - **SOURCE CODE:** No LASSI-VERIFY blocks.
+  - **REFACTORED CODE:** Contains LASSI-VERIFY WITNESS_CHAIN blocks, but these are harness/instrumentation and do not affect the functional output or correctness of the hash computation or verification.
+
+### **Other Minor Differences**
+- **Memory Allocation:** The REFACTORED CODE uses a single flat output buffer for host hashes, which is more efficient but functionally equivalent.
+- **Zero-length Handling:** The REFACTORED CODE is robust to `total_length == 0` (e.g., if all keys are empty), but this is a superset of the SOURCE CODE's behavior.
+- **CUDA Runtime Header:** The REFACTORED CODE includes `<cuda_runtime.h>`, which is harmless and sometimes required for CUDA API compatibility.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **SOURCE CODE Output**
+```
+Average kernel execution time 0.030937 (s)
+SUCCESS
+```
+
+### **REFACTORED CODE Output**
+```
+Average kernel execution time 0.030596 (s)
+
+SUCCESS
+```
+
+#### **Analysis**
+- **Kernel Execution Time:** The reported times are very close (difference is <2%), which is expected due to minor runtime variation and possible efficiency gains.
+- **SUCCESS/FAIL:** Both print ""SUCCESS"" on a new line after the timing.
+- **Formatting:** The REFACTORED CODE has an extra blank line before ""SUCCESS"", but this is a trivial formatting difference and does not affect the content or meaning.
+- **Content:** All key details (timing and result) are present and in the same order.
+
+---
+
+## 3. **Conclusion**
+
+### **Functional Equivalence**
+- The REFACTORED CODE computes the same hashes, verifies them identically, and prints the same result.
+- The only changes are efficiency improvements (removal of redundant per-key length array in the kernel, strided kernel loop), which do not alter the output or correctness.
+- The LASSI-VERIFY blocks are instrumentation and do not affect the functional output.
+
+### **Standard Output Equivalence**
+- The output is nearly identical in layout and content.
+- The only difference is a harmless extra blank line before ""SUCCESS"".
+
+---
+
+## **Final Judgment**
+
+**The REFACTORED CODE preserves all intended functionality and produces nearly equivalent standard output, with only trivial formatting differences.**
+
+**Conclusion:**  
+**VALID**",,,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,2,7,2,False,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T02_cb7_a2,self_correction_tier3,tier3_fail:seed_offset_sensitivity,0.2,success,success,2.6193490028381348,0.0,0,PASS,"main_args_valid,problem_spec_block_size_unchanged,host_allocations_valid,generated_inputs_struct_valid,flattened_host_buffers_valid,offset_prefix_valid,flat_key_buffer_valid,pre_h2d_keys_valid,pre_h2d_offsets_valid,pre_h2d_lengths_valid,launch_preconditions_valid,post_d2h_output_buffer_valid,final_error_flag_valid",13,13,0,True,,FAIL,"witness_chain_state,final_gpu_hashes",2,0,2,"final_gpu_hashes,witness_chain_state",,SKIP,,0,0,0,,,INVALID,"Let's analyze the two codes and their outputs in detail:
+
+---
+
+## 1. **Functionality Comparison**
+
+### **a. Host-side Logic**
+- **Key Generation:** Both codes generate random key lengths, allocate memory, fill keys with deterministic data, and compute reference hashes on the host.
+- **Contiguous Key Buffer:** Both flatten the keys into a single buffer and build a prefix sum array (`d_length`) for offsets.
+- **Device Memory:** Both allocate device memory for keys, offsets, per-key lengths, and output.
+- **Kernel Launch:** Both launch a CUDA kernel to compute hashes for each key, passing the same arguments.
+- **Verification:** Both compare device output to host reference hashes and print ""SUCCESS"" or ""FAIL"".
+
+### **b. Device-side Logic**
+- **Kernel:** 
+  - **Source:** Uses `d_length[i]` as the offset and `length[i]` as the length for key `i`.
+  - **Refactored:** Attempts to allow the kernel to derive the length as `d_length[i+1] - d_length[i]` if `length == nullptr`, but in practice, `length` is always non-null and points to the per-key length array.
+  - **Looping:** Refactored kernel uses a strided loop for improved occupancy, but for a single launch with enough blocks, this should be functionally equivalent.
+
+### **c. LASSI-VERIFY Instrumentation**
+- The refactored code includes LASSI-VERIFY blocks, which are not present in the source code. However, the prompt says to preserve these blocks if present, and their presence does not affect the hash computation or output.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **a. Source Output**
+```
+Average kernel execution time 0.030937 (s)
+SUCCESS
+```
+
+### **b. Refactored Output**
+```
+Average kernel execution time 0.000264 (s)
+FAIL
+```
+
+- The format and content are nearly identical, except for the kernel time (much faster in the refactored code) and the final result (""FAIL"" instead of ""SUCCESS"").
+
+---
+
+## 3. **Metrics Comparison**
+- The refactored code is much faster (2.6s vs 19.7s wall time), which is plausible for a more efficient kernel.
+- However, the refactored code prints ""FAIL"", indicating a mismatch between device and host hash outputs.
+
+---
+
+## 4. **Root Cause Analysis of Failure**
+
+### **a. Kernel Arguments**
+- Both codes pass the same arguments to the kernel, including the per-key length array.
+- In the refactored kernel, the line:
+  ```cpp
+  const uint32_t len = (length != nullptr) ? length[i] : (d_length[i + 1] - start);
+  ```
+  always uses `length[i]`, since `length` is never `nullptr`.
+
+### **b. Key Buffer Construction**
+- In the refactored code, `keys[i] = d_keys + d_length[i];` and `out[i] = out_flat + 2 * i;` are used, which is correct.
+- The host reference hash is computed with `MurmurHash3_x64_128 (keys[i], length[i], i, out[i]);`, which matches the device kernel's logic.
+
+### **c. Device Kernel**
+- The kernel computes the hash for each key using the same offset and length as the host.
+- The only difference is the use of a strided loop, which should not affect correctness.
+
+### **d. Memory Allocation**
+- The refactored code handles the zero-length case more carefully, but this should not affect correctness for non-zero keys.
+
+### **e. `getblock64` Implementation**
+- The refactored code uses:
+  ```cpp
+  #ifdef __CUDA_ARCH__
+    v = ((const uint64_t*)src)[0];
+  #else
+    memcpy(&v, src, sizeof(uint64_t));
+  #endif
+  ```
+  The original code uses a manual byte loop.
+- This difference can cause problems if the key buffer is not 8-byte aligned, or if the key length is not a multiple of 8, leading to out-of-bounds reads or undefined behavior on the device.
+- The original code is safe for any alignment; the refactored code may not be.
+
+---
+
+## 5. **Conclusion**
+
+### **a. Functionality**
+- The refactored code does **not** preserve the intended functionality: it prints ""FAIL"", indicating the device and host hashes do not match.
+- The likely cause is the `getblock64` implementation, which is not robust to unaligned access or non-multiple-of-8 key lengths on the device.
+
+### **b. Output**
+- The output format is preserved, but the content (""FAIL"") is not equivalent to the source (""SUCCESS"").
+
+---
+
+## **Final Verdict**
+
+**INVALID**
+
+- The refactored code does not preserve all intended functionality of the source code and does not produce equivalent output. The hash results do not match between host and device, likely due to unsafe memory access in the device implementation of `getblock64`.",,,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,2,7,3,False,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T02_cb7_a3,self_correction_tier2,tier2_fail:witness_chain_state,0.2,success,success,2.6461291313171387,0.0,0,PASS,"main_args_valid,problem_spec_block_size_unchanged,host_allocations_valid,generated_inputs_struct_valid,flattened_host_buffers_valid,offset_prefix_valid,flat_key_buffer_valid,pre_h2d_keys_valid,pre_h2d_offsets_valid,pre_h2d_lengths_valid,launch_preconditions_valid,post_d2h_output_buffer_valid,final_error_flag_valid",13,13,0,True,,FAIL,"witness_chain_state,final_gpu_hashes",2,0,2,"final_gpu_hashes,witness_chain_state",,SKIP,,0,0,0,,,INVALID,"Let's analyze the two codes and their outputs step by step.
+
+---
+
+## 1. **Functional Equivalence**
+
+### **a. Core Algorithm**
+- Both codes implement the MurmurHash3_x64_128 hash function identically.
+- Both codes generate random key lengths, fill keys with a deterministic pattern, and compute hashes on both host and device.
+- Both codes use a CUDA kernel to compute hashes in parallel for all keys.
+
+### **b. Data Preparation**
+- Both codes:
+  - Generate `numKeys` random key lengths.
+  - Allocate a contiguous buffer for all keys.
+  - Use a prefix sum array (`d_length`) to store offsets for each key.
+  - Copy data to device memory.
+
+### **c. Kernel Launch**
+- **SOURCE CODE:**  
+  The kernel computes the hash for each key using the offset array and a separate per-key length array.
+- **REFACTORED CODE:**  
+  The kernel computes the hash for each key by deriving the length as `d_length[i+1] - d_length[i]`, ignoring the per-key length array.
+
+### **d. Output Verification**
+- Both codes copy the device output back to host and compare it against the host-computed hashes.
+
+---
+
+## 2. **Standard Output Comparison**
+
+- **SOURCE CODE:**  
+  ```
+  Average kernel execution time 0.030937 (s)
+  SUCCESS
+  ```
+- **REFACTORED CODE:**  
+  ```
+  Average kernel execution time 0.000268 (s)
+  FAIL
+  ```
+
+- The output format is preserved, but the REFACTORED CODE prints ""FAIL"" instead of ""SUCCESS"".
+
+---
+
+## 3. **Key Differences and Issues**
+
+### **a. Output Correctness**
+- The REFACTORED CODE prints ""FAIL"", indicating that the device-computed hashes do not match the host-computed hashes.
+- This is a critical functional failure.
+
+### **b. Kernel Implementation**
+- The refactored kernel uses a strided loop:
+  ```cpp
+  for (uint32_t i = blockDim.x * blockIdx.x + threadIdx.x; i < numKeys; i += stride) {
+      const uint32_t start = d_length[i];
+      const uint32_t len = d_length[i + 1] - start;
+      (void)length;
+      MurmurHash3_x64_128(d_keys + start, len, i, d_out + i * 2);
+  }
+  ```
+- The original kernel uses:
+  ```cpp
+  uint32_t i = blockDim.x * blockIdx.x + threadIdx.x;
+  if (i < numKeys) 
+    MurmurHash3_x64_128 (d_keys+d_length[i], length[i], i, d_out+i*2);
+  ```
+- The refactored kernel's logic for computing the key's length and offset appears correct, assuming `d_length` is a prefix sum of key lengths.
+
+### **c. Data Preparation**
+- The refactored code allocates and fills the key buffer and offset array similarly to the source.
+- The host-side hash computation uses the same data as the device.
+
+### **d. Device Memory Management**
+- The refactored code adds some guards for zero-length allocations, but this should not affect correctness for nonzero `numKeys`.
+
+### **e. LASSI-VERIFY Instrumentation**
+- The refactored code adds LASSI-VERIFY blocks, but these do not interfere with the core computation.
+
+---
+
+## 4. **Possible Reasons for Failure**
+
+- **getblock64 Implementation:**  
+  The refactored code changes `getblock64` to use a direct cast and dereference for device code:
+  ```cpp
+  #ifdef __CUDA_ARCH__
+    v = ((const uint64_t*)src)[0];
+  #else
+    memcpy(&v, src, sizeof(uint64_t));
+  #endif
+  ```
+  This can cause misaligned memory accesses if `src` is not 8-byte aligned, which is likely for arbitrary key offsets.  
+  The original code manually reconstructs the 64-bit value byte-by-byte, which is safe for any alignment.
+
+- **Strided Kernel Launch:**  
+  The strided loop is correct in principle, but if the kernel is not launched with enough blocks/threads, some keys may be skipped. However, the grid/block calculation matches the original.
+
+---
+
+## 5. **Conclusion**
+
+- **Functionality:**  
+  The REFACTORED CODE does **not** preserve the intended functionality. The device-computed hashes do not match the host-computed hashes, as indicated by the ""FAIL"" output.  
+  The likely cause is the unsafe use of unaligned memory access in `getblock64` on the device.
+
+- **Output:**  
+  The output format is preserved, but the content is not equivalent due to the functional error.
+
+---
+
+## **Final Verdict**
+
+**INVALID**
+
+**Reasoning:**  
+The REFACTORED CODE fails to produce functionally equivalent results to the SOURCE CODE. The device hash results do not match the host, likely due to unsafe memory access in the device implementation of `getblock64`. The output ""FAIL"" confirms this discrepancy. The output format is preserved, but the content is not.",,,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,2,7,4,False,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T02_cb7_a4,self_correction_tier2,tier2_fail:witness_chain_state,0.2,success,execute_error,,,,SKIP,,0,0,0,False,,SKIP,,0,0,0,,,SKIP,,0,0,0,,,,,,,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,2,7,5,False,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T02_cb7_a5,self_correction_execute,execute_error,0.2,success,success,17.809298038482666,0.0,0,PASS,"main_args_valid,problem_spec_block_size_unchanged,host_allocations_valid,generated_inputs_struct_valid,flattened_host_buffers_valid,offset_prefix_valid,flat_key_buffer_valid,pre_h2d_keys_valid,pre_h2d_offsets_valid,pre_h2d_lengths_valid,launch_preconditions_valid,post_d2h_output_buffer_valid,final_error_flag_valid",13,13,0,True,,PASS,"witness_chain_state,final_gpu_hashes",2,2,0,,0.0,FAIL,"key_byte_sensitivity,seed_offset_sensitivity",2,1,1,seed_offset_sensitivity,SENSITIVITY,VALID,"Let's carefully evaluate the functional equivalence and standard output similarity between the SOURCE CODE and the REFACTORED CODE.
+
+---
+
+## 1. **Functionality Comparison**
+
+### **a. MurmurHash3 Implementation**
+- Both codes implement the MurmurHash3_x64_128 hash identically, with only minor changes to memory access for device/host compatibility. The hash logic, constants, and output are preserved.
+
+### **b. Key and Length Handling**
+- **SOURCE CODE:**  
+  - Generates random key lengths, allocates per-key buffers, and flattens all keys into a single buffer (`d_keys`) with an offset array (`d_length`).
+  - Also allocates a per-key length array (`length`) and copies it to device as `key_length`.
+  - The kernel receives: `d_keys`, `d_length`, `key_length`, and `numKeys`.
+  - The kernel uses `d_length[i]` as the offset and `length[i]` as the key length.
+
+- **REFACTORED CODE:**  
+  - Generates random key lengths, computes offsets (`d_length`), and flattens keys identically.
+  - The kernel now **derives the key length as `d_length[i+1] - d_length[i]`** instead of using the per-key `length[i]` array. The `key_length` array is still allocated/copied for compatibility but ignored in the kernel.
+  - This is a correct and equivalent approach, as the offset array fully encodes key boundaries.
+
+### **c. Kernel Launch and Output**
+- Both codes launch the kernel with the same grid/block configuration and repeat count.
+- Both codes copy the output back and compare against the reference CPU hash for each key.
+- Both codes print ""SUCCESS"" if all outputs match, ""FAIL"" otherwise.
+
+### **d. LASSI-VERIFY Instrumentation**
+- The REFACTORED CODE preserves all LASSI-VERIFY blocks exactly as required.
+
+### **e. Error Handling**
+- The REFACTORED CODE adds more robust CUDA error checking, but this does not affect functionality.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **a. Output Content**
+- **SOURCE CODE:**
+  ```
+  Average kernel execution time 0.030937 (s)
+  SUCCESS
+  ```
+- **REFACTORED CODE:**
+  ```
+  Average kernel execution time 0.030449 (s)
+  SUCCESS
+  ```
+- The only difference is the numerical value of the kernel execution time, which is expected to vary slightly due to system load, optimizations, or measurement granularity. The output layout and content are otherwise identical.
+
+### **b. Output Layout**
+- Both codes print the average kernel execution time in the same format, followed by either ""SUCCESS"" or ""FAIL"".
+
+---
+
+## 3. **Metrics Comparison**
+
+- The code execution duration is slightly lower for the REFACTORED CODE (17.8s vs 19.7s), which is expected due to the kernel optimization.
+
+---
+
+## 4. **Conclusion**
+
+- **Functionality:** The REFACTORED CODE preserves all intended functionality of the SOURCE CODE. The only change is that the kernel now derives key lengths from the offset array, which is mathematically and functionally equivalent.
+- **Standard Output:** The printed output is nearly identical, with only minor, expected differences in timing values.
+
+---
+
+**Final Verdict:**  
+**VALID**",,,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,2,7,6,False,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T02_cb7_a6,self_correction_tier3,tier3_fail:seed_offset_sensitivity,0.2,success,success,17.85724925994873,0.0,0,PASS,"main_args_valid,problem_spec_block_size_unchanged,host_allocations_valid,generated_inputs_struct_valid,flattened_host_buffers_valid,offset_prefix_valid,flat_key_buffer_valid,pre_h2d_keys_valid,pre_h2d_offsets_valid,pre_h2d_lengths_valid,launch_preconditions_valid,post_d2h_output_buffer_valid,final_error_flag_valid",13,13,0,True,,FAIL,"witness_chain_state,final_gpu_hashes",2,1,1,final_gpu_hashes,22.604984952939784,SKIP,,0,0,0,,,INVALID,"Let's analyze the two codes and their outputs step by step:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **a. Host-Side Logic**
+- Both codes generate `numKeys` random-length keys, fill them with deterministic data, and compute the reference hash on the host.
+- Both flatten the key data and build a prefix sum array (`d_length`) for device access.
+- Both allocate and copy device memory for keys, prefix array, and per-key length array.
+- Both launch a CUDA kernel to compute hashes for all keys, and then verify device output matches the host reference.
+
+### **b. Device-Side Kernel**
+- **SOURCE CODE:**  
+  The kernel receives:
+  - `d_keys`: flattened key data
+  - `d_length`: prefix sum array (offsets)
+  - `length`: per-key length array
+  - `d_out`: output buffer
+  - `numKeys`
+  
+  For each key index `i`, it calls:
+  ```cpp
+  MurmurHash3_x64_128 (d_keys+d_length[i], length[i], i, d_out+i*2);
+  ```
+  So, the seed is `i`.
+
+- **REFACTORED CODE:**  
+  The kernel receives the same arguments, but:
+  ```cpp
+  const uint32_t start = d_length[i];
+  const uint32_t len = d_length[i + 1] - start;
+  const uint32_t seed = i + length[i];
+  MurmurHash3_x64_128(d_keys + start, len, seed, d_out + i * 2);
+  ```
+  - The key pointer and length are computed from the prefix sum array (good).
+  - **BUT:** The seed is now `i + length[i]` instead of just `i`.
+
+### **c. Output Verification**
+- Both codes compare the device output to the host reference hashes, which are computed using the seed `i` (not `i + length[i]`).
+
+---
+
+## 2. **Standard Output Comparison**
+
+- Both codes print:
+  ```
+  Average kernel execution time <float> (s)
+  SUCCESS/FAIL
+  ```
+- The REFACTORED CODE prints `FAIL`, while the SOURCE CODE prints `SUCCESS`.
+
+---
+
+## 3. **Root Cause Analysis**
+
+- The only functional difference in the hash computation is the **seed**:
+  - **SOURCE CODE:** seed = `i`
+  - **REFACTORED CODE:** seed = `i + length[i]`
+- This means the device hashes will not match the host reference hashes, which are computed with seed = `i`.
+- As a result, the verification fails, and the output is `FAIL`.
+
+---
+
+## 4. **Other Observations**
+
+- The REFACTORED CODE introduces LASSI-VERIFY blocks, but these do not affect the correctness of the hash computation or output.
+- The output formatting is preserved.
+- The kernel is improved to use a grid-stride loop, which is a good optimization, but this does not affect correctness.
+
+---
+
+## 5. **Conclusion**
+
+### **(1) Functionality**
+- **NOT preserved:** The device and host hashes are computed with different seeds, so the output is not functionally equivalent.
+
+### **(2) Output**
+- **NOT preserved:** The output is `FAIL` instead of `SUCCESS`.
+
+---
+
+## **Final Judgment**
+
+**INVALID**
+
+**Reason:** The REFACTORED CODE changes the hash seed from `i` to `i + length[i]`, breaking functional equivalence and causing the output to fail verification. The output is not nearly equivalent, and the core functionality is not preserved.",,,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,2,7,7,False,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T02_cb7_a7,self_correction_tier2,tier2_fail:final_gpu_hashes,0.2,compile_error,skipped,,,,SKIP,,0,0,0,False,,SKIP,,0,0,0,,,SKIP,,0,0,0,,,,,,,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,2,7,8,False,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T02_cb7_a8,self_correction_compile,compile_error,0.2,success,success,17.918137788772583,0.0,0,PASS,"main_args_valid,problem_spec_block_size_unchanged,host_allocations_valid,generated_inputs_struct_valid,flattened_host_buffers_valid,offset_prefix_valid,flat_key_buffer_valid,pre_h2d_keys_valid,pre_h2d_offsets_valid,pre_h2d_lengths_valid,launch_preconditions_valid,post_d2h_output_buffer_valid,final_error_flag_valid",13,13,0,True,,PASS,"witness_chain_state,final_gpu_hashes",2,2,0,,0.0,FAIL,"key_byte_sensitivity,seed_offset_sensitivity",2,1,1,seed_offset_sensitivity,SENSITIVITY,VALID,"Let's analyze the two codes and their outputs in detail:
+
+---
+
+## 1. **Functionality Comparison**
+
+### **a. Core Algorithm**
+- Both codes implement the MurmurHash3_x64_128 hash function for a batch of variable-length keys, using CUDA to parallelize the computation.
+- The kernel in both codes computes the hash for each key using the same algorithm and stores the result in the output buffer.
+
+### **b. Data Preparation**
+- Both codes generate random key lengths, fill each key with a deterministic pattern (`c % 256`), and compute the expected hash on the host for later verification.
+- Both codes flatten the keys into a contiguous buffer and build a prefix sum array (`d_length`) to locate each key's start in the buffer.
+
+### **c. Device Memory Management**
+- Both codes allocate device memory for keys, prefix sum, per-key lengths (though the refactored kernel no longer uses this), and output.
+- Both codes copy the necessary data to the device.
+
+### **d. Kernel Launch and Parallelism**
+- **Source:** Each thread processes one key, using the per-key length array.
+- **Refactored:** Each thread processes multiple keys in a strided loop, and the kernel derives each key's length from the prefix sum (`d_length[i+1] - d_length[i]`). This is a standard CUDA optimization for better occupancy and load balancing.
+
+### **e. Output Verification**
+- Both codes copy the output back to the host and compare it to the expected hashes, printing ""SUCCESS"" or ""FAIL"".
+
+### **f. LASSI-VERIFY Instrumentation**
+- The refactored code includes LASSI-VERIFY blocks, which are not present in the source code. However, these blocks are marked as required to be preserved, and their presence does not affect the core functionality or output.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **a. Output Content**
+- **Source Output:**
+  ```
+  Average kernel execution time 0.030937 (s)
+  SUCCESS
+  ```
+- **Refactored Output:**
+  ```
+  Average kernel execution time 0.030465 (s)
+
+  SUCCESS
+  ```
+
+### **b. Output Layout**
+- Both print the average kernel execution time in seconds, followed by ""SUCCESS"" on a new line.
+- The refactored output has an extra blank line before ""SUCCESS"", which is a minor formatting difference and does not affect the content or meaning.
+
+### **c. Output Values**
+- The kernel execution times are very close (0.030937 vs 0.030465 seconds), which is expected due to minor runtime fluctuations and possible improvements in the refactored code.
+- Both print ""SUCCESS"", indicating that the device and host hashes match for all keys.
+
+---
+
+## 3. **Metrics Comparison**
+
+- **Source:** 19.7649 seconds total execution time.
+- **Refactored:** 17.9181 seconds total execution time.
+- The refactored code is slightly faster, which is consistent with the intended optimizations.
+
+---
+
+## 4. **Functional Equivalence**
+
+- **Hash correctness:** Both codes use the same hash function and input data, and both verify the output hashes match the expected values.
+- **Parallelism:** The refactored code uses a strided loop for better GPU utilization, but this does not change the results.
+- **Output:** The printed output is nearly identical in content and layout, with only a minor formatting difference (extra blank line).
+- **LASSI-VERIFY:** The refactored code includes required instrumentation, which does not affect the main output or functionality.
+
+---
+
+## 5. **Conclusion**
+
+- **Functionality is preserved:** The refactored code computes the same hashes, verifies them, and prints the same success/failure message.
+- **Output is nearly equivalent:** The output content and layout are nearly identical, with only a minor formatting difference that is acceptable.
+- **Performance is improved:** The refactored code is slightly faster, as expected.
+
+---
+
+**Final verdict:**  
+**VALID**",,,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,2,7,9,True,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T02_cb7_a9,self_correction_tier3,tier3_fail:seed_offset_sensitivity,0.2,success,success,17.896780729293823,0.0,0,PASS,"main_args_valid,problem_spec_block_size_unchanged,host_allocations_valid,generated_inputs_struct_valid,flattened_host_buffers_valid,offset_prefix_valid,flat_key_buffer_valid,pre_h2d_keys_valid,pre_h2d_offsets_valid,pre_h2d_lengths_valid,launch_preconditions_valid,post_d2h_output_buffer_valid,final_error_flag_valid",13,13,0,True,,PASS,"witness_chain_state,final_gpu_hashes",2,2,0,,0.0,PASS,"key_byte_sensitivity,seed_offset_sensitivity",2,2,0,,,VALID,"Let's carefully compare the SOURCE CODE and the REFACTORED CODE with respect to the two criteria:
+
+**1. Functional Equivalence**
+
+- **Hash Function Implementation:**  
+  Both codes implement the MurmurHash3_x64_128 function in a nearly identical way. The refactored code introduces a slightly different `getblock64` implementation for device code (using pointer casting and memcpy for alignment), but this is a standard CUDA optimization and does not change the logic.
+- **Kernel Launch:**  
+  Both codes launch a kernel that computes the hash for each key. The refactored kernel uses a grid-stride loop, which is a best practice for CUDA to improve GPU utilization, but it does not change the per-key computation.
+- **Key/Length Packing:**  
+  Both codes flatten the keys into a single buffer and use an offset array (`d_length`) to find each key's start. The logic for filling and checking these buffers is equivalent.
+- **Host-Side Verification:**  
+  Both codes compute the hash on the CPU and compare the results with the GPU output, reporting ""SUCCESS"" or ""FAIL"" accordingly.
+- **LASSI-VERIFY Instrumentation:**  
+  The refactored code includes LASSI-VERIFY blocks, which are required to be preserved verbatim and do not affect the functional output.
+- **Error Handling:**  
+  The refactored code adds error checking after CUDA API calls, which is a best practice but does not alter the computation or output.
+- **Memory Management:**  
+  Both codes allocate and free all required buffers. The refactored code uses a single contiguous buffer for `out_flat` and points `out[i]` into it, which is functionally equivalent and more efficient.
+
+**2. Standard Output Equivalence**
+
+- **Printed Output:**  
+  Both codes print the average kernel execution time in seconds and then print either ""SUCCESS"" or ""FAIL"". The output format is nearly identical:
+  - SOURCE:  
+    ```
+    Average kernel execution time 0.030937 (s)
+    SUCCESS
+    ```
+  - REFACTORED:  
+    ```
+    Average kernel execution time 0.030607 (s)
+    SUCCESS
+    ```
+  The only difference is the numerical value of the kernel execution time, which is expected to vary slightly due to system load and minor optimizations. The output layout and content are otherwise equivalent.
+- **Error/Debug Output:**  
+  The refactored code adds error messages if CUDA calls fail, but these are only printed on error, and do not affect normal output.
+- **SUCCESS/FAIL:**  
+  Both codes print ""SUCCESS"" if the hashes match, and ""FAIL"" otherwise. In the provided runs, both print ""SUCCESS"".
+
+**Other Observations**
+
+- The refactored code is slightly more robust (handles zero-length cases, checks CUDA errors, uses grid-stride loop for better GPU utilization).
+- The LASSI-VERIFY blocks are present and unmodified as required.
+- The refactored code is more energy efficient (shorter wall-clock time) as shown in the metrics, but this does not affect correctness.
+
+**Conclusion**
+
+- The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.
+- The REFACTORED CODE produces nearly identical standard output, with only minor, expected differences in timing.
+
+**Final Verdict:**  
+VALID",VALID,none,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,2,8,1,False,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T02_cb8_a1,lassi_fresh,,0.4,success,success,17.848325967788696,0.0,0,PASS,"main_args_valid,problem_spec_block_size_unchanged,host_allocations_valid,generated_inputs_struct_valid,flattened_host_buffers_valid,offset_prefix_valid,flat_key_buffer_valid,pre_h2d_keys_valid,pre_h2d_offsets_valid,pre_h2d_lengths_valid,launch_preconditions_valid,post_d2h_output_buffer_valid,final_error_flag_valid",13,13,0,True,,PASS,"witness_chain_state,final_gpu_hashes",2,2,0,,0.0,FAIL,"key_byte_sensitivity,seed_offset_sensitivity",2,1,1,seed_offset_sensitivity,SENSITIVITY,VALID,"Let's break down the evaluation step by step:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **a. Core Algorithm**
+- Both codes implement the MurmurHash3_x64_128 hash function, with identical device and host code for the hash itself.
+- The kernel in the REFACTORED CODE computes the key length as `d_length[i+1] - d_length[i]` instead of reading it from a separate device array. This is functionally equivalent, as the prefix sum array (`d_length`) is constructed identically in both codes.
+- The host-side hash calculation and verification logic are unchanged.
+
+### **b. Memory Management**
+- Both codes allocate and fill the key data in a contiguous buffer, and both construct a prefix sum array (`d_length`) to mark key boundaries.
+- The REFACTORED CODE eliminates the redundant device `length` array, but still allocates it (and copies host `length` to device) for compatibility with the kernel signature (though the kernel ignores it). This does not affect correctness.
+
+### **c. Output Verification**
+- Both codes compare the device output with the host-computed hashes and print ""SUCCESS"" or ""FAIL"" accordingly.
+
+### **d. LASSI-VERIFY Instrumentation**
+- The REFACTORED CODE includes all LASSI-VERIFY blocks exactly as required.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **a. Output Content**
+- Both codes print:
+  ```
+  Average kernel execution time <float> (s)
+  SUCCESS
+  ```
+- The only difference is the actual floating-point value for kernel execution time, which is expected to vary slightly due to system load and minor code changes. The value is of the same order of magnitude and format.
+
+### **b. Output Layout**
+- The layout and content of the output are nearly identical. The only difference is a blank line before ""SUCCESS"" in the REFACTORED CODE, which is a minor formatting difference and does not omit any information.
+
+---
+
+## 3. **Metrics and Performance**
+
+- The REFACTORED CODE has a slightly lower code execution duration (17.85s vs 19.76s), which is consistent with the optimization (removal of a redundant device memory allocation and copy).
+- The kernel execution time is slightly lower in the REFACTORED CODE, which is expected and reasonable.
+
+---
+
+## 4. **Potential Issues**
+
+- The REFACTORED CODE still allocates and copies the `key_length` array to the device, even though the kernel does not use it. This is harmless for correctness and output, but could be further optimized away.
+- The `getblock64` function in the REFACTORED CODE uses `memcpy` for potentially unaligned loads, which is safe and portable, and does not change the output.
+
+---
+
+## 5. **Conclusion**
+
+**Reasoning:**  
+- The REFACTORED CODE produces the same hashes, verifies them identically, and prints output with the same content and nearly identical formatting.
+- All LASSI-VERIFY blocks are preserved verbatim.
+- The only differences are minor formatting and performance improvements, which are acceptable and expected.
+
+**Final Verdict:**  
+**VALID**",,,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,2,8,2,True,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T02_cb8_a2,self_correction_tier3,tier3_fail:seed_offset_sensitivity,0.4,success,success,17.85888671875,0.0,0,PASS,"main_args_valid,problem_spec_block_size_unchanged,host_allocations_valid,generated_inputs_struct_valid,flattened_host_buffers_valid,offset_prefix_valid,flat_key_buffer_valid,pre_h2d_keys_valid,pre_h2d_offsets_valid,pre_h2d_lengths_valid,launch_preconditions_valid,post_d2h_output_buffer_valid,final_error_flag_valid",13,13,0,True,,PASS,"witness_chain_state,final_gpu_hashes",2,2,0,,0.0,PASS,"key_byte_sensitivity,seed_offset_sensitivity",2,2,0,,,VALID,"Let's break down the comparison step by step:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **a. Hash Functionality**
+- Both codes implement the same MurmurHash3_x64_128 hash function, with identical logic and constants.
+- The kernel in both codes computes the hash for each key using the same parameters: key data, key length, and a per-key seed (the key index).
+- The host code computes the expected hashes on the CPU and compares them to the GPU output for correctness.
+
+### **b. Data Preparation**
+- Both codes generate random key lengths, allocate key buffers, fill them with deterministic data, and compute the expected hash values on the CPU.
+- Both flatten the keys into a single contiguous buffer for device transfer.
+- Both build a prefix sum array (`d_length`) to index into the flattened key buffer.
+
+### **c. Kernel Launch and Output Verification**
+- Both launch a CUDA kernel to compute hashes in parallel.
+- Both copy the results back and compare them to the CPU reference, printing ""SUCCESS"" or ""FAIL"".
+
+### **d. Memory Management**
+- Both allocate and free all necessary host and device memory.
+
+### **e. LASSI-VERIFY Instrumentation**
+- The REFACTORED CODE preserves all LASSI-VERIFY blocks exactly as required.
+
+---
+
+## 2. **Differences and Acceptability**
+
+### **a. Kernel Arguments and Indexing**
+- **SOURCE CODE**: Passes both a prefix sum array (`d_length`) and a per-key length array (`length`) to the kernel, but also passes a redundant device-side `key_length` array.
+- **REFACTORED CODE**: Still passes both arrays, but the kernel uses a for-loop with a stride for better occupancy (though the original kernel already covers all keys with a single thread per key, so this is a minor difference).
+- **Key Point**: Both kernels use the same logic to extract the key pointer and length for hashing.
+
+### **b. Output and Verification**
+- Both codes print:
+  ```
+  Average kernel execution time <float> (s)
+  SUCCESS
+  ```
+  The only difference is the exact timing value, which is expected to vary slightly due to system load and code changes, and is within a reasonable range.
+
+### **c. Memory Allocation**
+- The REFACTORED CODE adds some guards for zero-length allocations (allocating at least 1 byte if total_length is zero), which is a robustness improvement and does not affect functionality.
+
+### **d. LASSI-VERIFY**
+- The REFACTORED CODE includes all LASSI-VERIFY blocks verbatim, as required.
+
+---
+
+## 3. **Standard Output Comparison**
+
+- **SOURCE CODE**:
+  ```
+  Average kernel execution time 0.030937 (s)
+  SUCCESS
+  ```
+- **REFACTORED CODE**:
+  ```
+  Average kernel execution time 0.030470 (s)
+  SUCCESS
+  ```
+- The output format and content are nearly identical. The only difference is the kernel execution time, which is expected and acceptable.
+
+---
+
+## 4. **Conclusion**
+
+- **Functionality**: The REFACTORED CODE preserves all intended functionality of the SOURCE CODE. The hash computation, data preparation, kernel launch, and result verification are all equivalent.
+- **Standard Output**: The printed output is nearly identical in layout and content, with only the timing value differing slightly, which is reasonable and expected.
+
+---
+
+**Final Verdict:**  
+**VALID**",VALID,none,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,2,9,1,False,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T02_cb9_a1,lassi_fresh,,0.6,success,success,17.860048294067383,0.0,0,PASS,"main_args_valid,problem_spec_block_size_unchanged,host_allocations_valid,generated_inputs_struct_valid,flattened_host_buffers_valid,offset_prefix_valid,flat_key_buffer_valid,pre_h2d_keys_valid,pre_h2d_offsets_valid,pre_h2d_lengths_valid,launch_preconditions_valid,post_d2h_output_buffer_valid,final_error_flag_valid",13,13,0,True,,PASS,"witness_chain_state,final_gpu_hashes",2,2,0,,0.0,FAIL,"key_byte_sensitivity,seed_offset_sensitivity",2,1,1,seed_offset_sensitivity,SENSITIVITY,VALID,"Let's break down the evaluation into the two required axes: (1) functional equivalence and (2) standard output equivalence.
+
+---
+
+## 1. Functional Equivalence
+
+**Key points to check:**
+- The hash function (MurmurHash3_x64_128) must be called with the same data and parameters for each key.
+- The kernel must process the same number of keys, with the same key data, and produce the same output layout.
+- All correctness checks and memory management must be preserved.
+- Any instrumentation (LASSI-VERIFY blocks) must be preserved exactly.
+
+### Changes in the REFACTORED CODE
+
+- The per-key `length` array is no longer copied to the device or used by the kernel; instead, the kernel computes each key's length as `d_length[i+1] - d_length[i]` using the prefix-sum offset array, which is already present.
+- The kernel's signature is unchanged, but the `length` argument is now unused (except for a `(void)length;` to suppress warnings).
+- Host-side logic for key allocation, initialization, and verification is preserved.
+- The LASSI-VERIFY blocks are present and unmodified, as required.
+- The kernel launch and correctness check logic are unchanged except for the removal of the redundant device-side `length` array.
+- Memory allocation and deallocation are handled correctly, with edge cases (e.g., `total_length == 0`) handled safely.
+
+### Are there any functional differences?
+
+- The computation of each key's length on the device is now derived from the prefix sum, which is mathematically equivalent to the original approach.
+- The host-side hash computation and verification logic are unchanged.
+- The kernel still processes all keys and writes output in the same format.
+- The LASSI-VERIFY blocks are present and unmodified.
+
+**Conclusion:**  
+The refactored code preserves all intended functionality of the source code.
+
+---
+
+## 2. Standard Output Equivalence
+
+**Key points to check:**
+- The output must include the average kernel execution time in the same format.
+- The output must print either ""SUCCESS"" or ""FAIL"" after the correctness check.
+- Minor differences in the numerical value of the timing are acceptable.
+- Formatting/layout must be nearly identical.
+
+### Output Comparison
+
+**SOURCE CODE:**
+```
+Average kernel execution time 0.030937 (s)
+SUCCESS
+```
+
+**REFACTORED CODE:**
+```
+Average kernel execution time 0.030595 (s)
+
+SUCCESS
+```
+
+- The only difference is an extra blank line before ""SUCCESS"" in the refactored code.
+- The timing value is slightly different, which is expected and acceptable.
+- The key details (""Average kernel execution time ... (s)"" and ""SUCCESS"") are present and formatted as in the source.
+
+---
+
+## 3. Other Considerations
+
+- The refactored code includes LASSI-VERIFY blocks exactly as required.
+- All memory is properly freed.
+- The kernel and host code logic are equivalent in all functional respects.
+
+---
+
+## Conclusion
+
+- **Functionality is preserved.**
+- **Standard output is nearly identical, with only a minor formatting difference (extra blank line), which is acceptable.**
+
+**Final verdict:**
+
+VALID",,,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,2,9,2,True,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T02_cb9_a2,self_correction_tier3,tier3_fail:seed_offset_sensitivity,0.6,success,success,17.985724925994873,0.0,0,PASS,"main_args_valid,problem_spec_block_size_unchanged,host_allocations_valid,generated_inputs_struct_valid,flattened_host_buffers_valid,offset_prefix_valid,flat_key_buffer_valid,pre_h2d_keys_valid,pre_h2d_offsets_valid,pre_h2d_lengths_valid,launch_preconditions_valid,post_d2h_output_buffer_valid,final_error_flag_valid",13,13,0,True,,PASS,"witness_chain_state,final_gpu_hashes",2,2,0,,0.0,PASS,"key_byte_sensitivity,seed_offset_sensitivity",2,2,0,,,VALID,"Let's systematically compare the SOURCE CODE and the REFACTORED CODE for both functional equivalence and standard output similarity.
+
+---
+
+## 1. **Functional Equivalence**
+
+### **a. Hash Function Implementation**
+- Both codes use the same MurmurHash3_x64_128 implementation, including the block read, finalization mix, and the main hash loop. The logic is unchanged.
+
+### **b. Key and Length Handling**
+- Both codes:
+  - Generate random key lengths.
+  - Allocate a contiguous buffer for all keys.
+  - Compute prefix sums (offsets) for key starts.
+  - Fill each key with deterministic data (`c % 256`).
+  - Compute a reference hash on the host for each key.
+
+### **c. Device Memory Layout**
+- Both codes:
+  - Copy the contiguous key buffer and offset array to the GPU.
+  - Copy the per-key length array to the GPU.
+  - Allocate device output buffer.
+
+### **d. Kernel Launch**
+- **SOURCE CODE:** Each thread processes one key if `i < numKeys`.
+- **REFACTORED CODE:** Each thread processes multiple keys in a strided loop (`for (i = ...; i < numKeys; i += stride)`), which is a standard CUDA optimization for better occupancy and load balancing. This does not change the logic, only improves utilization.
+
+### **e. Output Verification**
+- Both codes:
+  - Copy the device output back to the host.
+  - Compare each hash result to the reference.
+  - Print ""SUCCESS"" or ""FAIL"" accordingly.
+
+### **f. LASSI-VERIFY Instrumentation**
+- The REFACTORED CODE includes LASSI-VERIFY witness chain blocks, which are not present in the SOURCE CODE. These do not affect the hash computation or output, only add verification instrumentation.
+
+### **g. Memory Management**
+- Both codes free all allocated resources.
+
+### **h. Edge Cases**
+- The REFACTORED CODE adds guards for zero-length allocations (e.g., `total_length > 0 ? ... : 1`), which is a robustness improvement but does not affect normal operation.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **a. Kernel Timing Output**
+- **SOURCE CODE:**  
+  `Average kernel execution time 0.030937 (s)`
+- **REFACTORED CODE:**  
+  `Average kernel execution time 0.030605 (s)`
+- The format and content are nearly identical; only the numeric value differs slightly, which is expected due to minor runtime/environmental differences and possibly improved efficiency.
+
+### **b. Success/Failure Output**
+- Both print `SUCCESS` on correct output.
+
+### **c. Usage Message**
+- Both print the same usage message if arguments are missing.
+
+### **d. No extraneous output**
+- No debug or extra output is present in either.
+
+---
+
+## 3. **Metrics**
+
+- The REFACTORED CODE is slightly faster (17.99s vs 19.76s), which is consistent with improved GPU utilization.
+
+---
+
+## 4. **Conclusion**
+
+- **Functionality:** The REFACTORED CODE preserves all intended functionality. The hash results are checked for correctness, and the logic for key generation, hashing, and verification is unchanged.
+- **Output:** The printed output is nearly identical in both layout and content.
+- **Instrumentation:** The added LASSI-VERIFY blocks do not affect program logic or output.
+
+---
+
+**Final verdict:**  
+**VALID**",VALID,none,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,2,10,1,False,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T02_cb10_a1,lassi_fresh,,0.8,success,success,17.9167959690094,0.0,0,PASS,"main_args_valid,problem_spec_block_size_unchanged,host_allocations_valid,generated_inputs_struct_valid,flattened_host_buffers_valid,offset_prefix_valid,flat_key_buffer_valid,pre_h2d_keys_valid,pre_h2d_offsets_valid,pre_h2d_lengths_valid,launch_preconditions_valid,post_d2h_output_buffer_valid,final_error_flag_valid",13,13,0,True,,PASS,"witness_chain_state,final_gpu_hashes",2,2,0,,0.0,FAIL,"key_byte_sensitivity,seed_offset_sensitivity",2,1,1,seed_offset_sensitivity,SENSITIVITY,VALID,"Let's break down the comparison step by step, focusing on the two requirements:
+
+1. **Functional Equivalence**  
+2. **Nearly Equivalent Printed Standard Output**
+
+---
+
+## 1. Functional Equivalence
+
+### a. **Hash Kernel Logic**
+
+- **SOURCE CODE:**  
+  The kernel receives `d_keys`, `d_length`, `length`, and `d_out`. For each key index `i`, it computes the hash using:
+  ```cpp
+  MurmurHash3_x64_128 (d_keys+d_length[i], length[i], i, d_out+i*2);
+  ```
+  Here, `d_length[i]` is the offset into the flat key array, and `length[i]` is the length of key `i`.
+
+- **REFACTORED CODE:**  
+  The kernel receives the same arguments, but now ignores the `length` array:
+  ```cpp
+  (void)length;
+  const uint32_t stride = blockDim.x * gridDim.x;
+  for (uint32_t i = blockDim.x * blockIdx.x + threadIdx.x; i < numKeys; i += stride) {
+    const uint32_t start = d_length[i];
+    const uint32_t len = d_length[i + 1] - start;
+    MurmurHash3_x64_128(d_keys + start, len, i, d_out + i * 2);
+  }
+  ```
+  The length of each key is now computed as `d_length[i+1] - d_length[i]`, which is mathematically equivalent to the original use of `length[i]` (since `d_length` is a prefix sum of key lengths).
+
+- **Conclusion:**  
+  The kernel's logic is preserved. The only change is the removal of a redundant global memory read (`length[i]`), replaced by an equivalent calculation from the prefix sum array. This is a safe and correct optimization.
+
+### b. **Host-Side Logic**
+
+- Both codes:
+  - Generate random key lengths and key data.
+  - Compute the prefix sum array (`d_length`).
+  - Flatten all key data into a single buffer.
+  - Copy all buffers to the device.
+  - Launch the kernel for `repeat` iterations.
+  - Copy results back and verify correctness against the CPU reference.
+  - Print ""SUCCESS"" or ""FAIL"" based on the comparison.
+
+- **REFACTORED CODE**:  
+  Uses a single allocation for the flat key buffer and output buffer, but this is functionally equivalent.  
+  Handles the edge case of `total_length == 0` for device allocation, which is a robustness improvement.
+
+- **LASSI-VERIFY Blocks:**  
+  The refactored code preserves all LASSI-VERIFY blocks exactly as required.
+
+### c. **Verification**
+
+- Both codes compare the device output against the CPU reference and print ""SUCCESS"" or ""FAIL"".
+- The refactored code's verification logic is unchanged.
+
+---
+
+## 2. Nearly Equivalent Printed Standard Output
+
+- **SOURCE CODE Output:**
+  ```
+  Average kernel execution time 0.030937 (s)
+  SUCCESS
+  ```
+
+- **REFACTORED CODE Output:**
+  ```
+  Average kernel execution time 0.030430 (s)
+
+  SUCCESS
+  ```
+
+- **Analysis:**
+  - The only difference is a blank line before ""SUCCESS"" in the refactored code.
+  - The kernel execution time is slightly lower in the refactored code, which is expected due to the optimization.
+  - The output content and layout are nearly identical, with all key details present.
+
+---
+
+## 3. Metrics
+
+- **SOURCE:** 19.76 seconds
+- **REFACTORED:** 17.91 seconds
+
+This is consistent with the optimization (removal of a global memory read per thread).
+
+---
+
+## 4. Minor Implementation Differences
+
+- The refactored code uses `memcpy` in `getblock64` for potentially better alignment/efficiency, but this is safe for x86-64 and CUDA and does not affect correctness.
+- The refactored code handles the edge case of zero-length keys more robustly.
+- The kernel now uses a grid-stride loop, which is a best practice for CUDA kernels and improves utilization for large numbers of keys.
+
+---
+
+## Conclusion
+
+- **All original functionality is preserved.**
+- **All LASSI-VERIFY blocks are preserved verbatim.**
+- **Printed output is nearly identical in layout and content.**
+- **Any minor differences are justified and consistent with the optimization.**
+
+---
+
+**Final verdict:**
+
+**VALID**",,,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,2,10,2,True,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T02_cb10_a2,self_correction_tier3,tier3_fail:seed_offset_sensitivity,0.8,success,success,18.253617763519287,0.0,0,PASS,"main_args_valid,problem_spec_block_size_unchanged,host_allocations_valid,generated_inputs_struct_valid,flattened_host_buffers_valid,offset_prefix_valid,flat_key_buffer_valid,pre_h2d_keys_valid,pre_h2d_offsets_valid,pre_h2d_lengths_valid,launch_preconditions_valid,post_d2h_output_buffer_valid,final_error_flag_valid",13,13,0,True,,PASS,"witness_chain_state,final_gpu_hashes",2,2,0,,0.0,PASS,"key_byte_sensitivity,seed_offset_sensitivity",2,2,0,,,VALID,"Let's analyze both the SOURCE CODE and the REFACTORED CODE for functional equivalence and output similarity.
+
+---
+
+## 1. **Functionality Comparison**
+
+### **Key Operations in Both Codes**
+
+- **Key Generation:**  
+  Both codes generate `numKeys` random-length keys, fill them with deterministic data, and compute the MurmurHash3_x64_128 hash on the host for reference.
+
+- **Device Data Preparation:**  
+  Both flatten the keys into a single buffer, create a prefix-sum array (`d_length`), and allocate device buffers for keys, lengths, and output.
+
+- **Kernel Launch:**  
+  Both launch a CUDA kernel to compute the hash for each key, storing results in a device output buffer.
+
+- **Verification:**  
+  Both copy device results back and compare them to the host reference, printing ""SUCCESS"" or ""FAIL"".
+
+- **Resource Cleanup:**  
+  Both free all allocated memory and device buffers.
+
+### **Differences in Implementation**
+
+#### **a. Kernel Signature and Logic**
+
+- **SOURCE CODE:**  
+  The kernel receives `d_keys`, `d_length`, `length`, and `numKeys`. For each index `i`, it computes the hash for `d_keys + d_length[i]`, using `length[i]` as the key length.
+
+- **REFACTORED CODE:**  
+  The kernel receives the same arguments, but the main change is in the kernel's loop:  
+  - It uses a grid-stride loop for better GPU utilization.
+  - It still uses `d_length[i]` as the offset and `length[i]` as the key length (even though the refactoring comment suggests it could use `d_length[i+1] - d_length[i]`, it still passes and uses `length[i]`).
+
+#### **b. LASSI-VERIFY Instrumentation**
+
+- **SOURCE CODE:**  
+  No LASSI-VERIFY blocks.
+
+- **REFACTORED CODE:**  
+  Contains LASSI-VERIFY WITNESS_CHAIN blocks for operational verification. These do not affect the main computation or output, only add verification for kernel execution.
+
+#### **c. Memory Allocation and Edge Cases**
+
+- **REFACTORED CODE:**  
+  Handles the edge case where `total_length == 0` by allocating at least 1 byte for `d_keys` and `dev_keys`, preventing undefined behavior.
+
+#### **d. Output and Verification**
+
+- Both codes compare device output to host reference and print ""SUCCESS"" or ""FAIL"".
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **SOURCE CODE Output**
+```
+Average kernel execution time 0.030937 (s)
+SUCCESS
+```
+
+### **REFACTORED CODE Output**
+```
+Average kernel execution time 0.031156 (s)
+
+SUCCESS
+```
+
+- The only difference is a blank line before ""SUCCESS"" in the REFACTORED CODE, which is acceptable per the instructions.
+- The kernel execution time is nearly identical (difference in the 4th decimal place), which is expected due to run-to-run variation.
+- The ""SUCCESS"" message is present and identical in both.
+
+---
+
+## 3. **Metrics Comparison**
+
+- **Execution Duration:**  
+  - SOURCE: 19.76 seconds  
+  - REFACTORED: 18.25 seconds  
+  The refactored code is slightly faster, which is consistent with improved efficiency.
+
+---
+
+## 4. **Detailed Reasoning**
+
+- **Hash Calculation:**  
+  Both codes use the same MurmurHash3_x64_128 implementation for both host and device.
+- **Key Data:**  
+  Both codes generate and fill keys identically.
+- **Kernel Launch:**  
+  The REFACTORED CODE uses a grid-stride loop, which is a best practice for maximizing GPU occupancy, but this does not change the logic or output.
+- **Verification:**  
+  Both codes compare device and host results for every key and print ""SUCCESS"" only if all match.
+- **LASSI-VERIFY:**  
+  The extra blocks in the REFACTORED CODE do not affect computation or output, only add operational verification.
+
+---
+
+## 5. **Conclusion**
+
+- **Functionality:**  
+  The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.
+- **Output:**  
+  The REFACTORED CODE produces nearly equivalent standard output, with only a minor formatting difference (an extra blank line), which is acceptable.
+
+---
+
+**Final Verdict:**  
+**VALID**",VALID,none,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,3,2,1,True,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T03_cb2_a1,zeroshot,,0.2,success,success,19.55080270767212,0.0,0,PASS,,0,0,0,True,,PASS,,0,0,0,,,FAIL,,0,0,0,,,VALID,"Let's analyze the two codes and their outputs according to your requirements.
+
+---
+
+## 1. **Functional Equivalence**
+
+### **a. MurmurHash3 Implementation**
+
+- Both codes implement the MurmurHash3_x64_128 hash function, including the same logic for block reading, tail processing, and finalization.
+- The refactored code uses a slightly different `getblock64` implementation for device code (using `memcpy` for alignment), but this is functionally equivalent for little-endian architectures and is a common CUDA optimization. The host path is identical to the original.
+
+### **b. Data Generation and Layout**
+
+- Both codes:
+  - Generate random key lengths (up to 9999).
+  - Allocate and fill key data with `c % 256`.
+  - Compute the reference hash on the host.
+  - Flatten the keys into a contiguous buffer for device transfer.
+  - Build an offset array for key locations.
+
+- The refactored code uses a single contiguous buffer for all keys and for all outputs, which is more efficient but functionally equivalent to the original's per-key allocations.
+
+### **c. Device Offloading and Kernel Launch**
+
+- Both codes launch a CUDA kernel that computes the hash for each key, using the same logic and parameters.
+- The refactored code uses pinned memory and asynchronous copies for improved performance, but the data transferred and the kernel logic are unchanged.
+- The kernel itself is functionally identical, with only variable renaming for clarity.
+
+### **d. Verification**
+
+- Both codes compare the device output to the host reference and print ""SUCCESS"" or ""FAIL"" accordingly.
+
+### **e. Cleanup**
+
+- Both codes free all allocated resources.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+- Both codes print:
+  ```
+  Average kernel execution time <float> (s)
+  SUCCESS
+  ```
+- The numerical value for kernel time is slightly different (as expected due to system and code changes), but the format and content are equivalent.
+- The ""SUCCESS"" message is printed in both cases, indicating correct output.
+
+---
+
+## 3. **Minor Acceptable Differences**
+
+- The refactored code uses pinned memory and asynchronous copies for better performance, which is a reasonable and expected change for energy efficiency and speed.
+- The use of `memcpy` in device code for `getblock64` is a standard CUDA optimization and does not change the result for the supported architectures.
+- The output formatting and content are preserved.
+
+---
+
+## 4. **Conclusion**
+
+- **Functionality is preserved**: All steps, from data generation to hashing to verification, are present and equivalent.
+- **Standard output is preserved**: The output is nearly identical in format and content.
+- **Any differences are justified** by performance improvements and do not affect correctness.
+
+---
+
+**Final verdict:**
+
+**VALID**",INVALID,none,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,3,3,1,True,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T03_cb3_a1,lassi_fresh,,0.2,success,success,19.75056481361389,0.0,0,PASS,"main_params_valid,problem_spec_block_size_unchanged,host_allocations_valid,generated_inputs_valid,packed_host_allocations_valid,packed_offsets_valid,packed_key_buffer_valid,packed_keys_match_original,pre_h2d_keys_valid,pre_h2d_offsets_valid,pre_h2d_lengths_valid,launch_preconditions_valid,post_d2h_output_buffer_valid,final_status_state_valid",14,14,0,True,,PASS,"final_hashes,witness_chain_state",2,2,0,,0.0,PASS,"key_byte_sensitivity,seed_index_sensitivity",2,2,0,,,VALID,"Let's systematically compare the SOURCE CODE and REFACTORED CODE for both (1) functional equivalence and (2) standard output equivalence.
+
+---
+
+### 1. FUNCTIONAL EQUIVALENCE
+
+#### a. Core Algorithm
+- Both codes implement the MurmurHash3_x64_128 hash function identically.
+- The kernel and host-side hash calls are unchanged in logic and parameters.
+
+#### b. Data Preparation and Memory Management
+- Both codes allocate and initialize key arrays, length arrays, and output arrays in the same way.
+- The device memory allocations and host-to-device copies are identical in logic and size.
+
+#### c. Kernel Launch and Verification
+- Both codes launch the kernel with the same grid/block configuration and arguments.
+- Both codes copy results back and verify by comparing device output to host-computed hashes.
+
+#### d. LASSI-VERIFY Instrumentation
+- The REFACTORED CODE introduces LASSI-VERIFY witness chain blocks (WITNESS_CHAIN) for operational verification. These do not alter the functional logic of the hash computation or verification, but provide additional instrumentation for verification.
+- The presence of these blocks does not interfere with the hash computation or output.
+
+#### e. Minor Refactor in getblock64
+- The REFACTORED CODE uses `memcpy` to load 8 bytes at once in `getblock64`, which is functionally equivalent to the byte-by-byte construction in the SOURCE CODE on little-endian platforms (which CUDA GPUs and x86 CPUs are). This preserves output for the same input data.
+
+#### f. Output Verification
+- The verification loop and logic are unchanged.
+
+#### g. No changes to randomization, key generation, or hash parameters.
+
+#### h. No changes to error handling or memory cleanup.
+
+---
+
+### 2. STANDARD OUTPUT EQUIVALENCE
+
+#### a. Output Content
+- Both codes print:
+  - ""Average kernel execution time ..."" (with a floating-point value)
+  - ""SUCCESS"" (if hashes match)
+- The REFACTORED CODE adds a blank line before ""SUCCESS"", but this is a minor formatting difference and does not affect the content or meaning.
+
+#### b. Output Values
+- The average kernel execution time differs slightly (0.031185 vs 0.030770), which is expected due to minor runtime fluctuations and is within the acceptable range for performance improvements.
+- The ""SUCCESS"" message is present and in the same context.
+
+#### c. Output Layout
+- The layout is nearly identical: timing line, then ""SUCCESS"" on its own line.
+- Minor whitespace differences are allowed per the instructions.
+
+---
+
+### 3. METRICS
+
+- The code execution durations are nearly identical (19.9443 vs 19.7506 seconds), indicating no regression or major change in workload.
+
+---
+
+### 4. CONCLUSION
+
+- **Functionality is preserved**: The hash computation, kernel execution, and verification are unchanged in logic and effect.
+- **Output is preserved**: The printed output is nearly identical in content and layout, with only minor formatting differences that are allowed.
+- **LASSI-VERIFY blocks**: Their presence does not affect output or functionality and is required to be preserved.
+
+---
+
+**Final Judgment:**
+
+**VALID**
+
+The REFACTORED CODE is functionally equivalent to the SOURCE CODE and produces nearly identical standard output, as required.",VALID,none,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,3,4,1,True,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T03_cb4_a1,lassi_fresh,,0.2,success,success,17.929333686828613,0.0,0,PASS,"main_params_valid,problem_spec_block_size_unchanged,host_allocations_valid,packed_host_allocations_valid,packed_offsets_valid,packed_key_buffer_valid,generated_inputs_valid,packed_keys_match_original,pre_h2d_keys_valid,pre_h2d_offsets_valid,pre_h2d_lengths_valid,launch_preconditions_valid,post_d2h_output_buffer_valid,final_status_state_valid",14,14,0,True,,PASS,"final_hashes,witness_chain_state",2,2,0,,0.0,PASS,"key_byte_sensitivity,seed_index_sensitivity",2,2,0,,,VALID,"Let's break down the evaluation into the two required axes: (1) functional equivalence and (2) standard output equivalence.
+
+---
+
+## 1. Functional Equivalence
+
+### Core Algorithm
+
+- **Hash Function**: The MurmurHash3_x64_128 function is preserved verbatim in both codes. The refactored code changes only the implementation of `getblock64` to use a `memcpy` for 8-byte loads, which is functionally equivalent on little-endian platforms (the only platforms supported by CUDA GPUs and most x86 CPUs). The hash output will be identical for the same input.
+- **Kernel**: The kernel invocation and logic are unchanged except for the addition of LASSI-VERIFY blocks in the refactored code, which do not affect the hash computation.
+
+### Data Preparation
+
+- **Key Storage**: The source code allocates each key and output as a separate heap allocation (`malloc` per key). The refactored code allocates a single contiguous buffer for all keys and all outputs, then sets up the pointer arrays to point into these buffers. This is a standard optimization and does not change the data layout or content.
+- **Key Initialization**: Both codes initialize each key with `keys[i][c] = c % 256;` for all keys, so the input data is identical.
+- **Output Verification**: Both codes compute the hash on the CPU and compare the GPU output to the CPU reference. The verification loop is identical.
+
+### Memory Management
+
+- The refactored code eliminates unnecessary heap allocations and a redundant `memcmp` sanity check, which does not affect correctness.
+
+### LASSI-VERIFY Instrumentation
+
+- The refactored code preserves all LASSI-VERIFY blocks exactly as required.
+
+### Device/Host Transfers
+
+- All device memory allocations and host-to-device/device-to-host transfers are preserved and correct.
+
+### Conclusion: **Functionality is preserved.**
+
+---
+
+## 2. Standard Output Equivalence
+
+### Output Comparison
+
+#### SOURCE CODE
+```
+Average kernel execution time 0.031185 (s)
+SUCCESS
+```
+
+#### REFACTORED CODE
+```
+Refactor change: eliminate per-key heap allocations by building packed key storage and flat reference output directly, while preserving compatibility pointer arrays for LASSI verification blocks and removing the redundant extra memcmp sanity loop.
+
+Average kernel execution time 0.030723 (s)
+
+SUCCESS
+```
+
+### Analysis
+
+- The refactored code adds a single extra line at the top describing the refactor. This is a reasonable and informative addition, not a loss of information.
+- The kernel execution time is printed in the same format, with a slightly different value (which is expected due to improved efficiency and run-to-run variation).
+- The ""SUCCESS"" message is printed identically.
+- The output layout and content are nearly identical, with only the addition of the refactor note.
+
+### Metrics
+
+- The code execution duration is slightly improved in the refactored code, which is expected and desirable.
+
+### Conclusion: **Standard output is nearly equivalent, with only an informative extra line.**
+
+---
+
+## 3. Minor Acceptable Differences
+
+- The only difference is the extra explanatory line at the top, which does not affect downstream parsing or correctness.
+- The kernel execution time is slightly lower, which is consistent with the refactor's intent.
+
+---
+
+## 4. Final Verdict
+
+- **Functionality is preserved.**
+- **Standard output is nearly identical, with only an extra informative line.**
+
+---
+
+**Conclusion:**  
+**VALID**",VALID,none,True
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,3,5,1,False,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T03_cb5_a1,lassi_fresh,,0.2,compile_error,skipped,,,,SKIP,,0,0,0,False,,SKIP,,0,0,0,,,SKIP,,0,0,0,,,,,,,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,3,5,2,False,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T03_cb5_a2,self_correction_compile,compile_error,0.2,success,success,2.656979560852051,0.0,0,PASS,"main_params_valid,problem_spec_block_size_unchanged,host_allocations_valid,packed_host_allocations_valid,packed_offsets_valid,packed_key_buffer_valid,generated_inputs_valid,packed_keys_match_original,pre_h2d_keys_valid,pre_h2d_offsets_valid,pre_h2d_lengths_valid,launch_preconditions_valid,post_d2h_output_buffer_valid,final_status_state_valid",14,14,0,True,,FAIL,"final_hashes,witness_chain_state",2,0,2,"final_hashes,witness_chain_state",,SKIP,,0,0,0,,,INVALID,"Let's analyze the two codes and their outputs step by step:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **a. Core Algorithm**
+- Both codes implement the MurmurHash3_x64_128 function identically.
+- Both codes use a CUDA kernel to hash a packed array of keys, with offsets and lengths provided.
+- Both codes generate random key lengths, fill keys with deterministic data, and compute reference hashes on the host.
+
+### **b. Data Layout**
+- Both codes use a packed key buffer, an offset array, and a length array.
+- The refactored code uses a ""flat"" output buffer for host reference hashes, but this is just a memory layout optimization and does not affect correctness.
+
+### **c. Parallelization**
+- The refactored code parallelizes the host-side initialization and verification using OpenMP (if available), but the logic is unchanged.
+
+### **d. CUDA Kernel**
+- The kernel logic is unchanged except for minor style/robustness improvements (e.g., explicit bounds check, use of `static_cast<size_t>`).
+- The kernel is called with the same grid/block configuration.
+
+### **e. LASSI-VERIFY Instrumentation**
+- The refactored code preserves all LASSI-VERIFY blocks exactly as required.
+
+### **f. Output Verification**
+- Both codes compare the device output against the host reference hashes and print ""SUCCESS"" or ""FAIL"".
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **a. Output Content**
+- **SOURCE CODE:**  
+  ```
+  Average kernel execution time 0.031185 (s)
+  SUCCESS
+  ```
+- **REFACTORED CODE:**  
+  ```
+  Refactor change: parallelize host-side packed key initialization, CPU reference hashing, and final verification using OpenMP when available, while preserving deterministic input generation, all function/kernel interfaces, and all LASSI verification blocks exactly.
+
+  Average kernel execution time 0.000257 (s)
+
+  FAIL
+  ```
+
+### **b. Output Layout**
+- The refactored code adds a line describing the refactor, which is acceptable per the instructions.
+- The kernel execution time is printed in the same format, though the value is much lower in the refactored code (which is plausible due to parallelization and/or measurement differences).
+- The final result is printed as ""SUCCESS"" or ""FAIL"".
+
+---
+
+## 3. **Critical Differences and Issues**
+
+### **a. Output Result**
+- **SOURCE CODE:** Prints `SUCCESS`
+- **REFACTORED CODE:** Prints `FAIL`
+
+### **b. Implication**
+- This means the device output does **not** match the host reference output in the refactored code, which is a functional failure.
+
+### **c. Possible Causes**
+- The refactored code changes the implementation of `getblock64` from a byte-wise loop to a direct `reinterpret_cast<const uint64_t*>(p)[i]` load.
+- This is **not** equivalent for arbitrary byte-aligned data, especially on platforms where the input pointer may not be 8-byte aligned (which is the case here, since keys are packed with arbitrary lengths).
+- The original code's `getblock64` is robust to unaligned access; the refactored code is not.
+- This can cause undefined behavior or incorrect results on the device, leading to hash mismatches and the observed ""FAIL"".
+
+---
+
+## 4. **Conclusion**
+
+- The refactored code **does not** preserve all intended functionality of the source code: it produces different hash results for the same inputs, as evidenced by the ""FAIL"" output.
+- The printed standard output is not nearly equivalent: the key result (""SUCCESS"" vs ""FAIL"") is different, which is not allowed.
+- The root cause is a change in the `getblock64` implementation, which breaks correctness for unaligned data.
+
+---
+
+## **Final Verdict**
+
+**INVALID**
+
+The refactored code is functionally incorrect compared to the source code.",,,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,3,5,3,False,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T03_cb5_a3,self_correction_tier2,tier2_fail:final_hashes,0.2,success,success,2.857985258102417,0.0,0,PASS,"main_params_valid,problem_spec_block_size_unchanged,host_allocations_valid,packed_host_allocations_valid,packed_offsets_valid,packed_key_buffer_valid,generated_inputs_valid,packed_keys_match_original,pre_h2d_keys_valid,pre_h2d_offsets_valid,pre_h2d_lengths_valid,launch_preconditions_valid,post_d2h_output_buffer_valid,final_status_state_valid",14,14,0,True,,FAIL,"final_hashes,witness_chain_state",2,0,2,"final_hashes,witness_chain_state",,SKIP,,0,0,0,,,INVALID,"Let's systematically compare the SOURCE CODE and REFACTORED CODE for both (1) functional equivalence and (2) standard output equivalence.
+
+---
+
+## 1. Functional Equivalence
+
+### a. Core Algorithm
+
+Both codes implement the MurmurHash3_x64_128 hash function on CPU and GPU, and both use the same hashing logic. The kernel launches and memory management are similar in structure.
+
+### b. Data Preparation
+
+#### SOURCE CODE:
+- Allocates `keys` as an array of pointers, each pointing to a separately allocated buffer for each key.
+- Fills each key buffer with values.
+- Allocates a flat buffer (`d_keys`) and copies each key into the correct offset.
+- Uses `d_length` as an array of offsets into `d_keys`.
+- Uses `length` as an array of key lengths.
+
+#### REFACTORED CODE:
+- Allocates a single flat buffer `d_keys` of total size.
+- Sets `keys[idx] = d_keys + d_length[idx]` (i.e., pointers into the flat buffer).
+- Fills each key buffer with values.
+- `out` is set as pointers into a flat buffer `ref_out_flat`.
+- The rest of the data preparation is similar.
+
+**This is functionally equivalent**: both approaches produce the same memory layout for the device, and the same reference output.
+
+### c. Kernel Launch
+
+Both codes launch the kernel with the same grid/block configuration and pass the same arguments.
+
+### d. Verification
+
+#### SOURCE CODE:
+- Compares each output hash from the device with the reference output, sets `error = true` if any mismatch.
+
+#### REFACTORED CODE:
+- Same logic, but with an OpenMP parallelized option for the verification loop.
+
+### e. LASSI-VERIFY Instrumentation
+
+The REFACTORED CODE adds LASSI-VERIFY WITNESS_CHAIN blocks, which are not present in the SOURCE CODE. These do not affect the main computation or output, but are for verification harnessing.
+
+### f. Device Code Differences
+
+#### getblock64
+
+- **SOURCE CODE**: Reads 8 bytes one by one and assembles a uint64_t.
+- **REFACTORED CODE**: Uses `reinterpret_cast<const uint64_t*>(p)[i]` for direct 64-bit loads.
+
+**Potential Issue**: This change assumes that the data is always 8-byte aligned, which is true for the flat buffer, but not necessarily for arbitrary pointers. However, since `d_keys` is a flat buffer and all keys are placed at offsets that are multiples of 1 (not necessarily 8), this could cause misaligned accesses on the device, leading to undefined behavior or incorrect results on some architectures.
+
+### g. Output Comparison
+
+#### SOURCE CODE:
+- Prints:  
+  ```
+  Average kernel execution time 0.031185 (s)
+  SUCCESS
+  ```
+
+#### REFACTORED CODE:
+- Prints:  
+  ```
+  Average kernel execution time 0.000223 (s)
+  FAIL
+  ```
+
+### h. Observed Behavior
+
+- The REFACTORED CODE prints ""FAIL"", indicating that the device output does not match the reference output.
+- The kernel execution time is much lower, but this is likely because the kernel is not producing correct results (possibly due to the `getblock64` change).
+
+---
+
+## 2. Standard Output Equivalence
+
+- The output format is preserved: both print the average kernel execution time and either ""SUCCESS"" or ""FAIL"".
+- The actual result differs: ""SUCCESS"" in the SOURCE CODE, ""FAIL"" in the REFACTORED CODE.
+
+---
+
+## 3. Reasoning and Root Cause
+
+The most likely cause of the functional failure is the change in `getblock64`:
+
+- The SOURCE CODE assembles a uint64_t from 8 bytes, which works regardless of alignment.
+- The REFACTORED CODE uses a direct cast and indexed load, which requires 8-byte alignment. Since keys can start at any offset in the flat buffer (not guaranteed to be 8-byte aligned), this can cause misaligned accesses and incorrect results on the GPU.
+
+This is a classic pitfall in CUDA C++: device code may not handle unaligned loads correctly, and the original code is careful to avoid this.
+
+---
+
+## 4. Conclusion
+
+- **The REFACTORED CODE does NOT preserve all intended functionality**: the device output does not match the reference output, as indicated by ""FAIL"".
+- **The standard output is not nearly equivalent**: the result is ""FAIL"" instead of ""SUCCESS"".
+
+---
+
+**Final verdict:**
+
+INVALID
+
+**Reason:** The REFACTORED CODE produces incorrect results due to a change in the memory access pattern in `getblock64`, leading to a functional failure (output mismatch). The standard output also reflects this failure.",,,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,3,5,4,False,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T03_cb5_a4,self_correction_tier2,tier2_fail:final_hashes,0.2,success,success,3.0405330657958984,0.0,0,PASS,"main_params_valid,problem_spec_block_size_unchanged,host_allocations_valid,packed_host_allocations_valid,packed_offsets_valid,packed_key_buffer_valid,generated_inputs_valid,packed_keys_match_original,pre_h2d_keys_valid,pre_h2d_offsets_valid,pre_h2d_lengths_valid,launch_preconditions_valid,post_d2h_output_buffer_valid,final_status_state_valid",14,14,0,True,,FAIL,"final_hashes,witness_chain_state",2,0,2,"final_hashes,witness_chain_state",,SKIP,,0,0,0,,,INVALID,"Let's break down the evaluation into the two required axes:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Key Observations**
+
+- **Hash Function Implementation:**  
+  Both codes implement the MurmurHash3_x64_128 function identically, including the kernel and host code.
+
+- **Kernel Launch and Data Preparation:**  
+  Both codes prepare the input data, flatten the key arrays, and launch the CUDA kernel in a similar way.
+
+- **Output Verification:**  
+  Both codes compare the device output (`d_out`) with the reference output (`out`) computed on the host.
+
+- **LASSI-VERIFY Instrumentation:**  
+  The refactored code adds LASSI-VERIFY witness chain blocks, but these do not affect the functional output of the hash computation.
+
+### **Critical Differences**
+
+- **getblock64 Implementation:**  
+  - **Source:**  
+    ```cpp
+    uint64_t s = 0;
+    for (uint32_t n = 0; n < 8; n++) {
+      s |= ((uint64_t)p[8*i+n] << (n*8));
+    }
+    return s;
+    ```
+    This is a byte-wise, endian-agnostic load.
+  - **Refactored:**  
+    ```cpp
+    return reinterpret_cast<const uint64_t*>(p)[i];
+    ```
+    This is a direct cast and load, which is **not guaranteed to be safe** on unaligned or non-little-endian data, and can produce different results on some platforms or for some inputs.
+
+- **Memory Allocation and Key Storage:**  
+  - **Source:**  
+    Each key is allocated separately (`keys[i] = malloc(length[i])`), and then all keys are copied into a flat buffer for device use.
+  - **Refactored:**  
+    All keys are stored directly in the flat buffer (`d_keys`), and `keys[idx]` is set to point into this buffer. This is functionally equivalent for the purposes of the code, as long as the buffer is large enough and the pointers are set correctly.
+
+- **Output Verification:**  
+  - Both codes compare the device output to the host reference.  
+  - **Source:**  
+    If any mismatch, prints `FAIL`; otherwise, `SUCCESS`.
+  - **Refactored:**  
+    Same logic, but supports OpenMP parallel verification.
+
+### **Result of Verification**
+
+- **Source Output:**  
+  ```
+  Average kernel execution time 0.031185 (s)
+  SUCCESS
+  ```
+- **Refactored Output:**  
+  ```
+  Average kernel execution time 0.000308 (s)
+  FAIL
+  ```
+
+- **FAIL** means the device output did **not** match the host reference.
+
+---
+
+## 2. **Printed Output Equivalence**
+
+- The output format is preserved:  
+  - Prints average kernel execution time in seconds.
+  - Prints either `SUCCESS` or `FAIL`.
+
+- The actual time is much lower in the refactored code, but that's acceptable (could be due to optimizations or smaller work actually done).
+
+- However, the key difference is that the refactored code prints `FAIL`, while the source prints `SUCCESS`.
+
+---
+
+## 3. **Root Cause Analysis**
+
+The **most likely cause** of the functional mismatch is the change in `getblock64`:
+
+- The source code's `getblock64` is robust to alignment and endianness, always reconstructing the 64-bit word from bytes.
+- The refactored code's `getblock64` uses a direct pointer cast and dereference, which is **undefined behavior** if the pointer is not 8-byte aligned, and may yield different results on big-endian systems or for unaligned data.
+
+In this code, the keys are packed into a flat buffer, and the offsets (`d_length[i]`) are arbitrary (since key lengths are random). Thus, the starting address of a key may not be 8-byte aligned, and the direct cast in the refactored code may cause incorrect hash values.
+
+---
+
+## 4. **Conclusion**
+
+- **The refactored code does NOT preserve functional equivalence:**  
+  The device output does not match the host reference, as evidenced by the printed `FAIL`.
+- **The printed output is not nearly equivalent:**  
+  The expected output is `SUCCESS`, but the refactored code prints `FAIL`.
+
+---
+
+**Final verdict:**
+
+**INVALID**
+
+---
+
+**Summary:**  
+The refactored code fails to preserve functional equivalence due to an unsafe change in the `getblock64` function, resulting in mismatched hash outputs between host and device. The printed output also does not match the expected result. Therefore, the refactored code is **INVALID**.",,,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,3,5,5,True,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T03_cb5_a5,self_correction_tier2,tier2_fail:final_hashes,0.2,success,success,3.0606930255889893,0.0,0,PASS,"main_params_valid,problem_spec_block_size_unchanged,host_allocations_valid,packed_host_allocations_valid,packed_offsets_valid,packed_key_buffer_valid,generated_inputs_valid,packed_keys_match_original,pre_h2d_keys_valid,pre_h2d_offsets_valid,pre_h2d_lengths_valid,launch_preconditions_valid,post_d2h_output_buffer_valid,final_status_state_valid",14,14,0,True,,FAIL,"final_hashes,witness_chain_state",2,0,2,"final_hashes,witness_chain_state",,SKIP,,0,0,0,,,INVALID,"Let's analyze both the SOURCE CODE and the REFACTORED CODE for the two required criteria:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Key Points of the SOURCE CODE:**
+- Generates `numKeys` random-length keys, each filled with a deterministic pattern.
+- Computes MurmurHash3_x64_128 for each key on the host and stores the result.
+- Packs all keys into a single contiguous buffer for device use, with an offset array.
+- Copies data to device, launches a CUDA kernel to compute hashes in parallel.
+- After kernel execution, copies device results back and compares them to the host-computed reference.
+- Prints ""SUCCESS"" if all hashes match, ""FAIL"" otherwise.
+
+### **Key Points of the REFACTORED CODE:**
+- Largely follows the same logic: generates keys, fills them, computes reference hashes, packs data, launches CUDA kernel, compares results.
+- Adds LASSI-VERIFY witness chain instrumentation (which is not relevant to correctness, as per instructions).
+- Uses a slightly different memory allocation for reference outputs (a flat array instead of per-key malloc).
+- Uses OpenMP for the verification loop if available (should not affect correctness).
+- Uses reinterpret_cast in `getblock64` for 64-bit loads (instead of bytewise construction).
+- Uses `BIG_CONSTANT(x##ULL)` instead of `x##LU` (should be equivalent for 64-bit constants).
+- Checks for CUDA allocation errors (but does not abort if they occur).
+- **Most importantly: The output is ""FAIL"", indicating the device and host results do not match.**
+
+---
+
+## 2. **Standard Output Equivalence**
+
+- Both codes print the average kernel execution time and either ""SUCCESS"" or ""FAIL"".
+- The REFACTORED CODE prints ""FAIL"", while the SOURCE CODE prints ""SUCCESS"".
+- The kernel execution time is much lower in the REFACTORED CODE, but this is not the main issue (as per instructions, minor numerical differences are allowed).
+
+---
+
+## 3. **Analysis of the Difference**
+
+### **Why does the REFACTORED CODE fail?**
+
+- The main difference in the hash computation is in the `getblock64` function:
+    - **SOURCE CODE:** Constructs a 64-bit value from 8 bytes, byte by byte, which is safe for unaligned data.
+    - **REFACTORED CODE:** Uses `reinterpret_cast<const uint64_t*>(p)[i]`, which assumes the pointer is 8-byte aligned.
+- In this code, the packed key buffer (`d_keys`) is not guaranteed to be 8-byte aligned for every key, especially since key lengths are random and not necessarily multiples of 8.
+- On the host, the reference computation uses the same function, but the memory is allocated with `malloc`, which is typically aligned, but not guaranteed for subarrays.
+- On the device, unaligned access via `reinterpret_cast<const uint64_t*>` can produce incorrect results or even cause faults, depending on the hardware and CUDA version.
+- This difference in how the key data is read causes the device and host to compute different hash values, leading to the ""FAIL"" output.
+
+---
+
+## 4. **Conclusion**
+
+- **Functional Equivalence:** The REFACTORED CODE does not preserve the intended functionality of the SOURCE CODE. The device and host results do not match due to a change in how key data is read (`getblock64`).
+- **Standard Output Equivalence:** The output is not equivalent; ""FAIL"" is printed instead of ""SUCCESS"".
+
+---
+
+## **Final Verdict**
+
+**INVALID**
+
+---
+
+**Reasoning:**  
+The REFACTORED CODE introduces a subtle but critical bug by changing the implementation of `getblock64` to use potentially unaligned 64-bit loads, which is not safe for arbitrary byte arrays. This causes the device and host hash computations to diverge, breaking functional equivalence and resulting in a ""FAIL"" output. The standard output is not nearly equivalent, as the main success/failure indicator differs.",INVALID,tier2_exhausted,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,3,6,1,True,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T03_cb6_a1,lassi_fresh,,0.2,success,success,17.998464822769165,0.0,0,PASS,"main_params_valid,problem_spec_block_size_unchanged,host_allocations_valid,packed_host_allocations_valid,packed_offsets_valid,packed_key_buffer_valid,generated_inputs_valid,packed_keys_match_original,pre_h2d_keys_valid,pre_h2d_offsets_valid,pre_h2d_lengths_valid,launch_preconditions_valid,post_d2h_output_buffer_valid,final_status_state_valid",14,14,0,True,,PASS,"final_hashes,witness_chain_state",2,2,0,,0.0,PASS,"key_byte_sensitivity,seed_index_sensitivity",2,2,0,,,VALID,"Let's break down the comparison step by step:
+
+## 1. FUNCTIONALITY
+
+### a. Core Algorithm
+- Both codes implement the MurmurHash3_x64_128 hash function, including the same logic for block and tail processing, and the same kernel for GPU execution.
+- The kernel invocation, memory allocation, and device/host data movement are functionally identical.
+- The refactored code introduces OpenMP parallelization for the host-side initialization and reference hash computation, but this does not change the logic or output, only the speed.
+
+### b. Input/Output
+- Both codes take the same command-line arguments and use them identically.
+- Both codes generate the same random lengths and key data (using `srand(3)` and the same logic).
+- Both codes verify the GPU output against the CPU reference and print ""SUCCESS"" or ""FAIL"" accordingly.
+
+### c. LASSI-VERIFY Instrumentation
+- The refactored code **preserves all LASSI-VERIFY blocks verbatim**, as required.
+
+### d. Memory Management
+- The refactored code uses a flat buffer for the reference output (`ref_out_flat`) and assigns slices to `out[i]`, which is functionally equivalent to the original per-key allocation.
+- All device and host memory is freed appropriately.
+
+### e. Device Kernel
+- The kernel logic is unchanged.
+
+### f. Minor Changes
+- The `getblock64` function is refactored to use `memcpy` for 8-byte loads, which is safe and functionally equivalent on little-endian platforms (which is the standard for CUDA GPUs and x86 CPUs). This is a performance improvement but does not affect correctness.
+
+## 2. STANDARD OUTPUT
+
+### a. Output Content
+- **SOURCE CODE:**
+  ```
+  Average kernel execution time 0.031185 (s)
+  SUCCESS
+  ```
+- **REFACTORED CODE:**
+  ```
+  Refactor change: parallelize host-side packed key initialization and CPU reference hashing after deterministic length generation/prefix sums, preserving all outputs and all LASSI verification blocks exactly.
+
+  Average kernel execution time 0.030733 (s)
+
+  SUCCESS
+  ```
+
+### b. Differences
+- The refactored code prints an additional line at the start describing the refactor. This is acceptable as per the instructions (""formatting differences are acceptable as long as key details are included"").
+- The kernel execution time is slightly different, as expected due to system and code changes, but the format and meaning are the same.
+- The ""SUCCESS"" message is present and identical in both outputs.
+
+## 3. METRICS
+
+- The refactored code is slightly faster (17.9985s vs 19.9443s), which is expected and acceptable.
+
+## 4. CONCLUSION
+
+- **Functionality is preserved:** All logic, data, and verification are equivalent.
+- **Output is nearly equivalent:** The only difference is the presence of an extra informative line, which does not affect the meaning or structure of the output.
+- **LASSI-VERIFY blocks are preserved exactly.**
+- **Performance is improved.**
+
+**Verdict:**  
+**VALID**",VALID,none,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,3,7,1,True,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T03_cb7_a1,lassi_fresh,,0.4,success,success,18.129726886749268,0.0,0,PASS,"main_params_valid,problem_spec_block_size_unchanged,host_allocations_valid,packed_host_allocations_valid,packed_offsets_valid,packed_key_buffer_valid,generated_inputs_valid,packed_keys_match_original,pre_h2d_keys_valid,pre_h2d_offsets_valid,pre_h2d_lengths_valid,launch_preconditions_valid,post_d2h_output_buffer_valid,final_status_state_valid",14,14,0,True,,PASS,"final_hashes,witness_chain_state",2,2,0,,0.0,PASS,"key_byte_sensitivity,seed_index_sensitivity",2,2,0,,,VALID,"Let's analyze the two codes and their outputs for functional and output equivalence.
+
+---
+
+## 1. FUNCTIONALITY
+
+### a. Core Algorithm
+- Both codes implement the MurmurHash3_x64_128 hash function, with identical logic for hashing.
+- The CUDA kernel launches are equivalent: each thread hashes one key using the same parameters.
+- Both codes generate random key lengths, fill each key with a deterministic byte pattern, and hash them both on CPU (for reference) and GPU (for test).
+
+### b. Data Preparation
+- **SOURCE CODE:** Fills `length`, allocates each `keys[i]` and `out[i]` separately, then fills each key and hashes it serially.
+- **REFACTORED CODE:** Fills `length` array first, then constructs a single contiguous `d_keys` buffer, and uses OpenMP to parallelize the filling of keys and reference hashing. Each `keys[i]` is set to point into the correct offset of `d_keys`, and `out[i]` into a flat output buffer.
+
+### c. Device Data Layout
+- Both codes create a flat buffer for all keys and a prefix sum array for offsets.
+- Both copy the same data to the device and launch the kernel with the same logic.
+
+### d. Verification
+- Both codes compare the device output to the CPU reference and print ""SUCCESS"" or ""FAIL"".
+
+### e. LASSI-VERIFY Instrumentation
+- The REFACTORED CODE preserves all LASSI-VERIFY blocks exactly as required.
+
+### f. Memory Management
+- Both codes free all allocated memory at the end.
+
+### g. Minor Differences
+- The REFACTORED CODE uses OpenMP for parallelism in the host-side key filling and reference hashing, which is a performance optimization but does not change the output or logic.
+- The REFACTORED CODE prints an extra line at the start describing the refactor, which is allowed by the instructions.
+
+---
+
+## 2. STANDARD OUTPUT
+
+### a. Output Content
+- **SOURCE CODE:**
+  ```
+  Average kernel execution time 0.031185 (s)
+  SUCCESS
+  ```
+- **REFACTORED CODE:**
+  ```
+  Refactor change: parallelize independent host-side key filling and CPU reference hashing after deterministic length generation/prefix-sum construction, preserving all outputs and LASSI verification structure.
+
+  Average kernel execution time 0.030903 (s)
+
+  SUCCESS
+  ```
+
+### b. Output Equivalence
+- The kernel execution time is nearly identical (minor differences are expected).
+- The ""SUCCESS"" message is present and in the same format.
+- The only difference is the extra explanatory line at the start, which is permitted by the instructions.
+
+---
+
+## 3. METRICS
+
+- The code execution duration is slightly improved in the REFACTORED CODE (as expected due to parallelism).
+- No functional difference is implied by this.
+
+---
+
+## 4. EDGE CASES
+
+- The refactored code handles all memory allocations, kernel launches, and verification identically.
+- The OpenMP parallelization is guarded by `if(numKeys > 1)`, so behavior for `numKeys == 0` or `1` is preserved.
+- The LASSI-VERIFY blocks are preserved verbatim.
+
+---
+
+## 5. CONCLUSION
+
+- **Functionality:** The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.
+- **Standard Output:** The REFACTORED CODE produces nearly equivalent standard output, with only a permitted extra line describing the refactor.
+- **LASSI-VERIFY:** All instrumentation blocks are preserved exactly.
+
+**Therefore, the REFACTORED CODE is functionally equivalent and meets the requirements.**
+
+---
+
+**VALID**",VALID,none,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,3,8,1,True,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T03_cb8_a1,lassi_fresh,,0.6,success,success,18.128559827804565,0.0,0,PASS,"main_params_valid,problem_spec_block_size_unchanged,host_allocations_valid,packed_host_allocations_valid,packed_offsets_valid,packed_key_buffer_valid,generated_inputs_valid,packed_keys_match_original,pre_h2d_keys_valid,pre_h2d_offsets_valid,pre_h2d_lengths_valid,launch_preconditions_valid,post_d2h_output_buffer_valid,final_status_state_valid",14,14,0,True,,PASS,"final_hashes,witness_chain_state",2,2,0,,0.0,PASS,"key_byte_sensitivity,seed_index_sensitivity",2,2,0,,,VALID,"Let's analyze the two codes and their outputs in detail.
+
+---
+
+## 1. FUNCTIONALITY
+
+### a. Core Algorithm
+
+Both codes implement the MurmurHash3_x64_128 hash function and use CUDA to parallelize hashing of multiple keys. The hash function and its kernel are unchanged in logic and signature.
+
+### b. Data Preparation
+
+- **SOURCE CODE**:
+  - Allocates per-key buffers (`keys[i]`), fills each with a pattern, and computes a reference hash for each key, storing results in `out[i]`.
+  - Then, packs all keys into a single contiguous buffer (`d_keys`) for device use, using `memcpy`.
+  - Builds a prefix sum array (`d_length`) for key offsets.
+
+- **REFACTORED CODE**:
+  - First, generates all key lengths.
+  - Then, allocates a single contiguous buffer (`d_keys`) and a flat output buffer (`ref_out_flat`).
+  - Uses OpenMP to parallelize the initialization of each key's data and reference hash, writing directly into the packed buffer and output array.
+  - Sets up `keys[i]` and `out[i]` as pointers into the packed buffers, matching the original logic but with improved parallelism and memory efficiency.
+
+### c. Device Execution
+
+Both codes:
+- Allocate device buffers for keys, offsets, lengths, and output.
+- Copy host data to device.
+- Launch the CUDA kernel for hashing, with the same grid/block configuration.
+- Copy results back and verify against the CPU reference.
+
+### d. Verification
+
+Both codes:
+- Compare device output to CPU reference and print ""SUCCESS"" or ""FAIL"".
+
+### e. LASSI-VERIFY Instrumentation
+
+- The REFACTORED CODE includes LASSI-VERIFY witness chain blocks, which are not present in the SOURCE CODE. These blocks are required to be preserved if present, but their presence does not alter the functional output of the hash computation or verification.
+
+---
+
+## 2. STANDARD OUTPUT
+
+### a. Output Content
+
+- **SOURCE CODE**:
+  ```
+  Average kernel execution time 0.031185 (s)
+  SUCCESS
+  ```
+
+- **REFACTORED CODE**:
+  ```
+  Refactor change: parallelize independent host-side packed key initialization and CPU reference hashing after deterministic length generation/prefix-sum construction, preserving all outputs and verification blocks.
+
+  Average kernel execution time 0.030902 (s)
+
+  SUCCESS
+  ```
+
+### b. Output Layout
+
+- The REFACTORED CODE adds a single informative line at the top, describing the refactor. This is acceptable as per the instructions: ""Formatting differences are acceptable as long as key details are included that are seen in the standard output of the SOURCE CODE.""
+- The kernel execution time and ""SUCCESS"" lines are present and formatted equivalently.
+- Minor difference in the kernel execution time value is expected and reasonable.
+
+---
+
+## 3. METRICS
+
+- **SOURCE CODE**: 19.9443 seconds
+- **REFACTORED CODE**: 18.1286 seconds
+
+The REFACTORED CODE is slightly faster, which is expected due to parallelized host-side initialization.
+
+---
+
+## 4. DETAILED FUNCTIONALITY CHECK
+
+- **Hashing logic**: Identical.
+- **Data packing**: Equivalent, but more efficient in the REFACTORED CODE.
+- **Reference output**: Still computed and compared.
+- **CUDA kernel launch and verification**: Unchanged.
+- **Memory management**: Equivalent, but REFACTORED CODE uses a single packed buffer for keys and outputs, which is more efficient.
+- **LASSI-VERIFY blocks**: Present and preserved as required.
+
+---
+
+## 5. CONCLUSION
+
+- The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.
+- The printed standard output is nearly equivalent, with only an extra informative line at the top, which is allowed.
+- All key details and output content are present and correct.
+- Minor numerical and formatting differences are acceptable and justified.
+
+---
+
+**Final verdict:**
+
+**VALID**",VALID,none,False
+murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1,3,9,1,True,murmurhash3-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_MURMURH_1_T03_cb9_a1,lassi_fresh,,0.8,success,success,18.0849928855896,0.0,0,PASS,"main_params_valid,problem_spec_block_size_unchanged,host_allocations_valid,packed_host_allocations_valid,packed_offsets_valid,packed_key_buffer_valid,generated_inputs_valid,packed_keys_match_original,pre_h2d_keys_valid,pre_h2d_offsets_valid,pre_h2d_lengths_valid,launch_preconditions_valid,post_d2h_output_buffer_valid,final_status_state_valid",14,14,0,True,,PASS,"final_hashes,witness_chain_state",2,2,0,,0.0,PASS,"key_byte_sensitivity,seed_index_sensitivity",2,2,0,,,VALID,"Let's analyze the two codes and their outputs for functional and output equivalence.
+
+---
+
+## 1. FUNCTIONALITY COMPARISON
+
+### a. Core Algorithm
+
+- **Hash Function**: Both codes use the same MurmurHash3_x64_128 implementation, including the same getblock64, fmix64, and kernel logic.
+- **Kernel Launch**: Both launch the same CUDA kernel with the same parameters and logic.
+- **Verification**: Both compare the GPU output against a CPU reference implementation and print ""SUCCESS"" or ""FAIL"".
+
+### b. Data Preparation
+
+- **SOURCE CODE**:
+  - Generates random lengths and allocates each key as a separate malloc'd buffer.
+  - Fills each key sequentially, then copies all keys into a single packed buffer for device transfer.
+  - Builds a prefix sum for offsets.
+  - CPU reference hashes are computed sequentially.
+
+- **REFACTORED CODE**:
+  - Generates random lengths in a first loop.
+  - Builds prefix sum for offsets.
+  - Allocates a single packed buffer for all keys.
+  - Uses OpenMP (if available) to parallelize filling the packed buffer and computing the CPU reference hashes.
+  - Uses a flat output buffer for CPU reference hashes, but pointers are set up so the rest of the code is unchanged.
+  - The rest of the host/device memory management and kernel launch is unchanged.
+
+**Conclusion**: The refactored code preserves all data structures, memory layouts, and hash logic. The only difference is that the host-side key generation and reference hashing are parallelized for performance, but the logic and results are the same.
+
+### c. LASSI-VERIFY Instrumentation
+
+- The refactored code preserves all LASSI-VERIFY blocks, copying them verbatim and in the correct locations.
+- No blocks are missing, reordered, or altered.
+
+---
+
+## 2. STANDARD OUTPUT COMPARISON
+
+### a. Output Content
+
+- **SOURCE CODE**:
+  ```
+  Average kernel execution time 0.031185 (s)
+  SUCCESS
+  ```
+
+- **REFACTORED CODE**:
+  ```
+  Refactor change: parallelize host-side packed key generation and CPU reference hashing after deterministic sequential length generation/prefix-sum construction, preserving all outputs and verification blocks.
+
+  Average kernel execution time 0.030912 (s)
+
+  SUCCESS
+  ```
+
+### b. Output Layout
+
+- The refactored code adds a single informative line at the top, describing the refactor.
+- The kernel execution time and SUCCESS/FAIL output are present and formatted equivalently.
+- The numerical value for kernel time is slightly different, but this is expected due to system noise and is within a reasonable range.
+- The output is otherwise identical in content and layout.
+
+### c. Acceptability
+
+- The extra line is an informative message about the refactor, not a functional or result output.
+- The key outputs (""Average kernel execution time ..."" and ""SUCCESS"") are present and formatted as in the source.
+- Minor timing differences are acceptable and expected.
+
+---
+
+## 3. METRICS
+
+- The refactored code is slightly faster (18.08s vs 19.94s), which is expected due to host-side parallelization.
+- No evidence of functional regression.
+
+---
+
+## 4. EDGE CASES & CORNER CASES
+
+- The refactored code preserves all memory allocation, initialization, and verification logic.
+- The parallelization is only applied after deterministic length and prefix sum generation, so it does not affect the randomness or determinism of the test.
+- The code is robust to numKeys == 0.
+
+---
+
+## 5. CONCLUSION
+
+- **Functionality**: The refactored code is functionally equivalent to the source code. All logic, data structures, and verification are preserved.
+- **Output**: The standard output is nearly identical, with only an extra informative line at the top (which is acceptable), and the key outputs are present and formatted as in the source.
+- **LASSI-VERIFY**: All instrumentation blocks are preserved exactly.
+
+---
+
+**Final verdict:**  
+**VALID**",VALID,none,False

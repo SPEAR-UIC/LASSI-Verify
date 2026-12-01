@@ -1,0 +1,692 @@
+{
+  "gpu_health_timeline": [
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 43,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 7,
+      "power_draw_w": 4,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pipeline_start",
+      "timestamp": "2026-07-22T02:12:00",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": "PASS",
+      "compute_test_detail": null,
+      "power_profile": {
+        "power_limit_w": null,
+        "power_default_limit_w": 80,
+        "power_min_limit_w": 5,
+        "power_max_limit_w": 95,
+        "persistence_mode": "Disabled",
+        "max_sm_clock_mhz": 3105,
+        "os_power_profile": "performance",
+        "ac_adapter_online": 1,
+        "battery_capacity_pct": 100
+      },
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pipeline_start] verdict=OK temp=43C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB compute=PASS"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 45,
+      "util_gpu_pct": 3,
+      "util_mem_pct": 0,
+      "power_draw_w": 25,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "post_source_pre_lassi",
+      "timestamp": "2026-07-22T02:18:48",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": "PASS",
+      "compute_test_detail": null,
+      "power_profile": {
+        "power_limit_w": null,
+        "power_default_limit_w": 80,
+        "power_min_limit_w": 5,
+        "power_max_limit_w": 95,
+        "persistence_mode": "Disabled",
+        "max_sm_clock_mhz": 3105,
+        "os_power_profile": "performance",
+        "ac_adapter_online": 1,
+        "battery_capacity_pct": 100
+      },
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | post_source_pre_lassi] verdict=WARN: throttled (0x24) temp=45C util=3% perf=P3 throttle=0x0000000000000024 mem=18/15947MB compute=PASS"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 45,
+      "util_gpu_pct": 3,
+      "util_mem_pct": 0,
+      "power_draw_w": 26,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v2",
+      "timestamp": "2026-07-22T02:18:48",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v2] verdict=WARN: throttled (0x24) temp=45C util=3% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 44,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 25,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v3",
+      "timestamp": "2026-07-22T02:21:52",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v3] verdict=WARN: throttled (0x24) temp=44C util=0% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 43,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 25,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v4",
+      "timestamp": "2026-07-22T02:26:10",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v4] verdict=WARN: throttled (0x24) temp=43C util=0% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 43,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 25,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v5",
+      "timestamp": "2026-07-22T02:29:29",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v5] verdict=WARN: throttled (0x24) temp=43C util=0% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 40,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 7,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v5",
+      "timestamp": "2026-07-22T02:31:35",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v5] verdict=OK temp=40C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 43,
+      "util_gpu_pct": 18,
+      "util_mem_pct": 2,
+      "power_draw_w": 25,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v6",
+      "timestamp": "2026-07-22T02:35:28",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v6] verdict=WARN: throttled (0x24) temp=43C util=18% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 42,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 25,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v7",
+      "timestamp": "2026-07-22T02:39:03",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v7] verdict=WARN: throttled (0x24) temp=42C util=0% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 42,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 25,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v8",
+      "timestamp": "2026-07-22T02:43:34",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v8] verdict=WARN: throttled (0x24) temp=42C util=0% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    }
+  ],
+  "witness_chain_seed": "0xa20967a892a1fc2e",
+  "run_llm_judge": true,
+  "tier2_enabled": true,
+  "tier2_tolerance": 1e-06,
+  "tier2_results": [
+    {
+      "code_version": 3,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_gpu_table": {
+            "type": "u64int",
+            "max_magnitude": 1.844674405545594e+19,
+            "buffer_size": 67108864,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer_typedef"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 4,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_gpu_table": {
+            "type": "u64int",
+            "max_magnitude": 1.844674405545594e+19,
+            "buffer_size": 67108864,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer_typedef"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 5,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_gpu_table": {
+            "type": "u64int",
+            "max_magnitude": 1.844674405545594e+19,
+            "buffer_size": 67108864,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer_typedef"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 6,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_gpu_table": {
+            "type": "u64int",
+            "max_magnitude": 1.844674405545594e+19,
+            "buffer_size": 67108864,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer_typedef"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 7,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_gpu_table": {
+            "type": "u64int",
+            "max_magnitude": 1.844674405545594e+19,
+            "buffer_size": 67108864,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer_typedef"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 8,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_gpu_table": {
+            "type": "u64int",
+            "max_magnitude": 1.844674405545594e+19,
+            "buffer_size": 67108864,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer_typedef"
+          }
+        }
+      }
+    }
+  ],
+  "tier2_pass_count": 6,
+  "judge_discrepancies": [
+    {
+      "code_version": 2,
+      "zero_shot": true,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs according to your criteria:\n\n---\n\n## 1. **Functional Equivalence**\n\n### **SOURCE CODE**\n- The `update` kernel launches with 1 block of 128 threads.\n- Each thread generates a sequence of random numbers using `HPCC_starts` and updates the table using `atomicXor`.\n- The total number of updates is `NUPDATE = 8 * TableSize`.\n- After all updates, the host performs a validation step by applying the same random sequence and checking for errors.\n\n### **REFACTORED CODE**\n- The `update` kernel launches with a grid of blocks and threads (much higher parallelism).\n- Each thread computes its own range of updates, using `HPCC_starts` to start at the correct point in the random sequence.\n- The total number of updates is still `NUPDATE = 8 * TableSize`.\n- The validation step is identical in logic to the source code.\n- The random number generator (`HPCC_starts` and the LFSR step) is implemented identically.\n- The table initialization is parallelized over more threads, but the logic is unchanged.\n\n**Conclusion:**  \nThe refactored code preserves all intended functionality:\n- The same number of updates are performed.\n- The random sequence is generated correctly for each update.\n- The validation logic is unchanged.\n- The only difference is that the update kernel is parallelized more efficiently, but this does not change the functional outcome.\n\n---\n\n## 2. **Standard Output Equivalence**\n\n### **SOURCE CODE OUTPUT**\n```\nTable size = 67108864\nMain table size   = 2^26 = 67108864 words\nNumber of updates = 536870912\nAverage kernel execution time: 0.362398 (s)\nFound 0 errors in 67108864 locations (PASS).\n```\n\n### **REFACTORED CODE OUTPUT**\n```\nTable size = 67108864\nMain table size   = 2^26 = 67108864 words\nNumber of updates = 536870912\nAverage kernel execution time: 0.265074 (s)\nFound 0 errors in 67108864 locations (PASS).\n```\n\n**Analysis:**\n- The only difference is the \"Average kernel execution time\", which is expected to be lower in the refactored code due to improved parallelism.\n- All other output lines are identical in content and formatting.\n- The validation result (\"Found 0 errors ... (PASS).\") is identical.\n\n---\n\n## 3. **Metrics**\n\n- The refactored code is faster (8.4s vs 9.6s), which is expected and desirable.\n\n---\n\n## 4. **Other Considerations**\n\n- The refactored code adds error checking for CUDA calls, which is good practice but does not affect output or functionality.\n- The refactored code uses more threads/blocks for both initialization and update, but the logic for random number generation and table updates is unchanged.\n- The random sequence partitioning is correct: each thread starts at the correct offset in the sequence using `HPCC_starts`.\n\n---\n\n## **Conclusion**\n\n- **Functionality is preserved.**\n- **Standard output is nearly identical, with only the kernel execution time differing (as expected).**\n- **All validation and table parameters are identical.**\n\n**Therefore, the refactored code is:**\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 3,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze both the SOURCE CODE and the REFACTORED CODE for functional equivalence and output similarity.\n\n---\n\n## 1. **Functional Equivalence**\n\n### **Core Algorithm**\n- Both codes implement the same HPCC Random Access (GUPS) benchmark: initialize a table, perform a large number of atomic XOR updates at pseudo-random locations, then validate the result.\n- The random number generator (`HPCC_starts`) and the validation logic are identical in both codes.\n\n### **Kernel Launches**\n- **SOURCE CODE:**  \n  - `initTable` is launched with enough blocks to cover the table, each thread initializes one element.\n  - `update` is launched with a single block of 128 threads. Each thread performs `NUPDATE/128` updates, using its own RNG state stored in `ran[j]`.\n\n- **REFACTORED CODE:**  \n  - `initTable` uses a grid-stride loop, allowing for more blocks/threads and better scalability.\n  - `update` is launched with multiple blocks and threads (determined by device properties), and each thread computes its own range of updates, distributing `NUPDATE` as evenly as possible. Each thread keeps its RNG state in a register, only writing to `ran` if `ran` is not `NULL` and `tid < 128`.\n\n### **Random Number Generation**\n- Both codes use the same RNG logic for updates. The REFACTORED CODE computes the starting point for each thread using `HPCC_starts((s64Int)start_index)`, which matches the logic in the SOURCE CODE (where each thread starts at a different offset).\n\n### **Atomic Updates**\n- Both use `atomicXor` for updates, ensuring correctness in parallel execution.\n\n### **Validation**\n- Both codes perform the same validation: after copying the table back to the host, they \"undo\" the updates and count errors.\n\n### **LASSI-VERIFY Instrumentation**\n- The REFACTORED CODE preserves all LASSI-VERIFY blocks exactly as required.\n\n---\n\n## 2. **Standard Output Comparison**\n\n### **SOURCE CODE Output**\n```\nTable size = 67108864\nMain table size   = 2^26 = 67108864 words\nNumber of updates = 536870912\nAverage kernel execution time: 0.362398 (s)\nFound 0 errors in 67108864 locations (PASS).\n```\n\n### **REFACTORED CODE Output**\n```\nTable size = 67108864\n\nMain table size   = 2^26 = 67108864 words\nNumber of updates = 536870912\n\nAverage kernel execution time: 0.256718 (s)\n\nFound 0 errors in 67108864 locations (PASS).\n```\n\n#### **Analysis**\n- The content and order of the output are nearly identical.\n- The only differences are:\n  - Extra blank lines in the REFACTORED CODE (acceptable per instructions).\n  - The average kernel execution time is lower in the REFACTORED CODE (expected due to improved parallelism).\n  - All key details (table size, number of updates, error count, PASS/FAIL) are present and formatted similarly.\n\n---\n\n## 3. **Metrics**\n\n- **SOURCE CODE:** 9.60 seconds\n- **REFACTORED CODE:** 8.60 seconds\n\nThe REFACTORED CODE is faster, as expected.\n\n---\n\n## 4. **Conclusion**\n\n- **Functionality:** The REFACTORED CODE preserves all intended functionality of the SOURCE CODE. The algorithm, random number generation, update logic, and validation are all equivalent.\n- **Output:** The printed output is nearly identical, with only minor formatting differences and improved timing (which is allowed and expected).\n\n**Therefore, the REFACTORED CODE is:**\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 4,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs step by step:\n\n---\n\n### 1. **Functionality Comparison**\n\n#### **a. Core Algorithm**\n- Both codes implement the same GUPS (Giga Updates Per Second) random memory update benchmark, using the same random number generator (HPCC_starts), table initialization, update, and validation logic.\n- The refactored code introduces a precomputeStarts kernel to precompute the starting RNG states for each update thread, which are then reused in the update kernel. This is a performance optimization that does not change the algorithm's semantics.\n\n#### **b. CUDA Kernel Launches**\n- **Source:** \n  - Always launches `initTable` with enough blocks to cover the table, and `update` with a single block of 128 threads.\n- **Refactored:** \n  - Dynamically chooses grid/block sizes for both kernels based on device properties, and launches `update` with many more threads (typically thousands), distributing the work more evenly and improving parallelism.\n  - Adds a precomputeStarts kernel to initialize the RNG states for each update thread.\n\n#### **c. Validation**\n- Both codes perform the same post-processing validation: they \"undo\" all updates and count errors, reporting PASS/FAIL.\n\n#### **d. LASSI-VERIFY Instrumentation**\n- The refactored code preserves all LASSI-VERIFY blocks exactly as required.\n\n---\n\n### 2. **Standard Output Comparison**\n\n#### **a. Output Content**\n- Both codes print:\n  - Table size\n  - Main table size (as power of 2 and as integer)\n  - Number of updates\n  - Average kernel execution time\n  - Error count and PASS/FAIL\n\n#### **b. Output Layout**\n- The refactored code adds some extra blank lines, but all key information is present in the same order and with the same wording.\n- The numerical values (table size, number of updates, error count) are identical.\n- The average kernel execution time is lower in the refactored code, which is expected due to the improved parallelism and precomputation.\n\n#### **c. Numerical Differences**\n- The only significant numerical difference is the average kernel execution time, which is lower in the refactored code (0.256144s vs 0.362398s). This is expected and reasonable, as the refactored code is more efficient.\n- The error count is zero in both cases, indicating correct functionality.\n\n---\n\n### 3. **Metrics Comparison**\n\n- The total code execution duration is slightly lower in the refactored code (8.59s vs 9.59s), consistent with the improved efficiency.\n\n---\n\n### 4. **Potential Issues**\n\n- The refactored code's changes (precomputing RNG states, distributing updates more evenly) are standard optimizations for this kind of benchmark and do not alter the fundamental computation or output.\n- All required LASSI-VERIFY blocks are preserved verbatim.\n- No evidence of missing or altered functionality.\n\n---\n\n### 5. **Conclusion**\n\n- **Functionality:** The refactored code preserves all intended functionality of the source code.\n- **Output:** The printed output is nearly equivalent, with only minor formatting differences and a lower (improved) kernel execution time, which is expected and justified.\n\n---\n\n**Final verdict:**\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 5,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs step by step:\n\n---\n\n## 1. **Functionality Comparison**\n\n### **Core Algorithm**\n- **Both codes** implement the same HPCC Random Access benchmark: initialize a table, perform a sequence of atomic XOR updates at pseudo-random locations, and then validate the result.\n- The random number generator (`HPCC_starts`) and the update logic are preserved verbatim in both codes.\n- The validation logic (host-side) is also identical.\n\n### **Kernel Launch and Parallelism**\n- **SOURCE CODE:**  \n  - Launches `initTable` with enough blocks/threads to cover the table.\n  - Launches `update` with a single block of 128 threads. Each thread handles a chunk of the update stream.\n- **REFACTORED CODE:**  \n  - Dynamically determines the number of blocks for `update` (based on device properties, more scalable).\n  - Precomputes per-thread random number generator start states for better parallelism.\n  - Each thread in `update` gets a fair share of the update stream, including handling the case where `NUPDATE` is not divisible by the number of threads.\n  - Uses CUDA Graphs to capture and replay the kernel sequence for each repeat, improving launch efficiency.\n  - The update kernel is now launched with more threads, distributing the work more evenly and improving GPU utilization.\n\n### **LASSI-VERIFY Instrumentation**\n- The REFACTORED CODE **preserves all LASSI-VERIFY blocks verbatim** (witness chain, pre/post kernel, etc.), as required.\n\n### **Error Handling**\n- The REFACTORED CODE adds error checking macros (`CUDA_CHECK`) for all CUDA calls, which is a best practice but does not change functionality.\n\n### **Resource Management**\n- Both codes allocate/free device and host memory appropriately.\n- The REFACTORED CODE also destroys the CUDA Graph and stream at the end.\n\n---\n\n## 2. **Standard Output Comparison**\n\n### **SOURCE CODE Output**\n```\nTable size = 67108864\nMain table size   = 2^26 = 67108864 words\nNumber of updates = 536870912\nAverage kernel execution time: 0.362398 (s)\nFound 0 errors in 67108864 locations (PASS).\n```\n\n### **REFACTORED CODE Output**\n```\nTable size = 67108864\n\nMain table size   = 2^26 = 67108864 words\nNumber of updates = 536870912\n\nAverage kernel execution time: 0.256141 (s)\n\nFound 0 errors in 67108864 locations (PASS).\n```\n\n#### **Analysis**\n- The **content** is the same: table size, main table size, number of updates, average kernel execution time, and validation result.\n- **Formatting**: The REFACTORED CODE adds some blank lines, but all key details are present and in the same order.\n- **Numerical values**: The average kernel execution time is lower in the REFACTORED CODE, which is expected due to improved parallelism and use of CUDA Graphs. This is reasonable and consistent with the code's intent.\n- The validation result (\"Found 0 errors in ... (PASS).\") is identical.\n\n---\n\n## 3. **Metrics Comparison**\n\n- **Execution time**: The REFACTORED CODE is faster (as expected).\n- **Output correctness**: Both codes report zero errors and PASS validation.\n\n---\n\n## 4. **Conclusion**\n\n- **Functionality**: The REFACTORED CODE preserves all intended functionality, including the core algorithm, validation, and LASSI-VERIFY instrumentation.\n- **Standard Output**: The REFACTORED CODE produces nearly equivalent output, with only minor formatting differences and an improved (lower) kernel execution time, which is justified by the improved parallelism and efficiency.\n\n---\n\n**Final verdict:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 6,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze both the SOURCE CODE and the REFACTORED CODE for functional equivalence and output similarity.\n\n---\n\n## 1. FUNCTIONALITY\n\n### Core Algorithm\n\n- **Table Initialization:** Both codes initialize a table of size TableSize with values 0..TableSize-1.\n- **Random Update Kernel:** Both codes perform NUPDATE atomic XOR updates on the table using a random number generator (HPCC_starts) and the same polynomial.\n- **Validation:** Both codes perform a serial (SOURCE) or OpenMP-parallel (REFACTORED) validation by \"undoing\" the updates and counting mismatches.\n- **Error Reporting:** Both codes print the number of errors and PASS/FAIL status based on the same threshold.\n\n### Differences in Implementation\n\n- **Threading in Update Kernel:**\n  - SOURCE: Launches update<<<1, 128>>>; each thread does NUPDATE/128 updates.\n  - REFACTORED: Launches update<<<grid, block>>> with more threads (typically grid=SMs*8, block=128), each thread does a proportional share of updates. The random number generator's starting state for each thread is precomputed to ensure correct sequence partitioning.\n- **Pinned Host Memory:** REFACTORED uses cudaMallocHost for Table, improving D2H transfer speed.\n- **Asynchronous/Graph Execution:** REFACTORED uses CUDA Graphs and streams for kernel launches, which can improve launch overhead and allow for future extensibility.\n- **OpenMP Validation:** REFACTORED parallelizes the final error count with OpenMP if available.\n- **LASSI-VERIFY Instrumentation:** REFACTORED includes LASSI-VERIFY blocks, which are not present in the SOURCE, but these do not affect core functionality.\n\n### Potential Issues\n\n- **Update Partitioning:** The REFACTORED code carefully computes the starting state for each thread so that the random sequence is partitioned correctly and every update is performed exactly once, with no overlap or omission. This matches the intent of the SOURCE code, which divides the work among 128 threads.\n- **Validation:** Both codes perform the same validation logic, just with optional OpenMP parallelism in the REFACTORED code.\n\n### Conclusion on Functionality\n\n- The REFACTORED code preserves all intended functionality of the SOURCE code. The update logic, random number sequence, and validation are equivalent, just parallelized more efficiently.\n\n---\n\n## 2. STANDARD OUTPUT\n\n### Output Comparison\n\n#### SOURCE CODE Output\n\n```\nTable size = 67108864\nMain table size   = 2^26 = 67108864 words\nNumber of updates = 536870912\nAverage kernel execution time: 0.362398 (s)\nFound 0 errors in 67108864 locations (PASS).\n```\n\n#### REFACTORED CODE Output\n\n```\nTable size = 67108864\n\nMain table size   = 2^26 = 67108864 words\nNumber of updates = 536870912\n\nAverage kernel execution time: 0.260958 (s)\n\nFound 0 errors in 67108864 locations (PASS).\n```\n\n### Differences\n\n- **Blank Lines:** The REFACTORED code adds blank lines between sections. This is a formatting difference and does not affect the content.\n- **Numerical Values:** The average kernel execution time is lower in the REFACTORED code (0.260958s vs 0.362398s), which is expected due to optimizations. The number of errors and PASS/FAIL status are identical.\n- **Content:** All key details (table size, main table size, number of updates, average kernel execution time, error count, and PASS/FAIL) are present and in the same order.\n\n### Conclusion on Output\n\n- The REFACTORED code produces nearly equivalent standard output, with only minor formatting differences and improved timing.\n\n---\n\n## 3. METRICS\n\n- The REFACTORED code is faster (8.67s vs 9.59s), which is expected and desirable.\n\n---\n\n## 4. LASSI-VERIFY BLOCKS\n\n- The REFACTORED code preserves all LASSI-VERIFY blocks as required.\n\n---\n\n## FINAL VERDICT\n\n- **Functionality:** Preserved.\n- **Output:** Nearly equivalent, with only minor formatting and expected timing improvements.\n\n**Conclusion:**  \nVALID",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 7,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze both the SOURCE CODE and the REFACTORED CODE for functional equivalence and output similarity.\n\n---\n\n## 1. **Functional Equivalence**\n\n### **Core Algorithm**\n- **Random Number Generation:** Both codes use the same `HPCC_starts` function for generating the random sequence.\n- **Table Initialization:** Both initialize the table with indices.\n- **Table Update:** Both perform `NUPDATE` atomic XORs into the table, using the same random sequence logic.\n- **Validation:** Both codes perform the same validation: after all updates, they \"undo\" the updates and count errors.\n\n### **Parallelism and CUDA Usage**\n- **SOURCE CODE:** \n  - Launches `initTable` with enough blocks/threads to cover the table.\n  - Launches `update` with a single block of 128 threads (K2_BLOCKSIZE).\n  - Each thread in `update` does `NUPDATE/128` updates.\n- **REFACTORED CODE:** \n  - Launches `initTable` with more blocks/threads, using a grid size up to `SMcount * 32` (for better parallelism).\n  - Launches `update` with a grid size of `SMcount * 16` and block size 128, for much higher parallelism.\n  - Each thread computes its own start state and number of updates, so the total number of updates is still `NUPDATE`.\n  - Uses a `precomputeStarts` kernel to precompute the starting state for each thread.\n  - Uses CUDA Graphs for kernel launch efficiency.\n  - Adds LASSI-VERIFY blocks (which are not present in the source, but these are instrumentation and do not affect correctness).\n\n### **Work Division**\n- Both codes ensure that the total number of updates is exactly `NUPDATE`, and each update is performed with the same random sequence and atomicXor logic.\n- The refactored code divides the work more finely among more threads, but the logic is equivalent.\n\n### **Validation**\n- Both codes perform the same validation step, and both print \"Found 0 errors in 67108864 locations (PASS).\"\n\n---\n\n## 2. **Standard Output Comparison**\n\n### **SOURCE CODE OUTPUT**\n```\nTable size = 67108864\nMain table size   = 2^26 = 67108864 words\nNumber of updates = 536870912\nAverage kernel execution time: 0.362398 (s)\nFound 0 errors in 67108864 locations (PASS).\n```\n\n### **REFACTORED CODE OUTPUT**\n```\nTable size = 67108864\n\nMain table size   = 2^26 = 67108864 words\nNumber of updates = 536870912\n\nAverage kernel execution time: 0.258231 (s)\n\nFound 0 errors in 67108864 locations (PASS).\n```\n\n#### **Comparison**\n- All key information is present in both outputs: table size, main table size, number of updates, average kernel execution time, and validation result.\n- The refactored code adds some blank lines, but the content and layout are nearly equivalent.\n- The average kernel execution time is lower in the refactored code, which is expected due to improved parallelism and efficiency.\n- The validation result is identical.\n\n---\n\n## 3. **Metrics**\n- The refactored code is slightly faster, as expected.\n- Both codes complete successfully and pass validation.\n\n---\n\n## 4. **Conclusion**\n\n- **Functionality:** The refactored code preserves all intended functionality of the source code. The random sequence, update logic, and validation are all equivalent.\n- **Output:** The printed output is nearly identical in content and layout, with only minor formatting differences (extra blank lines), which are acceptable.\n- **Performance:** The refactored code is more efficient, as expected.\n\n**Verdict:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 8,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's carefully compare the SOURCE CODE and the REFACTORED CODE for both functional equivalence and standard output similarity.\n\n---\n\n## 1. **Functional Equivalence**\n\n### **Key Operations in Both Codes**\n\n- **Table Initialization:** Both codes allocate a table of size TableSize, initialize it with `Table[i] = i` on the GPU.\n- **Random Number Generation:** Both use the same HPCC_starts device function to generate random numbers for updates.\n- **Update Kernel:** \n  - SOURCE: Launches a single block of 128 threads, each performing NUPDATE/128 updates, using a per-thread random state.\n  - REFACTORED: Launches a grid of (multiProcessorCount * 8) blocks of 128 threads (totalUpdateThreads), each thread responsible for a partition of NUPDATE, with precomputed start states for each thread.\n- **Validation:** Both codes copy the table back to host and perform the same validation logic, counting errors and printing PASS/FAIL.\n\n### **Differences and Their Impact**\n\n- **Parallelism:** The REFACTORED CODE increases parallelism by using more threads and blocks for the update kernel, distributing the NUPDATE workload more evenly and efficiently across the GPU.\n- **Precomputation:** The REFACTORED CODE precomputes the random starting states for each thread, avoiding redundant computation in the update kernel.\n- **CUDA Graphs:** The REFACTORED CODE uses CUDA Graphs for kernel launch, which can reduce kernel launch overhead and improve performance.\n- **Error Checking:** The REFACTORED CODE adds CUDA error checking macros for robustness, but this does not affect functionality.\n- **LASSI-VERIFY Instrumentation:** The REFACTORED CODE includes LASSI-VERIFY witness chain blocks, which are for verification and do not affect the main computation.\n\n### **Result Consistency**\n\n- Both codes report `Found 0 errors in 67108864 locations (PASS).`\n- Both codes use the same validation logic.\n- The REFACTORED CODE produces the same result as the SOURCE CODE.\n\n---\n\n## 2. **Standard Output Comparison**\n\n### **SOURCE CODE Output**\n```\nTable size = 67108864\nMain table size   = 2^26 = 67108864 words\nNumber of updates = 536870912\nAverage kernel execution time: 0.362398 (s)\nFound 0 errors in 67108864 locations (PASS).\n```\n\n### **REFACTORED CODE Output**\n```\nTable size = 67108864\n\nMain table size   = 2^26 = 67108864 words\nNumber of updates = 536870912\n\nAverage kernel execution time: 0.256904 (s)\n\nFound 0 errors in 67108864 locations (PASS).\n```\n\n### **Analysis**\n\n- **Content:** All key lines are present in both outputs: table size, main table size, number of updates, average kernel execution time, and error count with PASS/FAIL.\n- **Formatting:** The REFACTORED CODE adds extra blank lines, but all information is present and in the same order.\n- **Numerical Values:** The average kernel execution time is lower in the REFACTORED CODE, which is expected due to improved parallelism and efficiency. This is acceptable and consistent with the code's intent.\n- **PASS/FAIL:** Both codes report \"Found 0 errors ... (PASS).\"\n\n---\n\n## 3. **Conclusion**\n\n- **Functionality:** The REFACTORED CODE preserves all intended functionality of the SOURCE CODE, including correct computation, validation, and output.\n- **Standard Output:** The REFACTORED CODE produces nearly equivalent standard output, with only minor formatting differences and improved kernel execution time, which is expected and acceptable.\n\n**Verdict:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    }
+  ],
+  "tier3_enabled": true,
+  "tier3_tolerance": 1e-05,
+  "tier3_contract": {
+    "relations": [
+      {
+        "name": "table_value_relabeling_invariance",
+        "type": "INVARIANCE",
+        "description": "The RandomAccess update stream and validation depend only on XOR algebra and masked indices, so XORing every initial host table entry with the same 64-bit constant changes the table's value labels but the final GPU table statistics and samples remain unchanged after the same update stream is applied.",
+        "factor": 1.0,
+        "input_variables": [
+          "Table"
+        ],
+        "observation_points": [
+          "final_gpu_table"
+        ],
+        "expected_relationship": "output = original_output (within tolerance)",
+        "tolerance": 1e-05,
+        "cost": "cheap",
+        "source_status": "PASS",
+        "canonical_transform": {
+          "default": "    const u64Int lassi_mt_xor_constant = 0x9E3779B97F4A7C15ULL;\n    for (u64Int lassi_mt_i = 0; lassi_mt_i < TableSize; lassi_mt_i++) Table[lassi_mt_i] = (Table[lassi_mt_i] ^ lassi_mt_xor_constant);"
+        },
+        "canonical_target_index": {},
+        "_canonical_target_index": null
+      }
+    ]
+  },
+  "tier3_active_relations": [
+    "table_value_relabeling_invariance"
+  ],
+  "tier3_results": [
+    {
+      "code_version": 3,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "table_value_relabeling_invariance",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "table_value_relabeling_invariance",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied INVARIANCE relation (output unchanged within rtol=0.0e+00, atol=|orig_max|*rtol per block)."
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 4,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "table_value_relabeling_invariance",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "table_value_relabeling_invariance",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied INVARIANCE relation (output unchanged within rtol=0.0e+00, atol=|orig_max|*rtol per block)."
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 5,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "table_value_relabeling_invariance",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "table_value_relabeling_invariance",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied INVARIANCE relation (output unchanged within rtol=0.0e+00, atol=|orig_max|*rtol per block)."
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 6,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "table_value_relabeling_invariance",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "table_value_relabeling_invariance",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied INVARIANCE relation (output unchanged within rtol=0.0e+00, atol=|orig_max|*rtol per block)."
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 7,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "table_value_relabeling_invariance",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "table_value_relabeling_invariance",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied INVARIANCE relation (output unchanged within rtol=0.0e+00, atol=|orig_max|*rtol per block)."
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 8,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "table_value_relabeling_invariance",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "table_value_relabeling_invariance",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied INVARIANCE relation (output unchanged within rtol=0.0e+00, atol=|orig_max|*rtol per block)."
+          }
+        }
+      ]
+    }
+  ],
+  "tier3_pass_count": 6,
+  "verify_zeroshot": true,
+  "zeroshot_tier1_verdict": "PASS",
+  "zeroshot_tier2_verdict": "PASS",
+  "zeroshot_tier3_verdict": "PASS",
+  "zeroshot_empirical_verdict": "PASS",
+  "witness_chain_status": "applied_decision_tree_case_7",
+  "source_verify_consistency_verdict": "PASS",
+  "source_verify_consistency_mismatches": [],
+  "source_verify_consistency_run2_status": "0",
+  "tier2_per_block_tolerance": {
+    "final_gpu_table": {
+      "type": "u64int",
+      "max_magnitude": 1.844674405545594e+19,
+      "buffer_size": 67108864,
+      "N_safety_factor": 0,
+      "atol": 0.0,
+      "rtol": 0.0,
+      "tolerance_source": "default_exact_integer_typedef"
+    }
+  },
+  "tier2_tolerance_atol_max": 0.0,
+  "tier2_tolerance_rtol_max": 0.0,
+  "tolerance_safety_factor": null,
+  "zeroshot_tier1_diagnostic": {
+    "verdict": "PASS",
+    "failing_labels": [],
+    "passing_labels": [
+      "main_entry_args_valid",
+      "table_dims_and_updates_valid",
+      "host_table_alloc_valid",
+      "device_allocs_valid",
+      "postcopy_table_buffer_valid",
+      "final_error_count_bounds",
+      "exit_status_consistent"
+    ],
+    "pass_count": 7,
+    "fail_count": 0,
+    "summary": "PASS: All assertion(s) passed (sentinel confirmed, no failures detected)."
+  },
+  "zeroshot_tier2_diagnostic": {
+    "verdict": "PASS",
+    "method": "deterministic",
+    "tolerance": 1e-06,
+    "blocks_compared": 2,
+    "failures": [],
+    "max_relative_error": 0.0,
+    "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+    "per_block_tolerance": {
+      "final_gpu_table": {
+        "type": "u64int",
+        "max_magnitude": 1.844674405545594e+19,
+        "buffer_size": 67108864,
+        "N_safety_factor": 0,
+        "atol": 0.0,
+        "rtol": 0.0,
+        "tolerance_source": "default_exact_integer_typedef"
+      }
+    }
+  },
+  "zeroshot_tier3_diagnostic": {},
+  "zeroshot_tier3_results": [
+    {
+      "name": "table_value_relabeling_invariance",
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "relation_name": "table_value_relabeling_invariance",
+        "factor": 1.0,
+        "blocks_compared": 1,
+        "failures": [],
+        "summary": "PASS: 1 block(s) satisfied INVARIANCE relation (output unchanged within rtol=0.0e+00, atol=|orig_max|*rtol per block)."
+      }
+    }
+  ]
+}
