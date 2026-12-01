@@ -1,7 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the paper below."
 type: software
-title: "LASSI-Verify"
+title: "LASSI-Verify: Adaptive empirical verification of LLM-generated parallel scientific code transformations"
+version: 1.0.0
+date-released: 2026-12-01
+doi: "10.5281/zenodo.24704760"
 repository-code: "https://github.com/SPEAR-UIC/LASSI-Verify"
 authors:
   - family-names: Dearing
