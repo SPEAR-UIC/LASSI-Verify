@@ -1,0 +1,31 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,source_verify_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,zeroshot_runtime_s,zeroshot_compile_status,zeroshot_execute_status,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,compile_selfcorrections,execute_selfcorrections,tier1_selfcorrections,tier2_selfcorrections,tier3_selfcorrections,global_counter_at_end,total_code_versions,total_code_attempts,total_eeiterations,pipeline_runtime_min,tier2_pass_count,tier2_fail_total,tier2_tolerance_atol_max,tier2_tolerance_rtol_max,tier3_pass_count,tier3_fail_total,tier3_active_relations,tier3_inactive_relations,tier1_test_count,tier2_test_count,tier3_test_count,judge_false_positives,judge_false_negatives,lassiee_clean_status,lassiee_clean_runtime_s,lassiee_clean_runtime_diff,lassiee_clean_energy_J,lassiee_clean_energy_diff,basellm_zs_verify_status,basellm_zs_verify_runtime_s,basellm_zs_verify_energy_J,zeroshot_tier1_verdict,zeroshot_tier2_verdict,zeroshot_tier3_verdict,zeroshot_empirical_verdict,witness_chain_status,witness_chain_mismatches,stage0_abort_reason
+1,07-25-2026_t19_56_25,KERNEL_EXP-SC26_SEGMENTR_1,NVIDIA,segment-reduce-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_SEGMENTR_1,95,gpt54,gpt54,gpt41,0.0,0,14.265936613082886,14.1045,0.0,0,14.033885955810547,VALID,NA,NA,-0.5,14.033885955810547,success,success,0.0,0.0,2.1393,VALID,6,0.2,0,4,N/A,N/A,-85.76,"- Replaced full host/device key-array materialization with lazy key generation using `thrust::counting_iterator` + `thrust::transform_iterator`
+- Replaced full device input array usage with `thrust::constant_iterator` for constant input values
+- Eliminated repeated large host-to-device key copies for each segment size
+- Eliminated the large input host-to-device copy from the main reduction path
+- Hoisted output buffer allocations out of the segment-size loop and reused them across iterations
+- Replaced repeated per-iteration `cudaMalloc`/`cudaFree` with one-time allocation and reuse
+- Used pinned host memory (`cudaMallocHost`) for output transfer
+- Used asynchronous device-to-host copy (`cudaMemcpyAsync`)
+- Introduced an explicit CUDA stream and executed Thrust operations on that stream
+- Replaced full-device synchronization timing with stream-based CUDA event timing
+- Delayed synchronization until output data was actually needed for verification
+- Added a warm-up reduction before timed execution to avoid startup overhead affecting measurements",0,0,0,0,0,0,0,4,5,5,28.1,5,0,0,0.0,5,0,input_value_scaling,key_order_sensitivity,9,1,1,0,0,success,2.0313,-85.76,NA,NA,success,14.1616,NA,PASS,PASS,PASS,PASS,applied_creative,0,
+2,07-25-2026_t20_25_18,KERNEL_EXP-SC26_SEGMENTR_1,NVIDIA,segment-reduce-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_SEGMENTR_1,95,gpt54,gpt54,gpt41,0.0,0,14.231716632843018,14.1197,0.0,0,14.202873706817627,VALID,NA,NA,0.59,14.202873706817627,success,success,0.0,0.0,6.2204,VALID,5,0.2,0,2,N/A,N/A,-58.22,"- Replaced generic `thrust::reduce_by_key` with a custom CUDA segmented-reduction kernel
+- Replaced per-element key arrays with compact segment-offset arrays
+- Reduced host-to-device metadata transfer size by copying offsets instead of full keys
+- Eliminated output key buffer handling/allocation
+- Simplified CPU verification to analytical constant-expected checking
+- Reduced host preprocessing from O(num_elements) key generation to O(num_segments) offset generation
+- Switched from host `std::chrono` timing with full-device synchronizations to CUDA event timing around GPU work
+- Used direct kernel launch configuration (`blocks`, `threads`) tuned for parallel segment processing",8,2,1,3,2,0,2,8,16,3,52.98,8,0,0,0.0,8,0,input_value_scaling,,8,1,1,0,0,success,5.9455,-58.22,NA,NA,success,13.9912,NA,PASS,PASS,PASS,PASS,applied_creative,2,
+3,07-25-2026_t21_19_17,KERNEL_EXP-SC26_SEGMENTR_1,NVIDIA,segment-reduce-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_SEGMENTR_1,95,gpt54,gpt54,gpt41,0.0,0,13.982855558395386,14.1373,0.0,0,14.177703619003296,VALID,NA,NA,0.29,14.177703619003296,success,success,0.0,0.0,3.7136,VALID,8,0.6,0,5,N/A,N/A,-74.2,"- Direct device-side initialization of `d_in` with `thrust::fill`, removing the full host-to-device input copy
+- On-the-fly key generation using `counting_iterator` + `transform_iterator`, removing host key construction and host-to-device key copies
+- Replacing integer division-based key generation with bit-shift-based key generation for power-of-two segment sizes
+- Preallocation and reuse of output/device buffers across iterations instead of per-iteration allocation/free
+- Double-buffering of host and device output buffers
+- Use of pinned host memory (`cudaMallocHost`) for faster/asynchronous D2H transfers
+- Use of `cudaMemcpyAsync` for asynchronous device-to-host output copies
+- Event-based synchronization (`cudaEventRecord` / `cudaEventSynchronize`) instead of relying only on broader device-wide synchronization
+- Stream-based Thrust execution policy (`thrust::cuda::par.on(stream)`) to support overlap and ordered asynchronous execution
+- Simplified CPU-side reference calculation (`segment_size * VALUE`) instead of summing input elements repeatedly",2,2,0,0,0,0,0,11,13,4,43.79,11,0,0,0.0,11,0,input_value_scaling,,7,1,1,0,1,success,3.608,-74.2,NA,NA,success,14.2453,NA,PASS,PASS,PASS,PASS,applied_creative,0,

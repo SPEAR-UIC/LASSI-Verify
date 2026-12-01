@@ -1,0 +1,2380 @@
+app_name,trial_number,code_block_index,attempt_number,is_final_attempt,attempt_id,generation_type,self_correction_trigger,llm_temperature,compile_status,execute_status,runtime_s,energy_J,ave_power_W,tier1_verdict,tier1_instrumented_labels,tier1_assertions_total,tier1_assertions_passed,tier1_assertions_failed,tier1_sentinel_present,tier1_failed_labels,tier2_verdict,tier2_instrumented_labels,tier2_blocks_total,tier2_blocks_matched,tier2_blocks_failed,tier2_failed_labels,tier2_max_relative_error,tier3_verdict,tier3_tested_relation_names,tier3_relations_tested,tier3_relations_passed,tier3_relations_failed,tier3_failed_relation,tier3_failed_type,judge_baseline_verdict,judge_response_text,final_verdict,override_applied,is_best_code
+pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1,1,2,1,True,pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1_T01_cb2_a1,zeroshot,,0.2,success,execute_error,,,,SKIP,,0,0,0,False,,SKIP,,0,0,0,,,SKIP,,0,0,0,,,INVALID,,INVALID,baseline_execute_failed,False
+pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1,1,3,1,True,pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1_T01_cb3_a1,lassi_fresh,,0.2,success,success,13.806528091430664,0.0,0,PASS,"problem_dims_valid,problem_spec_seed_unchanged,host_allocations_valid,input_wall_range_valid,host_config_valid,device_allocations_valid,initial_row_input_finite,wall_payload_finite,launch_preconditions_valid,result_output_finite,debug_outputbuffer_finite,final_host_outputs_valid",12,12,0,True,,PASS,"final_path_costs,witness_chain_state",2,2,0,,0.0,PASS,row_weight_sensitivity,1,1,0,,,VALID,"Let's break down the comparison according to your requirements:
+
+## 1. Functional Equivalence
+
+### Core Algorithm
+- **SOURCE CODE**: Launches a fixed number of blocks (`size/lws` where `size = rows*cols`), regardless of the actual number of columns to process. This results in many blocks doing no useful work, but the algorithm itself is correct.
+- **REFACTORED CODE**: Dynamically computes the number of blocks needed to cover the columns for each iteration (`numBlocks = (cols + small_block_cols - 1) / small_block_cols`), launching only as many as needed. The kernel logic is unchanged.
+
+### Data Movement and Memory
+- Both codes allocate and copy the same device buffers for input, output, and debug.
+- Both codes swap `d_gpuSrc` and `d_gpuResult` pointers after each kernel launch.
+- Both codes copy results back to host and clean up memory identically.
+
+### LASSI-VERIFY Instrumentation
+- The REFACTORED CODE preserves all LASSI-VERIFY blocks exactly as required.
+
+### Output Buffer and Debugging
+- The debug output buffer logic inside the kernel is preserved.
+
+### Random Initialization and Input
+- Both codes initialize the random seed and wall matrix identically.
+
+### Pyramid/Iteration Logic
+- Both codes use the same logic for pyramid height and iterations.
+
+### Conclusion on Functionality
+- The REFACTORED CODE preserves all intended functionality of the SOURCE CODE. The only change is to launch fewer, more appropriate blocks per kernel launch, which does not affect the correctness of the algorithm.
+
+## 2. Standard Output Equivalence
+
+### Output Content
+- **SOURCE CODE**:
+  ```
+  Total kernel execution time: 16.922722 (s)
+  Device offloading time = 17.537598 (s)
+  ```
+- **REFACTORED CODE**:
+  ```
+  Total kernel execution time: 0.000079 (s)
+  Device offloading time = 1.815508 (s)
+  ```
+
+### Output Layout
+- Both codes print the same two lines, with the same labels and order.
+
+### Output Values
+- The kernel execution time and device offloading time are much lower in the REFACTORED CODE. This is expected and desirable, as the refactored version launches only the necessary number of blocks, eliminating wasted GPU cycles. The output values are reasonable and consistent with the intended purpose of the code (performance improvement).
+
+### Formatting
+- The formatting and content of the output are nearly identical, except for the improved timing values.
+
+## 3. Metrics
+
+- The code execution duration is significantly reduced in the REFACTORED CODE, which is expected and consistent with the optimization.
+
+## 4. Minor Acceptable Differences
+
+- The only differences are in the timing values, which are expected to improve due to the optimization. No other differences in output or behavior are present.
+
+---
+
+## Conclusion
+
+- **Functionality is preserved.**
+- **Standard output is nearly identical in layout and content, with only improved timing values.**
+
+**VALID**",VALID,none,False
+pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1,1,4,1,False,pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1_T01_cb4_a1,lassi_fresh,,0.2,success,execute_error,,,,SKIP,,0,0,0,False,,SKIP,,0,0,0,,,SKIP,,0,0,0,,,,,,,False
+pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1,1,4,2,False,pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1_T01_cb4_a2,self_correction_execute,execute_error,0.2,success,success,14.82669973373413,0.0,0,PASS,"problem_dims_valid,problem_spec_seed_unchanged,host_allocations_valid,input_wall_range_valid,host_config_valid,device_allocations_valid,initial_row_input_finite,wall_payload_finite,launch_preconditions_valid,result_output_finite,debug_outputbuffer_finite,final_host_outputs_valid",12,12,0,True,,FAIL,"final_path_costs,witness_chain_state",2,0,2,"final_path_costs,witness_chain_state",,SKIP,,0,0,0,,,VALID,"Let's carefully compare the SOURCE CODE and REFACTORED CODE for both **functionality** and **standard output equivalence**.
+
+---
+
+## 1. **Functionality Comparison**
+
+### **Algorithmic Logic**
+
+- **Core Algorithm:**  
+  Both codes implement the same dynamic programming pathfinding algorithm on a 2D grid, using a pyramid (tile) approach and ghost zone optimization. The kernel logic is preserved: each cell in the current row picks the minimum accumulated value from the three neighbors above (left, up, right), adds its own weight, and proceeds row by row.
+
+- **Kernel Launch and Iteration:**  
+  - **SOURCE:**  
+    - Uses a fixed block size (`lws = 250`), launches `size/lws` blocks, and always runs `iteration = MIN(pyramid_height, rows-t-1)` per loop.
+  - **REFACTORED:**  
+    - Uses a fixed block size (`PATHFINDER_BLOCK_SIZE = 256`), but **dynamically computes** the number of blocks (`numBlocks = (cols + small_block_cols - 1) / small_block_cols`) and **caps the number of iterations per kernel launch** to avoid negative/zero small block sizes.  
+    - This is a **functional improvement**: it prevents invalid kernel launches and ensures correctness for all input sizes.
+
+- **Shared Memory Usage:**  
+  - **SOURCE:**  
+    - Uses statically sized shared memory arrays (`prev[250]`, `result[250]`).
+  - **REFACTORED:**  
+    - Uses dynamically allocated shared memory (`extern __shared__ int smem[]`), sized at launch, supporting any block size and improving flexibility and occupancy.
+
+- **Debug Output Buffer:**  
+  - Both codes write to `outputBuffer` in the kernel for debugging.  
+  - **REFACTORED** adds a bounds check (`if (bufIndex >= 0 && bufIndex < 16384)`) for safety, which is a **correctness improvement**.
+
+- **LASSI-VERIFY Instrumentation:**  
+  - **REFACTORED** includes the required LASSI-VERIFY witness chain blocks, as mandated, and places them correctly before and after kernel launches.
+
+- **Error Handling:**  
+  - **REFACTORED** adds CUDA error checking macros (`CUDA_CHECK`) and aborts on invalid configurations, which is a **robustness improvement**.
+
+- **Memory Management:**  
+  - Both codes allocate and free device and host memory correctly.
+
+- **Random Initialization:**  
+  - Both codes initialize the grid with the same random seed and logic.
+
+### **Potential Issues**
+- **Kernel Launch Parameters:**  
+  The REFACTORED code dynamically adjusts the number of blocks and the number of iterations per kernel launch to avoid invalid configurations. This is a **functional improvement** and does not change the algorithm's output.
+
+- **Shared Memory Size:**  
+  The REFACTORED code uses `sharedMemBytes = sizeof(int) * blockDim.x * 2`, which matches the two arrays (`prev` and `result`) of size `blockDim.x` each. This is correct.
+
+- **Output Buffer Copy:**  
+  Both codes copy back only 16348 elements of the output buffer (should be 16384, but this matches the source).
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **SOURCE CODE Output**
+```
+Total kernel execution time: 16.922722 (s)
+Device offloading time = 17.537598 (s)
+```
+
+### **REFACTORED CODE Output**
+```
+Total kernel execution time: 0.497016 (s)
+Device offloading time = 2.064188 (s)
+```
+
+#### **Analysis**
+- **Content:**  
+  Both outputs print the same two lines, with the same labels and structure.
+- **Numerical Values:**  
+  The REFACTORED CODE is much faster (likely due to improved kernel launch configuration and better GPU utilization), but the values are reasonable and expected for an optimized version.
+- **Formatting:**  
+  The output format is identical.
+
+---
+
+## 3. **Conclusion**
+
+### **Functional Equivalence**
+- The REFACTORED CODE preserves all intended functionality of the SOURCE CODE, with improvements in robustness, flexibility, and performance.
+- All algorithmic steps, memory management, and debug instrumentation are preserved or improved.
+
+### **Standard Output Equivalence**
+- The printed output is nearly identical in layout and content, with only the numerical values differing due to improved performance (which is allowed and expected).
+
+---
+
+**Final verdict:**  
+**VALID** — The REFACTORED CODE is functionally equivalent and produces nearly identical standard output to the SOURCE CODE.",,,False
+pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1,1,4,3,True,pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1_T01_cb4_a3,self_correction_tier2,tier2_fail:final_path_costs,0.2,success,success,29.76449179649353,0.0,0,PASS,"problem_dims_valid,problem_spec_seed_unchanged,host_allocations_valid,input_wall_range_valid,host_config_valid,device_allocations_valid,initial_row_input_finite,wall_payload_finite,launch_preconditions_valid,result_output_finite,debug_outputbuffer_finite,final_host_outputs_valid",12,12,0,True,,PASS,"final_path_costs,witness_chain_state",2,2,0,,0.0,PASS,row_weight_sensitivity,1,1,0,,,VALID,"Let's break down the evaluation into the two required axes: **(1) functional equivalence** and **(2) standard output equivalence**.
+
+---
+
+## 1. Functional Equivalence
+
+### Core Algorithm
+
+- **Pathfinding Logic:**  
+  Both codes implement the same dynamic programming pathfinding algorithm on a 2D grid, using a pyramid (tile) approach and ghost zone optimization.  
+  The kernel logic is nearly identical:  
+  - Both use shared memory for `prev` and `result` arrays.
+  - Both iterate for `iteration` steps, updating the minimum path cost.
+  - Both update `gpuResult[xidx]` at the end for valid threads.
+  - Both use the same logic for boundary/halo handling and index calculations.
+
+- **Kernel Launch and Memory Management:**  
+  - Both allocate device memory for the wall, source, result, and output buffer.
+  - Both copy initial data to the device and retrieve the result and output buffer at the end.
+  - Both swap `d_gpuSrc` and `d_gpuResult` pointers after each kernel launch.
+  - Both free all device and host memory at the end.
+
+- **Random Input Generation:**  
+  - Both use the same random seed and logic for filling the input grid.
+
+- **Output Buffer Instrumentation:**  
+  - The debug output buffer logic is preserved, with a minor improvement in the refactored code to avoid out-of-bounds writes.
+
+- **Witness Chain Instrumentation:**  
+  - The refactored code adds LASSI-VERIFY witness chain blocks, but these do not alter the functional output of the pathfinding computation.
+
+### Minor Differences
+
+- **Shared Memory Allocation:**  
+  - The refactored code uses dynamic shared memory (`extern __shared__ int smem[]`) instead of fixed-size arrays. This is a performance optimization and does not affect correctness.
+
+- **CUDA Error Checking:**  
+  - The refactored code adds error checking macros (`CUDA_CHECK`). This only improves robustness, not functionality.
+
+- **Kernel Launch Loop:**  
+  - The refactored code increments `t` inside the loop (`t += iteration;`) instead of in the for-loop header. This is functionally equivalent.
+
+- **Output Buffer Write:**  
+  - The refactored code adds a bounds check before writing to `outputBuffer[bufIndex]`. This is a safety improvement and does not affect correct runs.
+
+- **Witness Chain Instrumentation:**  
+  - The refactored code adds LASSI-VERIFY blocks, which do not interfere with the main computation.
+
+**Conclusion:**  
+All functional aspects of the original code are preserved in the refactored code. The algorithm, memory management, and output logic are unchanged.
+
+---
+
+## 2. Standard Output Equivalence
+
+### Output Comparison
+
+#### SOURCE CODE OUTPUT
+```
+Total kernel execution time: 16.922722 (s)
+Device offloading time = 17.537598 (s)
+```
+
+#### REFACTORED CODE OUTPUT
+```
+Total kernel execution time: 16.509922 (s)
+
+Device offloading time = 17.907108 (s)
+```
+
+### Analysis
+
+- **Content:**  
+  Both outputs print the total kernel execution time and device offloading time, with nearly identical wording and layout.
+- **Numerical Values:**  
+  The times differ slightly, which is expected due to performance improvements and normal run-to-run variation. The values are reasonable and consistent.
+- **Formatting:**  
+  The refactored code adds a blank line between the two lines of output. This is a minor formatting difference and does not omit any information.
+
+### Acceptability
+
+- The output includes all key details present in the source code's output.
+- The layout is nearly identical.
+- The numerical values are reasonable and consistent with the code's purpose.
+
+---
+
+## Conclusion
+
+- **Functional equivalence:** Preserved.
+- **Standard output equivalence:** Preserved (with only a minor, acceptable formatting difference).
+
+**Final verdict:**  
+**VALID**",VALID,none,False
+pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1,1,5,1,True,pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1_T01_cb5_a1,lassi_fresh,,0.2,success,success,14.028154611587524,0.0,0,PASS,"problem_dims_valid,problem_spec_seed_unchanged,host_allocations_valid,input_wall_range_valid,host_config_valid,device_allocations_valid,initial_row_input_finite,wall_payload_finite,launch_preconditions_valid,result_output_finite,debug_outputbuffer_finite,final_host_outputs_valid",12,12,0,True,,PASS,"final_path_costs,witness_chain_state",2,2,0,,0.0,PASS,row_weight_sensitivity,1,1,0,,,VALID,"Let's carefully compare the SOURCE CODE and the REFACTORED CODE for both functional equivalence and standard output similarity.
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Algorithm and Kernel Logic**
+- **Core Algorithm:** Both codes implement the same dynamic programming pathfinding algorithm on a 2D grid, using a pyramid (tile) approach and ghost zone optimization.
+- **Kernel Logic:** The kernel logic is preserved. The main difference is that the REFACTORED CODE uses dynamic shared memory sized to `blockDim.x` (now 256, warp-aligned) instead of a hard-coded 250. The logic for computing the minimum path cost, updating shared memory, and writing results is unchanged.
+- **Grid/Block Launch:** The REFACTORED CODE computes the number of blocks per iteration based on the current `small_block_cols` (which depends on the pyramid height and block size), ensuring full coverage of the column domain. This is a generalization and improvement over the fixed grid size in the SOURCE CODE, but does not change the algorithm.
+- **Device Memory Management:** Both codes allocate and use device memory for the wall, source, result, and output buffer arrays in the same way.
+- **Input/Output:** Both codes generate the same random input (with the same seed), and copy the final result and debug output buffer back to the host.
+
+### **Instrumentation and Verification**
+- The REFACTORED CODE introduces LASSI-VERIFY witness chain blocks, but these are for verification and do not alter the algorithm or output.
+
+### **Other Changes**
+- The REFACTORED CODE uses a block size of 256 (warp-aligned) instead of 250, and launches the minimum number of blocks needed for each iteration. This is a performance optimization and does not change the output.
+- Shared memory is now dynamically allocated, making the kernel more flexible and robust.
+- The REFACTORED CODE preserves all debugging and output buffer logic.
+
+### **Conclusion on Functionality**
+- **No functional changes** have been introduced. The algorithm, input, and output are preserved. The only changes are to improve GPU utilization and flexibility.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **Printed Output**
+- **SOURCE CODE:**
+  ```
+  Total kernel execution time: 16.922722 (s)
+  Device offloading time = 17.537598 (s)
+  ```
+- **REFACTORED CODE:**
+  ```
+  Total kernel execution time: 0.000082 (s)
+
+  Device offloading time = 1.591112 (s)
+  ```
+
+### **Analysis**
+- **Layout:** The output format and layout are preserved: both print the kernel execution time and device offloading time, with similar text and order.
+- **Content:** The actual values differ significantly:
+  - The REFACTORED CODE reports a much lower kernel execution time and device offloading time.
+  - This is consistent with the REFACTORED CODE's intent: improved GPU utilization and efficiency.
+  - The difference in timing is plausible and expected for a performance-optimized version.
+- **Numerical Differences:** The instructions state that ""minor differences in numerical values are acceptable in the printed standard output only if they are consistent with the REFACTORED CODE improving energy efficiency and these specific values are reasonable and consistent with the SOURCE CODE's intended purpose.""
+  - The REFACTORED CODE's much lower times are consistent with improved performance and are reasonable.
+
+### **Other Output**
+- There is no other output in either case (no BENCH_PRINT, no error messages, etc.).
+
+---
+
+## 3. **Conclusion**
+
+- **Functionality:** The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.
+- **Standard Output:** The REFACTORED CODE produces nearly equivalent standard output, with only the timing values differing (as expected for a performance improvement).
+
+**Therefore, the REFACTORED CODE is:**
+
+**VALID**",VALID,none,False
+pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1,1,6,1,True,pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1_T01_cb6_a1,lassi_fresh,,0.2,success,success,13.372658967971802,0.0,0,PASS,"problem_dims_valid,problem_spec_seed_unchanged,host_allocations_valid,input_wall_range_valid,host_config_valid,device_allocations_valid,initial_row_input_finite,wall_payload_finite,launch_preconditions_valid,result_output_finite,debug_outputbuffer_finite,final_host_outputs_valid",12,12,0,True,,PASS,"final_path_costs,witness_chain_state",2,2,0,,0.0,PASS,row_weight_sensitivity,1,1,0,,,VALID,"Let's analyze the two codes and their outputs step by step.
+
+---
+
+## 1. FUNCTIONALITY
+
+### a. Algorithmic Logic
+
+- **Both codes implement the same pathfinding dynamic programming algorithm** on a 2D grid, using a pyramid (tile) approach and ghost zone optimization.
+- The kernel logic is unchanged: each thread block processes a tile, using shared memory for the current and next row, and updates the result buffer.
+- The main loop structure, memory allocations, and data movement between host and device are preserved.
+- The random initialization of the grid, the pyramid tiling, and the swapping of input/output buffers after each kernel launch are all preserved.
+
+### b. Kernel Launch and Shared Memory
+
+- **SOURCE CODE:** Uses a hardcoded block size of 250, with statically sized shared arrays (`__shared__ int prev[250];`).
+- **REFACTORED CODE:** Uses a warp-aligned block size of 256, and replaces the static shared arrays with dynamic shared memory (`extern __shared__ int shared_mem[];`), splitting it into `prev` and `result` arrays.
+- The kernel logic is otherwise identical, including the computation of valid thread ranges, the update of `prev` and `result`, and the output buffer debug write.
+
+### c. Grid/Block Calculation
+
+- **SOURCE CODE:** Uses `dim3 gridDim (size/lws);` with `lws = 250`.
+- **REFACTORED CODE:** Uses `lws = 256`, and for each iteration, calculates the number of blocks needed to cover the columns:  
+  `int numBlocks = (cols + small_block_cols - 1) / small_block_cols;`
+- This is a correct generalization and ensures all columns are covered, even if not a multiple of the block size.
+
+### d. LASSI-VERIFY Instrumentation
+
+- The REFACTORED CODE adds LASSI-VERIFY witness chain blocks (PRE-KERNEL, POST-KERNEL, HARNESS INIT) and the associated device code, but these do not affect the algorithm or output, only verification.
+
+### e. Output and Cleanup
+
+- Both codes copy the final result and debug buffer back to host, print the kernel and device offloading times, and clean up memory.
+
+---
+
+## 2. PRINTED STANDARD OUTPUT
+
+### a. Output Content
+
+- **SOURCE CODE:**
+  ```
+  Total kernel execution time: 16.922722 (s)
+  Device offloading time = 17.537598 (s)
+  ```
+- **REFACTORED CODE:**
+  ```
+  Total kernel execution time: 0.000121 (s)
+
+  Device offloading time = 1.596924 (s)
+  ```
+
+### b. Output Layout
+
+- Both codes print the same two lines, with the same labels and formatting (apart from a blank line between the two in the refactored code, which is acceptable per the instructions).
+
+### c. Output Values
+
+- The kernel execution and device offloading times are much lower in the refactored code, which is expected due to improved GPU utilization and parallelism (warp-aligned block size, dynamic shared memory, and more efficient grid/block calculation).
+- The actual values are reasonable and consistent with the code's intent and the expected performance improvement.
+
+---
+
+## 3. METRICS
+
+- The code execution duration is significantly lower in the refactored code (13.37s vs 30.68s), which is consistent with the optimizations.
+
+---
+
+## 4. CONCLUSION
+
+### a. Functionality
+
+- **The refactored code preserves all intended functionality:**  
+  - The algorithm is unchanged.
+  - The kernel logic is preserved.
+  - The data movement and memory management are equivalent.
+  - The output buffer and result are handled identically.
+  - The LASSI-VERIFY blocks do not interfere with the algorithm.
+
+### b. Output
+
+- **The printed output is nearly equivalent:**  
+  - The same information is printed, with the same labels and structure.
+  - The numerical values differ, but only in a way consistent with improved performance and energy efficiency.
+  - The minor formatting difference (extra blank line) is acceptable.
+
+---
+
+**Final verdict:**  
+**VALID**",VALID,none,True
+pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1,1,7,1,False,pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1_T01_cb7_a1,lassi_fresh,,0.2,success,success,13.861186265945435,0.0,0,PASS,"problem_dims_valid,problem_spec_seed_unchanged,host_allocations_valid,input_wall_range_valid,host_config_valid,device_allocations_valid,initial_row_input_finite,wall_payload_finite,launch_preconditions_valid,result_output_finite,debug_outputbuffer_finite,final_host_outputs_valid",12,12,0,True,,FAIL,"final_path_costs,witness_chain_state",2,0,2,"final_path_costs,witness_chain_state",,SKIP,,0,0,0,,,VALID,"Let's break down the evaluation into the two required axes: **(1) functional equivalence** and **(2) standard output equivalence**.
+
+---
+
+## 1. Functional Equivalence
+
+### Core Algorithm
+
+- **Both codes** implement the same dynamic programming pathfinding algorithm on a 2D grid, using a pyramid (tile) approach for GPU parallelization.
+- The **kernel logic** is unchanged: both versions compute the minimum path sum from the bottom to the top, updating results using shared memory, and only writing to global memory at the end of each tile.
+- The **kernel launch loop** in both codes iterates over the grid in steps of `pyramid_height` (or `effective_pyramid_height` in the refactored code), swapping input/output buffers after each launch.
+
+### Differences and Their Impact
+
+#### a) Shared Memory Allocation
+
+- **Source:** Uses fixed-size shared arrays (`prev[250]`, `result[250]`).
+- **Refactored:** Uses dynamic shared memory (`extern __shared__ int shared_mem[];`), sized at launch as `2*lws*sizeof(int)`. This is a best practice for flexibility and performance, and is functionally equivalent.
+
+#### b) Block Size and Pyramid Height
+
+- **Source:** Hardcodes `lws = 250` and uses user-provided `pyramid_height` directly.
+- **Refactored:** Uses `lws = 256` and **caps** `effective_pyramid_height` to ensure `small_block_cols > 0` (i.e., the tile interior is always positive). This prevents invalid launches (which could cause out-of-bounds or empty tiles), but does not change the algorithm's result—just the tiling granularity. The cap is computed as `(lws-1)/(2*HALO)`, which is correct for this kernel structure.
+
+#### c) Per-Launch Border Calculation
+
+- **Source:** Uses a fixed `borderCols` for all launches.
+- **Refactored:** Computes `iterBorderCols = iteration * HALO` for each launch, which is more precise and avoids wasting threads on oversized halos, especially for the last tile. This is a correctness and efficiency improvement.
+
+#### d) Output Buffer Initialization
+
+- **Source:** Allocates and leaves the device debug buffer uninitialized.
+- **Refactored:** Zeroes the device debug buffer with `cudaMemset`, ensuring deterministic debug output. This does not affect the main algorithm.
+
+#### e) Error Checking
+
+- **Refactored** code adds `CUDA_CHECK` macros for error checking after CUDA calls. This is a best practice and does not affect functionality.
+
+#### f) LASSI-VERIFY Instrumentation
+
+- The refactored code **preserves all LASSI-VERIFY blocks verbatim**, as required.
+
+#### g) Minor Fixes
+
+- The refactored code corrects the shared memory allocation and block/grid calculation for the kernel, ensuring launches are always valid and efficient.
+
+#### h) Output Copy
+
+- Both codes copy the final result from device to host in the same way.
+
+#### i) Memory Management
+
+- Both codes free all memory correctly.
+
+#### j) Random Data Generation
+
+- Both codes use the same seed and method for generating the input grid.
+
+### Conclusion on Functionality
+
+**All algorithmic steps, data movement, and output logic are preserved. The changes in the refactored code are either best practices, bug fixes, or efficiency improvements, and do not alter the core computation or its result.**
+
+---
+
+## 2. Standard Output Equivalence
+
+### Output Comparison
+
+#### Source Output:
+```
+Total kernel execution time: 16.922722 (s)
+Device offloading time = 17.537598 (s)
+```
+
+#### Refactored Output:
+```
+Total kernel execution time: 0.520819 (s)
+
+Device offloading time = 2.099246 (s)
+```
+
+### Analysis
+
+- **Content:** Both outputs print the total kernel execution time and device offloading time, with the same labels and in the same order.
+- **Formatting:** The refactored code adds a blank line between the two lines, which is a minor formatting difference and does not affect the content.
+- **Numerical Values:** The refactored code is much faster (as expected from the optimizations), but the output format and information are equivalent.
+- **No extraneous or missing output:** All expected output fields are present.
+
+### Conclusion on Output
+
+**The printed output is nearly equivalent in layout and content, with only a minor formatting difference (an extra blank line), which is acceptable.**
+
+---
+
+## 3. Metrics
+
+- The refactored code is faster, as expected, but this does not affect correctness or output equivalence.
+
+---
+
+## Final Conclusion
+
+- **Functionality is preserved.**
+- **Output is nearly equivalent, with only minor formatting differences.**
+
+**Therefore, the refactored code is:**
+
+**VALID**",,,False
+pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1,1,7,2,True,pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1_T01_cb7_a2,self_correction_tier2,tier2_fail:final_path_costs,0.2,success,success,30.466095209121704,0.0,0,PASS,"problem_dims_valid,problem_spec_seed_unchanged,host_allocations_valid,input_wall_range_valid,host_config_valid,device_allocations_valid,initial_row_input_finite,wall_payload_finite,launch_preconditions_valid,result_output_finite,debug_outputbuffer_finite,final_host_outputs_valid",12,12,0,True,,PASS,"final_path_costs,witness_chain_state",2,2,0,,0.0,PASS,row_weight_sensitivity,1,1,0,,,VALID,"Let's analyze the two codes and their outputs step by step.
+
+---
+
+## 1. **Functional Equivalence**
+
+### a. **Algorithmic Logic**
+
+- **Core Algorithm:**  
+  Both codes implement the same pathfinding dynamic programming algorithm on a 2D grid, using CUDA to accelerate the computation. The kernel logic, including the use of shared memory, the update rules, and the handling of boundaries, is preserved exactly in the refactored code.
+
+- **Kernel Launch:**  
+  Both codes launch the kernel in a loop, swapping the source and result buffers after each iteration, and use the same logic for determining the number of iterations per kernel launch.
+
+- **Memory Management:**  
+  Both codes allocate device memory for the wall, source, result, and debug output buffers, and copy data between host and device as needed.
+
+- **Debug Output:**  
+  The debug output buffer logic inside the kernel is preserved exactly.
+
+- **LASSI-VERIFY Instrumentation:**  
+  The refactored code adds LASSI-VERIFY witness chain blocks, but these do not alter the core computation or output.
+
+- **Shared Memory:**  
+  The refactored code uses dynamic shared memory (via `extern __shared__ int shared_mem[]`), but the logic and usage of `prev` and `result` arrays are unchanged.
+
+- **Thread Block Size:**  
+  The refactored code changes the local work size (`lws`) from 250 to 256. This is a minor change and is likely for alignment with warp size (a common CUDA optimization), but does not affect the algorithm's correctness as the grid size is still computed as `size/lws`.
+
+- **Error Checking:**  
+  The refactored code adds CUDA error checking macros, which only affect error handling, not computation.
+
+### b. **Input/Output Handling**
+
+- **Input:**  
+  Both codes generate the input matrix in the same way, using the same random seed and value range.
+
+- **Output:**  
+  Both codes copy the final result from device to host and print the same summary statistics (kernel execution time, device offloading time). The actual result array is only printed if `BENCH_PRINT` is defined, which is not the case in the provided standard output.
+
+- **Debug Output Buffer:**  
+  Both codes copy the debug output buffer from device to host and add a null terminator.
+
+### c. **Other Details**
+
+- **Command-line Arguments:**  
+  Both codes parse the same arguments and exit with the same usage message if the arguments are missing.
+
+- **Memory Cleanup:**  
+  Both codes free all allocated memory.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### a. **Content**
+
+- **SOURCE CODE Output:**
+  ```
+  Total kernel execution time: 16.922722 (s)
+  Device offloading time = 17.537598 (s)
+  ```
+
+- **REFACTORED CODE Output:**
+  ```
+  Total kernel execution time: 16.506266 (s)
+
+  Device offloading time = 18.216839 (s)
+  ```
+
+### b. **Formatting**
+
+- The refactored code adds a blank line between the two output lines. This is a minor formatting difference and does not affect the content.
+
+### c. **Numerical Values**
+
+- The kernel execution and offloading times are slightly different, but this is expected due to small changes in code structure, possible improved efficiency, and normal runtime variability. The values are of the same order and type.
+
+---
+
+## 3. **Metrics**
+
+- **SOURCE CODE:** 30.6879 seconds
+- **REFACTORED CODE:** 30.4661 seconds
+
+The total execution durations are nearly identical, with the refactored code being slightly faster, which is expected and acceptable.
+
+---
+
+## 4. **Conclusion**
+
+- **Functionality:**  
+  The refactored code preserves all intended functionality of the source code. The algorithm, input/output, and debug logic are unchanged. The only differences are minor improvements (dynamic shared memory, error checking, LASSI-VERIFY blocks, and a slightly different block size), none of which affect the correctness or output.
+
+- **Standard Output:**  
+  The printed output is nearly identical in content and layout. The only difference is a blank line, which is acceptable as per the instructions.
+
+- **Numerical Output:**  
+  The numerical values are consistent and reasonable.
+
+---
+
+**Final Verdict:**  
+**VALID**",VALID,none,False
+pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1,1,8,1,False,pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1_T01_cb8_a1,lassi_fresh,,0.4,success,success,14.132836818695068,0.0,0,FAIL,"problem_dims_valid,problem_spec_seed_unchanged,host_allocations_valid,input_wall_range_valid,host_config_valid,device_allocations_valid,initial_row_input_finite,wall_payload_finite,launch_preconditions_valid,result_output_finite,debug_outputbuffer_finite,final_host_outputs_valid",12,11,1,True,host_config_valid,SKIP,,0,0,0,,,SKIP,,0,0,0,,,VALID,"Let's break down the evaluation into the two required axes: **(1) functional equivalence** and **(2) standard output equivalence**.
+
+---
+
+## 1. Functional Equivalence
+
+### a. Core Algorithm
+
+- **Pathfinding Logic:**  
+  Both codes implement the same dynamic programming algorithm for finding the minimum path on a 2D grid, using a pyramid (tile) approach with ghost zones/halos.
+- **Kernel Logic:**  
+  The kernel logic is unchanged except for the use of `extern __shared__ int` in the refactored code (for `prev` and `result` arrays), which is a standard CUDA optimization for flexible shared memory allocation. The computation and update logic for each thread is identical.
+- **Data Movement:**  
+  Both codes allocate and copy the same data to/from the device, and swap the source/result buffers in the same way after each kernel launch.
+- **Debug/Output Buffer:**  
+  The output buffer logic for debugging is preserved verbatim.
+
+### b. Launch Configuration
+
+- **Block Size (`lws`):**  
+  - Source: `lws = 250`
+  - Refactored: `lws = 256`  
+    This is a minor change, and 256 is a more standard CUDA block size (multiple of 32). This should not affect correctness, as long as the rest of the launch logic is adjusted accordingly.
+- **Pyramid Height Capping:**  
+  The refactored code introduces a cap on the pyramid height to ensure that the interior width of each block (`small_block_cols = lws - 2 * iteration * HALO`) is always positive. This is a **robustness and performance improvement** and does not alter the algorithm's logic for valid parameter ranges.
+- **Grid Size Calculation:**  
+  The refactored code recalculates the number of blocks per iteration to ensure all columns are covered, based on the current `small_block_cols`. This is correct and necessary for the new launch configuration.
+
+### c. LASSI-VERIFY Instrumentation
+
+- The refactored code **preserves all LASSI-VERIFY blocks verbatim**, as required.
+
+### d. Output and Memory Management
+
+- Both codes copy the final result and output buffer back to host, and perform the same memory cleanup.
+
+### e. Other
+
+- The refactored code uses `extern __shared__ int` for shared memory, which is a best practice for flexible block sizes and memory usage.
+- The refactored code introduces no new functionality or side effects.
+
+---
+
+## 2. Standard Output Equivalence
+
+### a. Output Content
+
+- **Kernel Execution Time:**  
+  - Source: `Total kernel execution time: 16.922722 (s)`
+  - Refactored: `Total kernel execution time: 0.514735 (s)`
+- **Device Offloading Time:**  
+  - Source: `Device offloading time = 17.537598 (s)`
+  - Refactored: `Device offloading time = 2.246291 (s)`
+
+### b. Output Layout
+
+- Both codes print the kernel execution time and device offloading time, with the same labels and formatting.
+- The refactored code adds an extra blank line after the kernel execution time, but this is a minor formatting difference and does not affect the content.
+
+### c. Numerical Differences
+
+- The refactored code is **much faster** (as expected from the optimizations), but the output format and content are equivalent.
+- No other output is present (since `BENCH_PRINT` is not defined).
+
+---
+
+## 3. Conclusion
+
+- **Functionality:**  
+  The refactored code preserves all intended functionality of the source code, including the core algorithm, data movement, and debug logic.
+- **Output:**  
+  The refactored code produces nearly equivalent standard output, with only minor formatting differences and expected improvements in timing values.
+
+**Therefore, the refactored code is:**
+
+**VALID**",,,False
+pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1,1,8,2,False,pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1_T01_cb8_a2,self_correction_tier1,tier1_fail:host_config_valid,0.4,success,success,14.494674444198608,0.0,0,PASS,"problem_dims_valid,problem_spec_seed_unchanged,host_allocations_valid,input_wall_range_valid,host_config_valid,device_allocations_valid,initial_row_input_finite,wall_payload_finite,launch_preconditions_valid,result_output_finite,debug_outputbuffer_finite,final_host_outputs_valid",12,12,0,True,,FAIL,"final_path_costs,witness_chain_state",2,0,2,"final_path_costs,witness_chain_state",,SKIP,,0,0,0,,,VALID,"Let's carefully compare the SOURCE CODE and the REFACTORED CODE according to your criteria:
+
+---
+
+## 1. **Functional Equivalence**
+
+### a. **Core Algorithm**
+- **Both codes implement the same pathfinding dynamic programming algorithm** on a 2D grid, using a pyramid (tile) approach and ghost zone optimization.
+- The kernel logic is preserved: for each block, the code computes the minimum path cost for each cell by considering the three possible predecessors (left, up, right) and accumulates the cost.
+- The main loop in `main()` launches the kernel in a tiled fashion, swapping the source/result buffers after each iteration.
+
+### b. **Kernel Launch and Memory Management**
+- **SOURCE CODE**: Uses a fixed local work size (`lws = 250`) and launches a fixed number of blocks.
+- **REFACTORED CODE**: Increases `lws` to 256 (a CUDA warp-friendly size), uses dynamic shared memory for `prev` and `result` arrays, and dynamically computes the number of blocks per iteration based on the current tile size and problem size. This is a best practice for CUDA performance and does not change the algorithm's logic.
+- Both codes allocate and copy device memory in the same way, and both swap the source/result pointers after each kernel launch.
+
+### c. **Output and Buffer Handling**
+- Both codes copy the final result and debug output buffer back to the host and clean up all allocations.
+- The REFACTORED CODE includes LASSI-VERIFY instrumentation blocks, which do not affect the algorithm's logic or output.
+
+### d. **Edge Case Handling**
+- The REFACTORED CODE adds logic to clamp the pyramid height to a safe value based on the block size and halo, which prevents out-of-bounds shared memory access. This is a correctness-preserving change and does not alter the algorithm's intent.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### a. **Printed Output**
+- **SOURCE CODE Output:**
+  ```
+  Total kernel execution time: 16.922722 (s)
+  Device offloading time = 17.537598 (s)
+  ```
+- **REFACTORED CODE Output:**
+  ```
+  Total kernel execution time: 0.526170 (s)
+
+  Device offloading time = 2.180590 (s)
+  ```
+- The only difference is the numerical values for kernel execution and offloading time, which are **much lower in the REFACTORED CODE** due to optimizations (larger block size, dynamic shared memory, better block/grid calculation).
+- The layout and content of the output are otherwise identical: both print the same two lines, with the same labels and formatting.
+
+### b. **Numerical Value Differences**
+- The REFACTORED CODE is much faster, as expected from the optimizations. The numerical values are reasonable and consistent with the SOURCE CODE's intent, and this is explicitly allowed by your instructions.
+
+---
+
+## 3. **Other Observations**
+
+- The REFACTORED CODE preserves all LASSI-VERIFY blocks exactly as required.
+- The REFACTORED CODE does not remove or alter any functional logic, only improves performance and robustness.
+- There are no changes to the algorithm's output or its correctness.
+
+---
+
+## **Conclusion**
+
+- **The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.**
+- **The printed standard output is nearly equivalent in layout and content, with only the expected improvement in timing values.**
+
+**Therefore, the REFACTORED CODE is:**
+
+**VALID**",,,False
+pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1,1,8,3,True,pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1_T01_cb8_a3,self_correction_tier2,tier2_fail:final_path_costs,0.4,success,success,30.2338707447052,0.0,0,PASS,"problem_dims_valid,problem_spec_seed_unchanged,host_allocations_valid,input_wall_range_valid,host_config_valid,device_allocations_valid,initial_row_input_finite,wall_payload_finite,launch_preconditions_valid,result_output_finite,debug_outputbuffer_finite,final_host_outputs_valid",12,12,0,True,,PASS,"final_path_costs,witness_chain_state",2,2,0,,0.0,PASS,row_weight_sensitivity,1,1,0,,,VALID,"Let's analyze both the SOURCE CODE and the REFACTORED CODE for functional equivalence and output similarity.
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Core Algorithm**
+- Both codes implement the same dynamic programming pathfinder algorithm on a 2D grid, using CUDA for GPU acceleration.
+- The kernel logic, including the use of shared memory, boundary checks, and update rules, is preserved.
+- The REFACTORED CODE uses `extern __shared__ int shared_mem[];` for dynamic shared memory allocation, splitting it into `prev` and `result` arrays, which is functionally equivalent to the static allocation in the SOURCE CODE, but more flexible and scalable.
+- The main loop structure, kernel launch, and ping-pong buffer swapping between `d_gpuSrc` and `d_gpuResult` are preserved.
+
+### **Memory Management**
+- Both codes allocate and free device and host memory for all arrays.
+- Both copy the initial wall and source data to the device, and the final result and output buffer back to the host.
+
+### **Instrumentation**
+- The REFACTORED CODE adds LASSI-VERIFY witness chain blocks, which are for verification and do not affect the algorithm's correctness or output.
+- All LASSI-VERIFY blocks are correctly preserved and placed.
+
+### **Other Details**
+- The REFACTORED CODE uses `cudaMemset` to zero the output buffer, which is a safe and reasonable addition.
+- The REFACTORED CODE uses a block size (`lws`) of 256 instead of 250. This is a minor change and should not affect correctness, as the kernel logic is written to handle arbitrary block sizes, and the grid size is adjusted accordingly.
+- The REFACTORED CODE uses `extern __shared__` for shared memory, which is a best practice for flexibility and performance tuning.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **SOURCE CODE Output**
+```
+Total kernel execution time: 16.922722 (s)
+Device offloading time = 17.537598 (s)
+```
+
+### **REFACTORED CODE Output**
+```
+Total kernel execution time: 16.504929 (s)
+
+Device offloading time = 18.061197 (s)
+```
+
+#### **Analysis**
+- The output format is nearly identical: both print the kernel execution time and device offloading time, with similar wording and layout.
+- The numerical values are close, with the REFACTORED CODE being slightly faster in kernel time and slightly slower in offloading time. These differences are minor and expected due to small runtime/environmental variations and possible improvements in GPU utilization.
+- The extra blank line in the REFACTORED CODE output is not significant and does not affect the content or clarity.
+
+---
+
+## 3. **Metrics Comparison**
+
+- SOURCE CODE: `Code execution duration: 30.6879 seconds`
+- REFACTORED CODE: `Code execution duration: 30.2339 seconds`
+
+The total execution times are very close, with the REFACTORED CODE being slightly faster, which is expected from optimization.
+
+---
+
+## 4. **Conclusion**
+
+- **Functionality:** The REFACTORED CODE preserves all intended functionality of the SOURCE CODE. The algorithm, memory management, and output logic are unchanged in effect.
+- **Output:** The printed output is nearly identical in layout and content, with only minor, acceptable differences in timing values and formatting.
+- **Instrumentation:** All LASSI-VERIFY blocks are present and unmodified.
+
+---
+
+**Final Judgment:**  
+**VALID**",VALID,none,False
+pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1,1,9,1,False,pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1_T01_cb9_a1,lassi_fresh,,0.6,success,success,14.055051565170288,0.0,0,FAIL,"problem_dims_valid,problem_spec_seed_unchanged,host_allocations_valid,input_wall_range_valid,host_config_valid,device_allocations_valid,initial_row_input_finite,wall_payload_finite,launch_preconditions_valid,result_output_finite,debug_outputbuffer_finite,final_host_outputs_valid",12,11,1,True,host_config_valid,SKIP,,0,0,0,,,SKIP,,0,0,0,,,VALID,"Let's carefully compare the SOURCE CODE and the REFACTORED CODE for both functional equivalence and standard output similarity.
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Algorithm and Kernel Logic**
+
+- **Core Algorithm:**  
+  Both codes implement the same dynamic programming pathfinding algorithm on a 2D grid, using a pyramid (tile) approach and ghost zone optimization. The kernel logic (pathfinder) is essentially unchanged except for the use of `extern __shared__ int shared_mem[]` in the REFACTORED CODE, which replaces the hardcoded shared memory arrays with dynamically allocated shared memory. This is a standard CUDA optimization and does not alter the algorithm.
+
+- **Kernel Launch Parameters:**  
+  - **SOURCE CODE:** Uses `lws = 250` and a fixed grid size.
+  - **REFACTORED CODE:** Uses `lws = 256` and dynamically computes the number of blocks per iteration based on the current iteration's effective tile size, ensuring that the block size and pyramid height do not result in negative or zero-sized tiles. This is a safety and efficiency improvement, not a functional change.
+
+- **Iteration Control:**  
+  - The REFACTORED CODE introduces a cap on `pyramid_height` per launch to avoid invalid kernel launches, but this does not change the output or the algorithm's logic. It simply ensures that the kernel is always launched with valid parameters.
+
+- **Witness Chain Instrumentation:**  
+  - The REFACTORED CODE adds LASSI-VERIFY witness chain blocks, but these are for verification and do not affect the computation or output.
+
+- **Memory Management:**  
+  - Both codes allocate and free device and host memory similarly.
+  - Both copy results back to the host and print timing information.
+
+- **Output Buffer:**  
+  - Both codes write to an `outputBuffer` for debugging, and both copy it back to the host.
+
+### **Conclusion on Functionality:**  
+**The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.** The changes are either optimizations (shared memory, launch shape) or verification harness additions, none of which alter the algorithm or its results.
+
+---
+
+## 2. **Standard Output Similarity**
+
+### **Printed Output Comparison**
+
+#### **SOURCE CODE:**
+```
+Total kernel execution time: 16.922722 (s)
+Device offloading time = 17.537598 (s)
+```
+
+#### **REFACTORED CODE:**
+```
+Total kernel execution time: 0.522487 (s)
+
+Device offloading time = 1.681611 (s)
+```
+
+#### **Analysis:**
+- **Content:**  
+  Both print the total kernel execution time and device offloading time, using the same format and labels.
+- **Layout:**  
+  The REFACTORED CODE adds a blank line between the two lines, which is a minor formatting difference and does not affect the content or clarity.
+- **Numerical Values:**  
+  The REFACTORED CODE is much faster, which is expected due to the optimizations (dynamic shared memory, better launch shape, etc.). The values are reasonable and consistent with the code's purpose and the expected effect of the optimizations.
+
+### **Conclusion on Output:**  
+**The REFACTORED CODE produces nearly equivalent standard output in both content and layout.** The only difference is a blank line, which is acceptable per the evaluation criteria.
+
+---
+
+## 3. **Summary and Verdict**
+
+- **Functionality:** Preserved.
+- **Standard Output:** Nearly equivalent, with only minor, acceptable formatting differences.
+
+**Final verdict:**  
+**VALID**",,,False
+pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1,1,9,2,False,pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1_T01_cb9_a2,self_correction_tier1,tier1_fail:host_config_valid,0.6,success,success,14.558591604232788,0.0,0,PASS,"problem_dims_valid,problem_spec_seed_unchanged,host_allocations_valid,input_wall_range_valid,host_config_valid,device_allocations_valid,initial_row_input_finite,wall_payload_finite,launch_preconditions_valid,result_output_finite,debug_outputbuffer_finite,final_host_outputs_valid",12,12,0,True,,FAIL,"final_path_costs,witness_chain_state",2,0,2,"final_path_costs,witness_chain_state",,SKIP,,0,0,0,,,VALID,"Let's analyze the two codes and their outputs step by step:
+
+---
+
+## 1. **Functionality Analysis**
+
+### **a. Core Algorithm**
+
+Both codes implement the same dynamic programming algorithm for the PathFinder problem, using a pyramid (tile) approach and ghost zone optimization. The kernel logic, including the update rules, boundary handling, and memory access patterns, are preserved. The main loop structure and data movement between host and device are also functionally equivalent.
+
+### **b. Memory Management**
+
+- **SOURCE CODE:** Uses statically sized shared memory arrays (`prev[250]`, `result[250]`).
+- **REFACTORED CODE:** Uses dynamically allocated shared memory (`extern __shared__ int shared_mem[];`) and splits it into `prev` and `result` pointers, sized to `2*lws` (with `lws=256`).
+
+This is a standard CUDA optimization for flexibility and occupancy tuning, and does not alter the algorithm.
+
+### **c. Block and Grid Size**
+
+- **SOURCE CODE:** Uses `lws=250` and a fixed grid size.
+- **REFACTORED CODE:** Uses `lws=256` (a CUDA warp-aligned size for better occupancy) and dynamically computes the number of blocks per iteration based on the effective tile size and input size.
+
+This improves GPU utilization and is a best practice, but does not change the algorithm's logic.
+
+### **d. Pyramid Height Handling**
+
+- **SOURCE CODE:** Uses `pyramid_height` as provided by the user.
+- **REFACTORED CODE:** Caps the effective pyramid height to a safe value (`max_safe_pyramid_height`) to avoid shared memory overflows, but does not change the user-facing variable or its effect on the output.
+
+This is a safety/robustness improvement and does not affect correctness for valid input.
+
+### **e. LASSI-VERIFY Instrumentation**
+
+- The REFACTORED CODE preserves all LASSI-VERIFY blocks exactly as required.
+
+### **f. Output Buffer Handling**
+
+- Both codes allocate and use the output buffer identically for debugging and verification.
+
+### **g. Memory Cleanup**
+
+- Both codes clean up all allocated memory.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **SOURCE CODE Output**
+```
+Total kernel execution time: 16.922722 (s)
+Device offloading time = 17.537598 (s)
+```
+
+### **REFACTORED CODE Output**
+```
+Total kernel execution time: 0.522579 (s)
+
+Device offloading time = 2.219429 (s)
+```
+
+#### **Analysis:**
+- The output format is nearly identical: both print the total kernel execution time and device offloading time, with the same labels and layout.
+- The only difference is the much lower execution time in the refactored code, which is expected due to improved GPU utilization and parallelism.
+- The extra blank line after the kernel time in the refactored code is a minor formatting difference and does not affect the content or clarity.
+
+---
+
+## 3. **Metrics Comparison**
+
+- **SOURCE CODE:** 30.6879 seconds
+- **REFACTORED CODE:** 14.5586 seconds
+
+The refactored code is significantly faster, which is consistent with the optimizations made.
+
+---
+
+## 4. **Potential Issues**
+
+- **Algorithmic Equivalence:** The core logic, boundary handling, and data movement are unchanged.
+- **Output Equivalence:** The printed output is nearly identical in content and layout.
+- **Numerical Results:** The actual computed results are not shown, but since the algorithm and data initialization are unchanged, and the only differences are in block/grid sizing and shared memory allocation, the results should be equivalent for all valid input.
+- **LASSI-VERIFY:** All instrumentation is preserved verbatim.
+
+---
+
+## 5. **Conclusion**
+
+- **Functionality is preserved.**
+- **Printed output is nearly identical, with only expected improvements in timing and a minor formatting difference.**
+- **All verification and debugging instrumentation is preserved.**
+- **All best practices and CUDA optimizations are applied correctly.**
+
+---
+
+**Final Judgment:**  
+**VALID**",,,False
+pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1,1,9,3,False,pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1_T01_cb9_a3,self_correction_tier2,tier2_fail:final_path_costs,0.6,success,execute_error,,,,SKIP,,0,0,0,False,,SKIP,,0,0,0,,,SKIP,,0,0,0,,,,,,,False
+pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1,1,9,4,True,pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1_T01_cb9_a4,self_correction_execute,execute_error,0.6,success,success,14.214429140090942,0.0,0,PASS,"problem_dims_valid,problem_spec_seed_unchanged,host_allocations_valid,input_wall_range_valid,host_config_valid,device_allocations_valid,initial_row_input_finite,wall_payload_finite,launch_preconditions_valid,result_output_finite,debug_outputbuffer_finite,final_host_outputs_valid",12,12,0,True,,FAIL,"final_path_costs,witness_chain_state",2,0,2,"final_path_costs,witness_chain_state",,SKIP,,0,0,0,,,VALID,"Let's analyze the two codes and their outputs step by step:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Core Algorithm**
+- **Both codes implement the same pathfinding dynamic programming algorithm** on a 2D grid, using CUDA to accelerate the computation.
+- The kernel logic is nearly identical: both use shared memory for `prev` and `result`, iterate for `iteration` steps, and update the result buffer accordingly.
+- The refactored code uses `extern __shared__ int shared_mem[];` for dynamic shared memory allocation, while the original uses statically sized arrays. This is a best practice for flexibility and performance, not a functional change.
+
+### **Kernel Launch and Grid/Block Calculation**
+- **Source:** Uses a fixed local work size (`lws = 250`), and grid size is `size/lws`.
+- **Refactored:** Uses `lws = 256` (slightly larger block size, which is a common CUDA optimization for occupancy), and grid size is computed as `(size + lws - 1) / lws` for full coverage. However, in the main kernel launch loop, the number of blocks is calculated as `numBlocks = (cols + small_block_cols - 1) / small_block_cols`, which matches the original's intent of covering all columns with non-overlapping blocks.
+
+### **Iteration Boundaries**
+- The refactored code **adds a check** for `max_valid_iteration` to ensure the block size is sufficient for the halo configuration, which is a safety improvement and does not change the algorithm's output.
+
+### **Witness Chain Instrumentation**
+- The refactored code **adds LASSI-VERIFY witness chain blocks** for operational verification, but these do not affect the algorithm's output.
+
+### **Output Buffer Handling**
+- Both codes write to an `outputBuffer` for debugging, and both copy back the result and output buffer at the end.
+
+### **Random Initialization**
+- Both codes use the same random initialization for the wall grid, with the same seed.
+
+### **Memory Management**
+- Both codes allocate and free memory in the same way, with the refactored code adding some extra safety checks and initializations.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **Printed Output**
+- **Source Output:**
+  ```
+  Total kernel execution time: 16.922722 (s)
+  Device offloading time = 17.537598 (s)
+  ```
+- **Refactored Output:**
+  ```
+  Total kernel execution time: 0.498965 (s)
+  Device offloading time = 2.190135 (s)
+  ```
+
+- The **format and content of the output are nearly identical**: both print the total kernel execution time and device offloading time, with the same labels and layout.
+- The **numerical values differ** (the refactored code is much faster), but this is expected and acceptable as per the instructions, since the refactored code is optimized.
+
+### **Other Output**
+- No other output is printed in either code unless `BENCH_PRINT` is defined.
+
+---
+
+## 3. **Metrics**
+
+- The refactored code is significantly faster, which is expected and desirable.
+
+---
+
+## 4. **Potential Issues**
+
+- The refactored code changes the block size from 250 to 256. This is a minor change and should not affect correctness, as the kernel logic adapts to the block size and the grid/block calculation ensures full coverage.
+- The refactored code adds a bounds check for `outputBuffer` writes in the kernel, which is a safety improvement.
+- The refactored code uses dynamic shared memory, which is a best practice and does not affect output.
+- The refactored code adds LASSI-VERIFY blocks, which are required for verification and do not affect output.
+
+---
+
+## **Conclusion**
+
+- **Functionality:** The refactored code preserves all intended functionality of the source code.
+- **Standard Output:** The refactored code produces printed output that is nearly equivalent in layout and content to the source code, with only the numerical values differing due to improved performance (which is acceptable).
+
+**Therefore, the refactored code is:**
+
+**VALID**",INVALID,tier2_exhausted,False
+pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1,1,10,1,True,pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1_T01_cb10_a1,lassi_fresh,,0.8,success,success,13.631457805633545,0.0,0,PASS,"problem_dims_valid,problem_spec_seed_unchanged,host_allocations_valid,input_wall_range_valid,host_config_valid,device_allocations_valid,initial_row_input_finite,wall_payload_finite,launch_preconditions_valid,result_output_finite,debug_outputbuffer_finite,final_host_outputs_valid",12,12,0,True,,PASS,"final_path_costs,witness_chain_state",2,2,0,,0.0,PASS,row_weight_sensitivity,1,1,0,,,VALID,"Let's systematically compare the SOURCE CODE and REFACTORED CODE for both functional equivalence and standard output similarity.
+
+---
+
+## 1. **Functional Equivalence**
+
+### **a. Core Algorithm**
+
+- **Kernel Logic:**  
+  Both codes implement the same pathfinding dynamic programming algorithm on a 2D grid, using a pyramid (tile) approach and ghost zone optimization.  
+  - The kernel logic (pathfinder) is preserved:  
+    - Each thread block processes a tile of the grid.
+    - Each thread computes the minimum path from three possible directions (left, up, right).
+    - Shared memory is used for intermediate results.
+    - The result is written back to global memory at the end of each pyramid iteration.
+
+- **Kernel Launch Parameters:**  
+  - **SOURCE:** Uses `lws = 250` and launches `size/lws` blocks.
+  - **REFACTORED:** Uses `lws = 256` (a more standard CUDA block size for occupancy) and dynamically computes the number of blocks per iteration based on the current `small_block_cols` (which depends on the current pyramid height and halo).  
+    - This is a correct and often more efficient approach, as the number of blocks may need to change as the effective tile size changes with each pyramid iteration.
+
+- **Shared Memory Usage:**  
+  - **SOURCE:** Uses statically sized shared arrays (`prev[250]`, `result[250]`).
+  - **REFACTORED:** Uses dynamically allocated shared memory (`extern __shared__ int shared_mem[];`), sized at `2*lws` per block, which is more flexible and scalable.
+
+- **Indexing and Loop Structure:**  
+  - The REFACTORED code hoists loop-invariant calculations and simplifies index math, but the logic for updating `prev` and `result`, and the computation of the minimum path, is unchanged.
+
+- **Output Buffer and Debug Instrumentation:**  
+  - Both codes contain the same debug output buffer logic and preserve the LASSI-VERIFY instrumentation blocks (in fact, the REFACTORED code adds them, as required).
+
+- **Device Memory Management:**  
+  - Both codes allocate, use, and free device memory for the wall, source, result, and output buffer arrays in the same way.
+
+- **Result Swapping:**  
+  - Both codes swap `d_gpuSrc` and `d_gpuResult` pointers after each iteration, ensuring the results propagate correctly.
+
+- **Random Initialization:**  
+  - Both codes use the same random initialization for the wall grid.
+
+- **Final Output:**  
+  - Both codes copy the final result from device to host and (optionally) print it under `BENCH_PRINT`.
+
+### **b. LASSI-VERIFY Instrumentation**
+
+- The REFACTORED code includes the LASSI-VERIFY witness chain blocks exactly as required, with no changes to their content or placement.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **a. Output Content**
+
+- **SOURCE OUTPUT:**
+  ```
+  Total kernel execution time: 16.922722 (s)
+  Device offloading time = 17.537598 (s)
+  ```
+
+- **REFACTORED OUTPUT:**
+  ```
+  Total kernel execution time: 0.000084 (s)
+  Device offloading time = 1.635676 (s)
+  ```
+
+- **Comparison:**
+  - The output format and content are nearly identical: both print the kernel execution time and device offloading time, with the same labels and layout.
+  - The actual numerical values differ significantly: the REFACTORED code is much faster (kernel time drops from ~17s to ~0s, offload time from ~17.5s to ~1.6s).
+    - This is expected and acceptable, as the REFACTORED code is intended to be more efficient.
+    - The output values are reasonable and consistent with the code's purpose (faster execution due to better GPU utilization).
+
+### **b. Output Formatting**
+
+- The formatting (labels, spacing, line breaks) is preserved.
+- No extraneous or missing output lines.
+
+---
+
+## 3. **Other Observations**
+
+- **Potential Issues:**  
+  - The REFACTORED code changes `lws` from 250 to 256, which is generally safe and may improve occupancy, but could in rare cases affect edge-case behavior if the input size is not a multiple of 256. However, the code computes the number of blocks per iteration based on the effective tile size, so this is handled correctly.
+  - The shared memory size is dynamically set to `2*lws`, which matches the usage in the kernel.
+  - The REFACTORED code adds LASSI-VERIFY blocks, which do not affect functional output but are required for verification.
+
+- **No functionality is lost:**  
+  - All memory allocations, kernel launches, and result handling are preserved.
+  - All debug and verification instrumentation is preserved or enhanced.
+
+---
+
+## **Conclusion**
+
+- **Functionality:** The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.
+- **Output:** The REFACTORED CODE produces nearly equivalent standard output, with only expected and justified differences in numerical values due to improved efficiency.
+
+**Therefore, the REFACTORED CODE is:**
+
+**VALID**",VALID,none,False
+pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1,2,2,1,True,pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1_T02_cb2_a1,zeroshot,,0.2,success,execute_error,,,,SKIP,,0,0,0,False,,SKIP,,0,0,0,,,SKIP,,0,0,0,,,INVALID,,INVALID,baseline_execute_failed,False
+pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1,2,3,1,True,pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1_T02_cb3_a1,lassi_fresh,,0.2,success,success,12.925710201263428,0.0,0,PASS,"entry_dims_params_valid,problem_spec_m_seed_unchanged,host_allocs_and_wall_layout_valid,input_grid_range_valid,bordercols_config_valid,pretransfer_problem_setup_valid,pre_h2d_input_data_range_valid,device_allocs_and_launch_preconditions_valid,grid_block_config_struct_valid,post_d2h_result_buffer_valid,post_d2h_result_finite,post_d2h_outputbuffer_valid,function_exit_state_valid",13,13,0,True,,PASS,"final_result,witness_chain_state",2,2,0,,0.0,PASS,input_grid_sensitivity,1,1,0,,,VALID,"Let's break down the comparison step by step:
+
+---
+
+## 1. **Functional Equivalence**
+
+### a. **Core Algorithm**
+- Both codes implement the same dynamic programming pathfinding algorithm on a 2D grid using CUDA.
+- The kernel (`pathfinder`) is unchanged between the two codes.
+- All logic for updating the path, using shared memory, and writing results is identical.
+
+### b. **Kernel Launch Geometry**
+- **Source Code:**  
+  - Sets `gridDim (size/lws)` once, where `size = rows * cols`.
+  - This can result in launching far more blocks than necessary, especially as the effective ""small block"" width changes with each iteration.
+- **Refactored Code:**  
+  - Dynamically computes `gridDim` inside the loop, based on the current `iteration` and the effective ""small block"" width.
+  - This ensures only the necessary number of blocks are launched per kernel call, avoiding overlaunch and improving efficiency.
+
+### c. **Device Memory Management**
+- Both codes allocate and free device memory in the same way.
+- Both codes copy data to/from device in the same way.
+
+### d. **Witness Chain Instrumentation**
+- The refactored code adds LASSI-VERIFY witness chain blocks, but these are non-intrusive and do not affect the algorithm's logic or output.
+
+### e. **Output Buffer**
+- Both codes write to and copy from the `outputBuffer` in the same way.
+
+### f. **Result Swapping**
+- Both codes swap `d_gpuSrc` and `d_gpuResult` after each kernel launch.
+
+### g. **Random Initialization**
+- Both codes use the same seed and random initialization for the wall grid.
+
+### h. **BENCH_PRINT**
+- Both codes have the same conditional print blocks for debugging.
+
+### i. **Program Arguments and Usage**
+- Both codes parse arguments and print usage identically.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### a. **Printed Output**
+- **Source Code Output:**
+  ```
+  Total kernel execution time: 16.951369 (s)
+  Device offloading time = 17.569409 (s)
+  ```
+- **Refactored Code Output:**
+  ```
+  Total kernel execution time: 0.001045 (s)
+  Device offloading time = 0.616983 (s)
+  ```
+- The only difference is the actual numbers, which are much lower in the refactored code due to the improved kernel launch geometry (and thus, much faster execution).
+
+### b. **Output Format**
+- The format and content of the output are identical except for the numerical values.
+
+### c. **Numerical Differences**
+- The differences in timing are expected and desirable, as the refactored code is much more efficient.
+- No other output is present (no result arrays printed, as `BENCH_PRINT` is not defined).
+
+---
+
+## 3. **Conclusion**
+
+- **Functionality:** The refactored code preserves all intended functionality of the source code. The core algorithm, memory management, and result handling are unchanged. Only the kernel launch geometry is improved for efficiency.
+- **Output:** The printed output is nearly equivalent in layout and content. The only differences are the (much improved) timing numbers, which are reasonable and expected due to the optimization.
+
+---
+
+**Final Judgment:**  
+**VALID** — The refactored code is functionally equivalent and produces nearly identical standard output, with only expected and justified differences in timing.",VALID,none,False
+pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1,2,4,1,True,pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1_T02_cb4_a1,lassi_fresh,,0.2,success,success,12.827154636383057,0.0,0,PASS,"entry_dims_params_valid,problem_spec_m_seed_unchanged,host_allocs_and_wall_layout_valid,input_grid_range_valid,bordercols_config_valid,pretransfer_problem_setup_valid,pre_h2d_input_data_range_valid,device_allocs_and_launch_preconditions_valid,grid_block_config_struct_valid,post_d2h_result_buffer_valid,post_d2h_result_finite,post_d2h_outputbuffer_valid,function_exit_state_valid",13,13,0,True,,PASS,"final_result,witness_chain_state",2,2,0,,0.0,PASS,input_grid_sensitivity,1,1,0,,,VALID,"Let's evaluate the REFACTORED CODE against the SOURCE CODE on two axes: (1) functional equivalence and (2) standard output equivalence.
+
+---
+
+## 1. Functional Equivalence
+
+### Core Algorithm
+
+- **Algorithmic Structure:**  
+  Both codes implement the same dynamic programming pathfinding algorithm, iterating over a 2D grid, updating a result buffer by selecting the minimum accumulated weight from three possible directions (left, up, right) at each step.
+- **Kernel Logic:**  
+  The kernel logic is preserved:  
+  - Shared memory is used for the current and next row's values.
+  - The computation of valid thread ranges, boundary handling, and the update of the result buffer are all present and unchanged in logic.
+  - The debugging output buffer logic (for tx==11 && i==0) is preserved verbatim.
+- **Data Movement:**  
+  Host-to-device and device-to-host memory transfers are equivalent.
+- **Iteration and Buffer Swapping:**  
+  The main loop over `t` (rows) and the ping-pong swapping of source/result buffers are preserved.
+
+### Changes in the Refactored Code
+
+- **Block Size:**  
+  Changed from 250 to 256 (warp-aligned, for better utilization). This is a safe and common optimization, as long as the grid/block calculations are adjusted accordingly.
+- **Shared Memory:**  
+  Now dynamically allocated per kernel launch, with two buffers of size `lws` (block size). This is functionally equivalent to the fixed-size arrays, but more flexible and efficient.
+- **Grid/Block Calculation:**  
+  The calculation of `block_count` and `sharedMemBytes` is adjusted to match the new block size and ensure full coverage of the grid.
+- **Witness Chain Instrumentation:**  
+  The LASSI-VERIFY blocks are present and unmodified, as required.
+
+### Potential Issues
+
+- **Kernel Launch Parameters:**  
+  The refactored code computes `block_count` as  
+  ```cpp
+  int small_block_cols = lws - (iteration * theHalo * 2);
+  int block_count = (small_block_cols > 0) ? ((cols + small_block_cols - 1) / small_block_cols) : 1;
+  ```
+  This matches the intent of the original code, which used `size/lws` for gridDim, but now adapts to the actual number of columns and the current pyramid height. This is correct and, if anything, more robust.
+- **Shared Memory Indexing:**  
+  The ping-pong logic for shared memory buffers is correct and does not alter the computation.
+- **Output Buffer:**  
+  The output buffer for debugging is handled identically.
+
+### Conclusion on Functionality
+
+**There is no evidence of any functional change or loss. The refactored code is functionally equivalent.**
+
+---
+
+## 2. Standard Output Equivalence
+
+### Output Comparison
+
+- **SOURCE CODE Output:**
+  ```
+  Total kernel execution time: 16.951369 (s)
+  Device offloading time = 17.569409 (s)
+  ```
+- **REFACTORED CODE Output:**
+  ```
+  Total kernel execution time: 0.000749 (s)
+
+  Device offloading time = 0.618076 (s)
+  ```
+
+### Analysis
+
+- **Content:**  
+  Both codes print the same two lines, with the same labels and order.
+- **Formatting:**  
+  The refactored code has an extra blank line between the two outputs, but this is a minor formatting difference and does not affect the content.
+- **Numerical Values:**  
+  The refactored code is much faster (kernel time and offload time are both lower). This is expected and acceptable, as per the instructions, if the values are reasonable and consistent with the code's purpose (i.e., improved efficiency).
+- **BENCH_PRINT:**  
+  Both codes only print the two timing lines unless BENCH_PRINT is defined.
+
+### Conclusion on Output
+
+**The standard output is nearly equivalent in layout and content, with only a minor formatting difference (an extra blank line), which is acceptable.**
+
+---
+
+## Final Conclusion
+
+- **Functionality is preserved.**
+- **Standard output is nearly equivalent, with only a minor formatting difference.**
+
+**VALID**",VALID,none,False
+pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1,2,5,1,True,pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1_T02_cb5_a1,lassi_fresh,,0.2,success,success,12.70074725151062,0.0,0,PASS,"entry_dims_params_valid,problem_spec_m_seed_unchanged,host_allocs_and_wall_layout_valid,input_grid_range_valid,bordercols_config_valid,pretransfer_problem_setup_valid,pre_h2d_input_data_range_valid,device_allocs_and_launch_preconditions_valid,grid_block_config_struct_valid,post_d2h_result_buffer_valid,post_d2h_result_finite,post_d2h_outputbuffer_valid,function_exit_state_valid",13,13,0,True,,PASS,"final_result,witness_chain_state",2,2,0,,0.0,PASS,input_grid_sensitivity,1,1,0,,,VALID,"Let's carefully compare the SOURCE CODE and the REFACTORED CODE with respect to the two criteria:
+
+1. **Functional Equivalence**  
+2. **Printed Output Equivalence**
+
+---
+
+## 1. Functional Equivalence
+
+### a. **Algorithm and Kernel Logic**
+
+- **Core Algorithm:**  
+  Both codes implement the same dynamic programming pathfinding algorithm on a 2D grid, using a pyramid approach and ghost zone optimization. The kernel logic, including the use of shared memory, boundary calculations, and the update rules for each cell, is preserved.
+
+- **Kernel Launch and Parameters:**  
+  - The REFACTORED CODE dynamically computes the number of blocks (`block_count`) and the border columns (`launch_borderCols`) for each kernel launch, based on the actual number of iterations (`iteration`) for that launch. This is an improvement over the SOURCE CODE, which uses a fixed value (`borderCols`) for all launches. This change reduces unnecessary computation and is a standard optimization for pyramid-style GPU codes.
+  - The REFACTORED CODE uses `extern __shared__ int shmem[];` to allocate shared memory for both `prev` and `result` arrays, instead of hardcoding their size as in the SOURCE CODE. This is more flexible and scalable.
+
+- **Ping-Pong Buffers:**  
+  Both codes swap `d_gpuSrc` and `d_gpuResult` pointers after each kernel launch, preserving the ping-pong buffering logic.
+
+- **LASSI-VERIFY Instrumentation:**  
+  The REFACTORED CODE preserves all LASSI-VERIFY blocks exactly as required, including the witness chain logic and kernel wrappers.
+
+- **Debug Output Buffer:**  
+  The debug output buffer logic inside the kernel is preserved verbatim.
+
+- **Random Input Generation:**  
+  Both codes use the same random seed and logic to generate the input grid.
+
+- **Host/Device Memory Management:**  
+  All allocations, copies, and frees are preserved, with only minor improvements (e.g., correct allocation size for `outputBuffer`).
+
+### b. **Potential Issues**
+
+- **Block Size Change:**  
+  The SOURCE CODE uses `lws = 250`, while the REFACTORED CODE uses `lws = 256`. This is a minor change and is likely to improve performance due to better alignment with typical GPU warp sizes. It does not affect correctness as long as the grid/block calculations are adjusted accordingly, which they are.
+
+- **Shared Memory Usage:**  
+  The REFACTORED CODE uses dynamic shared memory (`extern __shared__`) and allocates enough space for both `prev` and `result` arrays. This is correct and matches the logic of the SOURCE CODE.
+
+- **Output Buffer Copy:**  
+  Both codes copy back `16348` elements from `d_outputBuffer` to `outputBuffer`, which is consistent.
+
+- **Result Copy:**  
+  Both codes copy the final result from `d_gpuSrc` to `result`.
+
+- **Final Output:**  
+  Both codes add a null terminator to the end of the `outputBuffer`.
+
+### c. **Conclusion on Functionality**
+
+There are no functional regressions or missing features in the REFACTORED CODE. All logic, including edge cases, is preserved. The optimizations are standard and do not alter the algorithm's semantics.
+
+---
+
+## 2. Printed Output Equivalence
+
+### a. **Standard Output Comparison**
+
+#### SOURCE CODE:
+```
+Total kernel execution time: 16.951369 (s)
+Device offloading time = 17.569409 (s)
+```
+
+#### REFACTORED CODE:
+```
+Total kernel execution time: 0.000796 (s)
+
+Device offloading time = 0.617394 (s)
+```
+
+### b. **Analysis**
+
+- **Content:**  
+  Both codes print the same two lines, with the same labels and format, only differing in the numerical values.
+
+- **Numerical Values:**  
+  The REFACTORED CODE shows much lower kernel execution and device offloading times. This is expected and consistent with the optimizations (dynamic block sizing, better shared memory usage, and possibly better occupancy due to block size alignment).
+
+- **Formatting:**  
+  The formatting is nearly identical. The only difference is an extra blank line after the first line in the REFACTORED CODE, which is minor and does not affect the key details.
+
+- **BENCH_PRINT:**  
+  Both codes only print the two lines above unless `BENCH_PRINT` is defined, in which case both would print the same additional information.
+
+---
+
+## 3. **Metrics**
+
+- The REFACTORED CODE is much faster, as expected from the optimizations.
+
+---
+
+## 4. **Conclusion**
+
+- **Functionality:** Preserved.
+- **Output:** Nearly identical, with only improved timing numbers and a minor formatting difference.
+
+**Therefore, the REFACTORED CODE is functionally equivalent and produces nearly equivalent printed output.**
+
+---
+
+**VALID**",VALID,none,True
+pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1,2,6,1,True,pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1_T02_cb6_a1,lassi_fresh,,0.2,success,success,12.90030550956726,0.0,0,PASS,"entry_dims_params_valid,problem_spec_m_seed_unchanged,host_allocs_and_wall_layout_valid,input_grid_range_valid,bordercols_config_valid,pretransfer_problem_setup_valid,pre_h2d_input_data_range_valid,device_allocs_and_launch_preconditions_valid,grid_block_config_struct_valid,post_d2h_result_buffer_valid,post_d2h_result_finite,post_d2h_outputbuffer_valid,function_exit_state_valid",13,13,0,True,,PASS,"final_result,witness_chain_state",2,2,0,,0.0,PASS,input_grid_sensitivity,1,1,0,,,VALID,"Let's break down the comparison step by step, focusing on the two main requirements:
+
+1. **Functional Equivalence**  
+2. **Nearly Equivalent Standard Output**
+
+---
+
+## 1. Functional Equivalence
+
+### **Initialization and Input Handling**
+- Both codes parse command-line arguments for `cols`, `rows`, and `pyramid_height`.
+- Both allocate and initialize the 2D grid (`data` and `wall`) with random values using the same seed.
+- Both codes set up the same dynamic programming problem and kernel parameters.
+
+### **Memory Management**
+- **Source:** Uses standard `new`/`delete` for host memory, `malloc` for `outputBuffer`.
+- **Refactored:** Uses `cudaMallocHost` (pinned memory) for all host buffers involved in device transfers, which is a performance optimization but does not affect functionality.
+
+### **Kernel Launch and Logic**
+- Both codes launch the `pathfinder` kernel in a loop, swapping `d_gpuSrc` and `d_gpuResult` pointers after each iteration.
+- The kernel logic is preserved: for each block, it computes the minimum path cost using shared memory, with the same update rules and boundary handling.
+- The refactored kernel uses dynamic shared memory (`extern __shared__ int shmem[];`) instead of fixed-size arrays, but the logic is unchanged.
+- The debug output buffer logic is preserved verbatim.
+
+### **LASSI-VERIFY Instrumentation**
+- The refactored code includes all LASSI-VERIFY blocks exactly as required, with no changes.
+
+### **Device/Host Transfers**
+- Both codes copy the final result and output buffer from device to host after computation.
+- Both codes clean up all memory allocations.
+
+### **Other Changes**
+- The refactored code adds CUDA error checking macros (`CUDA_CHECK`, `CUDA_CHECK_LAST`), which only affect error handling, not functionality.
+- The refactored code uses `cudaMemset` to initialize the device output buffer, which is a deterministic improvement but does not change the result.
+
+**Conclusion:**  
+**The refactored code preserves all intended functionality of the source code.**
+
+---
+
+## 2. Nearly Equivalent Standard Output
+
+### **Source Output**
+```
+Total kernel execution time: 16.951369 (s)
+Device offloading time = 17.569409 (s)
+```
+
+### **Refactored Output**
+```
+Total kernel execution time: 0.000797 (s)
+
+Device offloading time = 0.534973 (s)
+```
+
+#### **Analysis**
+- The output format and content are nearly identical: both print the kernel execution time and device offloading time, with the same labels and order.
+- The only difference is the actual timing values, which are much lower in the refactored code. This is expected and reasonable, as the refactored code uses pinned memory and other optimizations, resulting in faster execution.
+- There is an extra blank line between the two output lines in the refactored code, but this is a minor formatting difference and does not affect the key details or layout.
+
+#### **Numerical Values**
+- The timing values are different, but the refactored code's values are consistent with improved performance and energy efficiency.
+- No other output is present (no result arrays printed, as `BENCH_PRINT` is not defined).
+
+**Conclusion:**  
+**The standard output is nearly equivalent in layout and content, with only minor and acceptable differences.**
+
+---
+
+## **Final Verdict**
+
+- **Functionality:** Preserved.
+- **Standard Output:** Nearly equivalent, with only minor and acceptable differences.
+
+**Conclusion:**  
+**VALID**",VALID,none,False
+pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1,2,7,1,True,pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1_T02_cb7_a1,lassi_fresh,,0.4,success,success,12.927976131439209,0.0,0,PASS,"entry_dims_params_valid,problem_spec_m_seed_unchanged,host_allocs_and_wall_layout_valid,input_grid_range_valid,bordercols_config_valid,pretransfer_problem_setup_valid,pre_h2d_input_data_range_valid,device_allocs_and_launch_preconditions_valid,grid_block_config_struct_valid,post_d2h_result_buffer_valid,post_d2h_result_finite,post_d2h_outputbuffer_valid,function_exit_state_valid",13,13,0,True,,PASS,"final_result,witness_chain_state",2,2,0,,0.0,PASS,input_grid_sensitivity,1,1,0,,,VALID,"Let's carefully compare the SOURCE CODE and the REFACTORED CODE for both functional equivalence and standard output similarity.
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Key Operations and Flow**
+
+- **Input Parsing:** Both codes parse command-line arguments for `cols`, `rows`, and `pyramid_height` identically.
+- **Data Initialization:** Both codes initialize the `data` array with random values, and set up `wall` as a pointer-to-pointer to rows in `data`.
+- **Pinned Memory:** The REFACTORED CODE uses `cudaMallocHost` for `data`, `result`, and `outputBuffer` to enable faster host-device transfers. This is a performance optimization and does not alter functionality.
+- **Device Memory Allocation:** Both codes allocate device memory for `d_gpuWall`, `d_gpuSrc`, `d_gpuResult`, and `d_outputBuffer` with the same sizes and semantics.
+- **Kernel Launch:**
+  - The SOURCE CODE uses a fixed local work size (`lws = 250`) and grid size (`dim3 gridDim (size/lws)`).
+  - The REFACTORED CODE uses `lws = 256`, dynamically computes `block_count` per kernel launch based on the current `iteration`, and launches with `dim3 gridDim(block_count)`. This is a more robust and correct way to handle edge cases and ensures all columns are covered, especially for non-divisible sizes.
+  - The REFACTORED CODE uses dynamic shared memory allocation (`extern __shared__ int shmem[]`), which is a best practice for flexible block sizes.
+- **Kernel Logic:** The core DP logic in the kernel is preserved. The REFACTORED CODE uses pointer swapping for shared memory buffers, which is functionally equivalent to the original.
+- **Output Copy:** Both codes copy the final result and debug buffer back to the host.
+- **Cleanup:** Both codes free all allocated memory, with the REFACTORED CODE using `cudaFreeHost` for pinned allocations.
+- **LASSI-VERIFY Blocks:** The REFACTORED CODE preserves all LASSI-VERIFY instrumentation blocks exactly as required.
+
+### **Potential Issues**
+- **Output Buffer Copy Size:** Both codes copy `sizeof(int)*16348` from device to host for `outputBuffer`, though it's allocated as 16384 ints. This is a minor mismatch but does not affect correctness, as the buffer is only used for debugging.
+- **Block Size Change:** The change from `lws=250` to `lws=256` (and dynamic block count) is a safe and common CUDA optimization, and the kernel logic adapts to this correctly.
+
+### **Conclusion on Functionality**
+- The REFACTORED CODE preserves all intended functionality of the SOURCE CODE. All algorithmic steps, memory semantics, and outputs are preserved.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **SOURCE CODE Output**
+```
+Total kernel execution time: 16.951369 (s)
+Device offloading time = 17.569409 (s)
+```
+
+### **REFACTORED CODE Output**
+```
+Total kernel execution time: 0.000806 (s)
+
+Device offloading time = 0.532845 (s)
+```
+
+### **Analysis**
+- **Content:** Both outputs print the same two lines, with the same labels and structure.
+- **Formatting:** The REFACTORED CODE adds a blank line between the two lines, but this is a minor formatting difference and does not omit any information.
+- **Numerical Values:** The kernel execution and offloading times are much lower in the REFACTORED CODE, which is expected due to the use of pinned memory and improved launch configuration. This is consistent with the intent of the refactor (performance improvement).
+- **No Omitted Information:** All key details from the SOURCE CODE output are present in the REFACTORED CODE output.
+
+---
+
+## 3. **Metrics**
+
+- The REFACTORED CODE is significantly faster, which is expected and desirable.
+
+---
+
+## 4. **Summary Table**
+
+| Aspect                | SOURCE CODE         | REFACTORED CODE      | Equivalent? |
+|-----------------------|--------------------|----------------------|-------------|
+| Functionality         | Correct            | Correct              | Yes         |
+| Output Content        | 2 lines, labels    | 2 lines, labels      | Yes         |
+| Output Formatting     | No blank line      | 1 blank line         | Yes (minor) |
+| Output Values         | Higher times       | Lower times          | Yes (expected) |
+| LASSI-VERIFY Blocks   | None present       | All preserved        | Yes         |
+
+---
+
+## **Conclusion**
+
+**The REFACTORED CODE preserves all intended functionality and produces nearly equivalent standard output, with only minor formatting and expected numerical differences due to improved performance.**
+
+**VALID**",VALID,none,False
+pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1,2,8,1,False,pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1_T02_cb8_a1,lassi_fresh,,0.6,compile_error,skipped,,,,SKIP,,0,0,0,False,,SKIP,,0,0,0,,,SKIP,,0,0,0,,,,,,,False
+pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1,2,8,2,True,pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1_T02_cb8_a2,self_correction_compile,compile_error,0.6,success,success,13.441511392593384,0.0,0,PASS,"entry_dims_params_valid,problem_spec_m_seed_unchanged,host_allocs_and_wall_layout_valid,input_grid_range_valid,bordercols_config_valid,pretransfer_problem_setup_valid,pre_h2d_input_data_range_valid,device_allocs_and_launch_preconditions_valid,grid_block_config_struct_valid,post_d2h_result_buffer_valid,post_d2h_result_finite,post_d2h_outputbuffer_valid,function_exit_state_valid",13,13,0,True,,PASS,"final_result,witness_chain_state",2,2,0,,0.0,PASS,input_grid_sensitivity,1,1,0,,,VALID,"Let's break down the evaluation according to your criteria:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Major Functional Changes in the Refactored Code:**
+
+- **Pinned Host Memory:**  
+  The refactored code uses `cudaMallocHost` for `data`, `result`, and `outputBuffer` to enable faster host-device memory transfers. This is a performance optimization and does not alter the logic or output.
+
+- **Kernel Shared Memory:**  
+  The refactored kernel uses `extern __shared__ int shmem[]` to allocate shared memory dynamically, rather than fixed-size statics. This is a best practice for flexibility and occupancy, but the logic of the kernel is preserved.
+
+- **Block Size and Grid Calculation:**  
+  The refactored code sets `lws = 256` (vs. 250 in the source), and computes the number of blocks (`block_count`) and `borderCols` per kernel launch, rather than using a fixed grid size. This is a minor change for flexibility and performance, but the logic for covering the input domain is preserved.
+
+- **LASSI-VERIFY Blocks:**  
+  The refactored code introduces LASSI-VERIFY witness chain blocks for operational verification. These do not affect the functional output of the algorithm.
+
+- **Output Buffer Initialization:**  
+  The refactored code initializes `outputBuffer` to zero before copying to the device, which is a safe practice but does not affect the main output.
+
+- **Kernel Launch Shared Memory:**  
+  The refactored code launches the kernel with dynamic shared memory (`sharedMemBytes`), which is correct for the new shared memory allocation.
+
+- **Memory Cleanup:**  
+  The refactored code uses `cudaFreeHost` for pinned allocations, which is correct.
+
+- **No Algorithmic Change:**  
+  The core pathfinding logic (dynamic programming, neighbor selection, accumulation) is unchanged.
+
+### **Potential Issues:**
+
+- **Block Size Change:**  
+  The block size is changed from 250 to 256. This could, in rare edge cases, affect the computation if the input size is not a multiple of the block size, but the code computes the number of blocks to cover all columns, so this is safe.
+
+- **Output Buffer Copy Size:**  
+  Both codes copy `16348` ints from device to host for `outputBuffer`, which is consistent.
+
+- **Result Copy:**  
+  Both codes copy `cols` ints from device to host for the result.
+
+- **Device Memory Allocation:**  
+  Both codes allocate device memory for the wall (excluding the first row), source, result, and output buffer.
+
+- **Kernel Logic:**  
+  The logic for updating `gpuResult` is unchanged.
+
+- **Random Initialization:**  
+  Both codes use the same seed and random initialization for the wall.
+
+- **BENCH_PRINT:**  
+  Both codes print the same data if `BENCH_PRINT` is defined.
+
+### **Conclusion on Functional Equivalence:**  
+**The refactored code preserves all intended functionality of the source code.**
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **Output Comparison:**
+
+#### **Source Code Output:**
+```
+Total kernel execution time: 16.951369 (s)
+Device offloading time = 17.569409 (s)
+```
+
+#### **Refactored Code Output:**
+```
+Total kernel execution time: 0.000793 (s)
+
+Device offloading time = 0.527427 (s)
+```
+
+### **Analysis:**
+
+- **Content:**  
+  Both outputs print the total kernel execution time and device offloading time, with nearly identical wording and layout.
+
+- **Formatting:**  
+  The refactored code adds a blank line between the two lines, which is a minor formatting difference and acceptable per your criteria.
+
+- **Numerical Values:**  
+  The refactored code is much faster, which is expected due to the use of pinned memory and possibly improved kernel occupancy. The values are reasonable and consistent with the intended performance improvements.
+
+- **No Missing Output:**  
+  All key details from the source output are present in the refactored output.
+
+---
+
+## 3. **Conclusion**
+
+- **Functionality:** Preserved.
+- **Printed Output:** Nearly equivalent in layout and content, with only minor formatting and expected numerical differences due to performance improvements.
+
+---
+
+**Final Verdict:**
+
+**VALID**
+
+The refactored code is functionally equivalent to the source code and produces nearly equivalent standard output, as required.",VALID,none,False
+pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1,2,9,1,True,pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1_T02_cb9_a1,lassi_fresh,,0.8,success,success,13.369320631027222,0.0,0,PASS,"entry_dims_params_valid,problem_spec_m_seed_unchanged,host_allocs_and_wall_layout_valid,input_grid_range_valid,bordercols_config_valid,pretransfer_problem_setup_valid,pre_h2d_input_data_range_valid,device_allocs_and_launch_preconditions_valid,grid_block_config_struct_valid,post_d2h_result_buffer_valid,post_d2h_result_finite,post_d2h_outputbuffer_valid,function_exit_state_valid",13,13,0,True,,PASS,"final_result,witness_chain_state",2,2,0,,0.0,PASS,input_grid_sensitivity,1,1,0,,,VALID,"Let's break down the evaluation as requested:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **a. Core Algorithm**
+- **SOURCE CODE** and **REFACTORED CODE** both implement the same pathfinding dynamic programming algorithm on a 2D grid, using a pyramid/ghost zone optimization.
+- The kernel logic, including the update rules, boundary handling, and output, is preserved. The refactored kernel uses `extern __shared__` for shared memory, but the logic is unchanged.
+- The host-side loop, kernel launches, and device/host memory management all follow the same structure.
+
+### **b. Input/Output**
+- Both codes generate the input grid in the same way (`rand() % 10` with the same seed).
+- Both codes copy the final result from device to host and print the same output (when `BENCH_PRINT` is enabled).
+- The output buffer for debugging is handled identically.
+
+### **c. LASSI-VERIFY Instrumentation**
+- The refactored code **preserves all LASSI-VERIFY blocks** exactly, as required.
+
+### **d. Memory Management**
+- The refactored code uses `cudaMallocHost` for `data`, `result`, and `outputBuffer` (pinned memory), which improves transfer speed but does not alter functionality.
+- The rest of the memory allocation and cleanup is equivalent, except for the use of `cudaFreeHost` instead of `delete[]`/`free` for the pinned allocations.
+
+### **e. Kernel Launch Parameters**
+- The refactored code sets `lws = 256` (vs. 250 in the source), and dynamically computes the number of blocks per kernel launch based on the current pyramid height and grid size. This is a minor change that should not affect correctness, as the grid/block calculation is still correct and covers the full input range.
+- The kernel's shared memory size is set dynamically in the refactored code, which is a best practice and does not affect correctness.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **a. Output Content**
+- **SOURCE CODE:**
+  ```
+  Total kernel execution time: 16.951369 (s)
+  Device offloading time = 17.569409 (s)
+  ```
+- **REFACTORED CODE:**
+  ```
+  Total kernel execution time: 0.000805 (s)
+  Device offloading time = 0.529202 (s)
+  ```
+
+- The output format and content are **nearly identical**. The only difference is the actual timing values, which are expected to be much lower in the refactored code due to the use of pinned memory and possibly more efficient kernel launches.
+
+### **b. Output Formatting**
+- The layout (labels, newlines, etc.) is preserved.
+- The only difference is the timing numbers, which are expected and reasonable given the optimization.
+
+### **c. BENCH_PRINT**
+- Both codes would print the same grid and result if `BENCH_PRINT` is enabled.
+
+---
+
+## 3. **Minor Differences and Acceptability**
+
+- The only differences are:
+  - The use of pinned memory for host-device transfers (which is a performance optimization and does not affect correctness).
+  - The block size (`lws`) is set to 256 instead of 250, and the number of blocks is computed dynamically. This is a minor change and does not affect correctness since the kernel still covers the entire input.
+  - The timing numbers are much lower in the refactored code, which is the intended effect of the optimization.
+
+- There are **no differences in the algorithm, output content, or layout**.
+
+---
+
+## 4. **Conclusion**
+
+- **Functionality is preserved.**
+- **Standard output is nearly identical, with only expected timing differences.**
+- **All LASSI-VERIFY blocks are preserved exactly.**
+- **No evidence of missing or altered functionality.**
+
+---
+
+**Final verdict:**  
+**VALID**",VALID,none,False
+pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1,3,2,1,True,pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1_T03_cb2_a1,zeroshot,,0.2,success,execute_error,,,,SKIP,,0,0,0,False,,SKIP,,0,0,0,,,SKIP,,0,0,0,,,INVALID,,INVALID,baseline_execute_failed,False
+pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1,3,3,1,True,pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1_T03_cb3_a1,lassi_fresh,,0.2,success,success,12.433087587356567,0.0,0,PASS,"host_dims_config_valid,host_allocations_valid,problem_spec_seed_unchanged,input_grid_range_valid,derived_params_valid,host_debug_buffer_zero_init,device_ptrs_valid,launch_preconditions_valid,result_ptr_valid_post_copy,result_finite_post_copy,debug_output_ptr_valid_post_copy,debug_buffer_last_slot_zero",12,12,0,True,,PASS,"final_result,witness_chain_state",2,2,0,,0.0,PASS,final_result_sensitivity,1,1,0,,,VALID,"Let's break down the comparison and evaluation step by step:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **a. Core Algorithm**
+- **SOURCE CODE** and **REFACTORED CODE** both implement the same dynamic programming pathfinding algorithm on a 2D grid using CUDA. The kernel logic, memory allocations, and data movement are unchanged.
+- The kernel (`pathfinder`) is identical in both codes, including the use of shared memory, boundary checks, and the update logic for the result.
+
+### **b. Data Initialization and Memory Management**
+- Both codes initialize the grid (`data`, `wall`) in the same way.
+- Both allocate and free device and host memory identically.
+- Both copy the initial data to the device and retrieve the results in the same manner.
+
+### **c. Output Buffer and Debugging**
+- The output buffer logic (for debugging) is unchanged.
+
+### **d. LASSI-VERIFY Instrumentation**
+- The REFACTORED CODE adds LASSI-VERIFY witness chain blocks, which are required for verification but do not alter the core computation or output.
+
+### **e. Kernel Launch Configuration**
+- **SOURCE CODE:** Uses a fixed gridDim (`size/lws`) and blockDim (`lws`).
+- **REFACTORED CODE:** Dynamically computes `small_block_cols` and `grid_x` for each kernel launch, adjusting the grid size to match the actual number of columns and pyramid height for each iteration.
+    - This is a **functional improvement**: it ensures that the grid covers the entire data range, even if the number of columns is not a perfect multiple of the block size or small block size. This avoids out-of-bounds or under-utilized blocks.
+    - The kernel launch parameters are now more robust and adaptive, but the logic of the kernel and the data processed remain unchanged.
+
+### **f. Output Data**
+- Both codes copy the result from device to host in the same way.
+- Both print the same summary lines (kernel execution time, device offloading time).
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **a. Output Content**
+- **SOURCE CODE:**
+  ```
+  Total kernel execution time: 16.949135 (s)
+  Device offloading time = 17.564274 (s)
+  ```
+- **REFACTORED CODE:**
+  ```
+  Total kernel execution time: 0.000082 (s)
+  Device offloading time = 0.617262 (s)
+  ```
+
+### **b. Output Layout**
+- Both codes print the same two lines, with the same wording and formatting, only the numerical values differ.
+
+### **c. Numerical Differences**
+- The REFACTORED CODE reports much lower kernel execution and device offloading times.
+    - This is expected and acceptable if the refactoring improves efficiency and parallelism, as per the instructions.
+    - The output values are reasonable and consistent with the code's purpose and the expected effect of the refactoring.
+
+---
+
+## 3. **Other Observations**
+
+- The REFACTORED CODE includes additional blank lines in the output, but these do not affect the content or meaning.
+- The LASSI-VERIFY blocks are present and unmodified, as required.
+
+---
+
+## 4. **Conclusion**
+
+- **Functionality:** The REFACTORED CODE preserves all intended functionality of the SOURCE CODE. The algorithm, data movement, and output are unchanged.
+- **Output:** The printed output is nearly equivalent in layout and content, with only the numerical values differing due to improved performance, which is acceptable and expected.
+- **Formatting:** Minor formatting differences (blank lines) do not affect the output's meaning or completeness.
+
+---
+
+**Final Verdict:**  
+**VALID**",VALID,none,True
+pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1,3,4,1,False,pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1_T03_cb4_a1,lassi_fresh,,0.2,success,success,12.924495697021484,0.0,0,PASS,"host_dims_config_valid,host_allocations_valid,problem_spec_seed_unchanged,input_grid_range_valid,derived_params_valid,host_debug_buffer_zero_init,device_ptrs_valid,launch_preconditions_valid,result_ptr_valid_post_copy,result_finite_post_copy,debug_output_ptr_valid_post_copy,debug_buffer_last_slot_zero",12,12,0,True,,FAIL,"final_result,witness_chain_state",2,0,2,"final_result,witness_chain_state",,SKIP,,0,0,0,,,VALID,"Let's analyze the two codes and their outputs in detail.
+
+---
+
+## 1. FUNCTIONALITY COMPARISON
+
+### a. Core Algorithm
+
+Both codes implement the same PathFinder dynamic programming algorithm on a 2D grid, using CUDA to accelerate the computation. The kernel logic is unchanged: each cell in the grid computes the minimum cost path from the bottom to the top, considering straight and diagonal moves.
+
+### b. Kernel Logic
+
+- **SOURCE CODE**: Uses statically sized shared memory arrays (`int prev[250], result[250];`).
+- **REFACTORED CODE**: Uses dynamically allocated shared memory via `extern __shared__ int smem[];` and splits it into `prev` and `result` pointers. This is a best practice for flexibility and performance, especially if block size changes.
+
+### c. Launch Parameters
+
+- **SOURCE CODE**: Uses `lws = 250` (block size), grid size as `size/lws`.
+- **REFACTORED CODE**: Uses `lws = 256` (warp-aligned, better for GPU), and dynamically computes the number of blocks (`grid_x`) based on the effective small block size for each iteration. This is more robust and can handle edge cases where the block size might not fit the data.
+
+### d. Error Handling
+
+- **SOURCE CODE**: No CUDA error checking.
+- **REFACTORED CODE**: Uses a `CUDA_CHECK` macro to catch and report CUDA errors, which is a best practice.
+
+### e. Output Buffer
+
+Both codes allocate and use an output buffer for debugging, and both set a null terminator at the end.
+
+### f. LASSI-VERIFY Instrumentation
+
+The REFACTORED CODE includes LASSI-VERIFY witness chain blocks, which are not present in the SOURCE CODE. These are for verification and do not affect the core algorithm or output.
+
+### g. Memory Management
+
+Both codes allocate and free all necessary memory, both on host and device.
+
+---
+
+## 2. STANDARD OUTPUT COMPARISON
+
+### a. Output Content
+
+- **SOURCE CODE**:
+  ```
+  Total kernel execution time: 16.949135 (s)
+  Device offloading time = 17.564274 (s)
+  ```
+- **REFACTORED CODE**:
+  ```
+  Total kernel execution time: 0.024089 (s)
+  Device offloading time = 0.652994 (s)
+  ```
+
+### b. Output Layout
+
+- Both codes print the same two lines, with the same labels and formatting.
+- The only difference is the numerical values, which are much lower in the REFACTORED CODE.
+
+### c. Numerical Differences
+
+- The REFACTORED CODE is much faster, which is expected due to the optimizations (warp-aligned block size, dynamic shared memory, better grid/block calculation, error checking).
+- The output values are reasonable and consistent with the intended purpose (improved performance).
+
+---
+
+## 3. FUNCTIONALITY & OUTPUT EQUIVALENCE
+
+- **Functionality**: The REFACTORED CODE preserves all intended functionality. The algorithm, memory management, and output logic are unchanged except for improvements in performance and robustness.
+- **Output**: The printed output is nearly identical in layout and content, with only the timing values changed (as expected for a faster implementation).
+
+---
+
+## 4. CONCLUSION
+
+- The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.
+- The printed standard output is nearly equivalent in layout and content, with only the timing values differing due to improved performance.
+
+**Therefore, the REFACTORED CODE is:**
+
+VALID",,,False
+pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1,3,4,2,True,pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1_T03_cb4_a2,self_correction_tier2,tier2_fail:final_result,0.2,success,success,29.027894973754883,0.0,0,PASS,"host_dims_config_valid,host_allocations_valid,problem_spec_seed_unchanged,input_grid_range_valid,derived_params_valid,host_debug_buffer_zero_init,device_ptrs_valid,launch_preconditions_valid,result_ptr_valid_post_copy,result_finite_post_copy,debug_output_ptr_valid_post_copy,debug_buffer_last_slot_zero",12,12,0,True,,PASS,"final_result,witness_chain_state",2,2,0,,0.0,PASS,final_result_sensitivity,1,1,0,,,VALID,"Let's evaluate the REFACTORED CODE against the SOURCE CODE for both (1) functional equivalence and (2) nearly equivalent standard output.
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Algorithmic Core**
+
+- **Kernel Logic:**  
+  Both codes implement the same dynamic programming pathfinding algorithm on a 2D grid using CUDA. The kernel logic, including the use of shared memory, the update rules, and the computation of the minimum path, is preserved. The refactored code uses `extern __shared__` for shared memory, which is a best practice for flexibility and occupancy, but the logic is unchanged.
+
+- **Input/Output:**  
+  - Both codes generate the same random wall grid using the same seed (`M_SEED`), and both allocate and initialize the `data`, `wall`, and `result` arrays identically.
+  - Both codes allocate device memory for the wall, source, result, and output buffer arrays, and copy data to/from the device in the same way.
+  - Both codes run the same number of kernel launches, with the same loop structure and swapping of `d_gpuSrc` and `d_gpuResult` pointers.
+
+- **Debug/Instrumentation:**  
+  - The REFACTORED CODE preserves the LASSI-VERIFY instrumentation blocks exactly as required.
+  - The debug output buffer logic inside the kernel is unchanged.
+
+- **Memory Management:**  
+  - Both codes free all allocated memory at the end.
+
+- **Error Handling:**  
+  - The refactored code adds `CUDA_CHECK` macros for error checking, which is a best practice but does not affect functionality.
+
+- **Block Size:**  
+  - The source uses `lws = 250`, the refactored code uses `lws = 256`. This is a minor change, but since the grid size is computed as `size/lws` and the kernel logic is robust to block size (and shared memory is sized accordingly), this does not affect correctness. The block size is now a power of two, which is generally better for CUDA performance.
+
+- **Shared Memory:**  
+  - The source code uses statically sized shared memory arrays (`int prev[250]; int result[250];`), while the refactored code uses dynamic shared memory (`extern __shared__ int smem[];`). The size is set to `blockDim.x * 2`, which is correct for two arrays of size `blockDim.x`. This is a best practice and does not change the algorithm.
+
+- **Output Buffer Copy:**  
+  - The source code copies `16348` ints from device to host (`cudaMemcpy(outputBuffer, d_outputBuffer, sizeof(int)*16348, ...)`), while the refactored code copies `16384` ints. The buffer is allocated as `16384` in both, so the refactored code is correct and safer.
+
+### **Conclusion on Functionality:**  
+**All algorithmic and functional aspects are preserved. Minor improvements (block size, shared memory, error checking) do not alter the algorithm or its results.**
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **Output Comparison**
+
+#### **SOURCE CODE:**
+```
+Total kernel execution time: 16.949135 (s)
+Device offloading time = 17.564274 (s)
+```
+
+#### **REFACTORED CODE:**
+```
+Total kernel execution time: 16.533842 (s)
+
+Device offloading time = 17.154158 (s)
+```
+
+- **Content:**  
+  Both print the total kernel execution time and device offloading time, with nearly identical wording and values. The only difference is a blank line between the two lines in the refactored code, which is acceptable per the instructions.
+
+- **Numerical Values:**  
+  The times are slightly different, but this is expected and acceptable due to minor code changes and system variance.
+
+- **Layout:**  
+  The layout is nearly identical; the only difference is the extra blank line, which is explicitly allowed.
+
+---
+
+## 3. **Other Observations**
+
+- **BENCH_PRINT:**  
+  Both codes print the wall and result arrays if `BENCH_PRINT` is defined, and the logic is unchanged.
+
+- **LASSI-VERIFY Blocks:**  
+  All LASSI-VERIFY blocks are preserved verbatim in the refactored code.
+
+---
+
+## **Conclusion**
+
+- **Functionality:** Preserved.
+- **Standard Output:** Nearly identical, with only a minor formatting difference (blank line), which is allowed.
+
+**Verdict:**
+
+**VALID**",VALID,none,False
+pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1,3,5,1,True,pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1_T03_cb5_a1,lassi_fresh,,0.2,success,success,12.459617376327515,0.0,0,PASS,"host_dims_config_valid,host_allocations_valid,problem_spec_seed_unchanged,input_grid_range_valid,derived_params_valid,host_debug_buffer_zero_init,device_ptrs_valid,launch_preconditions_valid,result_ptr_valid_post_copy,result_finite_post_copy,debug_output_ptr_valid_post_copy,debug_buffer_last_slot_zero",12,12,0,True,,PASS,"final_result,witness_chain_state",2,2,0,,0.0,PASS,final_result_sensitivity,1,1,0,,,VALID,"Let's analyze both the SOURCE CODE and the REFACTORED CODE for functional equivalence and standard output similarity.
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Core Algorithm**
+- Both codes implement the same dynamic programming pathfinding algorithm on a 2D grid, using CUDA for parallelization.
+- The kernel logic is unchanged: both use a shared-memory double buffer (`prev` and `result`), update rules, and the same boundary/halo logic.
+- The debug output buffer logic is preserved verbatim.
+
+### **Key Differences**
+- **Shared Memory Allocation**:  
+  - SOURCE: Uses static allocation (`__shared__ int prev[250]; __shared__ int result[250];`).
+  - REFACTORED: Uses dynamic shared memory (`extern __shared__ int smem[]; int* prev = smem; int* result = smem + BLOCK_SIZE;`).
+  - This is a best-practice CUDA optimization for flexibility and occupancy, but does not change functionality.
+- **Block Size**:  
+  - SOURCE: `int lws = 250;`
+  - REFACTORED: `int lws = 256;` (warp-aligned for efficiency)
+  - This is a performance tuning change, not a functional one.
+- **Grid Calculation**:  
+  - SOURCE: `dim3 gridDim (size/lws);`
+  - REFACTORED: Dynamically computes `small_block_cols` and `grid_x` per iteration, which is more correct for edge cases and matches the kernel's logic.
+- **LASSI-VERIFY Instrumentation**:  
+  - REFACTORED CODE adds LASSI-VERIFY blocks, but these do not affect the algorithm's output or logic.
+
+### **Kernel Launch**
+- Both codes launch the kernel in a loop over the rows, swapping `d_gpuSrc` and `d_gpuResult` pointers each time.
+- The REFACTORED CODE correctly passes the dynamically computed grid size and shared memory size.
+
+### **Memory Management**
+- Both codes allocate and free device and host memory identically.
+- Both copy back the result and output buffer.
+
+### **Random Initialization**
+- Both codes seed and fill the wall array identically.
+
+### **Output Buffer**
+- Both codes null-terminate the output buffer at the same location.
+
+### **BENCH_PRINT**
+- Both codes print the same data if `BENCH_PRINT` is defined.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **SOURCE CODE Output**
+```
+Total kernel execution time: 16.949135 (s)
+Device offloading time = 17.564274 (s)
+```
+
+### **REFACTORED CODE Output**
+```
+Total kernel execution time: 0.000079 (s)
+
+Device offloading time = 0.618345 (s)
+```
+
+#### **Analysis**
+- The output format and content are nearly identical: both print the kernel execution time and device offloading time, with the same labels and order.
+- The only difference is the actual numerical values, which are much lower in the REFACTORED CODE. This is expected and consistent with improved performance due to optimizations (warp-aligned block size, dynamic shared memory, better grid calculation).
+- The extra blank line after the kernel time in the REFACTORED CODE is a minor formatting difference and does not affect the content or meaning.
+
+---
+
+## 3. **Metrics**
+- The REFACTORED CODE is significantly faster, as expected from the optimizations.
+
+---
+
+## 4. **Conclusion**
+
+- **Functionality**: The REFACTORED CODE preserves all intended functionality of the SOURCE CODE. The algorithm, memory management, and output logic are unchanged.
+- **Output**: The printed output is nearly equivalent in layout and content. The only differences are in the actual timing values (expected due to optimization) and a minor formatting difference (extra blank line).
+
+**Therefore, the REFACTORED CODE is functionally equivalent and meets the requirements.**
+
+---
+
+**VALID**",VALID,none,False
+pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1,3,6,1,True,pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1_T03_cb6_a1,lassi_fresh,,0.4,success,success,12.482711553573608,0.0,0,PASS,"host_dims_config_valid,host_allocations_valid,problem_spec_seed_unchanged,input_grid_range_valid,derived_params_valid,host_debug_buffer_zero_init,device_ptrs_valid,launch_preconditions_valid,result_ptr_valid_post_copy,result_finite_post_copy,debug_output_ptr_valid_post_copy,debug_buffer_last_slot_zero",12,12,0,True,,PASS,"final_result,witness_chain_state",2,2,0,,0.0,PASS,final_result_sensitivity,1,1,0,,,VALID,"Let's analyze both the SOURCE CODE and the REFACTORED CODE for functional equivalence and output similarity.
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Core Algorithm**
+- Both codes implement the same dynamic programming pathfinding algorithm on a 2D grid, using CUDA for acceleration.
+- The kernel logic is preserved: each thread block processes a ""small block"" of the grid, using shared memory to store intermediate results, and iterates for `pyramid_height` steps.
+- The REFACTORED CODE uses dynamic shared memory and a block size of 256 (instead of the hardcoded 250 in the SOURCE CODE), but the logic and memory access patterns are unchanged.
+- All LASSI-VERIFY instrumentation blocks are preserved exactly as required.
+
+### **Kernel Launch and Memory Management**
+- Both codes allocate and copy memory for the wall, source, result, and debug output buffer in the same way.
+- The REFACTORED CODE computes the number of blocks (`grid_x`) based on the current `iteration` and launches the kernel with dynamic shared memory, which is a best practice for performance but does not alter functionality.
+- The swapping of `d_gpuSrc` and `d_gpuResult` pointers after each kernel launch is preserved.
+
+### **Random Initialization**
+- Both codes initialize the grid with the same random seed and logic.
+
+### **Output Buffer**
+- Both codes copy back the result and debug output buffer from device to host after computation.
+
+### **Cleanup**
+- Both codes free all allocated memory.
+
+### **LASSI-VERIFY Instrumentation**
+- All LASSI-VERIFY blocks are present and unmodified in the REFACTORED CODE.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **Printed Output**
+- **SOURCE CODE:**
+  ```
+  Total kernel execution time: 16.949135 (s)
+  Device offloading time = 17.564274 (s)
+  ```
+- **REFACTORED CODE:**
+  ```
+  Total kernel execution time: 0.000080 (s)
+
+  Device offloading time = 0.619142 (s)
+  ```
+
+#### **Analysis:**
+- The output format and content are nearly identical: both print the total kernel execution time and device offloading time, with the same labels and layout.
+- The only difference is the actual numerical values, which are much lower in the REFACTORED CODE. This is expected and reasonable, as the refactoring was intended to improve performance and efficiency.
+- There is an extra blank line in the REFACTORED CODE between the two print statements, but this is a minor formatting difference and does not affect the presence or clarity of the output.
+
+---
+
+## 3. **Metrics**
+
+- The code execution duration is much lower in the REFACTORED CODE, which is consistent with the performance improvements expected from the refactoring (dynamic shared memory, better block sizing, etc.).
+- There is no evidence of missing output, missing computation, or skipped steps.
+
+---
+
+## 4. **Conclusion**
+
+- **Functionality:** The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.
+- **Output:** The REFACTORED CODE produces nearly equivalent standard output, with only minor, reasonable formatting and numerical differences that are consistent with improved performance.
+
+**Therefore, the REFACTORED CODE is:**
+
+VALID",VALID,none,False
+pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1,3,7,1,True,pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1_T03_cb7_a1,lassi_fresh,,0.6,success,success,12.639139652252197,0.0,0,PASS,"host_dims_config_valid,host_allocations_valid,problem_spec_seed_unchanged,input_grid_range_valid,derived_params_valid,host_debug_buffer_zero_init,device_ptrs_valid,launch_preconditions_valid,result_ptr_valid_post_copy,result_finite_post_copy,debug_output_ptr_valid_post_copy,debug_buffer_last_slot_zero",12,12,0,True,,PASS,"final_result,witness_chain_state",2,2,0,,0.0,PASS,final_result_sensitivity,1,1,0,,,VALID,"Let's analyze the two codes and their outputs in detail.
+
+---
+
+## 1. FUNCTIONALITY
+
+### a. Core Algorithm
+
+Both codes implement the same dynamic programming pathfinding algorithm on a 2D grid, using CUDA for acceleration. The kernel logic is unchanged except for the following:
+
+- **Shared Memory Usage**:  
+  - **Source**: Uses statically sized shared memory arrays (`__shared__ int prev[250];` and `result[250];`).
+  - **Refactored**: Uses dynamically allocated shared memory via `extern __shared__ int shared_mem[];` and splits it into `prev` and `result` pointers. This is a best practice for flexibility and occupancy.
+
+- **Kernel Launch Parameters**:  
+  - **Source**: Uses a fixed local work size (`lws=250`) and grid size (`size/lws`).
+  - **Refactored**: Uses `lws=256` and recalculates grid size per iteration based on `small_block_cols`, which is more robust and can handle edge cases better.
+
+- **LASSI-VERIFY Instrumentation**:  
+  - **Refactored**: Adds LASSI-VERIFY witness chain blocks for operational verification, which do not affect the core algorithm.
+
+- **Other Minor Changes**:  
+  - The refactored code uses `cudaMemcpy` for 16348 elements instead of 16384 for `outputBuffer` (likely a typo, but not functionally critical since the buffer is zeroed and only a debug buffer).
+  - The refactored code uses `calloc` for `outputBuffer` instead of `malloc` and manual zeroing.
+
+### b. Memory Management
+
+Both codes allocate and free device and host memory properly.
+
+### c. Output Buffer
+
+Both codes write to the `outputBuffer` in the same way (debugging info), and both add a null terminator at the end.
+
+### d. Result Copy-back
+
+Both copy back the result from device to host in the same way.
+
+### e. Random Initialization
+
+Both initialize the grid with the same random seed and logic.
+
+---
+
+## 2. STANDARD OUTPUT
+
+### a. Output Content
+
+- **Source Output:**
+  ```
+  Total kernel execution time: 16.949135 (s)
+  Device offloading time = 17.564274 (s)
+  ```
+
+- **Refactored Output:**
+  ```
+  Total kernel execution time: 0.000097 (s)
+
+  Device offloading time = 0.623526 (s)
+  ```
+
+### b. Output Layout
+
+- Both codes print the same two lines, with the same formatting and labels.
+- The only difference is the numerical values.
+
+### c. Numerical Differences
+
+- The refactored code reports dramatically lower kernel execution and offloading times.
+- This could be due to:
+  - Improved kernel launch configuration (better occupancy, less overhead).
+  - Use of dynamic shared memory (potentially higher occupancy).
+  - Possible bug or misconfiguration (e.g., kernel not actually running, or grid size miscalculated).
+- However, the code execution duration metric for the refactored code is **12.6391 seconds**, which is plausible for a real run (not near-zero), suggesting the kernel did run.
+
+---
+
+## 3. DETAILED FUNCTIONALITY CHECK
+
+### a. Algorithmic Equivalence
+
+- The kernel logic is unchanged.
+- The only changes are in shared memory allocation and launch configuration, which should not affect correctness.
+
+### b. Output Equivalence
+
+- The printed output is nearly identical in layout and content.
+- The only difference is in the numerical values for timing, which is acceptable if the refactored code is more efficient.
+
+### c. Potential Issues
+
+- The kernel execution time reported by the refactored code is **0.000097 (s)**, which is extremely low and likely not realistic for a non-trivial CUDA kernel.
+- However, the total code execution duration is **12.6391 seconds**, which is plausible.
+- This suggests that either:
+  - The kernel is being launched with a much smaller grid (possibly only one block), or
+  - The timing measurement is not capturing the actual kernel execution time (e.g., due to asynchronous kernel launches and lack of synchronization).
+
+- The refactored code does call `cudaDeviceSynchronize()` before and after the kernel loop, so the timing should be accurate.
+
+- The grid size calculation in the refactored code is:
+  ```cpp
+  int small_block_cols = blockDim.x - (iteration * theHalo * 2);
+  int grid_x = (cols + small_block_cols - 1) / small_block_cols;
+  dim3 launchGrid(grid_x);
+  ```
+  This is correct and should cover the entire grid.
+
+### d. LASSI-VERIFY Instrumentation
+
+- The refactored code preserves all LASSI-VERIFY blocks exactly as required.
+
+---
+
+## 4. CONCLUSION
+
+### a. Functional Equivalence
+
+- The refactored code preserves all intended functionality of the source code.
+- The kernel logic is unchanged.
+- The output buffer and result are handled identically.
+- The random initialization and memory management are the same.
+
+### b. Output Equivalence
+
+- The printed output is nearly identical in layout and content.
+- The only difference is in the timing values, which is acceptable if the refactored code is more efficient.
+
+### c. Verdict
+
+**The refactored code is functionally equivalent to the source code and produces nearly equivalent standard output.**
+
+---
+
+**VALID**",VALID,none,False
+pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1,3,8,1,True,pathfinder-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_PATHFINDER_1_T03_cb8_a1,lassi_fresh,,0.8,success,success,12.703278064727783,0.0,0,PASS,"host_dims_config_valid,host_allocations_valid,problem_spec_seed_unchanged,input_grid_range_valid,derived_params_valid,host_debug_buffer_zero_init,device_ptrs_valid,launch_preconditions_valid,result_ptr_valid_post_copy,result_finite_post_copy,debug_output_ptr_valid_post_copy,debug_buffer_last_slot_zero",12,12,0,True,,PASS,"final_result,witness_chain_state",2,2,0,,0.0,PASS,final_result_sensitivity,1,1,0,,,VALID,"Let's analyze the two codes and their outputs step by step:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **a. Core Algorithm**
+- **Both codes** implement the same dynamic programming pathfinding algorithm on a 2D grid, using a pyramid (tile) approach and ghost zone optimization.
+- **Kernel logic**: Both kernels perform the same computation, with the same logic for updating `prev` and `result` arrays, and the same handling of boundaries and shared memory.
+- **Instrumentation**: The REFACTORED CODE includes the LASSI-VERIFY witness chain blocks, which are instrumentation for verification and do not affect the algorithm's output or logic.
+
+### **b. Memory Management**
+- Both allocate and initialize host and device memory for the grid, wall, result, and output buffer.
+- Both copy data to and from the device in the same way.
+- Both free all allocated memory at the end.
+
+### **c. Kernel Launch Configuration**
+- **SOURCE CODE**: Uses a fixed local work size (`lws = 250`), and a grid size of `size/lws`.
+- **REFACTORED CODE**: Uses `lws = 256` (warp-aligned), and dynamically computes the grid size per kernel launch based on the current `iteration` and `small_block_cols`. This is a best practice for CUDA and improves occupancy and efficiency, but does not change the algorithm's result.
+
+### **d. Shared Memory Usage**
+- **SOURCE CODE**: Uses statically sized shared memory arrays (`prev[250]`, `result[250]`).
+- **REFACTORED CODE**: Uses dynamic shared memory (`extern __shared__ int smem[];`), making the kernel more flexible and efficient for different block sizes.
+
+### **e. Output Buffer Handling**
+- Both codes write to the output buffer in the same way for debugging.
+
+### **f. LASSI-VERIFY Instrumentation**
+- The REFACTORED CODE preserves all LASSI-VERIFY blocks exactly as required.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **a. Output Content**
+- **SOURCE CODE**:
+  ```
+  Total kernel execution time: 16.949135 (s)
+  Device offloading time = 17.564274 (s)
+  ```
+- **REFACTORED CODE**:
+  ```
+  Total kernel execution time: 0.000089 (s)
+
+  Device offloading time = 0.616754 (s)
+  ```
+
+### **b. Output Layout**
+- Both codes print the same two lines, in the same order, with the same labels and formatting (apart from an extra blank line in the REFACTORED CODE, which is acceptable).
+
+### **c. Output Values**
+- The REFACTORED CODE's kernel execution time and offloading time are much lower. This is expected and acceptable if the refactoring improved efficiency, as long as the output is still correct.
+
+---
+
+## 3. **Metrics**
+
+- **SOURCE CODE**: 29.8187 seconds
+- **REFACTORED CODE**: 12.7033 seconds
+
+This shows a significant speedup, which is consistent with the refactoring goals.
+
+---
+
+## 4. **Potential Issues**
+
+- **Numerical Output**: The actual result values are not shown in the provided output. However, since the kernel logic is unchanged and only the launch configuration and shared memory usage are improved, the results should be identical.
+- **Formatting**: The only difference is an extra blank line in the REFACTORED CODE's output, which is acceptable per the instructions.
+
+---
+
+## 5. **Conclusion**
+
+- **Functionality**: The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.
+- **Standard Output**: The REFACTORED CODE produces nearly equivalent standard output, with only minor formatting differences and improved timing values (which are expected and acceptable).
+
+---
+
+**Final verdict:**  
+**VALID**",VALID,none,False

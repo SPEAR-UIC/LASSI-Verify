@@ -1,0 +1,975 @@
+{
+  "gpu_health_timeline": [
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 40,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pipeline_start",
+      "timestamp": "2026-07-26T07:30:51",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": "PASS",
+      "compute_test_detail": null,
+      "power_profile": {
+        "power_limit_w": null,
+        "power_default_limit_w": 80,
+        "power_min_limit_w": 5,
+        "power_max_limit_w": 95,
+        "persistence_mode": "Disabled",
+        "max_sm_clock_mhz": 3105,
+        "os_power_profile": "performance",
+        "ac_adapter_online": 1,
+        "battery_capacity_pct": 100
+      },
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pipeline_start] verdict=OK temp=40C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB compute=PASS"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 55,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 0,
+      "power_draw_w": 73,
+      "perf_state": "P1",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "post_source_pre_lassi",
+      "timestamp": "2026-07-26T07:45:49",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": "PASS",
+      "compute_test_detail": null,
+      "power_profile": {
+        "power_limit_w": null,
+        "power_default_limit_w": 80,
+        "power_min_limit_w": 5,
+        "power_max_limit_w": 95,
+        "persistence_mode": "Disabled",
+        "max_sm_clock_mhz": 3105,
+        "os_power_profile": "performance",
+        "ac_adapter_online": 1,
+        "battery_capacity_pct": 100
+      },
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | post_source_pre_lassi] verdict=WARN: throttled (0x4) temp=55C util=100% perf=P1 throttle=0x0000000000000004 mem=18/15947MB compute=PASS"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 50,
+      "util_gpu_pct": 10,
+      "util_mem_pct": 1,
+      "power_draw_w": 65,
+      "perf_state": "P1",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v2",
+      "timestamp": "2026-07-26T07:45:49",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v2] verdict=OK temp=50C util=10% perf=P1 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 46,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 2,
+      "power_draw_w": 28,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v3",
+      "timestamp": "2026-07-26T07:46:28",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v3] verdict=WARN: throttled (0x24) temp=46C util=100% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 40,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 2,
+      "power_draw_w": 14,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v4",
+      "timestamp": "2026-07-26T07:52:38",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v4] verdict=WARN: throttled (0x24) temp=40C util=100% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 39,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v4",
+      "timestamp": "2026-07-26T07:57:36",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v4] verdict=OK temp=39C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 57,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 0,
+      "power_draw_w": 73,
+      "perf_state": "P1",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v5",
+      "timestamp": "2026-07-26T08:01:35",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v5] verdict=WARN: throttled (0x4) temp=57C util=100% perf=P1 throttle=0x0000000000000004 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 41,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 2,
+      "power_draw_w": 15,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v6",
+      "timestamp": "2026-07-26T08:05:11",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v6] verdict=WARN: throttled (0x24) temp=41C util=100% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 40,
+      "util_gpu_pct": 98,
+      "util_mem_pct": 4,
+      "power_draw_w": 20,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v7",
+      "timestamp": "2026-07-26T08:10:33",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v7] verdict=WARN: throttled (0x24) temp=40C util=98% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 40,
+      "util_gpu_pct": 34,
+      "util_mem_pct": 5,
+      "power_draw_w": 14,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v8",
+      "timestamp": "2026-07-26T08:16:54",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v8] verdict=WARN: throttled (0x24) temp=40C util=34% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 40,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 2,
+      "power_draw_w": 19,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v9",
+      "timestamp": "2026-07-26T08:21:05",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v9] verdict=WARN: throttled (0x24) temp=40C util=100% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    }
+  ],
+  "witness_chain_seed": "0x49f1054e3cf1fcb1",
+  "run_llm_judge": true,
+  "tier2_enabled": true,
+  "tier2_tolerance": 1e-06,
+  "tier2_results": [
+    {
+      "code_version": 3,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_result": {
+            "type": "int",
+            "max_magnitude": 1800904257.0,
+            "buffer_size": 100000,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 4,
+      "verdict": "FAIL",
+      "diagnostic": {
+        "verdict": "FAIL",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [
+          {
+            "label": "final_result",
+            "stat": "min",
+            "spec": -1800904257.0,
+            "generated": 618.0,
+            "abs_err": 1800904875.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_result",
+            "stat": "max",
+            "spec": 9.0,
+            "generated": 753.0,
+            "abs_err": 744.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_result",
+            "stat": "mean",
+            "spec": -22410.58426,
+            "generated": 690.98853,
+            "abs_err": 23101.57279,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_result",
+            "stat": "sample[0]",
+            "spec": -1800904257.0,
+            "generated": 708.0,
+            "abs_err": 1800904965.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_result",
+            "stat": "sample[1]",
+            "spec": -440604251.0,
+            "generated": 708.0,
+            "abs_err": 440604959.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_result",
+            "stat": "sample[2]",
+            "spec": 5.0,
+            "generated": 709.0,
+            "abs_err": 704.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_result",
+            "stat": "sample[3]",
+            "spec": 7.0,
+            "generated": 703.0,
+            "abs_err": 696.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_result",
+            "stat": "sample[4]",
+            "spec": 0.0,
+            "generated": 705.0,
+            "abs_err": 705.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_result",
+            "stat": "sample[5]",
+            "spec": 3.0,
+            "generated": 705.0,
+            "abs_err": 702.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_result",
+            "stat": "sample[6]",
+            "spec": 0.0,
+            "generated": 706.0,
+            "abs_err": 706.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_result",
+            "stat": "sample[7]",
+            "spec": 8.0,
+            "generated": 705.0,
+            "abs_err": 697.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_result",
+            "stat": "sample[8]",
+            "spec": 2.0,
+            "generated": 704.0,
+            "abs_err": 702.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_result",
+            "stat": "sample[9]",
+            "spec": 2.0,
+            "generated": 705.0,
+            "abs_err": 703.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_result",
+            "stat": "sample[10]",
+            "spec": 3.0,
+            "generated": 718.0,
+            "abs_err": 715.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_result",
+            "stat": "sample[11]",
+            "spec": 0.0,
+            "generated": 715.0,
+            "abs_err": 715.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_result",
+            "stat": "sample[12]",
+            "spec": 0.0,
+            "generated": 723.0,
+            "abs_err": 723.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_result",
+            "stat": "sample[13]",
+            "spec": 4.0,
+            "generated": 718.0,
+            "abs_err": 714.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_result",
+            "stat": "sample[14]",
+            "spec": 9.0,
+            "generated": 711.0,
+            "abs_err": 702.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_result",
+            "stat": "sample[15]",
+            "spec": 1.0,
+            "generated": 708.0,
+            "abs_err": 707.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_result",
+            "stat": "sample[16]",
+            "spec": 5.0,
+            "generated": 712.0,
+            "abs_err": 707.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_result",
+            "stat": "sample[17]",
+            "spec": 3.0,
+            "generated": 711.0,
+            "abs_err": 708.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_result",
+            "stat": "sample[18]",
+            "spec": 4.0,
+            "generated": 716.0,
+            "abs_err": 712.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_result",
+            "stat": "sample[19]",
+            "spec": 6.0,
+            "generated": 712.0,
+            "abs_err": 706.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_result",
+            "stat": "sample[20]",
+            "spec": 7.0,
+            "generated": 724.0,
+            "abs_err": 717.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_result",
+            "stat": "sample[21]",
+            "spec": 7.0,
+            "generated": 678.0,
+            "abs_err": 671.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_result",
+            "stat": "sample[22]",
+            "spec": 7.0,
+            "generated": 688.0,
+            "abs_err": 681.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_result",
+            "stat": "sample[23]",
+            "spec": 4.0,
+            "generated": 690.0,
+            "abs_err": 686.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_result",
+            "stat": "sample[24]",
+            "spec": 8.0,
+            "generated": 684.0,
+            "abs_err": 676.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_result",
+            "stat": "sample[25]",
+            "spec": 9.0,
+            "generated": 683.0,
+            "abs_err": 674.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_result",
+            "stat": "sample[26]",
+            "spec": 7.0,
+            "generated": 704.0,
+            "abs_err": 697.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_result",
+            "stat": "sample[27]",
+            "spec": 9.0,
+            "generated": 672.0,
+            "abs_err": 663.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_result",
+            "stat": "sample[28]",
+            "spec": 6.0,
+            "generated": 705.0,
+            "abs_err": 699.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_result",
+            "stat": "sample[29]",
+            "spec": 6.0,
+            "generated": 717.0,
+            "abs_err": 711.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "witness_chain_state",
+            "stat": "chain_value_mismatch",
+            "spec": "0x6ba1951e47a44b45",
+            "generated": "0xce3b8a055d051c89",
+            "abs_err": Infinity,
+            "atol": 0.0,
+            "rel_err": Infinity
+          }
+        ],
+        "max_relative_error": null,
+        "summary": "FAIL: 34 discrepancy(ies) found across 2 block(s) compared.\n  [final_result] min: spec=-1800904257.0, generated=618.0, abs_err=1.801e+09 (atol=0.000e+00, rtol=1.0e-06)\n  [final_result] max: spec=9.0, generated=753.0, abs_err=7.440e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_result] mean: spec=-22410.58426, generated=690.98853, abs_err=2.310e+04 (atol=0.000e+00, rtol=1.0e-06)\n  [final_result] sample[0]: spec=-1800904257.0, generated=708.0, abs_err=1.801e+09 (atol=0.000e+00, rtol=1.0e-06)\n  [final_result] sample[1]: spec=-440604251.0, generated=708.0, abs_err=4.406e+08 (atol=0.000e+00, rtol=1.0e-06)\n  [final_result] sample[2]: spec=5.0, generated=709.0, abs_err=7.040e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_result] sample[3]: spec=7.0, generated=703.0, abs_err=6.960e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_result] sample[4]: spec=0.0, generated=705.0, abs_err=7.050e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_result] sample[5]: spec=3.0, generated=705.0, abs_err=7.020e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_result] sample[6]: spec=0.0, generated=706.0, abs_err=7.060e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_result] sample[7]: spec=8.0, generated=705.0, abs_err=6.970e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_result] sample[8]: spec=2.0, generated=704.0, abs_err=7.020e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_result] sample[9]: spec=2.0, generated=705.0, abs_err=7.030e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_result] sample[10]: spec=3.0, generated=718.0, abs_err=7.150e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_result] sample[11]: spec=0.0, generated=715.0, abs_err=7.150e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_result] sample[12]: spec=0.0, generated=723.0, abs_err=7.230e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_result] sample[13]: spec=4.0, generated=718.0, abs_err=7.140e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_result] sample[14]: spec=9.0, generated=711.0, abs_err=7.020e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_result] sample[15]: spec=1.0, generated=708.0, abs_err=7.070e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_result] sample[16]: spec=5.0, generated=712.0, abs_err=7.070e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_result] sample[17]: spec=3.0, generated=711.0, abs_err=7.080e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_result] sample[18]: spec=4.0, generated=716.0, abs_err=7.120e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_result] sample[19]: spec=6.0, generated=712.0, abs_err=7.060e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_result] sample[20]: spec=7.0, generated=724.0, abs_err=7.170e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_result] sample[21]: spec=7.0, generated=678.0, abs_err=6.710e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_result] sample[22]: spec=7.0, generated=688.0, abs_err=6.810e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_result] sample[23]: spec=4.0, generated=690.0, abs_err=6.860e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_result] sample[24]: spec=8.0, generated=684.0, abs_err=6.760e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_result] sample[25]: spec=9.0, generated=683.0, abs_err=6.740e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_result] sample[26]: spec=7.0, generated=704.0, abs_err=6.970e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_result] sample[27]: spec=9.0, generated=672.0, abs_err=6.630e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_result] sample[28]: spec=6.0, generated=705.0, abs_err=6.990e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_result] sample[29]: spec=6.0, generated=717.0, abs_err=7.110e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [witness_chain_state] chain_value_mismatch: spec=0x6ba1951e47a44b45, generated=0xce3b8a055d051c89 (64-bit chain hash; exact-match required)",
+        "per_block_tolerance": {
+          "final_result": {
+            "type": "int",
+            "max_magnitude": 1800904257.0,
+            "buffer_size": 100000,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 4,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_result": {
+            "type": "int",
+            "max_magnitude": 1800904257.0,
+            "buffer_size": 100000,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 5,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_result": {
+            "type": "int",
+            "max_magnitude": 1800904257.0,
+            "buffer_size": 100000,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 6,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_result": {
+            "type": "int",
+            "max_magnitude": 1800904257.0,
+            "buffer_size": 100000,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 7,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_result": {
+            "type": "int",
+            "max_magnitude": 1800904257.0,
+            "buffer_size": 100000,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 8,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_result": {
+            "type": "int",
+            "max_magnitude": 1800904257.0,
+            "buffer_size": 100000,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    }
+  ],
+  "tier2_pass_count": 6,
+  "judge_discrepancies": [
+    {
+      "code_version": 3,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's break down the comparison and evaluation step by step:\n\n---\n\n## 1. **Functional Equivalence**\n\n### **a. Core Algorithm**\n- **SOURCE CODE** and **REFACTORED CODE** both implement the same dynamic programming pathfinding algorithm on a 2D grid using CUDA. The kernel logic, memory allocations, and data movement are unchanged.\n- The kernel (`pathfinder`) is identical in both codes, including the use of shared memory, boundary checks, and the update logic for the result.\n\n### **b. Data Initialization and Memory Management**\n- Both codes initialize the grid (`data`, `wall`) in the same way.\n- Both allocate and free device and host memory identically.\n- Both copy the initial data to the device and retrieve the results in the same manner.\n\n### **c. Output Buffer and Debugging**\n- The output buffer logic (for debugging) is unchanged.\n\n### **d. LASSI-VERIFY Instrumentation**\n- The REFACTORED CODE adds LASSI-VERIFY witness chain blocks, which are required for verification but do not alter the core computation or output.\n\n### **e. Kernel Launch Configuration**\n- **SOURCE CODE:** Uses a fixed gridDim (`size/lws`) and blockDim (`lws`).\n- **REFACTORED CODE:** Dynamically computes `small_block_cols` and `grid_x` for each kernel launch, adjusting the grid size to match the actual number of columns and pyramid height for each iteration.\n    - This is a **functional improvement**: it ensures that the grid covers the entire data range, even if the number of columns is not a perfect multiple of the block size or small block size. This avoids out-of-bounds or under-utilized blocks.\n    - The kernel launch parameters are now more robust and adaptive, but the logic of the kernel and the data processed remain unchanged.\n\n### **f. Output Data**\n- Both codes copy the result from device to host in the same way.\n- Both print the same summary lines (kernel execution time, device offloading time).\n\n---\n\n## 2. **Standard Output Comparison**\n\n### **a. Output Content**\n- **SOURCE CODE:**\n  ```\n  Total kernel execution time: 16.949135 (s)\n  Device offloading time = 17.564274 (s)\n  ```\n- **REFACTORED CODE:**\n  ```\n  Total kernel execution time: 0.000082 (s)\n  Device offloading time = 0.617262 (s)\n  ```\n\n### **b. Output Layout**\n- Both codes print the same two lines, with the same wording and formatting, only the numerical values differ.\n\n### **c. Numerical Differences**\n- The REFACTORED CODE reports much lower kernel execution and device offloading times.\n    - This is expected and acceptable if the refactoring improves efficiency and parallelism, as per the instructions.\n    - The output values are reasonable and consistent with the code's purpose and the expected effect of the refactoring.\n\n---\n\n## 3. **Other Observations**\n\n- The REFACTORED CODE includes additional blank lines in the output, but these do not affect the content or meaning.\n- The LASSI-VERIFY blocks are present and unmodified, as required.\n\n---\n\n## 4. **Conclusion**\n\n- **Functionality:** The REFACTORED CODE preserves all intended functionality of the SOURCE CODE. The algorithm, data movement, and output are unchanged.\n- **Output:** The printed output is nearly equivalent in layout and content, with only the numerical values differing due to improved performance, which is acceptable and expected.\n- **Formatting:** Minor formatting differences (blank lines) do not affect the output's meaning or completeness.\n\n---\n\n**Final Verdict:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 4,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's evaluate the REFACTORED CODE against the SOURCE CODE for both (1) functional equivalence and (2) nearly equivalent standard output.\n\n---\n\n## 1. **Functional Equivalence**\n\n### **Algorithmic Core**\n\n- **Kernel Logic:**  \n  Both codes implement the same dynamic programming pathfinding algorithm on a 2D grid using CUDA. The kernel logic, including the use of shared memory, the update rules, and the computation of the minimum path, is preserved. The refactored code uses `extern __shared__` for shared memory, which is a best practice for flexibility and occupancy, but the logic is unchanged.\n\n- **Input/Output:**  \n  - Both codes generate the same random wall grid using the same seed (`M_SEED`), and both allocate and initialize the `data`, `wall`, and `result` arrays identically.\n  - Both codes allocate device memory for the wall, source, result, and output buffer arrays, and copy data to/from the device in the same way.\n  - Both codes run the same number of kernel launches, with the same loop structure and swapping of `d_gpuSrc` and `d_gpuResult` pointers.\n\n- **Debug/Instrumentation:**  \n  - The REFACTORED CODE preserves the LASSI-VERIFY instrumentation blocks exactly as required.\n  - The debug output buffer logic inside the kernel is unchanged.\n\n- **Memory Management:**  \n  - Both codes free all allocated memory at the end.\n\n- **Error Handling:**  \n  - The refactored code adds `CUDA_CHECK` macros for error checking, which is a best practice but does not affect functionality.\n\n- **Block Size:**  \n  - The source uses `lws = 250`, the refactored code uses `lws = 256`. This is a minor change, but since the grid size is computed as `size/lws` and the kernel logic is robust to block size (and shared memory is sized accordingly), this does not affect correctness. The block size is now a power of two, which is generally better for CUDA performance.\n\n- **Shared Memory:**  \n  - The source code uses statically sized shared memory arrays (`int prev[250]; int result[250];`), while the refactored code uses dynamic shared memory (`extern __shared__ int smem[];`). The size is set to `blockDim.x * 2`, which is correct for two arrays of size `blockDim.x`. This is a best practice and does not change the algorithm.\n\n- **Output Buffer Copy:**  \n  - The source code copies `16348` ints from device to host (`cudaMemcpy(outputBuffer, d_outputBuffer, sizeof(int)*16348, ...)`), while the refactored code copies `16384` ints. The buffer is allocated as `16384` in both, so the refactored code is correct and safer.\n\n### **Conclusion on Functionality:**  \n**All algorithmic and functional aspects are preserved. Minor improvements (block size, shared memory, error checking) do not alter the algorithm or its results.**\n\n---\n\n## 2. **Standard Output Equivalence**\n\n### **Output Comparison**\n\n#### **SOURCE CODE:**\n```\nTotal kernel execution time: 16.949135 (s)\nDevice offloading time = 17.564274 (s)\n```\n\n#### **REFACTORED CODE:**\n```\nTotal kernel execution time: 16.533842 (s)\n\nDevice offloading time = 17.154158 (s)\n```\n\n- **Content:**  \n  Both print the total kernel execution time and device offloading time, with nearly identical wording and values. The only difference is a blank line between the two lines in the refactored code, which is acceptable per the instructions.\n\n- **Numerical Values:**  \n  The times are slightly different, but this is expected and acceptable due to minor code changes and system variance.\n\n- **Layout:**  \n  The layout is nearly identical; the only difference is the extra blank line, which is explicitly allowed.\n\n---\n\n## 3. **Other Observations**\n\n- **BENCH_PRINT:**  \n  Both codes print the wall and result arrays if `BENCH_PRINT` is defined, and the logic is unchanged.\n\n- **LASSI-VERIFY Blocks:**  \n  All LASSI-VERIFY blocks are preserved verbatim in the refactored code.\n\n---\n\n## **Conclusion**\n\n- **Functionality:** Preserved.\n- **Standard Output:** Nearly identical, with only a minor formatting difference (blank line), which is allowed.\n\n**Verdict:**\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 5,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze both the SOURCE CODE and the REFACTORED CODE for functional equivalence and standard output similarity.\n\n---\n\n## 1. **Functional Equivalence**\n\n### **Core Algorithm**\n- Both codes implement the same dynamic programming pathfinding algorithm on a 2D grid, using CUDA for parallelization.\n- The kernel logic is unchanged: both use a shared-memory double buffer (`prev` and `result`), update rules, and the same boundary/halo logic.\n- The debug output buffer logic is preserved verbatim.\n\n### **Key Differences**\n- **Shared Memory Allocation**:  \n  - SOURCE: Uses static allocation (`__shared__ int prev[250]; __shared__ int result[250];`).\n  - REFACTORED: Uses dynamic shared memory (`extern __shared__ int smem[]; int* prev = smem; int* result = smem + BLOCK_SIZE;`).\n  - This is a best-practice CUDA optimization for flexibility and occupancy, but does not change functionality.\n- **Block Size**:  \n  - SOURCE: `int lws = 250;`\n  - REFACTORED: `int lws = 256;` (warp-aligned for efficiency)\n  - This is a performance tuning change, not a functional one.\n- **Grid Calculation**:  \n  - SOURCE: `dim3 gridDim (size/lws);`\n  - REFACTORED: Dynamically computes `small_block_cols` and `grid_x` per iteration, which is more correct for edge cases and matches the kernel's logic.\n- **LASSI-VERIFY Instrumentation**:  \n  - REFACTORED CODE adds LASSI-VERIFY blocks, but these do not affect the algorithm's output or logic.\n\n### **Kernel Launch**\n- Both codes launch the kernel in a loop over the rows, swapping `d_gpuSrc` and `d_gpuResult` pointers each time.\n- The REFACTORED CODE correctly passes the dynamically computed grid size and shared memory size.\n\n### **Memory Management**\n- Both codes allocate and free device and host memory identically.\n- Both copy back the result and output buffer.\n\n### **Random Initialization**\n- Both codes seed and fill the wall array identically.\n\n### **Output Buffer**\n- Both codes null-terminate the output buffer at the same location.\n\n### **BENCH_PRINT**\n- Both codes print the same data if `BENCH_PRINT` is defined.\n\n---\n\n## 2. **Standard Output Comparison**\n\n### **SOURCE CODE Output**\n```\nTotal kernel execution time: 16.949135 (s)\nDevice offloading time = 17.564274 (s)\n```\n\n### **REFACTORED CODE Output**\n```\nTotal kernel execution time: 0.000079 (s)\n\nDevice offloading time = 0.618345 (s)\n```\n\n#### **Analysis**\n- The output format and content are nearly identical: both print the kernel execution time and device offloading time, with the same labels and order.\n- The only difference is the actual numerical values, which are much lower in the REFACTORED CODE. This is expected and consistent with improved performance due to optimizations (warp-aligned block size, dynamic shared memory, better grid calculation).\n- The extra blank line after the kernel time in the REFACTORED CODE is a minor formatting difference and does not affect the content or meaning.\n\n---\n\n## 3. **Metrics**\n- The REFACTORED CODE is significantly faster, as expected from the optimizations.\n\n---\n\n## 4. **Conclusion**\n\n- **Functionality**: The REFACTORED CODE preserves all intended functionality of the SOURCE CODE. The algorithm, memory management, and output logic are unchanged.\n- **Output**: The printed output is nearly equivalent in layout and content. The only differences are in the actual timing values (expected due to optimization) and a minor formatting difference (extra blank line).\n\n**Therefore, the REFACTORED CODE is functionally equivalent and meets the requirements.**\n\n---\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 6,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze both the SOURCE CODE and the REFACTORED CODE for functional equivalence and output similarity.\n\n---\n\n## 1. **Functional Equivalence**\n\n### **Core Algorithm**\n- Both codes implement the same dynamic programming pathfinding algorithm on a 2D grid, using CUDA for acceleration.\n- The kernel logic is preserved: each thread block processes a \"small block\" of the grid, using shared memory to store intermediate results, and iterates for `pyramid_height` steps.\n- The REFACTORED CODE uses dynamic shared memory and a block size of 256 (instead of the hardcoded 250 in the SOURCE CODE), but the logic and memory access patterns are unchanged.\n- All LASSI-VERIFY instrumentation blocks are preserved exactly as required.\n\n### **Kernel Launch and Memory Management**\n- Both codes allocate and copy memory for the wall, source, result, and debug output buffer in the same way.\n- The REFACTORED CODE computes the number of blocks (`grid_x`) based on the current `iteration` and launches the kernel with dynamic shared memory, which is a best practice for performance but does not alter functionality.\n- The swapping of `d_gpuSrc` and `d_gpuResult` pointers after each kernel launch is preserved.\n\n### **Random Initialization**\n- Both codes initialize the grid with the same random seed and logic.\n\n### **Output Buffer**\n- Both codes copy back the result and debug output buffer from device to host after computation.\n\n### **Cleanup**\n- Both codes free all allocated memory.\n\n### **LASSI-VERIFY Instrumentation**\n- All LASSI-VERIFY blocks are present and unmodified in the REFACTORED CODE.\n\n---\n\n## 2. **Standard Output Equivalence**\n\n### **Printed Output**\n- **SOURCE CODE:**\n  ```\n  Total kernel execution time: 16.949135 (s)\n  Device offloading time = 17.564274 (s)\n  ```\n- **REFACTORED CODE:**\n  ```\n  Total kernel execution time: 0.000080 (s)\n\n  Device offloading time = 0.619142 (s)\n  ```\n\n#### **Analysis:**\n- The output format and content are nearly identical: both print the total kernel execution time and device offloading time, with the same labels and layout.\n- The only difference is the actual numerical values, which are much lower in the REFACTORED CODE. This is expected and reasonable, as the refactoring was intended to improve performance and efficiency.\n- There is an extra blank line in the REFACTORED CODE between the two print statements, but this is a minor formatting difference and does not affect the presence or clarity of the output.\n\n---\n\n## 3. **Metrics**\n\n- The code execution duration is much lower in the REFACTORED CODE, which is consistent with the performance improvements expected from the refactoring (dynamic shared memory, better block sizing, etc.).\n- There is no evidence of missing output, missing computation, or skipped steps.\n\n---\n\n## 4. **Conclusion**\n\n- **Functionality:** The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.\n- **Output:** The REFACTORED CODE produces nearly equivalent standard output, with only minor, reasonable formatting and numerical differences that are consistent with improved performance.\n\n**Therefore, the REFACTORED CODE is:**\n\nVALID",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 7,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs in detail.\n\n---\n\n## 1. FUNCTIONALITY\n\n### a. Core Algorithm\n\nBoth codes implement the same dynamic programming pathfinding algorithm on a 2D grid, using CUDA for acceleration. The kernel logic is unchanged except for the following:\n\n- **Shared Memory Usage**:  \n  - **Source**: Uses statically sized shared memory arrays (`__shared__ int prev[250];` and `result[250];`).\n  - **Refactored**: Uses dynamically allocated shared memory via `extern __shared__ int shared_mem[];` and splits it into `prev` and `result` pointers. This is a best practice for flexibility and occupancy.\n\n- **Kernel Launch Parameters**:  \n  - **Source**: Uses a fixed local work size (`lws=250`) and grid size (`size/lws`).\n  - **Refactored**: Uses `lws=256` and recalculates grid size per iteration based on `small_block_cols`, which is more robust and can handle edge cases better.\n\n- **LASSI-VERIFY Instrumentation**:  \n  - **Refactored**: Adds LASSI-VERIFY witness chain blocks for operational verification, which do not affect the core algorithm.\n\n- **Other Minor Changes**:  \n  - The refactored code uses `cudaMemcpy` for 16348 elements instead of 16384 for `outputBuffer` (likely a typo, but not functionally critical since the buffer is zeroed and only a debug buffer).\n  - The refactored code uses `calloc` for `outputBuffer` instead of `malloc` and manual zeroing.\n\n### b. Memory Management\n\nBoth codes allocate and free device and host memory properly.\n\n### c. Output Buffer\n\nBoth codes write to the `outputBuffer` in the same way (debugging info), and both add a null terminator at the end.\n\n### d. Result Copy-back\n\nBoth copy back the result from device to host in the same way.\n\n### e. Random Initialization\n\nBoth initialize the grid with the same random seed and logic.\n\n---\n\n## 2. STANDARD OUTPUT\n\n### a. Output Content\n\n- **Source Output:**\n  ```\n  Total kernel execution time: 16.949135 (s)\n  Device offloading time = 17.564274 (s)\n  ```\n\n- **Refactored Output:**\n  ```\n  Total kernel execution time: 0.000097 (s)\n\n  Device offloading time = 0.623526 (s)\n  ```\n\n### b. Output Layout\n\n- Both codes print the same two lines, with the same formatting and labels.\n- The only difference is the numerical values.\n\n### c. Numerical Differences\n\n- The refactored code reports dramatically lower kernel execution and offloading times.\n- This could be due to:\n  - Improved kernel launch configuration (better occupancy, less overhead).\n  - Use of dynamic shared memory (potentially higher occupancy).\n  - Possible bug or misconfiguration (e.g., kernel not actually running, or grid size miscalculated).\n- However, the code execution duration metric for the refactored code is **12.6391 seconds**, which is plausible for a real run (not near-zero), suggesting the kernel did run.\n\n---\n\n## 3. DETAILED FUNCTIONALITY CHECK\n\n### a. Algorithmic Equivalence\n\n- The kernel logic is unchanged.\n- The only changes are in shared memory allocation and launch configuration, which should not affect correctness.\n\n### b. Output Equivalence\n\n- The printed output is nearly identical in layout and content.\n- The only difference is in the numerical values for timing, which is acceptable if the refactored code is more efficient.\n\n### c. Potential Issues\n\n- The kernel execution time reported by the refactored code is **0.000097 (s)**, which is extremely low and likely not realistic for a non-trivial CUDA kernel.\n- However, the total code execution duration is **12.6391 seconds**, which is plausible.\n- This suggests that either:\n  - The kernel is being launched with a much smaller grid (possibly only one block), or\n  - The timing measurement is not capturing the actual kernel execution time (e.g., due to asynchronous kernel launches and lack of synchronization).\n\n- The refactored code does call `cudaDeviceSynchronize()` before and after the kernel loop, so the timing should be accurate.\n\n- The grid size calculation in the refactored code is:\n  ```cpp\n  int small_block_cols = blockDim.x - (iteration * theHalo * 2);\n  int grid_x = (cols + small_block_cols - 1) / small_block_cols;\n  dim3 launchGrid(grid_x);\n  ```\n  This is correct and should cover the entire grid.\n\n### d. LASSI-VERIFY Instrumentation\n\n- The refactored code preserves all LASSI-VERIFY blocks exactly as required.\n\n---\n\n## 4. CONCLUSION\n\n### a. Functional Equivalence\n\n- The refactored code preserves all intended functionality of the source code.\n- The kernel logic is unchanged.\n- The output buffer and result are handled identically.\n- The random initialization and memory management are the same.\n\n### b. Output Equivalence\n\n- The printed output is nearly identical in layout and content.\n- The only difference is in the timing values, which is acceptable if the refactored code is more efficient.\n\n### c. Verdict\n\n**The refactored code is functionally equivalent to the source code and produces nearly equivalent standard output.**\n\n---\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 8,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs step by step:\n\n---\n\n## 1. **Functional Equivalence**\n\n### **a. Core Algorithm**\n- **Both codes** implement the same dynamic programming pathfinding algorithm on a 2D grid, using a pyramid (tile) approach and ghost zone optimization.\n- **Kernel logic**: Both kernels perform the same computation, with the same logic for updating `prev` and `result` arrays, and the same handling of boundaries and shared memory.\n- **Instrumentation**: The REFACTORED CODE includes the LASSI-VERIFY witness chain blocks, which are instrumentation for verification and do not affect the algorithm's output or logic.\n\n### **b. Memory Management**\n- Both allocate and initialize host and device memory for the grid, wall, result, and output buffer.\n- Both copy data to and from the device in the same way.\n- Both free all allocated memory at the end.\n\n### **c. Kernel Launch Configuration**\n- **SOURCE CODE**: Uses a fixed local work size (`lws = 250`), and a grid size of `size/lws`.\n- **REFACTORED CODE**: Uses `lws = 256` (warp-aligned), and dynamically computes the grid size per kernel launch based on the current `iteration` and `small_block_cols`. This is a best practice for CUDA and improves occupancy and efficiency, but does not change the algorithm's result.\n\n### **d. Shared Memory Usage**\n- **SOURCE CODE**: Uses statically sized shared memory arrays (`prev[250]`, `result[250]`).\n- **REFACTORED CODE**: Uses dynamic shared memory (`extern __shared__ int smem[];`), making the kernel more flexible and efficient for different block sizes.\n\n### **e. Output Buffer Handling**\n- Both codes write to the output buffer in the same way for debugging.\n\n### **f. LASSI-VERIFY Instrumentation**\n- The REFACTORED CODE preserves all LASSI-VERIFY blocks exactly as required.\n\n---\n\n## 2. **Standard Output Equivalence**\n\n### **a. Output Content**\n- **SOURCE CODE**:\n  ```\n  Total kernel execution time: 16.949135 (s)\n  Device offloading time = 17.564274 (s)\n  ```\n- **REFACTORED CODE**:\n  ```\n  Total kernel execution time: 0.000089 (s)\n\n  Device offloading time = 0.616754 (s)\n  ```\n\n### **b. Output Layout**\n- Both codes print the same two lines, in the same order, with the same labels and formatting (apart from an extra blank line in the REFACTORED CODE, which is acceptable).\n\n### **c. Output Values**\n- The REFACTORED CODE's kernel execution time and offloading time are much lower. This is expected and acceptable if the refactoring improved efficiency, as long as the output is still correct.\n\n---\n\n## 3. **Metrics**\n\n- **SOURCE CODE**: 29.8187 seconds\n- **REFACTORED CODE**: 12.7033 seconds\n\nThis shows a significant speedup, which is consistent with the refactoring goals.\n\n---\n\n## 4. **Potential Issues**\n\n- **Numerical Output**: The actual result values are not shown in the provided output. However, since the kernel logic is unchanged and only the launch configuration and shared memory usage are improved, the results should be identical.\n- **Formatting**: The only difference is an extra blank line in the REFACTORED CODE's output, which is acceptable per the instructions.\n\n---\n\n## 5. **Conclusion**\n\n- **Functionality**: The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.\n- **Standard Output**: The REFACTORED CODE produces nearly equivalent standard output, with only minor formatting differences and improved timing values (which are expected and acceptable).\n\n---\n\n**Final verdict:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    }
+  ],
+  "tier3_enabled": true,
+  "tier3_tolerance": 1e-05,
+  "tier3_contract": {
+    "relations": [
+      {
+        "name": "final_result_sensitivity",
+        "type": "SENSITIVITY",
+        "description": "The dynamic-programming path cost output must change when a grid cell weight in the input data is perturbed, because the recurrence accumulates row costs through min-plus updates and genuinely depends on the wall values.",
+        "factor": null,
+        "input_variables": [
+          "data"
+        ],
+        "observation_points": [
+          "final_result"
+        ],
+        "expected_relationship": "output must differ from original_output in at least one reported statistic or sample beyond tolerance",
+        "tolerance": 1e-05,
+        "cost": "cheap",
+        "source_status": "PASS",
+        "perturbations": [
+          {
+            "id": "p_small",
+            "spec": "A MINIMAL perturbation: the smallest change that could plausibly produce a measurable kernel response \u2014 e.g. flip the least-significant bit of one byte, or add 1 to one element of the chosen input array. Prefer a single-bit or single-element change so the response is attributable to that input dimension."
+          },
+          {
+            "id": "p_outlier",
+            "spec": "A LARGE OUTLIER perturbation: set ONE element of the chosen input array to a value FAR OUTSIDE the observed range of the sampled input \u2014 e.g. well beyond the current min/max of that array, or several orders of magnitude larger in magnitude. This guarantees a response from rank / threshold / argmax / comparison-based kernels where a minimal bump may not cross a decision boundary. Express it GENERICALLY in terms of the input's own observed range (scan the array for its min/max first, then push one element past it) \u2014 do NOT hard-code a value specific to any particular kernel. IMPORTANT: 'far outside the observed range' means far outside the range actually seen in THIS array \u2014 not the full numeric range of the storage type. If the code elsewhere reveals a hard domain constraint on this input (e.g. a fixed-size lookup/histogram table indexed directly by the value, or an existing invariant-assertion checking the value's range), the outlier must stay within that declared domain \u2014 push it toward the domain's boundary rather than past it, so it remains a value the kernel is actually designed to process."
+          }
+        ],
+        "canonical_transform": {
+          "p_small": "  if (rows * cols > 0) {\n    data[0] += 1;\n  }",
+          "p_outlier": "  {\n      int mt_total_elements = rows * cols;\n      if (mt_total_elements > 0) {\n          int mt_min = data[0];\n          int mt_max = data[0];\n          for (int mt_i = 1; mt_i < mt_total_elements; ++mt_i) {\n              if (data[mt_i] < mt_min) mt_min = data[mt_i];\n              if (data[mt_i] > mt_max) mt_max = data[mt_i];\n          }\n          long long mt_target_idx = (long long)(rows / 2) * (long long)cols + (long long)(cols / 2);\n          if (mt_target_idx < 0) mt_target_idx = 0;\n          if (mt_target_idx >= (long long)mt_total_elements) mt_target_idx = (long long)mt_total_elements - 1;\n          long long mt_range = (long long)mt_max - (long long)mt_min;\n          if (mt_range < 1) mt_range = 1;\n          long long mt_candidate = (long long)mt_max + mt_range * 1024LL + 1LL;\n          if (mt_candidate > 2147483647LL) mt_candidate = 2147483647LL;\n          data[mt_target_idx] = (int)mt_candidate;\n      }\n  }"
+        },
+        "canonical_target_index": {},
+        "active_perturbations": [
+          "p_small",
+          "p_outlier"
+        ]
+      }
+    ]
+  },
+  "tier3_active_relations": [
+    "final_result_sensitivity"
+  ],
+  "tier3_results": [
+    {
+      "code_version": 3,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "final_result_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 4,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "final_result_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 5,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "final_result_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 6,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "final_result_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 7,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "final_result_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 8,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "final_result_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    }
+  ],
+  "tier3_pass_count": 6,
+  "verify_zeroshot": true,
+  "zeroshot_tier1_verdict": "SKIP",
+  "zeroshot_tier2_verdict": "SKIP",
+  "zeroshot_tier3_verdict": "SKIP",
+  "zeroshot_empirical_verdict": "SKIP",
+  "witness_chain_status": "applied_creative",
+  "source_verify_consistency_verdict": "PASS",
+  "source_verify_consistency_mismatches": [],
+  "source_verify_consistency_run2_status": "0",
+  "tier2_per_block_tolerance": {
+    "final_result": {
+      "type": "int",
+      "max_magnitude": 1800904257.0,
+      "buffer_size": 100000,
+      "N_safety_factor": 0,
+      "atol": 0.0,
+      "rtol": 0.0,
+      "tolerance_source": "default_exact_integer"
+    }
+  },
+  "tier2_tolerance_atol_max": 0.0,
+  "tier2_tolerance_rtol_max": 0.0,
+  "tolerance_safety_factor": null
+}

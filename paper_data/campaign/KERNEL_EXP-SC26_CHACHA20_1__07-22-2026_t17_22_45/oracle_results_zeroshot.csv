@@ -1,0 +1,4 @@
+app_name,trial_number,code_version,generation_type,oracle_class,oracle_method,oracle_verdict,class1_verdict,class2_verdict,oracle_detail,strip_status,run_args,source_fingerprint,variant_fingerprint,source_signal,variant_signal,tolerance
+chacha20,1,2,zeroshot,class1,builtin_check,PASS,PASS,,,ok,300000,,,,,
+chacha20,2,2,zeroshot,class1,builtin_check,FAIL,FAIL,,,ok,300000,,,,,
+chacha20,3,2,zeroshot,class1,builtin_check,FAIL,FAIL,,,ok,300000,,,,,

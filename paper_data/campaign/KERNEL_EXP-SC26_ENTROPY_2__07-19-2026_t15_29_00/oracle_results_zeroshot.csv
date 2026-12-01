@@ -1,0 +1,4 @@
+app_name,trial_number,code_version,generation_type,oracle_class,oracle_method,oracle_verdict,class1_verdict,class2_verdict,oracle_detail,strip_status,run_args,source_fingerprint,variant_fingerprint,source_signal,variant_signal,tolerance
+entropy,1,2,zeroshot,class1,builtin_check,PASS,PASS,,,ok,10000 1024 1,,,,,
+entropy,2,2,zeroshot,class1,builtin_check,PASS,PASS,,,ok,10000 1024 1,,,,,
+entropy,3,2,zeroshot,class1,builtin_check,PASS,PASS,,,ok,10000 1024 1,,,,,

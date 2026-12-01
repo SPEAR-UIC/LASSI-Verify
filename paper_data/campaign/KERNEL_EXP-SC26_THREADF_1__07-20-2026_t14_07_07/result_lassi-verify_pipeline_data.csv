@@ -1,0 +1,27 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,source_verify_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,zeroshot_runtime_s,zeroshot_compile_status,zeroshot_execute_status,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,compile_selfcorrections,execute_selfcorrections,tier1_selfcorrections,tier2_selfcorrections,tier3_selfcorrections,global_counter_at_end,total_code_versions,total_code_attempts,total_eeiterations,pipeline_runtime_min,tier2_pass_count,tier2_fail_total,tier2_tolerance_atol_max,tier2_tolerance_rtol_max,tier3_pass_count,tier3_fail_total,tier3_active_relations,tier3_inactive_relations,tier1_test_count,tier2_test_count,tier3_test_count,judge_false_positives,judge_false_negatives,lassiee_clean_status,lassiee_clean_runtime_s,lassiee_clean_runtime_diff,lassiee_clean_energy_J,lassiee_clean_energy_diff,basellm_zs_verify_status,basellm_zs_verify_runtime_s,basellm_zs_verify_energy_J,zeroshot_tier1_verdict,zeroshot_tier2_verdict,zeroshot_tier3_verdict,zeroshot_empirical_verdict,witness_chain_status,witness_chain_mismatches,stage0_abort_reason
+1,07-20-2026_t14_07_07,KERNEL_EXP-SC26_THREADF_1,NVIDIA,threadfence-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_THREADF_1,139,gpt54,gpt54,gpt41,0.0,0,5.569437265396118,5.7455,0.0,0,0.9365637302398682,INVALID,NA,NA,-83.7,0.9365637302398682,success,success,0.0,0.0,0.9401,VALID,5,0.2,0,3,N/A,N/A,-85.5,"- Replaced shared-memory `atomicAdd` block accumulation with warp-level shuffle reduction
+- Added grid-stride loop so each thread processes multiple elements
+- Eliminated in-kernel cross-block completion detection using global atomic counter
+- Removed `__threadfence()`-based last-block finalization logic
+- Switched to hierarchical reduction: thread-local accumulation → warp reduction → block reduction
+- Reduced shared-memory contention by storing one partial sum per warp instead of atomically updating one shared accumulator
+- Used multi-pass kernel launches for global reduction instead of single-kernel global synchronization emulation
+- Introduced ping-pong partial buffers to safely and efficiently reduce intermediate results across passes
+- Used warp shuffle intrinsics (`__shfl_down_sync`) for lower-overhead intra-warp communication
+- Marked warp reduction helper as `__forceinline__`",3,1,0,0,2,0,2,8,11,2,23.3,7,1,476.837158203125,1.9073486328125e-06,7,0,input_scaling,,6,1,1,1,0,success,0.8078,-85.5,NA,NA,success,0.9557,NA,PASS,FAIL,SKIP,FAIL,applied_decision_tree_case_3,2,
+2,07-20-2026_t14_30_51,KERNEL_EXP-SC26_THREADF_1,NVIDIA,threadfence-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_THREADF_1,139,gpt54,gpt54,gpt41,0.0,0,5.572423219680786,5.7306,0.0,0,0.84255051612854,VALID,NA,NA,-85.3,0.84255051612854,success,success,0.0,0.0,1.0338,VALID,4,0.2,0,2,N/A,N/A,-84.02,"- Replaced shared-memory atomic block reduction with warp-level shuffle reduction (`__shfl_down_sync`) and hierarchical block reduction
+- Replaced atomic-based final reduction in the last block with register accumulation plus block reduction
+- Added grid-stride loops so each thread processes multiple input elements
+- Added manual loop unrolling by a factor of 4 in the input accumulation loop
+- Tuned launch configuration by capping grid size to a multiple of the GPU SM count (`multiProcessorCount * 4`)
+- Increased per-thread work to improve occupancy/utilization balance and reduce kernel launch overhead
+- Added warm-up kernel launches before timing to avoid first-launch overhead affecting measured results
+- Switched host allocation from pageable memory (`malloc`) to pinned memory (`cudaMallocHost`) to improve host-device transfer performance",2,0,0,0,2,0,2,7,9,3,26.3,7,0,476.837158203125,1.9073486328125e-06,7,0,input_scaling_sum,,7,1,1,0,0,success,0.8907,-84.02,NA,NA,success,0.9921,NA,PASS,PASS,PASS,PASS,applied_decision_tree_case_3,0,
+3,07-20-2026_t14_57_39,KERNEL_EXP-SC26_THREADF_1,NVIDIA,threadfence-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_THREADF_1,139,gpt54,gpt54,gpt41,0.0,0,5.550654888153076,5.6999,0.0,0,0.8640565872192383,VALID,NA,NA,-84.84,0.8640565872192383,success,success,0.0,0.0,0.93,VALID,8,0.6,0,6,N/A,N/A,-85.29,"- Replaced shared-memory `atomicAdd` reduction with warp-shuffle and block-level tree reduction
+- Replaced single-kernel “last block does final reduction” global synchronization scheme with multi-pass hierarchical reduction
+- Added grid-stride loop processing so each thread reduces multiple input elements
+- Tuned first-pass grid size based on GPU SM count instead of launching full-coverage grid immediately
+- Introduced ping-pong partial-sum buffers for scalable multi-stage reduction
+- Added single-block tail finalization for small remaining reductions
+- Eliminated in-kernel global completion tracking using `count`, `atomicAdd(count, ...)`, and `__threadfence()`
+- Simplified kernel control flow to a pure per-pass reduction kernel",0,0,0,0,0,0,0,6,7,5,24.34,7,0,476.837158203125,1.9073486328125e-06,7,0,input_scaling_sum,,6,1,1,0,0,success,0.8167,-85.29,NA,NA,success,0.9009,NA,PASS,PASS,PASS,PASS,applied_decision_tree_case_3,0,

@@ -1,0 +1,1807 @@
+{
+  "gpu_health_timeline": [
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 41,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pipeline_start",
+      "timestamp": "2026-07-25T20:25:18",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": "PASS",
+      "compute_test_detail": null,
+      "power_profile": {
+        "power_limit_w": null,
+        "power_default_limit_w": 80,
+        "power_min_limit_w": 5,
+        "power_max_limit_w": 95,
+        "persistence_mode": "Disabled",
+        "max_sm_clock_mhz": 3105,
+        "os_power_profile": "performance",
+        "ac_adapter_online": 1,
+        "battery_capacity_pct": 100
+      },
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pipeline_start] verdict=OK temp=41C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB compute=PASS"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 48,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 100,
+      "power_draw_w": 57,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "post_source_pre_lassi",
+      "timestamp": "2026-07-25T20:30:09",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": "PASS",
+      "compute_test_detail": null,
+      "power_profile": {
+        "power_limit_w": null,
+        "power_default_limit_w": 80,
+        "power_min_limit_w": 5,
+        "power_max_limit_w": 95,
+        "persistence_mode": "Disabled",
+        "max_sm_clock_mhz": 3105,
+        "os_power_profile": "performance",
+        "ac_adapter_online": 1,
+        "battery_capacity_pct": 100
+      },
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | post_source_pre_lassi] verdict=WARN: throttled (0x24) temp=48C util=100% perf=P3 throttle=0x0000000000000024 mem=18/15947MB compute=PASS"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 46,
+      "util_gpu_pct": 5,
+      "util_mem_pct": 1,
+      "power_draw_w": 56,
+      "perf_state": "P2",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v2",
+      "timestamp": "2026-07-25T20:30:09",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v2] verdict=OK temp=46C util=5% perf=P2 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 47,
+      "util_gpu_pct": 99,
+      "util_mem_pct": 87,
+      "power_draw_w": 54,
+      "perf_state": "P2",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v3",
+      "timestamp": "2026-07-25T20:33:32",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v3] verdict=OK temp=47C util=99% perf=P2 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 37,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 2,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v3",
+      "timestamp": "2026-07-25T20:37:43",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v3] verdict=OK temp=37C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 38,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v3",
+      "timestamp": "2026-07-25T20:38:21",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v3] verdict=OK temp=38C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 39,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 2,
+      "power_draw_w": 18,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v3",
+      "timestamp": "2026-07-25T20:39:34",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v3] verdict=WARN: throttled (0x24) temp=39C util=100% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 37,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v3",
+      "timestamp": "2026-07-25T20:41:46",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v3] verdict=OK temp=37C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 38,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 4,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v3",
+      "timestamp": "2026-07-25T20:42:43",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v3] verdict=OK temp=38C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 38,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 4,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v3",
+      "timestamp": "2026-07-25T20:44:23",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v3] verdict=OK temp=38C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 38,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 1,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v3",
+      "timestamp": "2026-07-25T20:46:28",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v3] verdict=OK temp=38C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 40,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v3",
+      "timestamp": "2026-07-25T20:48:23",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v3] verdict=OK temp=40C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 45,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 74,
+      "power_draw_w": 66,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v4",
+      "timestamp": "2026-07-25T20:50:40",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v4] verdict=OK temp=45C util=100% perf=P3 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 47,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 100,
+      "power_draw_w": 76,
+      "perf_state": "P2",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v5",
+      "timestamp": "2026-07-25T20:53:35",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v5] verdict=WARN: throttled (0x4) temp=47C util=100% perf=P2 throttle=0x0000000000000004 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 43,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 74,
+      "power_draw_w": 76,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v6",
+      "timestamp": "2026-07-25T20:58:52",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v6] verdict=WARN: throttled (0x4) temp=43C util=100% perf=P3 throttle=0x0000000000000004 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 47,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 100,
+      "power_draw_w": 76,
+      "perf_state": "P2",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v7",
+      "timestamp": "2026-07-25T21:04:33",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v7] verdict=WARN: throttled (0x4) temp=47C util=100% perf=P2 throttle=0x0000000000000004 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 49,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 100,
+      "power_draw_w": 75,
+      "perf_state": "P2",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v8",
+      "timestamp": "2026-07-25T21:07:06",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v8] verdict=WARN: throttled (0x4) temp=49C util=100% perf=P2 throttle=0x0000000000000004 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 46,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 100,
+      "power_draw_w": 77,
+      "perf_state": "P2",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v9",
+      "timestamp": "2026-07-25T21:15:49",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v9] verdict=WARN: throttled (0x4) temp=46C util=100% perf=P2 throttle=0x0000000000000004 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 48,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 100,
+      "power_draw_w": 75,
+      "perf_state": "P2",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v10",
+      "timestamp": "2026-07-25T21:18:38",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v10] verdict=WARN: throttled (0x4) temp=48C util=100% perf=P2 throttle=0x0000000000000004 mem=18/15947MB"
+    }
+  ],
+  "witness_chain_seed": "0x8288cf211919ab88",
+  "run_llm_judge": true,
+  "tier2_enabled": true,
+  "tier2_tolerance": 1e-06,
+  "tier2_results": [
+    {
+      "code_version": 3,
+      "verdict": "FAIL",
+      "diagnostic": {
+        "verdict": "FAIL",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 1,
+        "failures": [
+          {
+            "label": "final_segment_sums",
+            "stat": "block_missing",
+            "spec": "(present)",
+            "generated": "(absent)",
+            "rel_err": Infinity
+          },
+          {
+            "label": "witness_chain_state",
+            "stat": "chain_value_mismatch",
+            "spec": "0xe18ba3e3590df8c1",
+            "generated": "0x0877144dc86c7f0b",
+            "abs_err": Infinity,
+            "atol": 0.0,
+            "rel_err": Infinity
+          }
+        ],
+        "max_relative_error": null,
+        "summary": "FAIL: 2 discrepancy(ies) found across 1 block(s) compared.\n  [block_missing] label='final_segment_sums': block absent in generated output\n  [witness_chain_state] chain_value_mismatch: spec=0xe18ba3e3590df8c1, generated=0x0877144dc86c7f0b (64-bit chain hash; exact-match required)",
+        "per_block_tolerance": {}
+      }
+    },
+    {
+      "code_version": 3,
+      "verdict": "FAIL",
+      "diagnostic": {
+        "verdict": "FAIL",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [
+          {
+            "label": "final_segment_sums#2",
+            "stat": "block_missing",
+            "spec": "(present)",
+            "generated": "(absent)",
+            "rel_err": Infinity
+          },
+          {
+            "label": "final_segment_sums#3",
+            "stat": "block_missing",
+            "spec": "(present)",
+            "generated": "(absent)",
+            "rel_err": Infinity
+          },
+          {
+            "label": "final_segment_sums#4",
+            "stat": "block_missing",
+            "spec": "(present)",
+            "generated": "(absent)",
+            "rel_err": Infinity
+          },
+          {
+            "label": "final_segment_sums#5",
+            "stat": "block_missing",
+            "spec": "(present)",
+            "generated": "(absent)",
+            "rel_err": Infinity
+          },
+          {
+            "label": "final_segment_sums#6",
+            "stat": "block_missing",
+            "spec": "(present)",
+            "generated": "(absent)",
+            "rel_err": Infinity
+          },
+          {
+            "label": "final_segment_sums#7",
+            "stat": "block_missing",
+            "spec": "(present)",
+            "generated": "(absent)",
+            "rel_err": Infinity
+          },
+          {
+            "label": "final_segment_sums#8",
+            "stat": "block_missing",
+            "spec": "(present)",
+            "generated": "(absent)",
+            "rel_err": Infinity
+          },
+          {
+            "label": "final_segment_sums#9",
+            "stat": "block_missing",
+            "spec": "(present)",
+            "generated": "(absent)",
+            "rel_err": Infinity
+          },
+          {
+            "label": "final_segment_sums#10",
+            "stat": "block_missing",
+            "spec": "(present)",
+            "generated": "(absent)",
+            "rel_err": Infinity
+          },
+          {
+            "label": "final_segment_sums#11",
+            "stat": "block_missing",
+            "spec": "(present)",
+            "generated": "(absent)",
+            "rel_err": Infinity
+          },
+          {
+            "label": "witness_chain_state",
+            "stat": "chain_value_mismatch",
+            "spec": "0xe18ba3e3590df8c1",
+            "generated": "0x0877144dc86c7f0b",
+            "abs_err": Infinity,
+            "atol": 0.0,
+            "rel_err": Infinity
+          }
+        ],
+        "max_relative_error": null,
+        "summary": "FAIL: 11 discrepancy(ies) found across 2 block(s) compared.\n  [block_missing] label='final_segment_sums#2': block absent in generated output\n  [block_missing] label='final_segment_sums#3': block absent in generated output\n  [block_missing] label='final_segment_sums#4': block absent in generated output\n  [block_missing] label='final_segment_sums#5': block absent in generated output\n  [block_missing] label='final_segment_sums#6': block absent in generated output\n  [block_missing] label='final_segment_sums#7': block absent in generated output\n  [block_missing] label='final_segment_sums#8': block absent in generated output\n  [block_missing] label='final_segment_sums#9': block absent in generated output\n  [block_missing] label='final_segment_sums#10': block absent in generated output\n  [block_missing] label='final_segment_sums#11': block absent in generated output\n  [witness_chain_state] chain_value_mismatch: spec=0xe18ba3e3590df8c1, generated=0x0877144dc86c7f0b (64-bit chain hash; exact-match required)",
+        "per_block_tolerance": {
+          "final_segment_sums#1": {
+            "type": "int",
+            "max_magnitude": 16.0,
+            "buffer_size": 16777216,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 3,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 12,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 12 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_segment_sums#1": {
+            "type": "int",
+            "max_magnitude": 16.0,
+            "buffer_size": 16777216,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#2": {
+            "type": "int",
+            "max_magnitude": 32.0,
+            "buffer_size": 8388608,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#3": {
+            "type": "int",
+            "max_magnitude": 64.0,
+            "buffer_size": 4194304,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#4": {
+            "type": "int",
+            "max_magnitude": 128.0,
+            "buffer_size": 2097152,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#5": {
+            "type": "int",
+            "max_magnitude": 256.0,
+            "buffer_size": 1048576,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#6": {
+            "type": "int",
+            "max_magnitude": 512.0,
+            "buffer_size": 524288,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#7": {
+            "type": "int",
+            "max_magnitude": 1024.0,
+            "buffer_size": 262144,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#8": {
+            "type": "int",
+            "max_magnitude": 2048.0,
+            "buffer_size": 131072,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#9": {
+            "type": "int",
+            "max_magnitude": 4096.0,
+            "buffer_size": 65536,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#10": {
+            "type": "int",
+            "max_magnitude": 8192.0,
+            "buffer_size": 32768,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#11": {
+            "type": "int",
+            "max_magnitude": 16384.0,
+            "buffer_size": 16384,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 4,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 12,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 12 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_segment_sums#1": {
+            "type": "int",
+            "max_magnitude": 16.0,
+            "buffer_size": 16777216,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#2": {
+            "type": "int",
+            "max_magnitude": 32.0,
+            "buffer_size": 8388608,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#3": {
+            "type": "int",
+            "max_magnitude": 64.0,
+            "buffer_size": 4194304,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#4": {
+            "type": "int",
+            "max_magnitude": 128.0,
+            "buffer_size": 2097152,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#5": {
+            "type": "int",
+            "max_magnitude": 256.0,
+            "buffer_size": 1048576,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#6": {
+            "type": "int",
+            "max_magnitude": 512.0,
+            "buffer_size": 524288,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#7": {
+            "type": "int",
+            "max_magnitude": 1024.0,
+            "buffer_size": 262144,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#8": {
+            "type": "int",
+            "max_magnitude": 2048.0,
+            "buffer_size": 131072,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#9": {
+            "type": "int",
+            "max_magnitude": 4096.0,
+            "buffer_size": 65536,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#10": {
+            "type": "int",
+            "max_magnitude": 8192.0,
+            "buffer_size": 32768,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#11": {
+            "type": "int",
+            "max_magnitude": 16384.0,
+            "buffer_size": 16384,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 5,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 12,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 12 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_segment_sums#1": {
+            "type": "int",
+            "max_magnitude": 16.0,
+            "buffer_size": 16777216,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#2": {
+            "type": "int",
+            "max_magnitude": 32.0,
+            "buffer_size": 8388608,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#3": {
+            "type": "int",
+            "max_magnitude": 64.0,
+            "buffer_size": 4194304,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#4": {
+            "type": "int",
+            "max_magnitude": 128.0,
+            "buffer_size": 2097152,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#5": {
+            "type": "int",
+            "max_magnitude": 256.0,
+            "buffer_size": 1048576,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#6": {
+            "type": "int",
+            "max_magnitude": 512.0,
+            "buffer_size": 524288,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#7": {
+            "type": "int",
+            "max_magnitude": 1024.0,
+            "buffer_size": 262144,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#8": {
+            "type": "int",
+            "max_magnitude": 2048.0,
+            "buffer_size": 131072,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#9": {
+            "type": "int",
+            "max_magnitude": 4096.0,
+            "buffer_size": 65536,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#10": {
+            "type": "int",
+            "max_magnitude": 8192.0,
+            "buffer_size": 32768,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#11": {
+            "type": "int",
+            "max_magnitude": 16384.0,
+            "buffer_size": 16384,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 6,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 12,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 12 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_segment_sums#1": {
+            "type": "int",
+            "max_magnitude": 16.0,
+            "buffer_size": 16777216,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#2": {
+            "type": "int",
+            "max_magnitude": 32.0,
+            "buffer_size": 8388608,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#3": {
+            "type": "int",
+            "max_magnitude": 64.0,
+            "buffer_size": 4194304,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#4": {
+            "type": "int",
+            "max_magnitude": 128.0,
+            "buffer_size": 2097152,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#5": {
+            "type": "int",
+            "max_magnitude": 256.0,
+            "buffer_size": 1048576,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#6": {
+            "type": "int",
+            "max_magnitude": 512.0,
+            "buffer_size": 524288,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#7": {
+            "type": "int",
+            "max_magnitude": 1024.0,
+            "buffer_size": 262144,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#8": {
+            "type": "int",
+            "max_magnitude": 2048.0,
+            "buffer_size": 131072,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#9": {
+            "type": "int",
+            "max_magnitude": 4096.0,
+            "buffer_size": 65536,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#10": {
+            "type": "int",
+            "max_magnitude": 8192.0,
+            "buffer_size": 32768,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#11": {
+            "type": "int",
+            "max_magnitude": 16384.0,
+            "buffer_size": 16384,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 7,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 12,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 12 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_segment_sums#1": {
+            "type": "int",
+            "max_magnitude": 16.0,
+            "buffer_size": 16777216,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#2": {
+            "type": "int",
+            "max_magnitude": 32.0,
+            "buffer_size": 8388608,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#3": {
+            "type": "int",
+            "max_magnitude": 64.0,
+            "buffer_size": 4194304,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#4": {
+            "type": "int",
+            "max_magnitude": 128.0,
+            "buffer_size": 2097152,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#5": {
+            "type": "int",
+            "max_magnitude": 256.0,
+            "buffer_size": 1048576,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#6": {
+            "type": "int",
+            "max_magnitude": 512.0,
+            "buffer_size": 524288,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#7": {
+            "type": "int",
+            "max_magnitude": 1024.0,
+            "buffer_size": 262144,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#8": {
+            "type": "int",
+            "max_magnitude": 2048.0,
+            "buffer_size": 131072,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#9": {
+            "type": "int",
+            "max_magnitude": 4096.0,
+            "buffer_size": 65536,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#10": {
+            "type": "int",
+            "max_magnitude": 8192.0,
+            "buffer_size": 32768,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#11": {
+            "type": "int",
+            "max_magnitude": 16384.0,
+            "buffer_size": 16384,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 8,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 12,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 12 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_segment_sums#1": {
+            "type": "int",
+            "max_magnitude": 16.0,
+            "buffer_size": 16777216,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#2": {
+            "type": "int",
+            "max_magnitude": 32.0,
+            "buffer_size": 8388608,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#3": {
+            "type": "int",
+            "max_magnitude": 64.0,
+            "buffer_size": 4194304,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#4": {
+            "type": "int",
+            "max_magnitude": 128.0,
+            "buffer_size": 2097152,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#5": {
+            "type": "int",
+            "max_magnitude": 256.0,
+            "buffer_size": 1048576,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#6": {
+            "type": "int",
+            "max_magnitude": 512.0,
+            "buffer_size": 524288,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#7": {
+            "type": "int",
+            "max_magnitude": 1024.0,
+            "buffer_size": 262144,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#8": {
+            "type": "int",
+            "max_magnitude": 2048.0,
+            "buffer_size": 131072,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#9": {
+            "type": "int",
+            "max_magnitude": 4096.0,
+            "buffer_size": 65536,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#10": {
+            "type": "int",
+            "max_magnitude": 8192.0,
+            "buffer_size": 32768,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#11": {
+            "type": "int",
+            "max_magnitude": 16384.0,
+            "buffer_size": 16384,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 9,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 12,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 12 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_segment_sums#1": {
+            "type": "int",
+            "max_magnitude": 16.0,
+            "buffer_size": 16777216,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#2": {
+            "type": "int",
+            "max_magnitude": 32.0,
+            "buffer_size": 8388608,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#3": {
+            "type": "int",
+            "max_magnitude": 64.0,
+            "buffer_size": 4194304,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#4": {
+            "type": "int",
+            "max_magnitude": 128.0,
+            "buffer_size": 2097152,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#5": {
+            "type": "int",
+            "max_magnitude": 256.0,
+            "buffer_size": 1048576,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#6": {
+            "type": "int",
+            "max_magnitude": 512.0,
+            "buffer_size": 524288,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#7": {
+            "type": "int",
+            "max_magnitude": 1024.0,
+            "buffer_size": 262144,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#8": {
+            "type": "int",
+            "max_magnitude": 2048.0,
+            "buffer_size": 131072,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#9": {
+            "type": "int",
+            "max_magnitude": 4096.0,
+            "buffer_size": 65536,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#10": {
+            "type": "int",
+            "max_magnitude": 8192.0,
+            "buffer_size": 32768,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_segment_sums#11": {
+            "type": "int",
+            "max_magnitude": 16384.0,
+            "buffer_size": 16384,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    }
+  ],
+  "tier2_pass_count": 7,
+  "judge_discrepancies": [
+    {
+      "code_version": 2,
+      "zero_shot": true,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's break down the evaluation in detail:\n\n---\n\n### 1. **Functional Equivalence**\n\n#### **SOURCE CODE**\n- Allocates host and device arrays for input values and keys.\n- For each segment size (16 to 16384, doubling each time):\n  - Initializes keys so that each segment of `segment_size` elements has the same key.\n  - Allocates output arrays for keys and values.\n  - Runs `thrust::reduce_by_key` on the device for `repeat` iterations.\n  - Measures throughput.\n  - Copies results to host and checks that each segment sum is correct (should be `segment_size * VALUE`).\n  - Prints errors if any.\n  - Frees output arrays.\n- Frees all memory at the end.\n\n#### **REFACTORED CODE**\n- Uses `std::vector` for host arrays (safer memory management).\n- Allocates all device arrays up front (including output arrays, not per segment size).\n- Uses CUDA error checking macros.\n- Uses a CUDA stream and launches `reduce_by_key` on that stream.\n- Uses `cudaMemcpyAsync` for key and output transfers, synchronizing as needed.\n- Otherwise, the logic is the same: for each segment size, initializes keys, runs reduction, checks results, prints errors if any, and prints throughput.\n- Frees all device memory at the end.\n\n#### **Key Differences**\n- Output arrays (`d_out`, `d_keys_out`) are allocated once at the start in the refactored code, not per segment size. However, their size is always `num_elements`, which is safe because the maximum number of segments is `num_elements / 16` (minimum segment size is 16), so the arrays are always large enough.\n- Uses asynchronous memory copies and a stream, but synchronizes before and after each operation, so the logic is still sequential per segment size.\n- Uses `std::vector` for host arrays, which is functionally equivalent to manual `new[]`/`delete[]`.\n- Error checking is improved (with `CUDA_CHECK`), but this does not affect functionality.\n\n#### **Result Checking**\n- Both codes check the output for each segment and print errors if any.\n\n#### **Conclusion on Functionality**\n- The refactored code preserves all intended functionality. The only change is improved memory management and error checking, with no change to the algorithm or results.\n\n---\n\n### 2. **Standard Output Equivalence**\n\n#### **SOURCE CODE OUTPUT**\n```\nnum_elements = 268435456\nnum_segments = 16777216 segment_size = 16 Throughput = 52.313324 (G/s)\nnum_segments = 8388608 segment_size = 32 Throughput = 50.544956 (G/s)\n...\nnum_segments = 16384 segment_size = 16384 Throughput = 56.031479 (G/s)\n```\n\n#### **REFACTORED CODE OUTPUT**\n```\nnum_elements = 268435456\nnum_segments = 16777216 segment_size = 16 Throughput = 52.660908 (G/s)\nnum_segments = 8388608 segment_size = 32 Throughput = 50.776451 (G/s)\n...\nnum_segments = 16384 segment_size = 16384 Throughput = 58.342522 (G/s)\n```\n\n#### **Comparison**\n- The output format is identical.\n- The only differences are minor variations in the throughput numbers, which are expected due to small runtime differences and possibly improved efficiency.\n- No missing or extra lines.\n- No errors are reported in either output.\n\n---\n\n### 3. **Other Observations**\n\n- The refactored code's use of streams and async copies does not change the order of operations, as synchronization is used after each operation.\n- The refactored code is more robust (error checking, memory management), but does not change the algorithm or output.\n\n---\n\n### **Conclusion**\n\n- **Functionality**: Preserved.\n- **Standard Output**: Nearly identical, with only minor, expected numerical differences.\n\n---\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 3,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs step by step:\n\n---\n\n## 1. **Functionality Comparison**\n\n### **SOURCE CODE**\n- **Purpose:** Performs segmented reduction using Thrust's `reduce_by_key` on the GPU.\n- **Inputs:** \n  - Number of elements (`num_elements`)\n  - Number of repeats (`repeat`)\n- **Process:**\n  - For each segment size (from 16 to 16384, doubling each time):\n    - Initializes input and key arrays.\n    - Allocates device memory for input, keys, output, and output keys.\n    - Uses `thrust::reduce_by_key` to compute the sum for each segment.\n    - Measures throughput.\n    - Copies results back to host and checks correctness.\n    - Prints errors if any.\n- **Output:** \n  - Prints number of segments, segment size, throughput.\n  - Prints errors if any segment sum is incorrect.\n\n---\n\n### **REFACTORED CODE**\n- **Purpose:** Performs segmented reduction using a custom CUDA kernel (not Thrust).\n- **Inputs:** \n  - Number of elements (`num_elements`)\n  - Number of repeats (`repeat`)\n- **Process:**\n  - For each segment size (from 16 to 16384, doubling each time):\n    - Initializes input and segment offset arrays.\n    - Allocates device memory for input, segment offsets, and output.\n    - Uses a custom kernel to compute the sum for each segment.\n    - Measures throughput.\n    - Copies results back to host and checks correctness (with a reference implementation).\n    - Prints errors if any segment sum is incorrect.\n    - Prints additional statistics (min, max, mean, samples) for output buffer.\n    - Prints a summary at the end (elements, segments, kernel time, verification).\n- **Output:** \n  - Prints number of segments, segment size, throughput.\n  - Prints statistics for each output buffer.\n  - Prints a summary at the end.\n\n---\n\n## 2. **Standard Output Comparison**\n\n### **SOURCE CODE OUTPUT**\n```\nnum_elements = 268435456\nnum_segments = 16777216 segment_size = 16 Throughput = 52.313324 (G/s)\n...\nnum_segments = 16384 segment_size = 16384 Throughput = 56.031479 (G/s)\n```\n\n### **REFACTORED CODE OUTPUT**\n```\nnum_elements = 268435456\n\nnum_segments = 16777216 segment_size = 16 Throughput = 400.335977 (G/s)\n...\nnum_segments = 16384 segment_size = 16384 Throughput = 264.614144 (G/s)\nElements: 268435456\nSegments: 16777216\nKernel time (ms): 0.000\nVerification: PASSED\n```\n\n#### **Observations:**\n- Both print `num_elements` at the start.\n- Both print `num_segments`, `segment_size`, and `Throughput` for each segment size.\n- The REFACTORED CODE prints additional statistics (min, max, mean, samples) for each output buffer (as part of LASSI-VERIFY PASSTHROUGH).\n- The REFACTORED CODE prints a summary at the end (elements, segments, kernel time, verification).\n- Throughput values are much higher in the REFACTORED CODE, but this is expected if the kernel is more efficient.\n- The layout and content of the key output lines are preserved.\n\n---\n\n## 3. **Functional Equivalence**\n\n### **Key Points:**\n- **Segmented Reduction:** Both codes perform segmented reduction for the same set of segment sizes.\n- **Correctness Check:** Both codes check the correctness of the output (the REFACTORED CODE uses a reference implementation and prints \"Verification: PASSED\" if correct).\n- **Output Content:** Both codes print the same essential information for each segment size.\n- **Extra Output:** The REFACTORED CODE prints additional statistics and a summary, but these do not detract from the required output and may be considered helpful for verification.\n- **Numerical Output:** The sums are always the same (all input values are 1, so each segment sum is equal to the segment size). The REFACTORED CODE uses float instead of int, but rounds for statistics and correctness checks, so this is not a functional difference.\n- **Error Reporting:** Both codes would print errors if the output is incorrect; the REFACTORED CODE prints \"Verification: PASSED\" if all outputs match.\n\n---\n\n## 4. **Minor Differences**\n\n- **Type:** The REFACTORED CODE uses `float` for input/output, while the SOURCE CODE uses `int`. However, since all values are 1, and correctness is checked by rounding and comparing to the reference, this does not affect functionality.\n- **Extra Output:** The REFACTORED CODE prints additional statistics and a summary, but the main output (segment size, number of segments, throughput) is preserved.\n- **Throughput:** The throughput values are higher in the REFACTORED CODE, which is expected if the kernel is more efficient.\n- **Formatting:** There is an extra blank line after `num_elements = ...` in the REFACTORED CODE, but this is not significant.\n\n---\n\n## 5. **Conclusion**\n\n- **Functionality:** The REFACTORED CODE preserves all intended functionality of the SOURCE CODE. It computes the same segmented reductions, checks correctness, and prints the required output.\n- **Output:** The printed standard output is nearly equivalent in layout and content. The key lines are present and correct. Additional statistics and summary lines do not detract from the required output.\n- **Numerical Differences:** The throughput values are higher, which is reasonable and expected for a more efficient implementation.\n\n---\n\n**Final Judgment:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 4,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's break down the evaluation step by step, focusing on the two criteria:\n\n**1. Functional Equivalence**\n**2. Nearly Equivalent Printed Standard Output**\n\n---\n\n## 1. Functional Equivalence\n\n### SOURCE CODE\n\n- **Functionality:**  \n  - Allocates a large input array (`h_in`) and keys array (`h_keys`), fills input with constant `VALUE`.\n  - For each segment size (from 16 up to 16384, doubling each time):\n    - Sets up keys so that each segment of `segment_size` elements has the same key.\n    - Uses `thrust::reduce_by_key` to perform a segmented reduction on the device.\n    - Copies results back, checks that each segment sum matches the expected value (`segment_size * VALUE`).\n    - Reports errors if any segment sum is incorrect.\n  - Prints throughput for each segment size.\n\n### REFACTORED CODE\n\n- **Functionality:**  \n  - Allocates and initializes input array on device.\n  - For each segment size:\n    - Precomputes segment offsets (instead of keys).\n    - Launches a custom CUDA kernel to perform block-parallel segmented reduction.\n    - Copies results back, verifies each segment sum matches expected value (using a tolerance for floating point).\n    - Prints throughput for each segment size.\n    - Prints additional statistics about the output buffer (min, max, mean, samples).\n  - At the end, prints summary statistics and verification status.\n\n### Comparison\n\n- **Segmentation:**  \n  - Source uses `thrust::reduce_by_key` with integer keys.\n  - Refactored uses segment offsets and a custom kernel, but the logic is equivalent: each segment is reduced to a single sum.\n\n- **Input/Output:**  \n  - Both fill input with the same constant value.\n  - Both check that each segment sum equals `segment_size * VALUE`.\n\n- **Verification:**  \n  - Source: checks for exact integer match.\n  - Refactored: checks with a small tolerance (acceptable due to float arithmetic).\n\n- **Error Reporting:**  \n  - Source: prints up to 10 errors per segment size if any segment sum is wrong.\n  - Refactored: prints a summary and detailed buffer statistics, and fails verification if any segment is wrong.\n\n- **LASSI-VERIFY Blocks:**  \n  - Refactored code preserves all LASSI-VERIFY instrumentation blocks exactly as required.\n\n- **Other:**  \n  - Refactored code adds more robust error checking, resource management, and prints a summary at the end.\n\n**Conclusion:**  \nThe refactored code performs the same segmented reduction, checks results, and reports errors if any. The use of floating point and a tolerance is reasonable given the context and does not change the intended functionality. The LASSI-VERIFY blocks are preserved.\n\n---\n\n## 2. Printed Standard Output Equivalence\n\n### SOURCE CODE OUTPUT\n\n```\nnum_elements = 268435456\nnum_segments = 16777216 segment_size = 16 Throughput = 52.313324 (G/s)\nnum_segments = 8388608 segment_size = 32 Throughput = 50.544956 (G/s)\n...\nnum_segments = 16384 segment_size = 16384 Throughput = 56.031479 (G/s)\n```\n\n### REFACTORED CODE OUTPUT\n\n```\nSelected improvements: removed redundant per-variant CPU reference reduction via analytical verification; hoisted reusable device/output/event allocations and precomputed segment offsets; replaced one-thread-per-segment reduction with block-parallel segmented reduction.\nnum_elements = 268435456\n\nnum_segments = 16777216 segment_size = 16 Throughput = 27.473058 (G/s)\nnum_segments = 8388608 segment_size = 32 Throughput = 55.326747 (G/s)\n...\nnum_segments = 16384 segment_size = 16384 Throughput = 498.203400 (G/s)\nElements: 268435456\nSegments: 16777216\nKernel time (ms): 0.000\nVerification: PASSED\n```\n\n### Comparison\n\n- **Content:**  \n  - Both print `num_elements` at the start.\n  - Both print a line for each segment size: `num_segments = ... segment_size = ... Throughput = ... (G/s)`\n  - Refactored code prints additional lines at the start (explaining improvements) and at the end (summary statistics and verification status).\n  - Refactored code prints buffer statistics for each segment size (not present in the source code).\n\n- **Formatting:**  \n  - The core output lines are present and in the same format.\n  - Additional lines in the refactored code do not obscure or remove any of the key output lines.\n\n- **Numerical Values:**  \n  - Throughput values differ, which is expected due to the different implementation and optimizations.\n  - The values are reasonable and consistent with the intended purpose.\n\n- **Layout:**  \n  - The order and structure of the main output lines are preserved.\n\n**Conclusion:**  \nThe refactored code's output is nearly equivalent in layout and content. The extra lines are acceptable as they provide additional information and do not remove or obscure the key output lines. Throughput differences are expected and reasonable.\n\n---\n\n## Final Assessment\n\n- **Functionality is preserved:** The refactored code performs the same computation, checks results, and reports errors if any.\n- **Printed output is nearly equivalent:** All key lines are present, with minor and acceptable additions.\n\n**Therefore, the refactored code is:**\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 5,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze both the SOURCE CODE and the REFACTORED CODE for functional equivalence and output similarity.\n\n---\n\n## 1. **Functionality Comparison**\n\n### **SOURCE CODE**\n- **Purpose:** Performs a segmented reduction using Thrust's `reduce_by_key` on the GPU, for a range of segment sizes, and validates the output.\n- **Input:** Number of elements and repeat count from command line.\n- **Process:**\n  - Allocates and initializes input arrays.\n  - For each segment size:\n    - Initializes keys for segments.\n    - Runs `reduce_by_key` for the given number of repeats.\n    - Measures throughput.\n    - Copies results back and checks correctness (each segment sum should be `segment_size * VALUE`).\n- **Output:** Prints number of segments, segment size, throughput, and errors if any.\n\n### **REFACTORED CODE**\n- **Purpose:** Performs a segmented reduction using a custom CUDA kernel, for a range of segment sizes, and validates the output.\n- **Input:** Number of elements and repeat count from command line.\n- **Process:**\n  - Allocates and initializes input arrays.\n  - For each segment size:\n    - Builds segment offsets (instead of keys).\n    - Runs a custom kernel for the given number of repeats.\n    - Measures throughput.\n    - Copies results back and checks correctness (each segment sum should be `segment_size * VALUE`).\n    - Prints detailed statistics (min, max, mean, samples) for each output buffer (LASSI-VERIFY block).\n- **Output:** Prints number of segments, segment size, throughput, and at the end, summary statistics and verification status.\n\n---\n\n## 2. **Standard Output Comparison**\n\n### **SOURCE CODE OUTPUT**\n```\nnum_elements = 268435456\nnum_segments = 16777216 segment_size = 16 Throughput = 52.313324 (G/s)\n...\nnum_segments = 16384 segment_size = 16384 Throughput = 56.031479 (G/s)\n```\n\n### **REFACTORED CODE OUTPUT**\n```\nnum_elements = 268435456\n\nnum_segments = 16777216 segment_size = 16 Throughput = 385.216953 (G/s)\n...\nnum_segments = 16384 segment_size = 16384 Throughput = 264.371038 (G/s)\nElements: 268435456\nSegments: 16777216\nKernel time (ms): 0.000\nVerification: PASSED\n```\n- **Additional Output:** The refactored code prints LASSI-VERIFY PASSTHROUGH blocks with statistics for each segment sum buffer, and a final summary line.\n\n---\n\n## 3. **Detailed Reasoning**\n\n### **Functional Equivalence**\n- **Computation:** Both codes compute the sum of `VALUE` (1) over each segment, for a range of segment sizes, over the same number of elements.\n- **Validation:** Both codes check that each segment's sum is correct (`segment_size * VALUE`).\n- **Repeat:** Both codes repeat the reduction as specified.\n- **Difference in Implementation:** The source uses Thrust's `reduce_by_key` (with explicit keys), while the refactored code uses a custom kernel with segment offsets. However, the mathematical operation and validation are the same.\n- **Witness Chain:** The refactored code preserves all LASSI-VERIFY instrumentation blocks as required.\n\n### **Output Equivalence**\n- **Content:** Both codes print the same key information: number of elements, number of segments, segment size, throughput.\n- **Layout:** The refactored code adds extra blank lines and LASSI-VERIFY PASSTHROUGH blocks, but these do not remove any information from the original output.\n- **Numerical Values:** Throughput is much higher in the refactored code, which is expected due to a more efficient custom kernel. This is acceptable per the instructions.\n- **Summary:** The refactored code adds a summary at the end (elements, segments, kernel time, verification), which is additional but does not omit any required information.\n\n### **Potential Issues**\n- **Data Type:** The refactored code uses `float` for input/output, while the source uses `int`. However, since all values are 1 and the segment sizes are not large enough to cause precision issues, and the validation is tolerant to small floating-point errors, this is functionally equivalent in this context.\n- **Output Format:** The extra LASSI-VERIFY PASSTHROUGH blocks and summary lines are additional, not missing, and do not affect the required output.\n\n---\n\n## 4. **Conclusion**\n\n- **Functionality:** The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.\n- **Output:** The REFACTORED CODE produces nearly equivalent standard output, with all key details present and only additional (not missing) information.\n\n**Therefore, the REFACTORED CODE is:**\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 6,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs step by step:\n\n---\n\n## 1. **Functionality Comparison**\n\n### **SOURCE CODE**\n- Uses Thrust's `reduce_by_key` to perform segmented reduction on the device.\n- For each segment size, it:\n  - Initializes keys (segment IDs) for each element.\n  - Allocates device memory for output.\n  - Runs `thrust::reduce_by_key` for the specified number of repeats.\n  - Measures throughput.\n  - Copies results back and checks correctness by comparing each segment's sum to the expected value.\n- Prints errors if any segment sum is incorrect.\n\n### **REFACTORED CODE**\n- Implements a custom CUDA kernel for segment reduction, using block-level parallelism.\n- Precomputes segment offsets for each segment size and copies them to the device.\n- For each segment size, it:\n  - Launches a kernel to compute the sum for each segment.\n  - Measures throughput.\n  - Copies results back and verifies correctness (using a tolerance).\n  - Prints summary statistics for each segment size.\n- Also prints a summary at the end (elements, segments, kernel time, verification status).\n\n---\n\n## 2. **Standard Output Comparison**\n\n### **SOURCE CODE OUTPUT**\n```\nnum_elements = 268435456\nnum_segments = 16777216 segment_size = 16 Throughput = 52.313324 (G/s)\nnum_segments = 8388608 segment_size = 32 Throughput = 50.544956 (G/s)\n...\nnum_segments = 16384 segment_size = 16384 Throughput = 56.031479 (G/s)\n```\n\n### **REFACTORED CODE OUTPUT**\n```\nnum_elements = 268435456\n\nnum_segments = 16777216 segment_size = 16 Throughput = 27.563093 (G/s)\nnum_segments = 8388608 segment_size = 32 Throughput = 55.681117 (G/s)\n...\nnum_segments = 16384 segment_size = 16384 Throughput = 497.901758 (G/s)\n\nElements: 268435456\nSegments: 16777216\nKernel time (ms): 0.000\nVerification: PASSED\n```\n\n#### **Observations:**\n- Both print `num_elements = ...` at the start.\n- Both print a line per segment size: `num_segments = ... segment_size = ... Throughput = ... (G/s)`\n- The REFACTORED CODE prints additional summary lines at the end, which is acceptable as per the instructions.\n- The throughput numbers differ, but this is expected due to different implementations and is acceptable if the results are correct.\n- The REFACTORED CODE prints extra LASSI-VERIFY PASSTHROUGH blocks for each segment size, which is not present in the SOURCE CODE, but this is allowed if required by the verification harness.\n\n---\n\n## 3. **Correctness and Verification**\n\n- **SOURCE CODE**: Verifies that each segment's sum matches the expected value and prints errors if not.\n- **REFACTORED CODE**: Verifies each segment's sum using a tolerance and prints \"Verification: PASSED\" if all are correct.\n- Both codes use the same logic for segment sum: each element is initialized to 1, so each segment's sum should be `segment_size`.\n- The REFACTORED CODE uses float instead of int for the input and output, but since all values are 1, this does not affect correctness.\n\n---\n\n## 4. **Functional Equivalence**\n\n- Both codes perform segmented reduction for the same set of segment sizes and input data.\n- Both check correctness of the output.\n- Both print throughput and segment statistics.\n- The REFACTORED CODE uses a custom kernel instead of Thrust, but the result is functionally equivalent.\n- The REFACTORED CODE's output includes additional summary and LASSI-VERIFY blocks, but these do not detract from functional equivalence.\n\n---\n\n## 5. **Output Layout and Content**\n\n- The main output lines are present and in the same order.\n- Additional lines in the REFACTORED CODE are acceptable as per the instructions.\n- The numerical values may differ due to implementation differences, but the correctness check passes.\n\n---\n\n## 6. **Conclusion**\n\n- **Functionality is preserved**: Both codes perform the same computation and verify correctness.\n- **Output is nearly equivalent**: All key details are present; extra lines are allowed.\n- **Numerical differences are reasonable**: Throughput varies due to implementation, but correctness is maintained.\n\n---\n\n**Final verdict:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 7,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs in detail:\n\n---\n\n## 1. **Functional Equivalence**\n\n### **SOURCE CODE**\n- Uses `thrust::reduce_by_key` to perform segmented reductions on the GPU.\n- Input is an array of `int` (all set to 1).\n- For each segment size, it:\n  - Sets up keys to define segments.\n  - Allocates output buffers.\n  - Runs the reduction `repeat` times.\n  - Measures throughput.\n  - Copies results back and checks that each segment sum is correct (should be `segment_size`).\n- Prints errors if any segment sum is incorrect.\n\n### **REFACTORED CODE**\n- Implements a custom CUDA kernel for segmented reduction, using segment offsets (CSR-style) instead of keys.\n- Input is an array of `float` (all set to 1.0f).\n- For each segment size, it:\n  - Constructs segment offsets.\n  - Allocates output buffers.\n  - Runs the reduction kernel `repeat` times.\n  - Measures throughput.\n  - Copies results back and checks that each segment sum is correct (should be `segment_size`).\n- Prints errors if any segment sum is incorrect.\n- Prints additional statistics about the output buffer (min, max, mean, samples).\n- Includes LASSI-VERIFY witness chain instrumentation (not present in the source, but required for verification).\n\n### **Key Points of Comparison**\n- **Input/Output Types:** Source uses `int`, refactored uses `float`. However, since all values are 1, and the sums are checked against the expected integer value, this is not a functional issue.\n- **Reduction Method:** Source uses Thrust's `reduce_by_key`, refactored uses a custom kernel with segment offsets.\n- **Correctness Check:** Both check that each segment sum matches the expected value.\n- **Instrumentation:** Refactored code adds LASSI-VERIFY blocks, which do not affect functional output.\n\n---\n\n## 2. **Standard Output Comparison**\n\n### **SOURCE CODE OUTPUT**\n```\nnum_elements = 268435456\nnum_segments = 16777216 segment_size = 16 Throughput = 52.313324 (G/s)\nnum_segments = 8388608 segment_size = 32 Throughput = 50.544956 (G/s)\n...\nnum_segments = 16384 segment_size = 16384 Throughput = 56.031479 (G/s)\n```\n\n### **REFACTORED CODE OUTPUT**\n```\nnum_elements = 268435456\n\nnum_segments = 16777216 segment_size = 16 Throughput = 24.938217 (G/s)\nnum_segments = 8388608 segment_size = 32 Throughput = 49.861222 (G/s)\n...\nnum_segments = 16384 segment_size = 16384 Throughput = 498.135263 (G/s)\nElements: 268435456\nSegments: 16777216\nKernel time (ms): 0.000\nVerification: PASSED\n```\n\n#### **Differences**\n- The refactored code prints an extra blank line after the first line.\n- The refactored code prints additional summary lines at the end: `Elements: ...`, `Segments: ...`, `Kernel time (ms): ...`, `Verification: ...`.\n- Throughput numbers are different, but this is expected due to different kernel implementations and is not a functional issue.\n- The refactored code prints LASSI-VERIFY PASSTHROUGH blocks for each segment size (not shown in the output snippet, but present in the code).\n- The layout and content of the main throughput lines are preserved.\n\n---\n\n## 3. **Metrics**\n- **Execution time:** Refactored code is faster (11.1s vs 14.1s).\n- **Throughput:** Varies, but this is not a correctness issue.\n\n---\n\n## 4. **Potential Issues**\n\n### **Functional**\n- Both codes perform the same operation: segmented sum reduction, and check correctness.\n- Both codes print errors if any segment sum is incorrect.\n- The refactored code passes its own verification (`Verification: PASSED`).\n- The only difference is the use of `float` instead of `int`, but since all values are 1, this does not affect correctness for the sums being computed.\n\n### **Output**\n- The main output lines (`num_segments = ... segment_size = ... Throughput = ...`) are present and formatted similarly.\n- The extra summary lines at the end of the refactored code do not detract from the required output, as the main output is preserved.\n- The extra blank line after the first line is a minor formatting difference and does not affect the key details.\n\n---\n\n## 5. **Conclusion**\n\n- **Functionality:** The refactored code preserves all intended functionality of the source code.\n- **Output:** The refactored code produces nearly equivalent standard output, with all key details included and in a similar layout.\n\n**Therefore, the refactored code is functionally equivalent and meets the output requirements.**\n\n---\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 8,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's evaluate the REFACTORED CODE against the SOURCE CODE for both functional equivalence and output similarity, as requested.\n\n---\n\n## 1. **Functional Equivalence**\n\n### **SOURCE CODE Functionality**\n- Allocates a large array of integers (`VALUE = 1`), and for each segment size (from 16 to 16384, doubling each time), it:\n  - Sets up segment keys (each segment gets a unique key).\n  - Uses `thrust::reduce_by_key` to compute the sum of each segment on the GPU.\n  - Checks that each segment's sum is correct (should be `segment_size * VALUE`).\n  - Prints throughput and error information.\n\n### **REFACTORED CODE Functionality**\n- Allocates a large array of floats (`VALUE = 1.0f`), and for each segment size (same as above), it:\n  - Sets up segment offsets (for segment boundaries).\n  - Launches a custom CUDA kernel to compute the sum of each segment (using block-parallel reduction).\n  - Checks that each segment's sum is correct (should be `segment_size * VALUE`).\n  - Prints throughput and error information.\n  - Includes additional LASSI-VERIFY instrumentation blocks (which are required to be preserved).\n\n#### **Key Differences**\n- **Data Type:** Source uses `int`, Refactored uses `float`. However, since all values are 1, the sum is always an integer, and the code uses rounding when printing and verifying, so this is functionally equivalent for this use case.\n- **Reduction Implementation:** Source uses Thrust's `reduce_by_key`, Refactored uses a custom kernel. Both perform segmented reduction.\n- **Verification:** Both check that each segment's sum matches the expected value.\n- **Instrumentation:** Refactored code adds LASSI-VERIFY blocks, which do not affect the computation.\n\n#### **Conclusion on Functionality**\n- The refactored code computes the same segmented sums, checks correctness, and prints errors if any.\n- The verification step is present and passes (`Verification: PASSED`).\n- The LASSI-VERIFY blocks are present and do not interfere with computation.\n- The use of `float` instead of `int` is safe here due to the value and range.\n\n**Functional equivalence is preserved.**\n\n---\n\n## 2. **Standard Output Equivalence**\n\n### **SOURCE CODE Output**\n```\nnum_elements = 268435456\nnum_segments = 16777216 segment_size = 16 Throughput = 52.313324 (G/s)\n...\nnum_segments = 16384 segment_size = 16384 Throughput = 56.031479 (G/s)\n```\n\n### **REFACTORED CODE Output**\n```\nnum_elements = 268435456\n\nnum_segments = 16777216 segment_size = 16 Throughput = 23.898972 (G/s)\n...\nnum_segments = 16384 segment_size = 16384 Throughput = 498.086394 (G/s)\nElements: 268435456\nSegments: 16777216\nKernel time (ms): 0.000\nVerification: PASSED\n```\n\n#### **Key Differences**\n- **Throughput Values:** The throughput numbers differ, but this is expected due to different kernel implementations and is not a correctness issue.\n- **Extra Output:** The refactored code prints additional summary lines at the end (`Elements: ...`, `Segments: ...`, `Verification: PASSED`). This is acceptable as per the instructions, since all key details from the source output are present.\n- **Formatting:** There is an extra blank line after the first line in the refactored output, but all key information is present and in a similar format.\n\n#### **Conclusion on Output**\n- All key details (number of elements, segment sizes, number of segments, throughput) are present and formatted similarly.\n- Additional summary lines do not detract from the required output and may be considered helpful.\n- Throughput differences are expected and not an error.\n\n**Output is nearly equivalent, with all key details included.**\n\n---\n\n## 3. **Other Considerations**\n\n- **LASSI-VERIFY Blocks:** The refactored code preserves all LASSI-VERIFY blocks as required.\n- **Error Handling:** Both codes print errors if the reduction is incorrect; in both outputs, no errors are reported.\n- **Metrics:** The refactored code is faster, which is acceptable and expected.\n\n---\n\n## **Final Verdict**\n\n- **Functionality:** Preserved.\n- **Output:** Nearly equivalent, all key details present.\n\n**Conclusion:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 9,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs step by step.\n\n---\n\n## 1. **Functionality Comparison**\n\n### **SOURCE CODE**\n\n- **Purpose:** Performs segmented reduction on a large array of integers, using Thrust's `reduce_by_key` to sum up values in each segment.\n- **Input:** All elements are set to 1 (`VALUE` macro).\n- **Segments:** For each segment size (from 16 to 16384, doubling each time), it:\n  - Sets up keys so that each segment has the same key.\n  - Runs `reduce_by_key` on the device, repeating as specified.\n  - Measures throughput.\n  - Copies results back, checks that each segment sum is correct (should be `segment_size`).\n- **Output:** Prints number of segments, segment size, throughput, and errors if any.\n\n### **REFACTORED CODE**\n\n- **Purpose:** Performs the same segmented reduction, but:\n  - Uses a custom CUDA kernel for segment reduction (not Thrust).\n  - Uses `float` instead of `int` for input/output.\n  - Segment boundaries are defined by offsets array.\n  - For each segment size, sets up segment offsets, launches the kernel, measures throughput, and verifies output.\n  - Prints statistics and verification results.\n  - Includes LASSI-VERIFY instrumentation (not present in the source, but this is required for verification).\n\n---\n\n## 2. **Standard Output Comparison**\n\n### **SOURCE CODE OUTPUT**\n```\nnum_elements = 268435456\nnum_segments = 16777216 segment_size = 16 Throughput = 52.313324 (G/s)\nnum_segments = 8388608 segment_size = 32 Throughput = 50.544956 (G/s)\n...\nnum_segments = 16384 segment_size = 16384 Throughput = 56.031479 (G/s)\n```\n\n### **REFACTORED CODE OUTPUT**\n```\nnum_elements = 268435456\n\nnum_segments = 16777216 segment_size = 16 Throughput = 27.604835 (G/s)\nnum_segments = 8388608 segment_size = 32 Throughput = 55.804261 (G/s)\n...\nnum_segments = 16384 segment_size = 16384 Throughput = 498.189714 (G/s)\nElements: 268435456\nSegments: 16777216\nKernel time (ms): 0.000\nVerification: PASSED\n```\n- The refactored code prints extra statistics at the end (Elements, Segments, Kernel time, Verification).\n- Throughput values are different, but this is expected due to implementation differences and possible optimizations.\n- The per-segment output lines match in structure and content.\n- The refactored code prints additional LASSI-VERIFY PASSTHROUGH blocks for segment sums (not present in the source, but this is instrumentation, not user output).\n\n---\n\n## 3. **Functional Equivalence**\n\n### **Input/Output Data**\n- **Source:** Uses `int` arrays, all values = 1, expects each segment sum to be `segment_size`.\n- **Refactored:** Uses `float` arrays, all values = 1.0f, expects each segment sum to be `segment_size` (as float).\n- **Verification:** Both codes check that each segment sum matches the expected value.\n\n### **Algorithm**\n- **Source:** Uses Thrust's `reduce_by_key` for segmented reduction.\n- **Refactored:** Uses a custom CUDA kernel for segmented reduction, but the logic is equivalent: sum all values in each segment.\n\n### **Correctness**\n- **Source:** Checks for errors and prints if any segment sum is incorrect.\n- **Refactored:** Checks for errors (with tolerance for floating point) and prints \"Verification: PASSED\" or \"FAILED\".\n- **Both:** No errors reported in the provided outputs.\n\n### **Instrumentation**\n- The refactored code includes LASSI-VERIFY blocks, which are required for verification but do not affect functional output.\n\n---\n\n## 4. **Output Layout and Content**\n\n- **Both codes** print the same key information for each segment size: number of segments, segment size, throughput.\n- **Refactored code** prints extra summary lines and LASSI-VERIFY blocks, but these do not detract from the equivalence of the main output.\n- **Formatting:** Minor differences (e.g., extra blank line after `num_elements = ...` in the refactored code) are acceptable per instructions.\n\n---\n\n## 5. **Numerical Differences**\n\n- **Throughput:** The refactored code achieves higher throughput for larger segment sizes, which is consistent with improved GPU utilization.\n- **Segment sums:** Both codes expect and verify that each segment sum equals the segment size (as int or float).\n\n---\n\n## 6. **Conclusion**\n\n- **Functionality:** The refactored code preserves all intended functionality of the source code. It performs the same segmented reduction, checks correctness, and prints equivalent output.\n- **Output:** The printed output is nearly equivalent in layout and content, with only minor, acceptable differences (extra summary/statistics lines, LASSI-VERIFY blocks, and formatting).\n- **Numerical Results:** Any differences in throughput are reasonable and consistent with improved efficiency.\n\n---\n\n**Final Verdict:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    }
+  ],
+  "tier3_enabled": true,
+  "tier3_tolerance": 1e-05,
+  "tier3_contract": {
+    "relations": [
+      {
+        "name": "input_value_scaling",
+        "type": "SCALING",
+        "description": "Segmented sum is linear in the input values: multiplying every element of h_in by 2.0 multiplies every reduced segment sum by 2.0 for the final_segment_sums output.",
+        "factor": 2.0,
+        "input_variables": [
+          "h_in"
+        ],
+        "observation_points": [
+          "final_segment_sums"
+        ],
+        "expected_relationship": "output = factor * original_output",
+        "tolerance": 1e-05,
+        "cost": "cheap",
+        "source_status": "PASS",
+        "canonical_transform": {
+          "default": "  const double alpha = 2.0;\n  for (size_t i = 0; i < num_elements; i++) h_in[i] = (int)(h_in[i] * alpha);"
+        },
+        "canonical_target_index": {},
+        "_canonical_target_index": null
+      }
+    ]
+  },
+  "tier3_active_relations": [
+    "input_value_scaling"
+  ],
+  "tier3_results": [
+    {
+      "code_version": 3,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "input_value_scaling",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "input_value_scaling",
+            "factor": 2.0,
+            "blocks_compared": 11,
+            "failures": [],
+            "summary": "PASS: 11 block(s) satisfied SCALING relation (factor=2.0, rtol=0.0e+00, atol=|factor*orig_max|*rtol per block)."
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 4,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "input_value_scaling",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "input_value_scaling",
+            "factor": 2.0,
+            "blocks_compared": 11,
+            "failures": [],
+            "summary": "PASS: 11 block(s) satisfied SCALING relation (factor=2.0, rtol=0.0e+00, atol=|factor*orig_max|*rtol per block)."
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 5,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "input_value_scaling",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "input_value_scaling",
+            "factor": 2.0,
+            "blocks_compared": 11,
+            "failures": [],
+            "summary": "PASS: 11 block(s) satisfied SCALING relation (factor=2.0, rtol=0.0e+00, atol=|factor*orig_max|*rtol per block)."
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 6,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "input_value_scaling",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "input_value_scaling",
+            "factor": 2.0,
+            "blocks_compared": 11,
+            "failures": [],
+            "summary": "PASS: 11 block(s) satisfied SCALING relation (factor=2.0, rtol=0.0e+00, atol=|factor*orig_max|*rtol per block)."
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 7,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "input_value_scaling",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "input_value_scaling",
+            "factor": 2.0,
+            "blocks_compared": 11,
+            "failures": [],
+            "summary": "PASS: 11 block(s) satisfied SCALING relation (factor=2.0, rtol=0.0e+00, atol=|factor*orig_max|*rtol per block)."
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 8,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "input_value_scaling",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "input_value_scaling",
+            "factor": 2.0,
+            "blocks_compared": 11,
+            "failures": [],
+            "summary": "PASS: 11 block(s) satisfied SCALING relation (factor=2.0, rtol=0.0e+00, atol=|factor*orig_max|*rtol per block)."
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 9,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "input_value_scaling",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "input_value_scaling",
+            "factor": 2.0,
+            "blocks_compared": 11,
+            "failures": [],
+            "summary": "PASS: 11 block(s) satisfied SCALING relation (factor=2.0, rtol=0.0e+00, atol=|factor*orig_max|*rtol per block)."
+          }
+        }
+      ]
+    }
+  ],
+  "tier3_pass_count": 7,
+  "verify_zeroshot": true,
+  "zeroshot_tier1_verdict": "PASS",
+  "zeroshot_tier2_verdict": "PASS",
+  "zeroshot_tier3_verdict": "PASS",
+  "zeroshot_empirical_verdict": "PASS",
+  "witness_chain_status": "applied_creative",
+  "source_verify_consistency_verdict": "PASS",
+  "source_verify_consistency_mismatches": [],
+  "source_verify_consistency_run2_status": "0",
+  "tier2_per_block_tolerance": {
+    "final_segment_sums": {
+      "type": "int",
+      "max_magnitude": 16384.0,
+      "buffer_size": 16384,
+      "N_safety_factor": 0,
+      "atol": 0.0,
+      "rtol": 0.0,
+      "tolerance_source": "default_exact_integer"
+    }
+  },
+  "tier2_tolerance_atol_max": 0.0,
+  "tier2_tolerance_rtol_max": 0.0,
+  "tolerance_safety_factor": null,
+  "zeroshot_tier1_diagnostic": {
+    "verdict": "PASS",
+    "failing_labels": [],
+    "passing_labels": [
+      "main_argc_valid",
+      "main_runtime_args_positive",
+      "problem_spec_num_elements_formula_unchanged",
+      "segreduce_entry_params_valid",
+      "host_input_allocations_valid",
+      "input_initialized_to_value",
+      "device_primary_allocations_valid",
+      "segreduce_exit_host_buffers_valid"
+    ],
+    "pass_count": 8,
+    "fail_count": 0,
+    "summary": "PASS: All assertion(s) passed (sentinel confirmed, no failures detected)."
+  },
+  "zeroshot_tier2_diagnostic": {
+    "verdict": "PASS",
+    "method": "deterministic",
+    "tolerance": 1e-06,
+    "blocks_compared": 12,
+    "failures": [],
+    "max_relative_error": 0.0,
+    "summary": "PASS: 12 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+    "per_block_tolerance": {
+      "final_segment_sums#1": {
+        "type": "int",
+        "max_magnitude": 16.0,
+        "buffer_size": 16777216,
+        "N_safety_factor": 0,
+        "atol": 0.0,
+        "rtol": 0.0,
+        "tolerance_source": "default_exact_integer"
+      },
+      "final_segment_sums#2": {
+        "type": "int",
+        "max_magnitude": 32.0,
+        "buffer_size": 8388608,
+        "N_safety_factor": 0,
+        "atol": 0.0,
+        "rtol": 0.0,
+        "tolerance_source": "default_exact_integer"
+      },
+      "final_segment_sums#3": {
+        "type": "int",
+        "max_magnitude": 64.0,
+        "buffer_size": 4194304,
+        "N_safety_factor": 0,
+        "atol": 0.0,
+        "rtol": 0.0,
+        "tolerance_source": "default_exact_integer"
+      },
+      "final_segment_sums#4": {
+        "type": "int",
+        "max_magnitude": 128.0,
+        "buffer_size": 2097152,
+        "N_safety_factor": 0,
+        "atol": 0.0,
+        "rtol": 0.0,
+        "tolerance_source": "default_exact_integer"
+      },
+      "final_segment_sums#5": {
+        "type": "int",
+        "max_magnitude": 256.0,
+        "buffer_size": 1048576,
+        "N_safety_factor": 0,
+        "atol": 0.0,
+        "rtol": 0.0,
+        "tolerance_source": "default_exact_integer"
+      },
+      "final_segment_sums#6": {
+        "type": "int",
+        "max_magnitude": 512.0,
+        "buffer_size": 524288,
+        "N_safety_factor": 0,
+        "atol": 0.0,
+        "rtol": 0.0,
+        "tolerance_source": "default_exact_integer"
+      },
+      "final_segment_sums#7": {
+        "type": "int",
+        "max_magnitude": 1024.0,
+        "buffer_size": 262144,
+        "N_safety_factor": 0,
+        "atol": 0.0,
+        "rtol": 0.0,
+        "tolerance_source": "default_exact_integer"
+      },
+      "final_segment_sums#8": {
+        "type": "int",
+        "max_magnitude": 2048.0,
+        "buffer_size": 131072,
+        "N_safety_factor": 0,
+        "atol": 0.0,
+        "rtol": 0.0,
+        "tolerance_source": "default_exact_integer"
+      },
+      "final_segment_sums#9": {
+        "type": "int",
+        "max_magnitude": 4096.0,
+        "buffer_size": 65536,
+        "N_safety_factor": 0,
+        "atol": 0.0,
+        "rtol": 0.0,
+        "tolerance_source": "default_exact_integer"
+      },
+      "final_segment_sums#10": {
+        "type": "int",
+        "max_magnitude": 8192.0,
+        "buffer_size": 32768,
+        "N_safety_factor": 0,
+        "atol": 0.0,
+        "rtol": 0.0,
+        "tolerance_source": "default_exact_integer"
+      },
+      "final_segment_sums#11": {
+        "type": "int",
+        "max_magnitude": 16384.0,
+        "buffer_size": 16384,
+        "N_safety_factor": 0,
+        "atol": 0.0,
+        "rtol": 0.0,
+        "tolerance_source": "default_exact_integer"
+      }
+    }
+  },
+  "zeroshot_tier3_diagnostic": {},
+  "zeroshot_tier3_results": [
+    {
+      "name": "input_value_scaling",
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "relation_name": "input_value_scaling",
+        "factor": 2.0,
+        "blocks_compared": 11,
+        "failures": [],
+        "summary": "PASS: 11 block(s) satisfied SCALING relation (factor=2.0, rtol=0.0e+00, atol=|factor*orig_max|*rtol per block)."
+      }
+    }
+  ]
+}

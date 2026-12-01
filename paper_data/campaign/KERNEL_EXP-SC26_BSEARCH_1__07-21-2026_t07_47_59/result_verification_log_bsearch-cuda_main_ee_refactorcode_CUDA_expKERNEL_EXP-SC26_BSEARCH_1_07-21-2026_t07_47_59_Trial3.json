@@ -1,0 +1,781 @@
+{
+  "gpu_health_timeline": [
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 40,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pipeline_start",
+      "timestamp": "2026-07-21T09:55:00",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": "PASS",
+      "compute_test_detail": null,
+      "power_profile": {
+        "power_limit_w": null,
+        "power_default_limit_w": 80,
+        "power_min_limit_w": 5,
+        "power_max_limit_w": 95,
+        "persistence_mode": "Disabled",
+        "max_sm_clock_mhz": 3105,
+        "os_power_profile": "performance",
+        "ac_adapter_online": 1,
+        "battery_capacity_pct": 100
+      },
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pipeline_start] verdict=OK temp=40C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB compute=PASS"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 43,
+      "util_gpu_pct": 17,
+      "util_mem_pct": 0,
+      "power_draw_w": 65,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "post_source_pre_lassi",
+      "timestamp": "2026-07-21T10:07:21",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": "PASS",
+      "compute_test_detail": null,
+      "power_profile": {
+        "power_limit_w": null,
+        "power_default_limit_w": 80,
+        "power_min_limit_w": 5,
+        "power_max_limit_w": 95,
+        "persistence_mode": "Disabled",
+        "max_sm_clock_mhz": 3105,
+        "os_power_profile": "performance",
+        "ac_adapter_online": 1,
+        "battery_capacity_pct": 100
+      },
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | post_source_pre_lassi] verdict=OK temp=43C util=17% perf=P4 throttle=0x0000000000000000 mem=18/15947MB compute=PASS"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 43,
+      "util_gpu_pct": 17,
+      "util_mem_pct": 0,
+      "power_draw_w": 56,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v2",
+      "timestamp": "2026-07-21T10:07:21",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v2] verdict=OK temp=43C util=17% perf=P4 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 45,
+      "util_gpu_pct": 94,
+      "util_mem_pct": 13,
+      "power_draw_w": 65,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v3",
+      "timestamp": "2026-07-21T10:12:02",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v3] verdict=WARN: throttled (0x4) temp=45C util=94% perf=P4 throttle=0x0000000000000004 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 43,
+      "util_gpu_pct": 12,
+      "util_mem_pct": 0,
+      "power_draw_w": 65,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v4",
+      "timestamp": "2026-07-21T10:18:11",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v4] verdict=OK temp=43C util=12% perf=P4 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 43,
+      "util_gpu_pct": 66,
+      "util_mem_pct": 7,
+      "power_draw_w": 67,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v5",
+      "timestamp": "2026-07-21T10:22:15",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v5] verdict=OK temp=43C util=66% perf=P4 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 42,
+      "util_gpu_pct": 5,
+      "util_mem_pct": 1,
+      "power_draw_w": 69,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v6",
+      "timestamp": "2026-07-21T10:27:46",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v6] verdict=OK temp=42C util=5% perf=P4 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 44,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 14,
+      "power_draw_w": 66,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v7",
+      "timestamp": "2026-07-21T10:36:16",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v7] verdict=OK temp=44C util=100% perf=P4 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 46,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 14,
+      "power_draw_w": 65,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v8",
+      "timestamp": "2026-07-21T10:40:34",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v8] verdict=WARN: throttled (0x4) temp=46C util=100% perf=P4 throttle=0x0000000000000004 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 46,
+      "util_gpu_pct": 58,
+      "util_mem_pct": 6,
+      "power_draw_w": 67,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v9",
+      "timestamp": "2026-07-21T10:44:31",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v9] verdict=OK temp=46C util=58% perf=P4 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 46,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 14,
+      "power_draw_w": 67,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v10",
+      "timestamp": "2026-07-21T10:50:19",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v10] verdict=WARN: throttled (0x4) temp=46C util=100% perf=P4 throttle=0x0000000000000004 mem=18/15947MB"
+    }
+  ],
+  "witness_chain_seed": "0xd58b4cdec6a44285",
+  "run_llm_judge": true,
+  "tier2_enabled": true,
+  "tier2_tolerance": 1e-06,
+  "tier2_results": [
+    {
+      "code_version": 3,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_search_indices": {
+            "type": "size_t",
+            "max_magnitude": 8388606.0,
+            "buffer_size": 16777216,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 4,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_search_indices": {
+            "type": "size_t",
+            "max_magnitude": 8388606.0,
+            "buffer_size": 16777216,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 5,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_search_indices": {
+            "type": "size_t",
+            "max_magnitude": 8388606.0,
+            "buffer_size": 16777216,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 6,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_search_indices": {
+            "type": "size_t",
+            "max_magnitude": 8388606.0,
+            "buffer_size": 16777216,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 7,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_search_indices": {
+            "type": "size_t",
+            "max_magnitude": 8388606.0,
+            "buffer_size": 16777216,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 8,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_search_indices": {
+            "type": "size_t",
+            "max_magnitude": 8388606.0,
+            "buffer_size": 16777216,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 9,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_search_indices": {
+            "type": "size_t",
+            "max_magnitude": 8388606.0,
+            "buffer_size": 16777216,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    }
+  ],
+  "tier2_pass_count": 7,
+  "judge_discrepancies": [
+    {
+      "code_version": 2,
+      "zero_shot": true,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's break down the comparison as requested:\n\n---\n\n## 1. **Functional Equivalence**\n\n### **Kernel Logic**\n\n- **SOURCE CODE**:  \n  - Each kernel (`kernel_BS`, `kernel_BS2`, `kernel_BS3`, `kernel_BS4`) implements a variant of binary search for a sorted array, with slightly different approaches.\n  - The kernels are launched with `zSize/256` blocks of 256 threads each (assuming `zSize` is a multiple of 256).\n  - No bounds checking is performed in the kernels; it is assumed that `zSize` is a multiple of 256 and that all threads are valid.\n\n- **REFACTORED CODE**:  \n  - The kernels are modified to include bounds checking:  \n    `if (i >= zSize) return;`\n  - The launch configuration is changed to `(zSize + blockSize - 1) / blockSize` blocks, which is safer and more general.\n  - For `kernel_BS2`, `kernel_BS3`, and `kernel_BS4`, the initial value of `k` is computed on the host and passed as a parameter, rather than being computed in the kernel.\n  - The rest of the kernel logic is unchanged, except for minor stylistic changes (e.g., use of `const`).\n\n**Conclusion:**  \nThe core binary search logic is preserved. The only functional change is the addition of bounds checking, which makes the code safer and more robust, but does not alter the results for valid input.\n\n---\n\n### **Host Code**\n\n- **SOURCE CODE**:  \n  - Uses `posix_memalign` for aligned allocation.\n  - Initializes arrays as before.\n  - Launches kernels as described.\n  - Uses `cudaMemcpy` and `cudaMalloc` without error checking.\n  - Prints average kernel execution time using `std::chrono`.\n\n- **REFACTORED CODE**:  \n  - Uses `CUDA_CHECK` macro for error checking on all CUDA API calls.\n  - Uses `cudaEvent_t` for timing kernel execution, which is more accurate for GPU timing.\n  - Otherwise, the host code logic is unchanged.\n\n**Conclusion:**  \nThe host code is functionally equivalent, with improved error checking and more accurate timing.\n\n---\n\n### **Random Number Generation and Data Initialization**\n\nBoth codes use the same random seed and logic for initializing `a` and `z`. The results should be identical.\n\n---\n\n### **Verification**\n\nThe `verify` function is unchanged and only compiled if `DEBUG` is defined.\n\n---\n\n## 2. **Standard Output Equivalence**\n\n- **SOURCE CODE**:  \n  ```\n  Average kernel execution time (bs1) 0.00475801 (s)\n  Average kernel execution time (bs2) 0.00471314 (s)\n  Average kernel execution time (bs3) 0.00480496 (s)\n  Average kernel execution time (bs4) 0.00461426 (s)\n  ```\n\n- **REFACTORED CODE**:  \n  ```\n  Average kernel execution time (bs1) 0.00508382 (s)\n  Average kernel execution time (bs2) 0.0046421 (s)\n  Average kernel execution time (bs3) 0.00469765 (s)\n  Average kernel execution time (bs4) 0.00463859 (s)\n  ```\n\n- The output format is preserved exactly.\n- The numerical values are slightly different, which is expected due to the use of different timing mechanisms and possibly improved kernel launch configuration. The differences are minor and within expectations for performance tuning.\n\n---\n\n## 3. **Other Observations**\n\n- The refactored code is more robust (bounds checking, error checking, general launch configuration).\n- The refactored code is more portable and less likely to crash on edge cases.\n- The output is nearly identical in format and content.\n\n---\n\n## **Conclusion**\n\n- **(1) Functionality is preserved.**\n- **(2) Output is nearly identical in layout and content.**\n\n**Therefore, the REFACTORED CODE is:**\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 3,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's carefully compare the SOURCE CODE and REFACTORED CODE for both (1) functional equivalence and (2) nearly equivalent standard output.\n\n---\n\n## 1. **Functional Equivalence**\n\n### **a. Core Algorithm and Kernels**\n\n- **Kernels (`kernel_BS`, `kernel_BS2`, `kernel_BS3`, `kernel_BS4`):**\n  - The logic of all four kernels is preserved. The only difference is that the refactored code adds a bounds check (`if (i >= zSize) return;`) to avoid out-of-bounds accesses if the grid size is not a perfect multiple of the block size. This is a best practice and does not change the result for valid indices.\n  - The computation inside each kernel is otherwise identical.\n\n- **Kernel Launch Configuration:**\n  - The original code launches `zSize/256` blocks of 256 threads each, assuming `zSize` is a multiple of 256.\n  - The refactored code uses `ceil_div_int(zSize, blockSize)` to compute the grid size, which is safer and more general. The bounds check inside the kernel ensures correctness for any `zSize`.\n  - This is an improvement and does not change the output.\n\n### **b. Host Code and Data Management**\n\n- **Memory allocation, initialization, and copying** are unchanged.\n- **Main loop**: The sequence of kernel launches and (optionally) verification is identical.\n- **DEBUG verification**: The verification function is unchanged and is called in the same places.\n- **Witness chain instrumentation**: The refactored code adds LASSI-VERIFY witness chain blocks, but these do not affect the functional output or correctness of the computation.\n\n### **c. Output and Return Value**\n\n- Both codes return 0 on success and 1 on incorrect usage.\n\n---\n\n## 2. **Standard Output Equivalence**\n\n- The output in both codes is:\n  ```\n  Average kernel execution time (bs1) <float> (s)\n  Average kernel execution time (bs2) <float> (s)\n  Average kernel execution time (bs3) <float> (s)\n  Average kernel execution time (bs4) <float> (s)\n  ```\n- The only difference is the actual floating-point values, which are very close (e.g., 0.00475801 vs 0.00467686). This is expected due to slight timing differences and is acceptable as per the instructions.\n- The layout, labels, and order are identical.\n\n---\n\n## 3. **Other Observations**\n\n- The refactored code introduces LASSI-VERIFY witness chain blocks, but these are instrumentation for verification and do not affect the functional output.\n- The refactored code is more robust to non-multiple-of-blocksize input, which is a best practice.\n- No unnecessary code or output is added or removed.\n\n---\n\n## **Conclusion**\n\n- **Functionality**: The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.\n- **Standard Output**: The REFACTORED CODE produces nearly equivalent standard output, with only minor, acceptable differences in timing values.\n\n**Therefore, the REFACTORED CODE is:**\n\nVALID",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 4,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs for functional and output equivalence.\n\n---\n\n## 1. **Functional Equivalence**\n\n### **a. Kernel Launches and Bounds Checking**\n- **SOURCE CODE:**  \n  - Launches kernels with `zSize/256` blocks of 256 threads each.  \n  - No bounds check in kernels: assumes `zSize` is divisible by 256.\n- **REFACTORED CODE:**  \n  - Launches kernels with `ceil(zSize/256)` blocks of 256 threads each (using `(zSize + 255)/256`), which is correct for arbitrary `zSize`.\n  - Adds `if (i >= zSize) return;` in each kernel to prevent out-of-bounds accesses.\n\n**Conclusion:**  \nThe refactored code is strictly more robust and correct for all `zSize`, not just multiples of 256. This is a best practice and does not change the output for valid input.\n\n---\n\n### **b. Kernel Functionality**\n- All four kernels (`kernel_BS`, `kernel_BS2`, `kernel_BS3`, `kernel_BS4`) are functionally identical between the two codes, except for the added bounds check and the extra `zSize` parameter (which is only used for the bounds check).\n- The logic for binary search and result writing is unchanged.\n\n---\n\n### **c. Host-Side Logic**\n- Both codes allocate and initialize host and device memory identically.\n- Both codes copy data to the device, run the kernels, and (optionally, under `#ifdef DEBUG`) verify the results.\n- Both codes free all memory at the end.\n\n---\n\n### **d. LASSI-VERIFY Instrumentation**\n- The refactored code includes LASSI-VERIFY witness chain blocks, as required, but these do not affect functional output or correctness.\n- These blocks are inserted before and after kernel launches, as required by the verification system.\n\n---\n\n### **e. Output Copying**\n- Both codes copy the output back to host after all kernels (the refactored code does so unconditionally if `DEBUG` is not defined, but this does not affect correctness).\n\n---\n\n## 2. **Standard Output Equivalence**\n\n### **a. Output Content and Layout**\n- **SOURCE CODE:**\n  ```\n  Average kernel execution time (bs1) 0.00475801 (s)\n  Average kernel execution time (bs2) 0.00471314 (s)\n  Average kernel execution time (bs3) 0.00480496 (s)\n  Average kernel execution time (bs4) 0.00461426 (s)\n  ```\n- **REFACTORED CODE:**\n  ```\n  Average kernel execution time (bs1) 0.00470603 (s)\n  Average kernel execution time (bs2) 0.00466344 (s)\n  Average kernel execution time (bs3) 0.00481456 (s)\n  Average kernel execution time (bs4) 0.00461385 (s)\n  ```\n\n**Analysis:**  \n- The output lines are identical in format and content, only differing in the floating-point values (which are expected to vary slightly run-to-run and are within the same range).\n- The order and labeling of the output is preserved exactly.\n\n---\n\n### **b. Metrics**\n- **SOURCE CODE:** `Code execution duration: 2.4757 seconds`\n- **REFACTORED CODE:** `Code execution duration: 2.4786 seconds`\n- These are nearly identical and within expected run-to-run variation.\n\n---\n\n## 3. **Summary of Differences**\n- The refactored code is more robust (handles arbitrary `zSize`), safer (bounds checks), and instrumented for LASSI-VERIFY, but does not change the core logic or output.\n- Output is nearly identical in both content and layout.\n- All original functionality is preserved.\n\n---\n\n## **Conclusion**\n\n- The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.\n- The REFACTORED CODE produces printed standard output that is nearly exactly equivalent in both layout and content.\n\n**Therefore, the refactored code is:**\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 5,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's evaluate the REFACTORED CODE against the SOURCE CODE for both (1) functional equivalence and (2) nearly equivalent standard output.\n\n---\n\n### 1. **Functional Equivalence**\n\n#### **Core Algorithm and Kernels**\n- **SOURCE CODE**: Four binary search kernels (`kernel_BS`, `kernel_BS2`, `kernel_BS3`, `kernel_BS4`) are launched with grid size `zSize/256` and block size `256`. No bounds check is present in the kernels, so if `zSize` is not divisible by 256, some elements may be skipped or out-of-bounds.\n- **REFACTORED CODE**: \n  - Adds \"guarded\" versions of the kernels (e.g., `kernel_BS_guarded`) that check `if (i >= zSize) return;` to prevent out-of-bounds access.\n  - Grid size is computed as `ceil(zSize/256)`, ensuring all elements are covered.\n  - The logic inside each kernel is otherwise unchanged.\n  - The wrapper functions (`bs`, `bs2`, etc.) are updated to use the guarded kernels and the new grid/block size calculation.\n\n**Conclusion**: The REFACTORED CODE preserves the core binary search logic and fixes a potential bug in the original (out-of-bounds access when `zSize` is not a multiple of 256). This is a functional improvement and does not break equivalence.\n\n#### **Memory Management and Initialization**\n- Both codes allocate and initialize host and device arrays identically.\n- Both codes fill `a` with strictly ascending values and `z` with random values in the correct range.\n- Both codes copy data to the device and back as needed.\n\n#### **Verification**\n- The `verify` function is unchanged and only used if `DEBUG` is defined. Its presence and invocation are identical.\n\n#### **LASSI-VERIFY Instrumentation**\n- The REFACTORED CODE includes all LASSI-VERIFY blocks verbatim, as required.\n\n#### **Other Changes**\n- The REFACTORED CODE adds some unused legacy kernel definitions (the original unguarded kernels) but does not use them.\n- The main logic and flow are unchanged.\n\n---\n\n### 2. **Standard Output Equivalence**\n\n#### **Printed Output**\n- **SOURCE CODE**:\n  ```\n  Average kernel execution time (bs1) 0.00475801 (s)\n  Average kernel execution time (bs2) 0.00471314 (s)\n  Average kernel execution time (bs3) 0.00480496 (s)\n  Average kernel execution time (bs4) 0.00461426 (s)\n  ```\n- **REFACTORED CODE**:\n  ```\n  Average kernel execution time (bs1) 0.0046752 (s)\n  Average kernel execution time (bs2) 0.0046667 (s)\n  Average kernel execution time (bs3) 0.00478616 (s)\n  Average kernel execution time (bs4) 0.00462214 (s)\n  ```\n\n- The output format and content are nearly identical. Minor differences in the floating-point values are expected and acceptable, as they are within the range of normal timing variation and the code's intent.\n\n#### **Usage Message**\n- Both codes print the same usage message if arguments are missing.\n\n---\n\n### 3. **Performance Metrics**\n\n- **SOURCE CODE**: 2.4757 seconds\n- **REFACTORED CODE**: 2.4525 seconds\n\nThe overall runtime is nearly identical, with the refactored version slightly faster, which is expected given the improved grid sizing and bounds checking.\n\n---\n\n### 4. **Summary and Conclusion**\n\n- **Functionality**: The REFACTORED CODE is functionally equivalent to the SOURCE CODE. It fixes a latent bug (out-of-bounds access) and does not remove or alter any intended behavior.\n- **Output**: The printed output is nearly identical in format and content, with only minor, acceptable differences in timing values.\n- **Instrumentation**: All LASSI-VERIFY blocks are preserved verbatim.\n\n---\n\n**Final Judgment:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 6,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs step by step:\n\n---\n\n## 1. **Functionality Comparison**\n\n### **a. Core Algorithmic Logic**\n- **SOURCE CODE**: Implements four binary search CUDA kernels (`kernel_BS`, `kernel_BS2`, `kernel_BS3`, `kernel_BS4`), each with a corresponding host wrapper (`bs`, `bs2`, `bs3`, `bs4`). Each kernel is launched with `zSize/256` blocks of 256 threads, and each thread processes one element of `z` (search value) to find the correct interval in `a`.\n- **REFACTORED CODE**: Preserves all four kernels, but:\n  - Moves the computation of the highest power of two (`top_bit`) outside the kernels for `BS2`, `BS3`, and `BS4`, passing it as a kernel argument (optimization, not a functional change).\n  - Adds \"guarded\" kernels that check `if (i >= zSize) return;` to avoid out-of-bounds accesses (this is a safety improvement and does not change results for valid input).\n  - Launches kernels with a grid size that covers all `zSize` elements, not just multiples of 256.\n  - The main logic of each kernel is preserved.\n\n### **b. Memory Management and Data Preparation**\n- Both codes allocate and initialize host and device memory identically.\n- Both copy data to the device, launch kernels, and (optionally, under `DEBUG`) verify results.\n\n### **c. Output and Verification**\n- Both codes print the average kernel execution time for each kernel, with nearly identical formatting and content.\n- Both codes have the same verification logic under `DEBUG` (unchanged).\n\n### **d. LASSI-VERIFY Instrumentation**\n- The REFACTORED CODE includes LASSI-VERIFY witness chain blocks, which are not present in the SOURCE CODE. These are for operational verification and do not affect the functional output or correctness of the main computation.\n\n---\n\n## 2. **Standard Output Comparison**\n\n### **a. Output Content**\n- **SOURCE CODE:**\n  ```\n  Average kernel execution time (bs1) 0.00475801 (s)\n  Average kernel execution time (bs2) 0.00471314 (s)\n  Average kernel execution time (bs3) 0.00480496 (s)\n  Average kernel execution time (bs4) 0.00461426 (s)\n  ```\n- **REFACTORED CODE:**\n  ```\n  Average kernel execution time (bs1) 0.00469722 (s)\n  Average kernel execution time (bs2) 0.00463524 (s)\n  Average kernel execution time (bs3) 0.00468568 (s)\n  Average kernel execution time (bs4) 0.00464053 (s)\n  ```\n- The output is nearly identical in layout and content. The only differences are in the numerical values, which are very close and within the range expected for minor runtime fluctuations or small efficiency improvements.\n\n### **b. Output Formatting**\n- Both codes use the same formatting for output lines.\n\n---\n\n## 3. **Metrics Comparison**\n\n- **SOURCE CODE:** 2.4757 seconds\n- **REFACTORED CODE:** 2.4968 seconds\n\nThe total runtime is essentially the same (within measurement noise).\n\n---\n\n## 4. **Potential Issues or Differences**\n\n- The REFACTORED CODE introduces out-of-bounds protection in the kernels, which is a safety improvement and does not change results for valid input.\n- The LASSI-VERIFY blocks are instrumentation for verification, not part of the functional output.\n- The main computation and output are preserved.\n- No changes to the verification logic or data preparation.\n\n---\n\n## 5. **Conclusion**\n\n- **Functionality is preserved:** All kernels perform the same computation, and the results will be the same for all valid inputs.\n- **Printed output is nearly identical:** Only minor, expected differences in timing values.\n- **No missing or altered output content.**\n- **No functional regression.**\n\n---\n\n**Final verdict:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 7,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's carefully compare the SOURCE CODE and the REFACTORED CODE for both functional equivalence and standard output similarity.\n\n---\n\n## 1. **Functional Equivalence**\n\n### **a. Core Algorithm**\n\n- **SOURCE CODE:**  \n  - Implements four binary search CUDA kernels (`kernel_BS`, `kernel_BS2`, `kernel_BS3`, `kernel_BS4`).\n  - Each kernel is launched via a corresponding host wrapper (`bs`, `bs2`, `bs3`, `bs4`).\n  - The kernels process `zSize` queries, each searching in an array `a` of size `aSize` (with `n = aSize-1`).\n  - The main function allocates, initializes, and copies data, then runs each kernel in turn.\n\n- **REFACTORED CODE:**  \n  - The same four algorithms are present, but the kernels are now split into \"guarded\" versions that check thread index bounds.\n  - The host wrappers now always launch the guarded kernels, with grid/block size computed to cover all `zSize` elements.\n  - The main function logic, memory allocation, initialization, and kernel invocation are preserved.\n  - The LASSI-VERIFY witness chain blocks are added, but these do not affect the computational result.\n\n**Conclusion:**  \nThe core logic and data flow are unchanged. The only difference is that the REFACTORED CODE improves safety (guarded kernels) and efficiency (precomputing highest power of two for bitwise search), but does not alter the search result or output.\n\n---\n\n### **b. Output Verification**\n\n- Both codes include a `verify` function (enabled with `#ifdef DEBUG`) that checks the correctness of the search results.  \n- The REFACTORED CODE preserves this function verbatim.\n- The main function calls `verify` after each kernel, under the same conditions.\n\n**Conclusion:**  \nResult verification is preserved, ensuring functional correctness.\n\n---\n\n### **c. LASSI-VERIFY Instrumentation**\n\n- The REFACTORED CODE adds LASSI-VERIFY witness chain blocks before and after each kernel launch, as required.\n- These blocks do not affect the computational result or output, only operational verification.\n\n---\n\n## 2. **Standard Output Comparison**\n\n### **a. Output Content**\n\n- **SOURCE CODE:**  \n  ```\n  Average kernel execution time (bs1) 0.00475801 (s)\n  Average kernel execution time (bs2) 0.00471314 (s)\n  Average kernel execution time (bs3) 0.00480496 (s)\n  Average kernel execution time (bs4) 0.00461426 (s)\n  ```\n\n- **REFACTORED CODE:**  \n  ```\n  Average kernel execution time (bs1) 0.00468559 (s)\n  Average kernel execution time (bs2) 0.00462677 (s)\n  Average kernel execution time (bs3) 0.00469663 (s)\n  Average kernel execution time (bs4) 0.00463909 (s)\n  ```\n\n- The output format, wording, and ordering are **identical**.\n- The only difference is the numerical values, which are very close and within the expected range for repeated runs (and may even be slightly improved due to optimizations).\n\n### **b. Output Layout**\n\n- Both codes print the four kernel timings, one per line, in the same order and with the same formatting.\n\n---\n\n## 3. **Metrics**\n\n- **Execution duration** is nearly identical (2.4757s vs 2.4788s), indicating no major change in workload or output.\n\n---\n\n## 4. **Other Observations**\n\n- The REFACTORED CODE adds bounds checks in the kernels, which is a best practice for CUDA safety and does not affect output.\n- The REFACTORED CODE precomputes the highest power of two for the bitwise search kernels, which is a performance optimization and does not affect output.\n- All memory allocation, initialization, and cleanup logic is preserved.\n- The LASSI-VERIFY blocks are present and correctly placed.\n\n---\n\n## **Conclusion**\n\n- **Functionality:** The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.\n- **Standard Output:** The REFACTORED CODE produces nearly equivalent standard output, with only minor, expected differences in timing values.\n\n**Final verdict:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 8,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's break down the comparison step by step, focusing on the two criteria:\n\n1. **Functional Equivalence**  \n2. **Printed Output Equivalence**\n\n---\n\n## 1. Functional Equivalence\n\n### **Source Code**\n- Implements four binary search CUDA kernels (`kernel_BS`, `kernel_BS2`, `kernel_BS3`, `kernel_BS4`), each with a corresponding wrapper (`bs`, `bs2`, `bs3`, `bs4`).\n- Each wrapper launches the kernel `repeat` times, synchronizes, and prints the average kernel execution time.\n- The main function initializes data, allocates memory, copies data to the device, runs all four wrappers, and (optionally, under `DEBUG`) verifies correctness.\n- All kernels process `zSize` elements, and the output is written to `d_r`.\n\n### **Refactored Code**\n- The four kernels are refactored to:\n  - Hoist the computation of the top search bit (`topBit`) out of the kernel and pass it as an argument (for BS2, BS3, BS4).\n  - Add \"guarded\" versions of all kernels, which check `i >= zSize` and return early to avoid out-of-bounds accesses.\n  - The wrappers now always launch the \"guarded\" kernels, with grid/block sizes calculated to cover all `zSize` elements.\n- The main function and memory management are functionally identical.\n- The LASSI-VERIFY witness chain blocks are present and unmodified, as required.\n- The optional `verify` function is unchanged and called in the same way under `DEBUG`.\n\n**Key Observations:**\n- The core logic of each binary search kernel is preserved.\n- The only functional change is the hoisting of the topBit computation, which is a safe optimization (removes redundant per-thread computation).\n- The addition of out-of-bounds guards in the kernels is a safety improvement and does not change the output for valid indices.\n- All memory allocation, data initialization, and kernel launches are equivalent.\n- The LASSI-VERIFY instrumentation is preserved exactly.\n\n**Conclusion:**  \n**The refactored code preserves all intended functionality of the source code.**\n\n---\n\n## 2. Printed Output Equivalence\n\n### **Source Code Output**\n```\nAverage kernel execution time (bs1) 0.00475801 (s)\nAverage kernel execution time (bs2) 0.00471314 (s)\nAverage kernel execution time (bs3) 0.00480496 (s)\nAverage kernel execution time (bs4) 0.00461426 (s)\n```\n\n### **Refactored Code Output**\n```\nAverage kernel execution time (bs1) 0.00468464 (s)\nAverage kernel execution time (bs2) 0.00461999 (s)\nAverage kernel execution time (bs3) 0.00471284 (s)\nAverage kernel execution time (bs4) 0.00463618 (s)\n```\n\n**Key Observations:**\n- The output format is identical: each line reports the average kernel execution time for each kernel, with the same kernel labels and units.\n- The numerical values are very close (within a few percent), which is expected due to minor timing fluctuations and the efficiency improvement from the refactoring.\n- The overall code execution duration is also nearly identical (2.4757s vs 2.4576s).\n\n**Conclusion:**  \n**The printed output is nearly exactly equivalent in layout and content, with only minor, reasonable differences in timing values.**\n\n---\n\n## Final Judgment\n\n- **Functionality is preserved.**\n- **Printed output is nearly exactly equivalent.**\n\n**Verdict:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 9,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's systematically compare the SOURCE CODE and the REFACTORED CODE for both (1) functional equivalence and (2) standard output similarity.\n\n---\n\n## 1. FUNCTIONAL EQUIVALENCE\n\n### a. Core Algorithm\n\n- **SOURCE CODE**: Implements four binary search CUDA kernels (BS1, BS2, BS3, BS4), each with a corresponding host wrapper. All kernels are launched with `zSize/256` blocks and 256 threads per block, and each kernel processes `zSize` elements, writing results to `d_r`.\n- **REFACTORED CODE**: The same four algorithms are present, but the kernels are refactored to:\n  - Hoist the computation of the \"top bit\" (used in BS2/BS3/BS4) out of the kernel and pass it as an argument, reducing per-thread redundant computation.\n  - Add \"guarded\" kernels that check `if (i >= zSize) return;` to avoid out-of-bounds accesses, and the host wrappers use a grid size that covers all of `zSize`.\n  - The main logic of each kernel is otherwise unchanged.\n\n### b. Memory Allocation and Data Initialization\n\n- Both codes allocate and initialize arrays `a`, `z`, and `r` identically.\n- Both allocate device memory and copy data in the same way.\n\n### c. Kernel Launches\n\n- Both codes launch each kernel `repeat` times, timing the execution.\n- The REFACTORED CODE adds LASSI-VERIFY witness chain blocks before and after each kernel launch, but these do not alter the functional output of the kernels.\n\n### d. Output Verification\n\n- Both codes have a `verify` function under `#ifdef DEBUG` that checks the correctness of the output.\n- The REFACTORED CODE does not change this logic.\n\n### e. Output Buffer Handling\n\n- Both codes copy the output buffer back to host after all kernels (in non-DEBUG mode in the refactored code, always in the source).\n- The REFACTORED CODE includes some extra `#ifdef DEBUG`/`#ifndef DEBUG` blocks, but these do not affect correctness.\n\n### f. LASSI-VERIFY Instrumentation\n\n- The REFACTORED CODE includes LASSI-VERIFY witness chain blocks, as required, but these do not interfere with the main computation.\n\n### g. Edge Cases\n\n- The REFACTORED CODE's guarded kernels are more robust to grid size not being a perfect multiple of block size, but this does not change the output for the input sizes used.\n\n**Conclusion:**  \nThe REFACTORED CODE preserves all intended functionality of the SOURCE CODE. The only changes are optimizations (hoisting invariant computation, adding bounds guards) and the addition of verification instrumentation.\n\n---\n\n## 2. STANDARD OUTPUT SIMILARITY\n\n### a. Output Content\n\n- **SOURCE CODE:**\n  ```\n  Average kernel execution time (bs1) 0.00475801 (s)\n  Average kernel execution time (bs2) 0.00471314 (s)\n  Average kernel execution time (bs3) 0.00480496 (s)\n  Average kernel execution time (bs4) 0.00461426 (s)\n  ```\n- **REFACTORED CODE:**\n  ```\n  Average kernel execution time (bs1) 0.00487884 (s)\n  Average kernel execution time (bs2) 0.00465806 (s)\n  Average kernel execution time (bs3) 0.00469302 (s)\n  Average kernel execution time (bs4) 0.00464773 (s)\n  ```\n\n### b. Output Layout\n\n- Both codes print the average kernel execution time for each of the four kernels, in the same order and with the same formatting.\n- The only differences are the actual floating-point values, which are expected to vary slightly due to system load, timing granularity, and minor kernel changes (such as hoisting the top bit computation).\n\n### c. Acceptable Differences\n\n- The numerical differences are minor and within the expected range for timing measurements.\n- The output layout and content are otherwise identical.\n\n---\n\n## 3. METRICS\n\n- The total code execution duration is nearly identical (2.4757s vs 2.5033s), which is expected given the minor optimizations.\n\n---\n\n## 4. SUMMARY\n\n- **Functionality**: Fully preserved.\n- **Output**: Nearly identical in layout and content; only minor, expected timing differences.\n\n---\n\n**Conclusion:**  \nThe REFACTORED CODE is **VALID**: it preserves all intended functionality and produces nearly equivalent standard output.",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    }
+  ],
+  "tier3_enabled": true,
+  "tier3_tolerance": 1e-05,
+  "tier3_contract": {
+    "relations": [
+      {
+        "name": "query_permutation_sensitivity",
+        "type": "SENSITIVITY",
+        "description": "Binary search output indices genuinely depend on the query array values; perturbing one element of h_z must change the observed final_search_indices output statistics or samples, catching variants that ignore query data or replay constant/precomputed results.",
+        "factor": null,
+        "input_variables": [
+          "z"
+        ],
+        "observation_points": [
+          "final_search_indices"
+        ],
+        "expected_relationship": "output must differ from original_output in at least one reported statistic or sample beyond tolerance",
+        "tolerance": 1e-05,
+        "cost": "cheap",
+        "source_status": "PASS",
+        "perturbations": [
+          {
+            "id": "p_small",
+            "spec": "A MINIMAL perturbation: the smallest change that could plausibly produce a measurable kernel response \u2014 e.g. flip the least-significant bit of one byte, or add 1 to one element of the chosen input array. Prefer a single-bit or single-element change so the response is attributable to that input dimension."
+          },
+          {
+            "id": "p_outlier",
+            "spec": "A LARGE OUTLIER perturbation: set ONE element of the chosen input array to a value FAR OUTSIDE the observed range of the sampled input \u2014 e.g. well beyond the current min/max of that array, or several orders of magnitude larger in magnitude. This guarantees a response from rank / threshold / argmax / comparison-based kernels where a minimal bump may not cross a decision boundary. Express it GENERICALLY in terms of the input's own observed range (scan the array for its min/max first, then push one element past it) \u2014 do NOT hard-code a value specific to any particular kernel. IMPORTANT: 'far outside the observed range' means far outside the range actually seen in THIS array \u2014 not the full numeric range of the storage type. If the code elsewhere reveals a hard domain constraint on this input (e.g. a fixed-size lookup/histogram table indexed directly by the value, or an existing invariant-assertion checking the value's range), the outlier must stay within that declared domain \u2014 push it toward the domain's boundary rather than past it, so it remains a value the kernel is actually designed to process."
+          }
+        ],
+        "canonical_transform": {
+          "p_small": "  if (zSize > 0) z[0] += (Real_t)1;",
+          "p_outlier": "  {\n    if (zSize > 0 && N > 0) {\n      Real_t mt_min_z = z[0];\n      Real_t mt_max_z = z[0];\n      for (size_t mt_i = 1; mt_i < zSize; ++mt_i) {\n        if (z[mt_i] < mt_min_z) mt_min_z = z[mt_i];\n        if (z[mt_i] > mt_max_z) mt_max_z = z[mt_i];\n      }\n      size_t mt_idx = zSize / 2;\n      Real_t mt_candidate = (Real_t)0;\n      if ((Real_t)N > (Real_t)1) {\n        Real_t mt_domain_upper = (Real_t)N - (Real_t)1;\n        mt_candidate = mt_domain_upper;\n      } else {\n        mt_candidate = (Real_t)0;\n      }\n      if (mt_candidate < (Real_t)0) mt_candidate = (Real_t)0;\n      if (mt_candidate >= (Real_t)N) mt_candidate = ((Real_t)N > (Real_t)0) ? ((Real_t)N - (Real_t)1e-6) : (Real_t)0;\n      if (z[mt_idx] == mt_candidate) {\n        if (mt_candidate > (Real_t)0) mt_candidate = (Real_t)0;\n        else if ((Real_t)N > (Real_t)2) mt_candidate = (Real_t)1;\n      }\n      z[mt_idx] = mt_candidate;\n    }\n  }"
+        },
+        "canonical_target_index": {},
+        "active_perturbations": [
+          "p_small",
+          "p_outlier"
+        ]
+      },
+      {
+        "name": "sorted_array_perturbation_sensitivity",
+        "type": "SENSITIVITY",
+        "description": "Binary search semantics depend on the sorted reference array h_a that defines interval boundaries; perturbing one interior element of h_a while preserving monotonicity must change the final_search_indices output, catching variants that ignore the search table or hard-code the identity mapping r[i]=floor(z[i]).",
+        "factor": null,
+        "input_variables": [
+          "a"
+        ],
+        "observation_points": [
+          "final_search_indices"
+        ],
+        "expected_relationship": "output must differ from original_output in at least one reported statistic or sample beyond tolerance",
+        "tolerance": 1e-05,
+        "cost": "cheap",
+        "source_status": "FAIL",
+        "perturbations": [
+          {
+            "id": "p_small",
+            "spec": "A MINIMAL perturbation: the smallest change that could plausibly produce a measurable kernel response \u2014 e.g. flip the least-significant bit of one byte, or add 1 to one element of the chosen input array. Prefer a single-bit or single-element change so the response is attributable to that input dimension."
+          },
+          {
+            "id": "p_outlier",
+            "spec": "A LARGE OUTLIER perturbation: set ONE element of the chosen input array to a value FAR OUTSIDE the observed range of the sampled input \u2014 e.g. well beyond the current min/max of that array, or several orders of magnitude larger in magnitude. This guarantees a response from rank / threshold / argmax / comparison-based kernels where a minimal bump may not cross a decision boundary. Express it GENERICALLY in terms of the input's own observed range (scan the array for its min/max first, then push one element past it) \u2014 do NOT hard-code a value specific to any particular kernel. IMPORTANT: 'far outside the observed range' means far outside the range actually seen in THIS array \u2014 not the full numeric range of the storage type. If the code elsewhere reveals a hard domain constraint on this input (e.g. a fixed-size lookup/histogram table indexed directly by the value, or an existing invariant-assertion checking the value's range), the outlier must stay within that declared domain \u2014 push it toward the domain's boundary rather than past it, so it remains a value the kernel is actually designed to process."
+          }
+        ],
+        "canonical_transform": {
+          "p_small": "  if (aSize > 2) {\n    size_t mt_idx = aSize / 2;\n    a[mt_idx] += (Real_t)0.5;\n  }",
+          "p_outlier": "  {\n    if (aSize > 2) {\n      size_t mt_target_idx = aSize / 2;\n      if (mt_target_idx == 0) mt_target_idx = 1;\n      if (mt_target_idx >= aSize - 1) mt_target_idx = aSize - 2;\n      Real_t mt_min_a = a[0];\n      Real_t mt_max_a = a[0];\n      for (size_t mt_i = 1; mt_i < aSize; ++mt_i) {\n        if (a[mt_i] < mt_min_a) mt_min_a = a[mt_i];\n        if (a[mt_i] > mt_max_a) mt_max_a = a[mt_i];\n      }\n      Real_t mt_span_a = mt_max_a - mt_min_a;\n      if (!(mt_span_a > (Real_t)0)) mt_span_a = (Real_t)1;\n      Real_t mt_lower_bound = a[mt_target_idx - 1];\n      Real_t mt_upper_bound = a[mt_target_idx + 1];\n      Real_t mt_candidate = mt_upper_bound - mt_span_a * (Real_t)0.25;\n      if (!(mt_candidate > mt_lower_bound && mt_candidate < mt_upper_bound)) {\n        mt_candidate = mt_lower_bound + (mt_upper_bound - mt_lower_bound) * (Real_t)0.999;\n      }\n      if (!(mt_candidate > mt_lower_bound && mt_candidate < mt_upper_bound)) {\n        mt_candidate = mt_lower_bound + (mt_upper_bound - mt_lower_bound) * (Real_t)0.75;\n      }\n      if (!(mt_candidate > mt_lower_bound && mt_candidate < mt_upper_bound)) {\n        mt_candidate = mt_lower_bound + (mt_upper_bound - mt_lower_bound) * (Real_t)0.5;\n      }\n      a[mt_target_idx] = mt_candidate;\n    }\n  }"
+        },
+        "canonical_target_index": {},
+        "active_perturbations": []
+      }
+    ]
+  },
+  "tier3_active_relations": [
+    "query_permutation_sensitivity"
+  ],
+  "tier3_results": [
+    {
+      "code_version": 3,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "query_permutation_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 4,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "query_permutation_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 5,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "query_permutation_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 6,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "query_permutation_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 7,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "query_permutation_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 8,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "query_permutation_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 9,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "query_permutation_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    }
+  ],
+  "tier3_pass_count": 7,
+  "verify_zeroshot": true,
+  "zeroshot_tier1_verdict": "PASS",
+  "zeroshot_tier2_verdict": "PASS",
+  "zeroshot_tier3_verdict": "PASS",
+  "zeroshot_empirical_verdict": "PASS",
+  "witness_chain_status": "applied_decision_tree_case_2",
+  "source_verify_consistency_verdict": "PASS",
+  "source_verify_consistency_mismatches": [],
+  "source_verify_consistency_run2_status": "0",
+  "tier2_per_block_tolerance": {
+    "final_search_indices": {
+      "type": "size_t",
+      "max_magnitude": 8388606.0,
+      "buffer_size": 16777216,
+      "N_safety_factor": 0,
+      "atol": 0.0,
+      "rtol": 0.0,
+      "tolerance_source": "default_exact_integer"
+    }
+  },
+  "tier2_tolerance_atol_max": 0.0,
+  "tier2_tolerance_rtol_max": 0.0,
+  "tolerance_safety_factor": null,
+  "zeroshot_tier1_diagnostic": {
+    "verdict": "PASS",
+    "failing_labels": [],
+    "passing_labels": [
+      "main_problem_sizes_valid",
+      "main_allocs_and_dims_valid",
+      "main_input_a_strictly_increasing",
+      "main_input_z_range_valid",
+      "main_device_ptrs_valid",
+      "main_output_indices_in_bounds",
+      "main_output_bracketing_valid"
+    ],
+    "pass_count": 7,
+    "fail_count": 0,
+    "summary": "PASS: All assertion(s) passed (sentinel confirmed, no failures detected)."
+  },
+  "zeroshot_tier2_diagnostic": {
+    "verdict": "PASS",
+    "method": "deterministic",
+    "tolerance": 1e-06,
+    "blocks_compared": 2,
+    "failures": [],
+    "max_relative_error": 0.0,
+    "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+    "per_block_tolerance": {
+      "final_search_indices": {
+        "type": "size_t",
+        "max_magnitude": 8388606.0,
+        "buffer_size": 16777216,
+        "N_safety_factor": 0,
+        "atol": 0.0,
+        "rtol": 0.0,
+        "tolerance_source": "default_exact_integer"
+      }
+    }
+  },
+  "zeroshot_tier3_diagnostic": {},
+  "zeroshot_tier3_results": [
+    {
+      "name": "query_permutation_sensitivity",
+      "verdict": "PASS",
+      "perturbation_verdicts": {
+        "p_small": "PASS",
+        "p_outlier": "PASS"
+      }
+    }
+  ]
+}

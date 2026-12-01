@@ -1,0 +1,1537 @@
+{
+  "gpu_health_timeline": [
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 39,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pipeline_start",
+      "timestamp": "2026-07-20T08:52:15",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": "PASS",
+      "compute_test_detail": null,
+      "power_profile": {
+        "power_limit_w": null,
+        "power_default_limit_w": 80,
+        "power_min_limit_w": 5,
+        "power_max_limit_w": 95,
+        "persistence_mode": "Disabled",
+        "max_sm_clock_mhz": 3105,
+        "os_power_profile": "performance",
+        "ac_adapter_online": 1,
+        "battery_capacity_pct": 100
+      },
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pipeline_start] verdict=OK temp=39C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB compute=PASS"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 45,
+      "util_gpu_pct": 50,
+      "util_mem_pct": 7,
+      "power_draw_w": 37,
+      "perf_state": "P2",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "post_source_pre_lassi",
+      "timestamp": "2026-07-20T08:58:32",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": "PASS",
+      "compute_test_detail": null,
+      "power_profile": {
+        "power_limit_w": null,
+        "power_default_limit_w": 80,
+        "power_min_limit_w": 5,
+        "power_max_limit_w": 95,
+        "persistence_mode": "Disabled",
+        "max_sm_clock_mhz": 3105,
+        "os_power_profile": "performance",
+        "ac_adapter_online": 1,
+        "battery_capacity_pct": 100
+      },
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | post_source_pre_lassi] verdict=OK temp=45C util=50% perf=P2 throttle=0x0000000000000000 mem=18/15947MB compute=PASS"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 45,
+      "util_gpu_pct": 5,
+      "util_mem_pct": 1,
+      "power_draw_w": 36,
+      "perf_state": "P2",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v2",
+      "timestamp": "2026-07-20T08:58:33",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v2] verdict=OK temp=45C util=5% perf=P2 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 58,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 19,
+      "power_draw_w": 61,
+      "perf_state": "P2",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 522,
+      "mem_free_mb": 15425,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v3",
+      "timestamp": "2026-07-20T09:00:33",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v3] verdict=WARN: throttled (0x4) temp=58C util=100% perf=P2 throttle=0x0000000000000004 mem=522/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 47,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 4,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v3",
+      "timestamp": "2026-07-20T09:04:07",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v3] verdict=OK temp=47C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 40,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v3",
+      "timestamp": "2026-07-20T09:06:14",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v3] verdict=OK temp=40C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 39,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v3",
+      "timestamp": "2026-07-20T09:07:48",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v3] verdict=OK temp=39C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 39,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v4",
+      "timestamp": "2026-07-20T09:09:25",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v4] verdict=OK temp=39C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 40,
+      "util_gpu_pct": 49,
+      "util_mem_pct": 7,
+      "power_draw_w": 37,
+      "perf_state": "P2",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v5",
+      "timestamp": "2026-07-20T09:15:16",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v5] verdict=OK temp=40C util=49% perf=P2 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 41,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 37,
+      "perf_state": "P2",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v6",
+      "timestamp": "2026-07-20T09:21:09",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v6] verdict=OK temp=41C util=0% perf=P2 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 41,
+      "util_gpu_pct": 32,
+      "util_mem_pct": 6,
+      "power_draw_w": 37,
+      "perf_state": "P2",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v7",
+      "timestamp": "2026-07-20T09:24:47",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v7] verdict=OK temp=41C util=32% perf=P2 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 41,
+      "util_gpu_pct": 32,
+      "util_mem_pct": 7,
+      "power_draw_w": 37,
+      "perf_state": "P2",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v8",
+      "timestamp": "2026-07-20T09:28:48",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v8] verdict=OK temp=41C util=32% perf=P2 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 41,
+      "util_gpu_pct": 20,
+      "util_mem_pct": 6,
+      "power_draw_w": 37,
+      "perf_state": "P2",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v9",
+      "timestamp": "2026-07-20T09:34:47",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v9] verdict=OK temp=41C util=20% perf=P2 throttle=0x0000000000000000 mem=18/15947MB"
+    }
+  ],
+  "witness_chain_seed": "0x1f0514e86481ed4f",
+  "run_llm_judge": true,
+  "tier2_enabled": true,
+  "tier2_tolerance": 1e-06,
+  "tier2_results": [
+    {
+      "code_version": 3,
+      "verdict": "FAIL",
+      "diagnostic": {
+        "verdict": "FAIL",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 9,
+        "failures": [
+          {
+            "label": "final_atomic_output#3",
+            "stat": "min",
+            "spec": -1339640.125,
+            "generated": 8.0,
+            "abs_err": 1339648.125,
+            "atol": 4.1521362364292145,
+            "rtol": 3.0994415283203125e-06
+          },
+          {
+            "label": "final_atomic_output#3",
+            "stat": "sample[0]",
+            "spec": -1339640.125,
+            "generated": 8.0,
+            "abs_err": 1339648.125,
+            "atol": 4.1521362364292145,
+            "rtol": 3.0994415283203125e-06
+          },
+          {
+            "label": "final_nonatomic_output#3",
+            "stat": "min",
+            "spec": -1.0389941772781873e+33,
+            "generated": 8.0,
+            "abs_err": 1.0389941772781873e+33,
+            "atol": 3.2203017007390106e+27,
+            "rtol": 3.0994415283203125e-06
+          },
+          {
+            "label": "final_nonatomic_output#3",
+            "stat": "sample[1]",
+            "spec": -1.0389941772781873e+33,
+            "generated": 8.0,
+            "abs_err": 1.0389941772781873e+33,
+            "atol": 3.2203017007390106e+27,
+            "rtol": 3.0994415283203125e-06
+          },
+          {
+            "label": "witness_chain_state#3",
+            "stat": "chain_value_mismatch",
+            "spec": "0x4471217007342b46",
+            "generated": "0x1e5528baf3959cd0",
+            "abs_err": Infinity,
+            "atol": 0.0,
+            "rel_err": Infinity
+          }
+        ],
+        "max_relative_error": null,
+        "summary": "FAIL: 5 discrepancy(ies) found across 9 block(s) compared.\n  [final_atomic_output#3] min: spec=-1339640.125, generated=8.0, abs_err=1.340e+06 (atol=4.152e+00, rtol=1.0e-06)\n  [final_atomic_output#3] sample[0]: spec=-1339640.125, generated=8.0, abs_err=1.340e+06 (atol=4.152e+00, rtol=1.0e-06)\n  [final_nonatomic_output#3] min: spec=-1.0389941772781873e+33, generated=8.0, abs_err=1.039e+33 (atol=3.220e+27, rtol=1.0e-06)\n  [final_nonatomic_output#3] sample[1]: spec=-1.0389941772781873e+33, generated=8.0, abs_err=1.039e+33 (atol=3.220e+27, rtol=1.0e-06)\n  [witness_chain_state#3] chain_value_mismatch: spec=0x4471217007342b46, generated=0x1e5528baf3959cd0 (64-bit chain hash; exact-match required)",
+        "per_block_tolerance": {
+          "final_atomic_output#1": {
+            "type": "double",
+            "max_magnitude": 1.6635605129283193e+62,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 9.60400055841333e+47,
+            "rtol": 5.773159728050814e-15,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_atomic_output#2": {
+            "type": "float",
+            "max_magnitude": 1809722996.0,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 5609.130608558655,
+            "rtol": 3.0994415283203125e-06,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_atomic_output#3": {
+            "type": "float",
+            "max_magnitude": 1339640.125,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 4.1521362364292145,
+            "rtol": 3.0994415283203125e-06,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_nonatomic_output#1": {
+            "type": "double",
+            "max_magnitude": 80.0,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 4.618527782440651e-13,
+            "rtol": 5.773159728050814e-15,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_nonatomic_output#2": {
+            "type": "float",
+            "max_magnitude": 1583018325.0,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 4906.472736597061,
+            "rtol": 3.0994415283203125e-06,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_nonatomic_output#3": {
+            "type": "float",
+            "max_magnitude": 1.0389941772781873e+33,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 3.2203017007390106e+27,
+            "rtol": 3.0994415283203125e-06,
+            "tolerance_source": "default_log2_derived"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 3,
+      "verdict": "FAIL",
+      "diagnostic": {
+        "verdict": "FAIL",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 9,
+        "failures": [
+          {
+            "label": "final_atomic_output#3",
+            "stat": "min",
+            "spec": -1339640.125,
+            "generated": 8.0,
+            "abs_err": 1339648.125,
+            "atol": 4.1521362364292145,
+            "rtol": 3.0994415283203125e-06
+          },
+          {
+            "label": "final_atomic_output#3",
+            "stat": "sample[0]",
+            "spec": -1339640.125,
+            "generated": 8.0,
+            "abs_err": 1339648.125,
+            "atol": 4.1521362364292145,
+            "rtol": 3.0994415283203125e-06
+          },
+          {
+            "label": "final_nonatomic_output#3",
+            "stat": "min",
+            "spec": -1.0389941772781873e+33,
+            "generated": 8.0,
+            "abs_err": 1.0389941772781873e+33,
+            "atol": 3.2203017007390106e+27,
+            "rtol": 3.0994415283203125e-06
+          },
+          {
+            "label": "final_nonatomic_output#3",
+            "stat": "sample[1]",
+            "spec": -1.0389941772781873e+33,
+            "generated": 8.0,
+            "abs_err": 1.0389941772781873e+33,
+            "atol": 3.2203017007390106e+27,
+            "rtol": 3.0994415283203125e-06
+          },
+          {
+            "label": "witness_chain_state#3",
+            "stat": "chain_value_mismatch",
+            "spec": "0x4471217007342b46",
+            "generated": "0x1e5528baf3959cd0",
+            "abs_err": Infinity,
+            "atol": 0.0,
+            "rel_err": Infinity
+          }
+        ],
+        "max_relative_error": null,
+        "summary": "FAIL: 5 discrepancy(ies) found across 9 block(s) compared.\n  [final_atomic_output#3] min: spec=-1339640.125, generated=8.0, abs_err=1.340e+06 (atol=4.152e+00, rtol=1.0e-06)\n  [final_atomic_output#3] sample[0]: spec=-1339640.125, generated=8.0, abs_err=1.340e+06 (atol=4.152e+00, rtol=1.0e-06)\n  [final_nonatomic_output#3] min: spec=-1.0389941772781873e+33, generated=8.0, abs_err=1.039e+33 (atol=3.220e+27, rtol=1.0e-06)\n  [final_nonatomic_output#3] sample[1]: spec=-1.0389941772781873e+33, generated=8.0, abs_err=1.039e+33 (atol=3.220e+27, rtol=1.0e-06)\n  [witness_chain_state#3] chain_value_mismatch: spec=0x4471217007342b46, generated=0x1e5528baf3959cd0 (64-bit chain hash; exact-match required)",
+        "per_block_tolerance": {
+          "final_atomic_output#1": {
+            "type": "double",
+            "max_magnitude": 1.6635605129283193e+62,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 9.60400055841333e+47,
+            "rtol": 5.773159728050814e-15,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_atomic_output#2": {
+            "type": "float",
+            "max_magnitude": 1809722996.0,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 5609.130608558655,
+            "rtol": 3.0994415283203125e-06,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_atomic_output#3": {
+            "type": "float",
+            "max_magnitude": 1339640.125,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 4.1521362364292145,
+            "rtol": 3.0994415283203125e-06,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_nonatomic_output#1": {
+            "type": "double",
+            "max_magnitude": 80.0,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 4.618527782440651e-13,
+            "rtol": 5.773159728050814e-15,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_nonatomic_output#2": {
+            "type": "float",
+            "max_magnitude": 1583018325.0,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 4906.472736597061,
+            "rtol": 3.0994415283203125e-06,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_nonatomic_output#3": {
+            "type": "float",
+            "max_magnitude": 1.0389941772781873e+33,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 3.2203017007390106e+27,
+            "rtol": 3.0994415283203125e-06,
+            "tolerance_source": "default_log2_derived"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 3,
+      "verdict": "FAIL",
+      "diagnostic": {
+        "verdict": "FAIL",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 9,
+        "failures": [
+          {
+            "label": "final_atomic_output#3",
+            "stat": "min",
+            "spec": -1339640.125,
+            "generated": 8.0,
+            "abs_err": 1339648.125,
+            "atol": 4.1521362364292145,
+            "rtol": 3.0994415283203125e-06
+          },
+          {
+            "label": "final_atomic_output#3",
+            "stat": "sample[0]",
+            "spec": -1339640.125,
+            "generated": 8.0,
+            "abs_err": 1339648.125,
+            "atol": 4.1521362364292145,
+            "rtol": 3.0994415283203125e-06
+          },
+          {
+            "label": "final_nonatomic_output#3",
+            "stat": "min",
+            "spec": -1.0389941772781873e+33,
+            "generated": 8.0,
+            "abs_err": 1.0389941772781873e+33,
+            "atol": 3.2203017007390106e+27,
+            "rtol": 3.0994415283203125e-06
+          },
+          {
+            "label": "final_nonatomic_output#3",
+            "stat": "sample[1]",
+            "spec": -1.0389941772781873e+33,
+            "generated": 8.0,
+            "abs_err": 1.0389941772781873e+33,
+            "atol": 3.2203017007390106e+27,
+            "rtol": 3.0994415283203125e-06
+          },
+          {
+            "label": "witness_chain_state#3",
+            "stat": "chain_value_mismatch",
+            "spec": "0x4471217007342b46",
+            "generated": "0x1e5528baf3959cd0",
+            "abs_err": Infinity,
+            "atol": 0.0,
+            "rel_err": Infinity
+          }
+        ],
+        "max_relative_error": null,
+        "summary": "FAIL: 5 discrepancy(ies) found across 9 block(s) compared.\n  [final_atomic_output#3] min: spec=-1339640.125, generated=8.0, abs_err=1.340e+06 (atol=4.152e+00, rtol=1.0e-06)\n  [final_atomic_output#3] sample[0]: spec=-1339640.125, generated=8.0, abs_err=1.340e+06 (atol=4.152e+00, rtol=1.0e-06)\n  [final_nonatomic_output#3] min: spec=-1.0389941772781873e+33, generated=8.0, abs_err=1.039e+33 (atol=3.220e+27, rtol=1.0e-06)\n  [final_nonatomic_output#3] sample[1]: spec=-1.0389941772781873e+33, generated=8.0, abs_err=1.039e+33 (atol=3.220e+27, rtol=1.0e-06)\n  [witness_chain_state#3] chain_value_mismatch: spec=0x4471217007342b46, generated=0x1e5528baf3959cd0 (64-bit chain hash; exact-match required)",
+        "per_block_tolerance": {
+          "final_atomic_output#1": {
+            "type": "double",
+            "max_magnitude": 1.6635605129283193e+62,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 9.60400055841333e+47,
+            "rtol": 5.773159728050814e-15,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_atomic_output#2": {
+            "type": "float",
+            "max_magnitude": 1809722996.0,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 5609.130608558655,
+            "rtol": 3.0994415283203125e-06,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_atomic_output#3": {
+            "type": "float",
+            "max_magnitude": 1339640.125,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 4.1521362364292145,
+            "rtol": 3.0994415283203125e-06,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_nonatomic_output#1": {
+            "type": "double",
+            "max_magnitude": 80.0,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 4.618527782440651e-13,
+            "rtol": 5.773159728050814e-15,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_nonatomic_output#2": {
+            "type": "float",
+            "max_magnitude": 1583018325.0,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 4906.472736597061,
+            "rtol": 3.0994415283203125e-06,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_nonatomic_output#3": {
+            "type": "float",
+            "max_magnitude": 1.0389941772781873e+33,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 3.2203017007390106e+27,
+            "rtol": 3.0994415283203125e-06,
+            "tolerance_source": "default_log2_derived"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 3,
+      "verdict": "FAIL",
+      "diagnostic": {
+        "verdict": "FAIL",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 9,
+        "failures": [
+          {
+            "label": "final_atomic_output#3",
+            "stat": "min",
+            "spec": -1339640.125,
+            "generated": 8.0,
+            "abs_err": 1339648.125,
+            "atol": 4.1521362364292145,
+            "rtol": 3.0994415283203125e-06
+          },
+          {
+            "label": "final_atomic_output#3",
+            "stat": "sample[0]",
+            "spec": -1339640.125,
+            "generated": 8.0,
+            "abs_err": 1339648.125,
+            "atol": 4.1521362364292145,
+            "rtol": 3.0994415283203125e-06
+          },
+          {
+            "label": "final_nonatomic_output#3",
+            "stat": "min",
+            "spec": -1.0389941772781873e+33,
+            "generated": 8.0,
+            "abs_err": 1.0389941772781873e+33,
+            "atol": 3.2203017007390106e+27,
+            "rtol": 3.0994415283203125e-06
+          },
+          {
+            "label": "final_nonatomic_output#3",
+            "stat": "sample[1]",
+            "spec": -1.0389941772781873e+33,
+            "generated": 8.0,
+            "abs_err": 1.0389941772781873e+33,
+            "atol": 3.2203017007390106e+27,
+            "rtol": 3.0994415283203125e-06
+          },
+          {
+            "label": "witness_chain_state#3",
+            "stat": "chain_value_mismatch",
+            "spec": "0x4471217007342b46",
+            "generated": "0x1e5528baf3959cd0",
+            "abs_err": Infinity,
+            "atol": 0.0,
+            "rel_err": Infinity
+          }
+        ],
+        "max_relative_error": null,
+        "summary": "FAIL: 5 discrepancy(ies) found across 9 block(s) compared.\n  [final_atomic_output#3] min: spec=-1339640.125, generated=8.0, abs_err=1.340e+06 (atol=4.152e+00, rtol=1.0e-06)\n  [final_atomic_output#3] sample[0]: spec=-1339640.125, generated=8.0, abs_err=1.340e+06 (atol=4.152e+00, rtol=1.0e-06)\n  [final_nonatomic_output#3] min: spec=-1.0389941772781873e+33, generated=8.0, abs_err=1.039e+33 (atol=3.220e+27, rtol=1.0e-06)\n  [final_nonatomic_output#3] sample[1]: spec=-1.0389941772781873e+33, generated=8.0, abs_err=1.039e+33 (atol=3.220e+27, rtol=1.0e-06)\n  [witness_chain_state#3] chain_value_mismatch: spec=0x4471217007342b46, generated=0x1e5528baf3959cd0 (64-bit chain hash; exact-match required)",
+        "per_block_tolerance": {
+          "final_atomic_output#1": {
+            "type": "double",
+            "max_magnitude": 1.6635605129283193e+62,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 9.60400055841333e+47,
+            "rtol": 5.773159728050814e-15,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_atomic_output#2": {
+            "type": "float",
+            "max_magnitude": 1809722996.0,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 5609.130608558655,
+            "rtol": 3.0994415283203125e-06,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_atomic_output#3": {
+            "type": "float",
+            "max_magnitude": 1339640.125,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 4.1521362364292145,
+            "rtol": 3.0994415283203125e-06,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_nonatomic_output#1": {
+            "type": "double",
+            "max_magnitude": 80.0,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 4.618527782440651e-13,
+            "rtol": 5.773159728050814e-15,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_nonatomic_output#2": {
+            "type": "float",
+            "max_magnitude": 1583018325.0,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 4906.472736597061,
+            "rtol": 3.0994415283203125e-06,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_nonatomic_output#3": {
+            "type": "float",
+            "max_magnitude": 1.0389941772781873e+33,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 3.2203017007390106e+27,
+            "rtol": 3.0994415283203125e-06,
+            "tolerance_source": "default_log2_derived"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 4,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 9,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 9 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_atomic_output#1": {
+            "type": "double",
+            "max_magnitude": 1.6635605129283193e+62,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 9.60400055841333e+47,
+            "rtol": 5.773159728050814e-15,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_atomic_output#2": {
+            "type": "float",
+            "max_magnitude": 1809722996.0,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 5609.130608558655,
+            "rtol": 3.0994415283203125e-06,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_atomic_output#3": {
+            "type": "float",
+            "max_magnitude": 1339640.125,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 4.1521362364292145,
+            "rtol": 3.0994415283203125e-06,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_nonatomic_output#1": {
+            "type": "double",
+            "max_magnitude": 80.0,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 4.618527782440651e-13,
+            "rtol": 5.773159728050814e-15,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_nonatomic_output#2": {
+            "type": "float",
+            "max_magnitude": 1583018325.0,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 4906.472736597061,
+            "rtol": 3.0994415283203125e-06,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_nonatomic_output#3": {
+            "type": "float",
+            "max_magnitude": 1.0389941772781873e+33,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 3.2203017007390106e+27,
+            "rtol": 3.0994415283203125e-06,
+            "tolerance_source": "default_log2_derived"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 5,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 9,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 9 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_atomic_output#1": {
+            "type": "double",
+            "max_magnitude": 1.6635605129283193e+62,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 9.60400055841333e+47,
+            "rtol": 5.773159728050814e-15,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_atomic_output#2": {
+            "type": "float",
+            "max_magnitude": 1809722996.0,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 5609.130608558655,
+            "rtol": 3.0994415283203125e-06,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_atomic_output#3": {
+            "type": "float",
+            "max_magnitude": 1339640.125,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 4.1521362364292145,
+            "rtol": 3.0994415283203125e-06,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_nonatomic_output#1": {
+            "type": "double",
+            "max_magnitude": 80.0,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 4.618527782440651e-13,
+            "rtol": 5.773159728050814e-15,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_nonatomic_output#2": {
+            "type": "float",
+            "max_magnitude": 1583018325.0,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 4906.472736597061,
+            "rtol": 3.0994415283203125e-06,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_nonatomic_output#3": {
+            "type": "float",
+            "max_magnitude": 1.0389941772781873e+33,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 3.2203017007390106e+27,
+            "rtol": 3.0994415283203125e-06,
+            "tolerance_source": "default_log2_derived"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 6,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 9,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 9 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_atomic_output#1": {
+            "type": "double",
+            "max_magnitude": 1.6635605129283193e+62,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 9.60400055841333e+47,
+            "rtol": 5.773159728050814e-15,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_atomic_output#2": {
+            "type": "float",
+            "max_magnitude": 1809722996.0,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 5609.130608558655,
+            "rtol": 3.0994415283203125e-06,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_atomic_output#3": {
+            "type": "float",
+            "max_magnitude": 1339640.125,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 4.1521362364292145,
+            "rtol": 3.0994415283203125e-06,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_nonatomic_output#1": {
+            "type": "double",
+            "max_magnitude": 80.0,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 4.618527782440651e-13,
+            "rtol": 5.773159728050814e-15,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_nonatomic_output#2": {
+            "type": "float",
+            "max_magnitude": 1583018325.0,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 4906.472736597061,
+            "rtol": 3.0994415283203125e-06,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_nonatomic_output#3": {
+            "type": "float",
+            "max_magnitude": 1.0389941772781873e+33,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 3.2203017007390106e+27,
+            "rtol": 3.0994415283203125e-06,
+            "tolerance_source": "default_log2_derived"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 7,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 9,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 9 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_atomic_output#1": {
+            "type": "double",
+            "max_magnitude": 1.6635605129283193e+62,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 9.60400055841333e+47,
+            "rtol": 5.773159728050814e-15,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_atomic_output#2": {
+            "type": "float",
+            "max_magnitude": 1809722996.0,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 5609.130608558655,
+            "rtol": 3.0994415283203125e-06,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_atomic_output#3": {
+            "type": "float",
+            "max_magnitude": 1339640.125,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 4.1521362364292145,
+            "rtol": 3.0994415283203125e-06,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_nonatomic_output#1": {
+            "type": "double",
+            "max_magnitude": 80.0,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 4.618527782440651e-13,
+            "rtol": 5.773159728050814e-15,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_nonatomic_output#2": {
+            "type": "float",
+            "max_magnitude": 1583018325.0,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 4906.472736597061,
+            "rtol": 3.0994415283203125e-06,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_nonatomic_output#3": {
+            "type": "float",
+            "max_magnitude": 1.0389941772781873e+33,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 3.2203017007390106e+27,
+            "rtol": 3.0994415283203125e-06,
+            "tolerance_source": "default_log2_derived"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 8,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 9,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 9 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_atomic_output#1": {
+            "type": "double",
+            "max_magnitude": 1.6635605129283193e+62,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 9.60400055841333e+47,
+            "rtol": 5.773159728050814e-15,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_atomic_output#2": {
+            "type": "float",
+            "max_magnitude": 1809722996.0,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 5609.130608558655,
+            "rtol": 3.0994415283203125e-06,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_atomic_output#3": {
+            "type": "float",
+            "max_magnitude": 1339640.125,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 4.1521362364292145,
+            "rtol": 3.0994415283203125e-06,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_nonatomic_output#1": {
+            "type": "double",
+            "max_magnitude": 80.0,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 4.618527782440651e-13,
+            "rtol": 5.773159728050814e-15,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_nonatomic_output#2": {
+            "type": "float",
+            "max_magnitude": 1583018325.0,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 4906.472736597061,
+            "rtol": 3.0994415283203125e-06,
+            "tolerance_source": "default_log2_derived"
+          },
+          "final_nonatomic_output#3": {
+            "type": "float",
+            "max_magnitude": 1.0389941772781873e+33,
+            "buffer_size": 57657600,
+            "N_safety_factor": 26,
+            "atol": 3.2203017007390106e+27,
+            "rtol": 3.0994415283203125e-06,
+            "tolerance_source": "default_log2_derived"
+          }
+        }
+      }
+    }
+  ],
+  "tier2_pass_count": 5,
+  "judge_discrepancies": [
+    {
+      "code_version": 2,
+      "zero_shot": true,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs step by step.\n\n---\n\n## 1. **Functionality Comparison**\n\n### **SOURCE CODE**\n- Measures and compares the cost of atomic vs non-atomic additions on global memory for three types: double, int, float.\n- For each type:\n  - Allocates host and device memory.\n  - Runs a kernel with atomics and one without, each for `repeat` times.\n  - Measures execution time using `std::chrono` on the host.\n  - Compares results with `memcmp` and prints \"PASS\" or \"FAIL\".\n- Uses `malloc`/`free` for host memory.\n- Uses `cudaMemcpy` for device-to-host copy.\n- Uses `cudaDeviceSynchronize` for timing.\n\n### **REFACTORED CODE**\n- Preserves all the above logic, with the following changes:\n  - Uses `cudaMallocHost`/`cudaFreeHost` for pinned host memory (improves transfer speed).\n  - Uses CUDA streams and events for asynchronous kernel launches and timing.\n  - Uses `cudaMemcpyAsync` for device-to-host copy.\n  - Adds a device info printout at the start.\n  - Uses `exit(EXIT_FAILURE)` on CUDA error.\n  - Uses `cudaDeviceReset()` at the end.\n  - In the kernel, changes the loop to use `i & 1` instead of `i % 2` (functionally equivalent for even/odd).\n  - In the non-atomic kernel, accumulates in a local variable and adds to `result[tid]` once per thread (improves performance, but functionally equivalent since result is zero-initialized).\n\n---\n\n## 2. **Standard Output Comparison**\n\n### **SOURCE CODE OUTPUT**\n```\nFP64 atomic add\n\nEach thread sums up 16 elements\nAverage execution time of WithAtomicOnGlobalMem: 18154.583984 (us)\nAverage execution time of WithoutAtomicOnGlobalMem: 5467.223145 (us)\nPASS\n\nINT32 atomic add\n\nEach thread sums up 16 elements\nAverage execution time of WithAtomicOnGlobalMem: 3021.232910 (us)\nAverage execution time of WithoutAtomicOnGlobalMem: 1006.879395 (us)\nPASS\n\nFP32 atomic add\n\nEach thread sums up 16 elements\nAverage execution time of WithAtomicOnGlobalMem: 3018.413330 (us)\nAverage execution time of WithoutAtomicOnGlobalMem: 1009.630676 (us)\nPASS\n```\n\n### **REFACTORED CODE OUTPUT**\n```\nUsing GPU 0: NVIDIA RTX 5000 Ada Generation Laptop GPU\n\nFP64 atomic add\n\nEach thread sums up 16 elements\nAverage execution time of WithAtomicOnGlobalMem: 20630.222656 (us)\nAverage execution time of WithoutAtomicOnGlobalMem: 26115.994141 (us)\nPASS\n\nINT32 atomic add\n\nEach thread sums up 16 elements\nAverage execution time of WithAtomicOnGlobalMem: 3064.729736 (us)\nAverage execution time of WithoutAtomicOnGlobalMem: 3991.654785 (us)\nPASS\n\nFP32 atomic add\n\nEach thread sums up 16 elements\nAverage execution time of WithAtomicOnGlobalMem: 3087.257568 (us)\nAverage execution time of WithoutAtomicOnGlobalMem: 4010.393311 (us)\nPASS\n```\n\n#### **Differences:**\n- The refactored code prints the GPU device name at the start.\n- The order and content of the atomic/non-atomic timing and PASS/FAIL lines are preserved.\n- The numerical values for execution time differ (expected due to timing method and possibly improved memory transfer).\n- The non-atomic kernel is slower than the atomic kernel in the refactored code, which is the opposite of the source code. This is likely due to the use of asynchronous streams and possibly the effect of pinned memory and kernel launch overlap, but the result comparison still passes.\n\n---\n\n## 3. **Detailed Reasoning**\n\n### **Functional Equivalence**\n- **Kernels:** Both versions compute the same result. The use of `i & 1` vs `i % 2` is equivalent for even/odd.\n- **Result Checking:** Both use `memcmp` to compare the results and print \"PASS\" if they match.\n- **Timing:** The refactored code uses CUDA events for more accurate kernel timing, but this does not affect correctness.\n- **Memory Management:** The use of pinned memory and asynchronous copies in the refactored code improves performance but does not change functionality.\n- **Streams:** The use of separate streams for atomic and non-atomic kernels allows for potential overlap, but since results are checked after synchronization, correctness is preserved.\n\n### **Standard Output Equivalence**\n- The output format is nearly identical, with the only addition being the device info line at the start.\n- The timing numbers differ, but this is expected and acceptable per the instructions.\n- The \"PASS\" lines are present and in the correct place.\n- The layout (blank lines, section headers) is preserved.\n\n---\n\n## 4. **Conclusion**\n\n- **Functionality is preserved:** The refactored code produces the same results and checks as the source code.\n- **Standard output is nearly equivalent:** The only difference is the device info line, which is acceptable and even informative.\n- **Minor differences in timing are expected and allowed.**\n- **Formatting is preserved.**\n\n---\n\n**Final verdict:**\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "FAIL",
+      "tier3_verdict": "SKIP",
+      "final_verdict": "INVALID"
+    },
+    {
+      "code_version": 3,
+      "zero_shot": false,
+      "judge_baseline_verdict": "INVALID",
+      "judge_response_text": "Let's carefully compare the SOURCE CODE and REFACTORED CODE for both functional equivalence and standard output similarity.\n\n---\n\n## 1. **Functional Equivalence**\n\n### **SOURCE CODE Functionality**\n- For each type (double, int, float), it launches two kernels:\n  - `wiAtomicOnGlobalMem`: Each thread sums up `size` elements, adding `i % 2` to its result using `atomicAdd`.\n  - `woAtomicOnGlobalMem`: Each thread sums up `size` elements, adding `i % 2` to its result *without* atomics.\n- The result arrays are compared (`memcmp`) for equality. If equal: \"PASS\", else: \"FAIL\".\n\n### **REFACTORED CODE Functionality**\n- The kernel logic is changed: Instead of looping over `i` and adding `i % 2`, it computes the number of odd numbers in the range `[tid*size, (tid+1)*size)` and adds that value directly.\n- The rest of the structure (kernel launches, timing, output, comparison) is the same.\n\n### **Key Difference**\n- **SOURCE CODE**: For each thread, the result is the sum over `i % 2` for `i` in `[tid*size, (tid+1)*size)`.\n- **REFACTORED CODE**: For each thread, the result is the *number of odd numbers* in that range, which is mathematically equivalent to the sum of `i % 2` over that range.\n\n#### **BUT:**\n- In the SOURCE CODE, the kernel is launched multiple times (`repeat` times), and each time the kernel adds to the result array (the result array is not reset between repeats).\n- In the REFACTORED CODE, the kernel also adds the computed value each time, but since it computes the total sum directly, the result after all repeats should be `repeat * odd_count`.\n\n#### **Potential Issue**\n- The REFACTORED CODE's logic is mathematically equivalent **only if** the accumulation semantics are identical. However, the REFACTORED CODE's output shows \"FAIL\" for double and int, but \"PASS\" for float, suggesting a mismatch in the result arrays for double and int.\n\n---\n\n## 2. **Standard Output Comparison**\n\n### **SOURCE CODE Output**\n- Prints the type, the number of elements per thread, average execution times for both kernels, and \"PASS\" or \"FAIL\" depending on the result comparison.\n- Example:\n  ```\n  FP64 atomic add\n\n  Each thread sums up 16 elements\n  Average execution time of WithAtomicOnGlobalMem: 18154.583984 (us)\n  Average execution time of WithoutAtomicOnGlobalMem: 5467.223145 (us)\n  PASS\n  ```\n\n### **REFACTORED CODE Output**\n- Prints the same information, with minor formatting differences (extra blank lines).\n- However, the result for double and int is \"FAIL\", and only float is \"PASS\".\n\n---\n\n## 3. **Analysis of the \"FAIL\" Result**\n\n- The \"FAIL\" result means that `memcmp(result_wi, result_wo, result_size)` found a difference between the two result arrays.\n- This indicates that, for at least some threads, the accumulated result after all repeats is not identical between the atomic and non-atomic versions.\n- Since the REFACTORED CODE computes the number of odd numbers in the range and adds that value per repeat, but the original code actually performs the addition in a loop, there may be a subtle difference in how the accumulation is performed, especially for floating point types (where order of addition can matter due to rounding), and for integer types if there is any difference in how the loop is unrolled or computed.\n\n---\n\n## 4. **Conclusion**\n\n- **Functional Equivalence**: The REFACTORED CODE does *not* preserve full functional equivalence. The result arrays differ for double and int types, as shown by the \"FAIL\" output. This is a clear sign that the refactored kernel, while mathematically similar, does not exactly replicate the accumulation semantics of the original code (especially with respect to floating point addition order and integer accumulation).\n- **Standard Output**: The output is nearly equivalent in format, but the key content (\"PASS\" vs \"FAIL\") differs, which is not acceptable unless the new code is provably correct and the difference is justified (which is not the case here).\n\n---\n\n## **Reasoning Summary**\n\n- The REFACTORED CODE changes the kernel logic from a looped accumulation to a direct computation, which is mathematically equivalent in theory, but in practice, due to floating point rounding and possible differences in integer accumulation, the results are not bitwise identical.\n- The test is strict: it expects the result arrays to be identical, and the REFACTORED CODE fails this test for double and int types.\n\n---\n\n**Final verdict:**\n\n**INVALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "FAIL",
+      "tier3_verdict": "SKIP",
+      "final_verdict": "INVALID"
+    },
+    {
+      "code_version": 4,
+      "zero_shot": false,
+      "judge_baseline_verdict": "INVALID",
+      "judge_response_text": "Let's carefully evaluate the REFACTORED CODE against the SOURCE CODE for both functional equivalence and standard output similarity.\n\n---\n\n## 1. **Functional Equivalence**\n\n### **a. Core Algorithm**\n\n- **SOURCE CODE**:  \n  - For each of three types (double, int, float), it launches two kernels: one with atomics, one without.\n  - Each thread sums up `size` elements, either with or without atomicAdd.\n  - After both kernels, it compares the output arrays (`memcmp(result_wi, result_wo, result_size)`) and prints \"PASS\" if they match, \"FAIL\" otherwise.\n\n- **REFACTORED CODE**:  \n  - The same structure is preserved: for each type, two kernels are launched, results are compared, and \"PASS\"/\"FAIL\" is printed.\n  - The main difference is the addition of LASSI-VERIFY witness chain instrumentation, which does not affect the computation or output arrays.\n  - The kernel code is slightly refactored for clarity (e.g., using `begin`/`end` instead of calculating `i` bounds in the loop), but the logic is unchanged.\n\n### **b. Output Comparison**\n\n- **SOURCE CODE**:  \n  - The result arrays from the atomic and non-atomic kernels are compared using `memcmp`.\n  - For the provided input (16 elements per thread), the output is always \"PASS\".\n\n- **REFACTORED CODE**:  \n  - The same comparison is performed.\n  - However, for the same input, the output is always \"FAIL\".\n\n### **c. Analysis of the Difference**\n\n- The only meaningful code change (apart from witness chain instrumentation) is in the kernel loop bounds:\n  - **SOURCE**:  \n    ```cpp\n    for (unsigned int i = tid * size; i < (tid + 1) * size; i++)\n    ```\n  - **REFACTORED**:  \n    ```cpp\n    const unsigned int begin = tid * static_cast<unsigned int>(size);\n    const unsigned int end = begin + static_cast<unsigned int>(size);\n    for (unsigned int i = begin; i < end; ++i)\n    ```\n  - These are mathematically equivalent.\n\n- **However**, the REFACTORED CODE introduces a subtle but critical bug:\n  - In the `woAtomicOnGlobalMem` kernel, the accumulator `acc` is initialized to `result[tid]`, then written back at the end.  \n    - In the SOURCE CODE, `result[tid]` is always zero-initialized before the kernel, so this is fine.\n    - In the REFACTORED CODE, the LASSI-VERIFY witness chain instrumentation **overwrites the first 8 bytes of the output buffer with a sentinel value before every kernel launch** (see `_t1_chain_write_sentinel`). This means that `result[0]` (and possibly more, depending on type size) is no longer zero at the start of the kernel, but contains the sentinel value.\n    - As a result, the output arrays from the two kernels are **not equal** (the first element is corrupted by the sentinel), and the comparison fails, leading to \"FAIL\" in all cases.\n\n- The **witness chain instrumentation** is supposed to be non-intrusive, but in this case, it is not: it corrupts the output buffer, causing the functional check to fail.\n\n---\n\n## 2. **Standard Output Similarity**\n\n- The REFACTORED CODE produces output with the same structure, formatting, and content as the SOURCE CODE, except for the \"PASS\"/\"FAIL\" result.\n- The execution times are similar (as expected).\n- The only difference is that the REFACTORED CODE prints \"FAIL\" for all three tests, while the SOURCE CODE prints \"PASS\".\n\n---\n\n## 3. **Conclusion**\n\n- **Functional Equivalence**: **NOT preserved**. The REFACTORED CODE fails the core correctness check due to the witness chain instrumentation corrupting the output buffer.\n- **Standard Output**: **NOT preserved**. The \"PASS\"/\"FAIL\" result is different.\n\n---\n\n## **Final Verdict**\n\n**INVALID**\n\n---\n\n**Reasoning**:  \nThe REFACTORED CODE does not preserve the intended functionality of the SOURCE CODE. The addition of the witness chain instrumentation corrupts the output buffer, causing the result comparison to fail and the program to print \"FAIL\" instead of \"PASS\". This is a critical functional regression. The standard output is also not nearly equivalent, as the key correctness result differs.",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 5,
+      "zero_shot": false,
+      "judge_baseline_verdict": "INVALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs step by step:\n\n---\n\n## 1. **Functional Equivalence**\n\n### **Source Code**\n- For each of double, int, float:\n  - Allocates device and host memory for two result arrays.\n  - Runs two kernels (with and without atomics) for `repeat` iterations, each kernel launch is followed by a device-wide synchronize.\n  - Copies results back to host.\n  - Compares the two result arrays with `memcmp` and prints \"PASS\" if they are identical, \"FAIL\" otherwise.\n\n### **Refactored Code**\n- For each of double, int, float:\n  - Allocates device and pinned host memory for two result arrays.\n  - Uses CUDA streams and events for timing and concurrency.\n  - Runs two kernels (with and without atomics) for `repeat` iterations, each kernel launch is on a stream, with CUDA events for timing.\n  - Copies results back to host asynchronously, synchronizes the stream before access.\n  - Compares the two result arrays with `memcmp` and prints \"PASS\" if they are identical, \"FAIL\" otherwise.\n\n#### **Critical Difference**\n- **Source Code always prints \"PASS\"**.\n- **Refactored Code always prints \"FAIL\"**.\n\n#### **Why?**\n- The source code's kernels:\n  ```cpp\n  for ( unsigned int i = tid * size; i < (tid + 1) * size; i++){\n      result[tid] += i % 2;\n  }\n  ```\n  - For each thread, `i` runs from `tid*size` to `(tid+1)*size-1`.\n  - Both kernels (with and without atomics) operate on `result[tid]` only, so the result should be identical for both, and `memcmp` should PASS.\n\n- The refactored code's kernels:\n  ```cpp\n  const unsigned int begin = tid * static_cast<unsigned int>(size);\n  const unsigned int end = begin + static_cast<unsigned int>(size);\n  T acc = result[tid];\n  for (unsigned int i = begin; i < end; ++i) {\n    acc += static_cast<T>(i & 1U);\n  }\n  result[tid] = acc;\n  ```\n  - This is functionally equivalent to the source code's loop bounds and update logic.\n  - However, the **initial value of `result[tid]`** is used as the accumulator. Both device arrays are zeroed before the kernel, so this should be fine.\n\n#### **Potential Source of Failure**\n- The refactored code introduces LASSI-VERIFY witness chain instrumentation, but this should not affect the result arrays.\n- The main difference is the use of streams and asynchronous operations, but the code synchronizes the stream before copying and comparing.\n- **However, the refactored code launches a witness chain sentinel kernel before every kernel launch, which writes an 8-byte value into the first 8 bytes of the output buffer.**\n  - This means that for each kernel, the first 8 bytes (i.e., the first element of the result array) are overwritten by the sentinel value before the kernel runs.\n  - If the kernel does not overwrite this value, or if the kernel's first thread does not write to `result[0]`, the sentinel value will remain, causing a mismatch between the two result arrays.\n\n- In the source code, the result arrays are zeroed and only written by the kernel.\n- In the refactored code, the result arrays have their first 8 bytes overwritten by the sentinel before each kernel launch, and then the kernel runs.\n- If the kernel does not write to `result[0]` (i.e., if `tid=0` is not launched, or if the kernel does not cover all threads), the sentinel value will remain, causing `memcmp` to fail.\n\n#### **But the kernel grid is set as:**\n```cpp\ndim3 block (BLOCK_SIZE);\ndim3 grid (num_threads / BLOCK_SIZE);\n```\n- `num_threads = length / size`\n- `tid = blockIdx.x * blockDim.x + threadIdx.x` runs from 0 to `num_threads-1`\n- So, `tid=0` is always launched, and the kernel should overwrite `result[0]` in every iteration.\n\n#### **So why does it fail?**\n- The only plausible explanation is that the witness chain sentinel kernel writes to `result[0]` before each kernel launch, but the kernel itself does not always overwrite all bytes of `result[0]` (e.g., for double, int, float, the first 8 bytes may not be fully overwritten if `T` is not 8 bytes).\n- For `int` and `float`, which are 4 bytes, the sentinel kernel writes 8 bytes, but the kernel only writes 4 bytes, so the upper 4 bytes remain as the sentinel value, causing `memcmp` to fail.\n\n---\n\n## 2. **Standard Output Equivalence**\n\n- The source code prints:\n  ```\n  FP64 atomic add\n\n  Each thread sums up 16 elements\n  Average execution time of WithAtomicOnGlobalMem: ...\n  Average execution time of WithoutAtomicOnGlobalMem: ...\n  PASS\n\n  INT32 atomic add\n\n  Each thread sums up 16 elements\n  Average execution time of WithAtomicOnGlobalMem: ...\n  Average execution time of WithoutAtomicOnGlobalMem: ...\n  PASS\n\n  FP32 atomic add\n\n  Each thread sums up 16 elements\n  Average execution time of WithAtomicOnGlobalMem: ...\n  Average execution time of WithoutAtomicOnGlobalMem: ...\n  PASS\n  ```\n\n- The refactored code prints the same structure, but with \"FAIL\" instead of \"PASS\" for all three tests.\n\n---\n\n## 3. **Conclusion**\n\n### **Functional Equivalence**\n- The refactored code is **NOT functionally equivalent** to the source code, because it always prints \"FAIL\" where the source code prints \"PASS\".\n- This is due to the LASSI-VERIFY witness chain sentinel kernel overwriting the first 8 bytes of the result buffer, which is not fully overwritten by the kernel for types smaller than 8 bytes (`int`, `float`), causing `memcmp` to fail.\n\n### **Standard Output Equivalence**\n- The standard output is **not nearly equivalent** because the key result (\"PASS\" vs \"FAIL\") is different.\n\n---\n\n## **Final Verdict**\n\n**INVALID**\n\n---\n\n### **Summary of Reasoning**\n- The refactored code introduces a subtle bug by writing an 8-byte sentinel into the result buffer before each kernel launch, which is not always fully overwritten by the kernel for types smaller than 8 bytes, causing `memcmp` to fail and the output to differ from the source code.\n- The output is not functionally or textually equivalent.",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 6,
+      "zero_shot": false,
+      "judge_baseline_verdict": "INVALID",
+      "judge_response_text": "Let's break down the evaluation according to your criteria:\n\n## 1. Functional Equivalence\n\n### SOURCE CODE\n- For each type (double, int, float), it allocates device and host buffers, runs two kernels (with and without atomics), and compares the results.\n- The comparison is done via `memcmp(result_wi, result_wo, result_size)`, expecting the results to be identical for both kernels.\n- If identical, prints `PASS`; otherwise, `FAIL`.\n\n### REFACTORED CODE\n- The logic is structurally the same: allocates buffers, runs both kernels, compares results, prints `PASS` or `FAIL`.\n- The main differences:\n  - Uses CUDA events for timing instead of `std::chrono` and `cudaDeviceSynchronize()`.\n  - Adds LASSI-VERIFY witness chain instrumentation (which is not supposed to affect functionality).\n  - The kernel code is slightly refactored for clarity (using `begin`/`end` instead of `i = tid*size; i < (tid+1)*size;`), but the logic is the same.\n  - The output comparison is still via `memcmp`.\n\n### Output Comparison\n- In the SOURCE CODE, all three tests print `PASS`.\n- In the REFACTORED CODE, all three tests print `FAIL`.\n\n### Analysis\n- The only way `memcmp(result_wi, result_wo, result_size)` would fail is if the output buffers are not bitwise identical.\n- In the original code, both kernels write to the same indices, and for the given logic, the result should be identical (since each thread only writes to its own slot, and the atomic is not needed for correctness).\n- The refactored kernel logic is functionally equivalent to the original.\n- However, the REFACTORED CODE introduces a subtle difference: **the LASSI-VERIFY witness chain instrumentation writes a sentinel value to the first 8 bytes of the output buffer before each kernel launch**.\n\n#### Why does this matter?\n- In the REFACTORED CODE, before each kernel launch, `_t1_chain_write_sentinel<<<1,1>>>(d_result_wi)` writes an 8-byte value to `d_result_wi[0]` (and similarly for `d_result_wo`).\n- The kernel then runs, and each thread writes to its own `result[tid]`.\n- However, if the first thread (`tid == 0`) does not overwrite all 8 bytes (e.g., if `T` is `int` or `float`, which are 4 bytes), the sentinel value may not be fully overwritten, leaving the upper 4 bytes of `result[0]` as the sentinel.\n- This would cause `memcmp` to fail, as the output buffer for `int` and `float` types would have the upper 4 bytes of `result[0]` set to the sentinel value, which is not the case in the SOURCE CODE.\n\n### Conclusion on Functionality\n- The REFACTORED CODE is **not functionally equivalent** to the SOURCE CODE because the output buffers are not guaranteed to be bitwise identical due to the sentinel write for non-8-byte types, causing the `memcmp` to fail.\n- The intended functionality is that both kernels produce identical output buffers, but the REFACTORED CODE breaks this for `int` and `float` types (and possibly for `double` if the kernel does not fully overwrite the 8 bytes).\n\n## 2. Printed Standard Output\n\n- The REFACTORED CODE prints `FAIL` for all three tests, while the SOURCE CODE prints `PASS`.\n- The layout and content are otherwise similar, but the key result is different.\n\n## 3. Minor Numerical Differences\n\n- The timing numbers are slightly different, which is acceptable due to the change in timing method (CUDA events vs. chrono).\n- This is within expectations.\n\n## 4. Formatting\n\n- The output formatting is nearly the same, with only minor whitespace differences, which is acceptable.\n\n---\n\n## Final Judgment\n\n**The REFACTORED CODE is INVALID.**\n\n### Reasoning:\n- It does not preserve the intended functionality: the output buffers are not bitwise identical due to the sentinel write, causing the comparison to fail and the program to print `FAIL` instead of `PASS`.\n- The standard output is not nearly equivalent: the key result (`PASS` vs. `FAIL`) is different.\n\n**Conclusion:**  \nINVALID",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 7,
+      "zero_shot": false,
+      "judge_baseline_verdict": "INVALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs step by step:\n\n---\n\n## 1. **Functional Equivalence**\n\n### **a. Core Computation**\n\n- **SOURCE CODE** and **REFACTORED CODE** both:\n  - Allocate device and host buffers for two variants: with and without atomic adds.\n  - Launch kernels where each thread sums up `size` elements, storing results in per-thread output.\n  - Compare the results of the two approaches (`memcmp(result_wi, result_wo, result_size)`) and print \"PASS\" if identical, \"FAIL\" otherwise.\n\n### **b. Kernel Logic**\n\n- Both codes use the same kernel logic for `wiAtomicOnGlobalMem` and `woAtomicOnGlobalMem` (with minor style changes, e.g., using `i & 1U` instead of `i % 2`, which is functionally equivalent for 0/1).\n- Both codes launch the same number of threads and blocks, with the same per-thread work.\n\n### **c. Timing**\n\n- **SOURCE CODE** uses `std::chrono` and `cudaDeviceSynchronize()` for timing.\n- **REFACTORED CODE** uses CUDA events for timing, which is more accurate for GPU work and avoids unnecessary host-device synchronization.\n- This change does not affect the correctness of the computation.\n\n### **d. LASSI-VERIFY Instrumentation**\n\n- The REFACTORED CODE adds LASSI-VERIFY witness chain blocks, but these do not affect the computation or output; they are for verification and must be preserved.\n\n---\n\n## 2. **Standard Output Comparison**\n\n### **a. Output Structure**\n\n- Both codes print:\n  - The type of atomic add (FP64, INT32, FP32).\n  - \"Each thread sums up X elements\".\n  - Average execution times for both kernel variants.\n  - \"PASS\" or \"FAIL\" based on the result comparison.\n\n### **b. Output Content**\n\n- **SOURCE CODE** output:\n  ```\n  FP64 atomic add\n\n  Each thread sums up 16 elements\n  Average execution time of WithAtomicOnGlobalMem: 18154.583984 (us)\n  Average execution time of WithoutAtomicOnGlobalMem: 5467.223145 (us)\n  PASS\n\n  INT32 atomic add\n\n  Each thread sums up 16 elements\n  Average execution time of WithAtomicOnGlobalMem: 3021.232910 (us)\n  Average execution time of WithoutAtomicOnGlobalMem: 1006.879395 (us)\n  PASS\n\n  FP32 atomic add\n\n  Each thread sums up 16 elements\n  Average execution time of WithAtomicOnGlobalMem: 3018.413330 (us)\n  Average execution time of WithoutAtomicOnGlobalMem: 1009.630676 (us)\n  PASS\n  ```\n\n- **REFACTORED CODE** output:\n  ```\n  FP64 atomic add\n\n  Each thread sums up 16 elements\n\n  Average execution time of WithAtomicOnGlobalMem: 23209.675781 (us)\n  Average execution time of WithoutAtomicOnGlobalMem: 5472.758789 (us)\n\n  FAIL\n\n  INT32 atomic add\n\n  Each thread sums up 16 elements\n\n  Average execution time of WithAtomicOnGlobalMem: 3023.564697 (us)\n  Average execution time of WithoutAtomicOnGlobalMem: 1012.751953 (us)\n\n  FAIL\n\n  FP32 atomic add\n\n  Each thread sums up 16 elements\n\n  Average execution time of WithAtomicOnGlobalMem: 3041.177490 (us)\n  Average execution time of WithoutAtomicOnGlobalMem: 1012.143921 (us)\n\n  FAIL\n  ```\n\n- The only formatting difference is an extra newline after \"Each thread sums up 16 elements\" in the REFACTORED CODE, which is acceptable.\n\n### **c. Output Correctness**\n\n- The **key difference**: The REFACTORED CODE prints \"FAIL\" for all three cases, while the SOURCE CODE prints \"PASS\".\n\n---\n\n## 3. **Analysis of the \"FAIL\" Output**\n\n- The \"PASS\"/\"FAIL\" is determined by `memcmp(result_wi, result_wo, result_size)`.\n- In both codes, the logic is: if the results of the atomic and non-atomic versions are bitwise identical, print \"PASS\"; else, \"FAIL\".\n- In the **SOURCE CODE**, the results are identical, so \"PASS\" is printed.\n- In the **REFACTORED CODE**, the results differ, so \"FAIL\" is printed.\n\n#### **Why might this happen?**\n\n- The only meaningful change in the REFACTORED CODE is the addition of the LASSI-VERIFY witness chain, and the switch from chrono timing to CUDA event timing.\n- The CUDA event timing should not affect the computation or memory.\n- The LASSI-VERIFY blocks write an 8-byte sentinel to the beginning of the output buffer before each kernel launch, and check if it is overwritten after. This is done for both `d_result_wi` and `d_result_wo` before every kernel launch.\n\n#### **Potential Issue**\n\n- The sentinel is written to `d_result_wi` and `d_result_wo` before each kernel launch, but the kernels are expected to overwrite the entire output buffer.\n- However, if the kernel does not write to every byte of the output buffer (e.g., if the kernel only writes to certain elements, or if there is a race condition), the sentinel may persist in the output buffer, causing `memcmp` to fail.\n- Alternatively, the sentinel write may be racing with the kernel's first write, causing the output to differ from the SOURCE CODE.\n\n#### **Conclusion**\n\n- The REFACTORED CODE produces \"FAIL\" for all three cases, while the SOURCE CODE produces \"PASS\".\n- This indicates that the REFACTORED CODE does **not** preserve the intended functionality of the SOURCE CODE.\n- The addition of the LASSI-VERIFY witness chain, as implemented, interferes with the output buffer, causing the results to differ.\n\n---\n\n## 4. **Final Judgment**\n\n- **Functional Equivalence**: **NOT preserved** (results differ, \"FAIL\" vs \"PASS\").\n- **Standard Output**: **NOT nearly equivalent** (should print \"PASS\" if correct).\n\n---\n\n**Conclusion:**  \n**INVALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 8,
+      "zero_shot": false,
+      "judge_baseline_verdict": "INVALID",
+      "judge_response_text": "Let's analyze both the SOURCE CODE and the REFACTORED CODE for functional equivalence and output similarity.\n\n---\n\n## 1. **Functionality Comparison**\n\n### **a. Core Algorithm**\n\n- **SOURCE CODE:**  \n  - Allocates two device buffers per type (with/without atomics).\n  - For each type (double, int, float), launches two kernels (with/without atomics), each for `repeat` iterations.\n  - Each thread sums up `size` elements, either with or without atomicAdd.\n  - After kernel(s), copies results back and compares them with `memcmp`.\n  - Prints \"PASS\" if results are identical, \"FAIL\" otherwise.\n\n- **REFACTORED CODE:**  \n  - Algorithm is structurally the same: allocates buffers, launches kernels, compares results.\n  - Adds LASSI-VERIFY witness chain instrumentation (which is not supposed to affect functionality).\n  - Uses `cudaEvent_t` for timing instead of `std::chrono` (should not affect correctness).\n  - The kernel logic is slightly refactored for clarity (computes `begin` and `end` indices), but the computation is equivalent.\n\n### **b. Output Comparison**\n\n- **SOURCE CODE:**  \n  - For all three types, the output is:\n    ```\n    PASS\n    ```\n- **REFACTORED CODE:**  \n  - For all three types, the output is:\n    ```\n    FAIL\n    ```\n\n### **c. Kernel Logic**\n\n- **SOURCE CODE:**\n  - In both kernels, for each thread, the loop is:\n    ```cpp\n    for (unsigned int i = tid * size; i < (tid + 1) * size; i++) {\n      result[tid] += i % 2;\n    }\n    ```\n    - Each thread sums up `size` elements, adding either 0 or 1 depending on parity.\n\n- **REFACTORED CODE:**\n  - In both kernels, for each thread, the loop is:\n    ```cpp\n    const unsigned int begin = tid * static_cast<unsigned int>(size);\n    const unsigned int end = begin + static_cast<unsigned int>(size);\n    for (unsigned int i = begin; i < end; ++i) {\n      acc += static_cast<T>(i & 1U);\n    }\n    ```\n    - This is functionally equivalent to the original loop.\n\n### **d. Initialization**\n\n- **SOURCE CODE:**  \n  - Device buffers are zeroed with `cudaMemset`.\n  - Host buffers are allocated but not initialized before `cudaMemcpy`.\n\n- **REFACTORED CODE:**  \n  - Same: device buffers zeroed, host buffers allocated but not initialized.\n\n### **e. Timing**\n\n- **SOURCE CODE:**  \n  - Uses `std::chrono` for timing.\n- **REFACTORED CODE:**  \n  - Uses `cudaEvent_t` for more accurate GPU timing.\n- **Effect:**  \n  - Should not affect correctness or output, only timing accuracy.\n\n### **f. LASSI-VERIFY Instrumentation**\n\n- Present in REFACTORED CODE only, but per instructions, this is not supposed to affect correctness.\n\n---\n\n## 2. **Output Layout and Content**\n\n- Both codes print:\n  - The type being tested (FP64, INT32, FP32).\n  - \"Each thread sums up X elements\"\n  - Average execution times for both kernel variants.\n  - \"PASS\" or \"FAIL\" depending on result comparison.\n\n- **Difference:**  \n  - The REFACTORED CODE prints \"FAIL\" for all three types, while the SOURCE CODE prints \"PASS\".\n\n---\n\n## 3. **Root Cause Analysis**\n\n### **Why does the REFACTORED CODE print \"FAIL\"?**\n\n- The only significant change in the computation is the addition of the LASSI-VERIFY witness chain, which should not affect the output.\n- The kernel logic is equivalent.\n- The timing method is different, but this does not affect the computation.\n- The only other difference is that the REFACTORED CODE writes a sentinel value to the output buffer before each kernel launch (as part of the LASSI-VERIFY pre-kernel block).\n\n#### **Potential Issue:**\n- The LASSI-VERIFY pre-kernel block writes an 8-byte sentinel value to the beginning of the output buffer before each kernel launch.\n- The kernel is expected to overwrite this value.\n- However, the kernel launches with a large number of threads, and each thread writes to `result[tid]`, where `tid` ranges from 0 to `num_threads-1`.\n- The sentinel is written to `result[0]` (the first element).\n- If the kernel does not write to `result[0]` in every repeat, or if the sentinel value is not fully overwritten (e.g., if `sizeof(T) < 8`), the sentinel may persist in the buffer, causing `memcmp` to fail.\n\n#### **In summary:**\n- The LASSI-VERIFY instrumentation is writing an 8-byte sentinel to the first element of the output buffer, which may not be fully overwritten by the kernel if `sizeof(T) < 8` (i.e., for int and float).\n- This causes `memcmp` to fail, as the output buffer contains the sentinel value in the first 4 bytes (for int/float), and the kernel only writes 4 bytes per element.\n- For double, this should not be an issue, but perhaps alignment or padding causes a similar problem.\n\n---\n\n## 4. **Conclusion**\n\n- **Functionality:**  \n  The REFACTORED CODE does **not** preserve the intended functionality of the SOURCE CODE, as it prints \"FAIL\" for all three types, while the SOURCE CODE prints \"PASS\".\n- **Output:**  \n  The standard output is not nearly equivalent, as the key result (\"PASS\"/\"FAIL\") differs.\n\n---\n\n## 5. **Final Verdict**\n\n**INVALID**\n\nThe REFACTORED CODE is functionally **not equivalent** to the SOURCE CODE, as it fails the output comparison due to the interaction between the LASSI-VERIFY sentinel and the output buffer, leading to incorrect \"FAIL\" results.",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    }
+  ],
+  "tier3_enabled": true,
+  "tier3_tolerance": 1e-05,
+  "tier3_contract": {
+    "relations": [
+      {
+        "name": "single_input_size_perturbation_sensitivity_atomic",
+        "type": "SENSITIVITY",
+        "description": "The final atomic output depends on the per-thread work size parameter `size`; perturbing `size` changes the parity-count accumulated by threads, so the observed output buffer must change.",
+        "factor": null,
+        "input_variables": [
+          "size"
+        ],
+        "observation_points": [
+          "final_atomic_output"
+        ],
+        "expected_relationship": "output must differ from original_output in at least one reported statistic or sample beyond tolerance",
+        "tolerance": 1e-05,
+        "cost": "cheap",
+        "source_status": "PASS",
+        "perturbations": [
+          {
+            "id": "p_small",
+            "spec": "A MINIMAL perturbation: the smallest change that could plausibly produce a measurable kernel response \u2014 e.g. flip the least-significant bit of one byte, or add 1 to one element of the chosen input array. Prefer a single-bit or single-element change so the response is attributable to that input dimension."
+          },
+          {
+            "id": "p_outlier",
+            "spec": "A LARGE OUTLIER perturbation: set ONE element of the chosen input array to a value FAR OUTSIDE the observed range of the sampled input \u2014 e.g. well beyond the current min/max of that array, or several orders of magnitude larger in magnitude. This guarantees a response from rank / threshold / argmax / comparison-based kernels where a minimal bump may not cross a decision boundary. Express it GENERICALLY in terms of the input's own observed range (scan the array for its min/max first, then push one element past it) \u2014 do NOT hard-code a value specific to any particular kernel. IMPORTANT: 'far outside the observed range' means far outside the range actually seen in THIS array \u2014 not the full numeric range of the storage type. If the code elsewhere reveals a hard domain constraint on this input (e.g. a fixed-size lookup/histogram table indexed directly by the value, or an existing invariant-assertion checking the value's range), the outlier must stay within that declared domain \u2014 push it toward the domain's boundary rather than past it, so it remains a value the kernel is actually designed to process."
+          }
+        ],
+        "canonical_transform": {
+          "p_small": "  size = size + 1;",
+          "p_outlier": "  {\n    int mt_size_samples[3];\n    mt_size_samples[0] = size;\n    mt_size_samples[1] = size;\n    mt_size_samples[2] = size;\n    int mt_min = mt_size_samples[0];\n    int mt_max = mt_size_samples[0];\n    for (int mt_i = 1; mt_i < 3; ++mt_i) {\n      if (mt_size_samples[mt_i] < mt_min) mt_min = mt_size_samples[mt_i];\n      if (mt_size_samples[mt_i] > mt_max) mt_max = mt_size_samples[mt_i];\n    }\n    long long mt_range = (long long)mt_max - (long long)mt_min;\n    long long mt_candidate = (long long)mt_max + ((mt_range > 0) ? (mt_range * 1024LL + 1LL) : 1LL);\n    int mt_new_size = (int)mt_candidate;\n    if (mt_new_size == size) mt_new_size = size + 1;\n    while (mt_new_size > 0 && (length % mt_new_size != 0 || ((length / mt_new_size) % BLOCK_SIZE) != 0)) {\n      mt_new_size++;\n    }\n    size = mt_new_size;\n    num_threads = length / size;\n    result_size = sizeof(T) * num_threads;\n  }"
+        },
+        "canonical_target_index": {},
+        "active_perturbations": [
+          "p_outlier"
+        ]
+      },
+      {
+        "name": "single_input_size_perturbation_sensitivity_nonatomic",
+        "type": "SENSITIVITY",
+        "description": "The final non-atomic output depends on the per-thread work size parameter `size`; perturbing `size` changes the parity-count accumulated by threads, so the observed output buffer must change.",
+        "factor": null,
+        "input_variables": [
+          "size"
+        ],
+        "observation_points": [
+          "final_nonatomic_output"
+        ],
+        "expected_relationship": "output must differ from original_output in at least one reported statistic or sample beyond tolerance",
+        "tolerance": 1e-05,
+        "cost": "cheap",
+        "source_status": "PASS",
+        "perturbations": [
+          {
+            "id": "p_small",
+            "spec": "A MINIMAL perturbation: the smallest change that could plausibly produce a measurable kernel response \u2014 e.g. flip the least-significant bit of one byte, or add 1 to one element of the chosen input array. Prefer a single-bit or single-element change so the response is attributable to that input dimension."
+          },
+          {
+            "id": "p_outlier",
+            "spec": "A LARGE OUTLIER perturbation: set ONE element of the chosen input array to a value FAR OUTSIDE the observed range of the sampled input \u2014 e.g. well beyond the current min/max of that array, or several orders of magnitude larger in magnitude. This guarantees a response from rank / threshold / argmax / comparison-based kernels where a minimal bump may not cross a decision boundary. Express it GENERICALLY in terms of the input's own observed range (scan the array for its min/max first, then push one element past it) \u2014 do NOT hard-code a value specific to any particular kernel. IMPORTANT: 'far outside the observed range' means far outside the range actually seen in THIS array \u2014 not the full numeric range of the storage type. If the code elsewhere reveals a hard domain constraint on this input (e.g. a fixed-size lookup/histogram table indexed directly by the value, or an existing invariant-assertion checking the value's range), the outlier must stay within that declared domain \u2014 push it toward the domain's boundary rather than past it, so it remains a value the kernel is actually designed to process."
+          }
+        ],
+        "canonical_transform": {
+          "p_small": "  size = size + 1;",
+          "p_outlier": "  {\n    int mt_observed_min = size;\n    int mt_observed_max = size;\n    long long mt_observed_range = (long long)mt_observed_max - (long long)mt_observed_min;\n    long long mt_push = (mt_observed_range == 0) ? (long long)size : (mt_observed_range * 1024LL);\n    if (mt_push <= 0) mt_push = 1;\n    int mt_candidate = (int)((long long)mt_observed_max + mt_push);\n    if (mt_candidate <= mt_observed_max) mt_candidate = mt_observed_max + 1;\n    if (mt_candidate > length) mt_candidate = length;\n    while (mt_candidate > 0 && ((length % mt_candidate) != 0 || ((length / mt_candidate) % BLOCK_SIZE) != 0)) {\n      mt_candidate--;\n    }\n    if (mt_candidate > 0) {\n      size = mt_candidate;\n      num_threads = length / size;\n      result_size = sizeof(T) * num_threads;\n    }\n  }"
+        },
+        "canonical_target_index": {},
+        "active_perturbations": [
+          "p_small",
+          "p_outlier"
+        ]
+      }
+    ]
+  },
+  "tier3_active_relations": [
+    "single_input_size_perturbation_sensitivity_atomic",
+    "single_input_size_perturbation_sensitivity_nonatomic"
+  ],
+  "tier3_results": [
+    {
+      "code_version": 4,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "single_input_size_perturbation_sensitivity_atomic",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_outlier": "PASS"
+          }
+        },
+        {
+          "name": "single_input_size_perturbation_sensitivity_nonatomic",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 5,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "single_input_size_perturbation_sensitivity_atomic",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_outlier": "PASS"
+          }
+        },
+        {
+          "name": "single_input_size_perturbation_sensitivity_nonatomic",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 6,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "single_input_size_perturbation_sensitivity_atomic",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_outlier": "PASS"
+          }
+        },
+        {
+          "name": "single_input_size_perturbation_sensitivity_nonatomic",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 7,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "single_input_size_perturbation_sensitivity_atomic",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_outlier": "PASS"
+          }
+        },
+        {
+          "name": "single_input_size_perturbation_sensitivity_nonatomic",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 8,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "single_input_size_perturbation_sensitivity_atomic",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_outlier": "PASS"
+          }
+        },
+        {
+          "name": "single_input_size_perturbation_sensitivity_nonatomic",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    }
+  ],
+  "tier3_pass_count": 5,
+  "verify_zeroshot": true,
+  "zeroshot_tier1_verdict": "PASS",
+  "zeroshot_tier2_verdict": "FAIL",
+  "zeroshot_tier3_verdict": "SKIP",
+  "zeroshot_empirical_verdict": "FAIL",
+  "witness_chain_status": "applied_decision_tree_case_3",
+  "source_verify_consistency_verdict": "PASS",
+  "source_verify_consistency_mismatches": [],
+  "source_verify_consistency_run2_status": "0",
+  "tier2_per_block_tolerance": {
+    "final_atomic_output": {
+      "type": "float",
+      "max_magnitude": 1339640.125,
+      "buffer_size": 57657600,
+      "N_safety_factor": 26,
+      "atol": 4.1521362364292145,
+      "rtol": 3.0994415283203125e-06,
+      "tolerance_source": "default_log2_derived"
+    },
+    "final_nonatomic_output": {
+      "type": "float",
+      "max_magnitude": 1.0389941772781873e+33,
+      "buffer_size": 57657600,
+      "N_safety_factor": 26,
+      "atol": 3.2203017007390106e+27,
+      "rtol": 3.0994415283203125e-06,
+      "tolerance_source": "default_log2_derived"
+    }
+  },
+  "tier2_tolerance_atol_max": 9.60400055841333e+47,
+  "tier2_tolerance_rtol_max": 3.0994415283203125e-06,
+  "tolerance_safety_factor": null,
+  "zeroshot_tier1_diagnostic": {
+    "verdict": "PASS",
+    "failing_labels": [],
+    "passing_labels": [
+      "main_entry_reached",
+      "main_cli_params_positive",
+      "problem_spec_length_unchanged",
+      "main_length_block_divisible",
+      "atomicCost_entry_params_valid",
+      "atomicCost_work_partition_valid",
+      "atomicCost_host_buffers_valid",
+      "atomicCost_device_buffers_valid",
+      "atomicCost_output_wi_finite",
+      "atomicCost_output_wo_finite",
+      "atomicCost_exit_reached_after_compare",
+      "atomicCost_entry_params_valid",
+      "atomicCost_work_partition_valid",
+      "atomicCost_host_buffers_valid",
+      "atomicCost_device_buffers_valid",
+      "atomicCost_output_wi_finite",
+      "atomicCost_output_wo_finite",
+      "atomicCost_exit_reached_after_compare",
+      "atomicCost_entry_params_valid",
+      "atomicCost_work_partition_valid",
+      "atomicCost_host_buffers_valid",
+      "atomicCost_device_buffers_valid",
+      "atomicCost_output_wi_finite",
+      "atomicCost_output_wo_finite",
+      "atomicCost_exit_reached_after_compare"
+    ],
+    "pass_count": 25,
+    "fail_count": 0,
+    "summary": "PASS: All assertion(s) passed (sentinel confirmed, no failures detected)."
+  },
+  "zeroshot_tier2_diagnostic": {
+    "verdict": "FAIL",
+    "method": "deterministic",
+    "tolerance": 1e-06,
+    "blocks_compared": 9,
+    "failures": [
+      {
+        "label": "witness_chain_state#1",
+        "stat": "chain_value_mismatch",
+        "spec": "0x242e4b20e86ac104",
+        "generated": "0x9ab1679201e49afa",
+        "abs_err": Infinity,
+        "atol": 0.0,
+        "rel_err": Infinity
+      }
+    ],
+    "max_relative_error": null,
+    "summary": "FAIL: 1 discrepancy(ies) found across 9 block(s) compared.\n  [witness_chain_state#1] chain_value_mismatch: spec=0x242e4b20e86ac104, generated=0x9ab1679201e49afa (64-bit chain hash; exact-match required)",
+    "per_block_tolerance": {
+      "final_atomic_output#1": {
+        "type": "double",
+        "max_magnitude": 1.6635605129283193e+62,
+        "buffer_size": 57657600,
+        "N_safety_factor": 26,
+        "atol": 9.60400055841333e+47,
+        "rtol": 5.773159728050814e-15,
+        "tolerance_source": "default_log2_derived"
+      },
+      "final_atomic_output#2": {
+        "type": "float",
+        "max_magnitude": 1809722996.0,
+        "buffer_size": 57657600,
+        "N_safety_factor": 26,
+        "atol": 5609.130608558655,
+        "rtol": 3.0994415283203125e-06,
+        "tolerance_source": "default_log2_derived"
+      },
+      "final_atomic_output#3": {
+        "type": "float",
+        "max_magnitude": 1339640.125,
+        "buffer_size": 57657600,
+        "N_safety_factor": 26,
+        "atol": 4.1521362364292145,
+        "rtol": 3.0994415283203125e-06,
+        "tolerance_source": "default_log2_derived"
+      },
+      "final_nonatomic_output#1": {
+        "type": "double",
+        "max_magnitude": 80.0,
+        "buffer_size": 57657600,
+        "N_safety_factor": 26,
+        "atol": 4.618527782440651e-13,
+        "rtol": 5.773159728050814e-15,
+        "tolerance_source": "default_log2_derived"
+      },
+      "final_nonatomic_output#2": {
+        "type": "float",
+        "max_magnitude": 1583018325.0,
+        "buffer_size": 57657600,
+        "N_safety_factor": 26,
+        "atol": 4906.472736597061,
+        "rtol": 3.0994415283203125e-06,
+        "tolerance_source": "default_log2_derived"
+      },
+      "final_nonatomic_output#3": {
+        "type": "float",
+        "max_magnitude": 1.0389941772781873e+33,
+        "buffer_size": 57657600,
+        "N_safety_factor": 26,
+        "atol": 3.2203017007390106e+27,
+        "rtol": 3.0994415283203125e-06,
+        "tolerance_source": "default_log2_derived"
+      }
+    }
+  },
+  "zeroshot_tier3_diagnostic": {},
+  "zeroshot_tier3_results": []
+}

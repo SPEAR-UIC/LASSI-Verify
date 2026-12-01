@@ -1,0 +1,2221 @@
+{
+  "gpu_health_timeline": [
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 49,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 4,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 30,
+      "mem_free_mb": 15916,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pipeline_start",
+      "timestamp": "2026-07-23T23:51:32",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": "PASS",
+      "compute_test_detail": null,
+      "power_profile": {
+        "power_limit_w": null,
+        "power_default_limit_w": 80,
+        "power_min_limit_w": 5,
+        "power_max_limit_w": 95,
+        "persistence_mode": "Disabled",
+        "max_sm_clock_mhz": 3105,
+        "os_power_profile": "performance",
+        "ac_adapter_online": 1,
+        "battery_capacity_pct": 100
+      },
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pipeline_start] verdict=OK temp=49C util=0% perf=P8 throttle=0x0000000000000001 mem=30/15946MB compute=PASS"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 43,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 4,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 30,
+      "mem_free_mb": 15916,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "post_source_pre_lassi",
+      "timestamp": "2026-07-24T00:02:34",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": "PASS",
+      "compute_test_detail": null,
+      "power_profile": {
+        "power_limit_w": null,
+        "power_default_limit_w": 80,
+        "power_min_limit_w": 5,
+        "power_max_limit_w": 95,
+        "persistence_mode": "Disabled",
+        "max_sm_clock_mhz": 3105,
+        "os_power_profile": "performance",
+        "ac_adapter_online": 1,
+        "battery_capacity_pct": 100
+      },
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | post_source_pre_lassi] verdict=OK temp=43C util=0% perf=P8 throttle=0x0000000000000001 mem=30/15946MB compute=PASS"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 43,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 9,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 30,
+      "mem_free_mb": 15916,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v2",
+      "timestamp": "2026-07-24T00:02:34",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v2] verdict=WARN: throttled (0x24) temp=43C util=0% perf=P3 throttle=0x0000000000000024 mem=30/15946MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 41,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 1,
+      "power_draw_w": 4,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 30,
+      "mem_free_mb": 15916,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v3",
+      "timestamp": "2026-07-24T00:10:55",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v3] verdict=OK temp=41C util=0% perf=P8 throttle=0x0000000000000001 mem=30/15946MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 52,
+      "util_gpu_pct": 15,
+      "util_mem_pct": 2,
+      "power_draw_w": 66,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 30,
+      "mem_free_mb": 15916,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v4",
+      "timestamp": "2026-07-24T00:18:16",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v4] verdict=OK temp=52C util=15% perf=P4 throttle=0x0000000000000000 mem=30/15946MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 55,
+      "util_gpu_pct": 90,
+      "util_mem_pct": 36,
+      "power_draw_w": 70,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 30,
+      "mem_free_mb": 15916,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v5",
+      "timestamp": "2026-07-24T00:25:55",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v5] verdict=WARN: throttled (0x4) temp=55C util=90% perf=P4 throttle=0x0000000000000004 mem=30/15946MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 40,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 30,
+      "mem_free_mb": 15916,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v5",
+      "timestamp": "2026-07-24T00:31:31",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v5] verdict=OK temp=40C util=0% perf=P8 throttle=0x0000000000000001 mem=30/15946MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 41,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 30,
+      "mem_free_mb": 15916,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v5",
+      "timestamp": "2026-07-24T00:32:49",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v5] verdict=OK temp=41C util=0% perf=P8 throttle=0x0000000000000001 mem=30/15946MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 41,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 30,
+      "mem_free_mb": 15916,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v5",
+      "timestamp": "2026-07-24T00:37:29",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v5] verdict=OK temp=41C util=0% perf=P8 throttle=0x0000000000000001 mem=30/15946MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 40,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 30,
+      "mem_free_mb": 15916,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v5",
+      "timestamp": "2026-07-24T00:39:48",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v5] verdict=OK temp=40C util=0% perf=P8 throttle=0x0000000000000001 mem=30/15946MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 39,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 30,
+      "mem_free_mb": 15916,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v6",
+      "timestamp": "2026-07-24T00:42:30",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v6] verdict=OK temp=39C util=0% perf=P8 throttle=0x0000000000000001 mem=30/15946MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 50,
+      "util_gpu_pct": 48,
+      "util_mem_pct": 8,
+      "power_draw_w": 67,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v7",
+      "timestamp": "2026-07-24T00:49:11",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v7] verdict=OK temp=50C util=48% perf=P4 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 54,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 41,
+      "power_draw_w": 67,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v8",
+      "timestamp": "2026-07-24T00:56:17",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v8] verdict=WARN: throttled (0x4) temp=54C util=100% perf=P4 throttle=0x0000000000000004 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 50,
+      "util_gpu_pct": 6,
+      "util_mem_pct": 2,
+      "power_draw_w": 66,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v9",
+      "timestamp": "2026-07-24T01:02:46",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v9] verdict=OK temp=50C util=6% perf=P4 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 49,
+      "util_gpu_pct": 65,
+      "util_mem_pct": 11,
+      "power_draw_w": 66,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v10",
+      "timestamp": "2026-07-24T01:12:32",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v10] verdict=OK temp=49C util=65% perf=P4 throttle=0x0000000000000000 mem=18/15947MB"
+    }
+  ],
+  "witness_chain_seed": "0xa0236e0abd0aff87",
+  "run_llm_judge": true,
+  "tier2_enabled": true,
+  "tier2_tolerance": 1e-06,
+  "tier2_results": [
+    {
+      "code_version": 3,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_hashes": {
+            "type": "uint64_t",
+            "max_magnitude": 1.8446708140361578e+19,
+            "buffer_size": 1500000,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 4,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_hashes": {
+            "type": "uint64_t",
+            "max_magnitude": 1.8446708140361578e+19,
+            "buffer_size": 1500000,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 5,
+      "verdict": "FAIL",
+      "diagnostic": {
+        "verdict": "FAIL",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [
+          {
+            "label": "final_hashes",
+            "stat": "min",
+            "spec": 13058933328726.0,
+            "generated": 0.0,
+            "abs_err": 13058933328726.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "max",
+            "spec": 1.8446708140361578e+19,
+            "generated": 0.0,
+            "abs_err": 1.8446708140361578e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "mean",
+            "spec": 9.219768973910814e+18,
+            "generated": 0.0,
+            "abs_err": 9.219768973910814e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[0]",
+            "spec": 2.6606483444900475e+18,
+            "generated": 0.0,
+            "abs_err": 2.6606483444900475e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[1]",
+            "spec": 1.7721140345526346e+19,
+            "generated": 0.0,
+            "abs_err": 1.7721140345526346e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[2]",
+            "spec": 6.1965411503974e+17,
+            "generated": 0.0,
+            "abs_err": 6.1965411503974e+17,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[3]",
+            "spec": 1.2895791972201239e+19,
+            "generated": 0.0,
+            "abs_err": 1.2895791972201239e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[4]",
+            "spec": 9.1230612425317e+18,
+            "generated": 0.0,
+            "abs_err": 9.1230612425317e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[5]",
+            "spec": 7.621676633328051e+17,
+            "generated": 0.0,
+            "abs_err": 7.621676633328051e+17,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[6]",
+            "spec": 9.694304586122062e+18,
+            "generated": 0.0,
+            "abs_err": 9.694304586122062e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[7]",
+            "spec": 1.2846004649248487e+19,
+            "generated": 0.0,
+            "abs_err": 1.2846004649248487e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[8]",
+            "spec": 1.246791189461109e+19,
+            "generated": 0.0,
+            "abs_err": 1.246791189461109e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[9]",
+            "spec": 1.7470762145451682e+19,
+            "generated": 0.0,
+            "abs_err": 1.7470762145451682e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[10]",
+            "spec": 1.091439726320715e+19,
+            "generated": 0.0,
+            "abs_err": 1.091439726320715e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[11]",
+            "spec": 1.0513552306704247e+19,
+            "generated": 0.0,
+            "abs_err": 1.0513552306704247e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[12]",
+            "spec": 2.430433050790046e+18,
+            "generated": 0.0,
+            "abs_err": 2.430433050790046e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[13]",
+            "spec": 3.549708752516663e+18,
+            "generated": 0.0,
+            "abs_err": 3.549708752516663e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[14]",
+            "spec": 4.0757426398660096e+18,
+            "generated": 0.0,
+            "abs_err": 4.0757426398660096e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[15]",
+            "spec": 6.212273776511569e+17,
+            "generated": 0.0,
+            "abs_err": 6.212273776511569e+17,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[16]",
+            "spec": 5.241382130339349e+17,
+            "generated": 0.0,
+            "abs_err": 5.241382130339349e+17,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[17]",
+            "spec": 1.6664640197153681e+19,
+            "generated": 0.0,
+            "abs_err": 1.6664640197153681e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[18]",
+            "spec": 5.330957525456009e+18,
+            "generated": 0.0,
+            "abs_err": 5.330957525456009e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[19]",
+            "spec": 1.7672935259763907e+19,
+            "generated": 0.0,
+            "abs_err": 1.7672935259763907e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[20]",
+            "spec": 5.869865509225756e+18,
+            "generated": 0.0,
+            "abs_err": 5.869865509225756e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[21]",
+            "spec": 1.487104256446222e+19,
+            "generated": 0.0,
+            "abs_err": 1.487104256446222e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[22]",
+            "spec": 1.2316305429778586e+19,
+            "generated": 0.0,
+            "abs_err": 1.2316305429778586e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[23]",
+            "spec": 2.878111235474831e+18,
+            "generated": 0.0,
+            "abs_err": 2.878111235474831e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[24]",
+            "spec": 7.705918056582842e+18,
+            "generated": 0.0,
+            "abs_err": 7.705918056582842e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[25]",
+            "spec": 1.6516846173275271e+19,
+            "generated": 0.0,
+            "abs_err": 1.6516846173275271e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[26]",
+            "spec": 1.0317113667125207e+18,
+            "generated": 0.0,
+            "abs_err": 1.0317113667125207e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[27]",
+            "spec": 8.199185577026986e+18,
+            "generated": 0.0,
+            "abs_err": 8.199185577026986e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[28]",
+            "spec": 1.266664682528519e+19,
+            "generated": 0.0,
+            "abs_err": 1.266664682528519e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[29]",
+            "spec": 3.5437975988937615e+18,
+            "generated": 0.0,
+            "abs_err": 3.5437975988937615e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "witness_chain_state",
+            "stat": "chain_value_mismatch",
+            "spec": "0x8caf04c26c3d0b4f",
+            "generated": "0x0000000000000000",
+            "abs_err": Infinity,
+            "atol": 0.0,
+            "rel_err": Infinity
+          }
+        ],
+        "max_relative_error": null,
+        "summary": "FAIL: 34 discrepancy(ies) found across 2 block(s) compared.\n  [final_hashes] min: spec=13058933328726.0, generated=0.0, abs_err=1.306e+13 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] max: spec=1.8446708140361578e+19, generated=0.0, abs_err=1.845e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] mean: spec=9.219768973910814e+18, generated=0.0, abs_err=9.220e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[0]: spec=2.6606483444900475e+18, generated=0.0, abs_err=2.661e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[1]: spec=1.7721140345526346e+19, generated=0.0, abs_err=1.772e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[2]: spec=6.1965411503974e+17, generated=0.0, abs_err=6.197e+17 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[3]: spec=1.2895791972201239e+19, generated=0.0, abs_err=1.290e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[4]: spec=9.1230612425317e+18, generated=0.0, abs_err=9.123e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[5]: spec=7.621676633328051e+17, generated=0.0, abs_err=7.622e+17 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[6]: spec=9.694304586122062e+18, generated=0.0, abs_err=9.694e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[7]: spec=1.2846004649248487e+19, generated=0.0, abs_err=1.285e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[8]: spec=1.246791189461109e+19, generated=0.0, abs_err=1.247e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[9]: spec=1.7470762145451682e+19, generated=0.0, abs_err=1.747e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[10]: spec=1.091439726320715e+19, generated=0.0, abs_err=1.091e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[11]: spec=1.0513552306704247e+19, generated=0.0, abs_err=1.051e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[12]: spec=2.430433050790046e+18, generated=0.0, abs_err=2.430e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[13]: spec=3.549708752516663e+18, generated=0.0, abs_err=3.550e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[14]: spec=4.0757426398660096e+18, generated=0.0, abs_err=4.076e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[15]: spec=6.212273776511569e+17, generated=0.0, abs_err=6.212e+17 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[16]: spec=5.241382130339349e+17, generated=0.0, abs_err=5.241e+17 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[17]: spec=1.6664640197153681e+19, generated=0.0, abs_err=1.666e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[18]: spec=5.330957525456009e+18, generated=0.0, abs_err=5.331e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[19]: spec=1.7672935259763907e+19, generated=0.0, abs_err=1.767e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[20]: spec=5.869865509225756e+18, generated=0.0, abs_err=5.870e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[21]: spec=1.487104256446222e+19, generated=0.0, abs_err=1.487e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[22]: spec=1.2316305429778586e+19, generated=0.0, abs_err=1.232e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[23]: spec=2.878111235474831e+18, generated=0.0, abs_err=2.878e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[24]: spec=7.705918056582842e+18, generated=0.0, abs_err=7.706e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[25]: spec=1.6516846173275271e+19, generated=0.0, abs_err=1.652e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[26]: spec=1.0317113667125207e+18, generated=0.0, abs_err=1.032e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[27]: spec=8.199185577026986e+18, generated=0.0, abs_err=8.199e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[28]: spec=1.266664682528519e+19, generated=0.0, abs_err=1.267e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[29]: spec=3.5437975988937615e+18, generated=0.0, abs_err=3.544e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [witness_chain_state] chain_value_mismatch: spec=0x8caf04c26c3d0b4f, generated=0x0000000000000000 (64-bit chain hash; exact-match required)",
+        "per_block_tolerance": {
+          "final_hashes": {
+            "type": "uint64_t",
+            "max_magnitude": 1.8446708140361578e+19,
+            "buffer_size": 1500000,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 5,
+      "verdict": "FAIL",
+      "diagnostic": {
+        "verdict": "FAIL",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [
+          {
+            "label": "final_hashes",
+            "stat": "min",
+            "spec": 13058933328726.0,
+            "generated": 0.0,
+            "abs_err": 13058933328726.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "max",
+            "spec": 1.8446708140361578e+19,
+            "generated": 0.0,
+            "abs_err": 1.8446708140361578e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "mean",
+            "spec": 9.219768973910814e+18,
+            "generated": 0.0,
+            "abs_err": 9.219768973910814e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[0]",
+            "spec": 2.6606483444900475e+18,
+            "generated": 0.0,
+            "abs_err": 2.6606483444900475e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[1]",
+            "spec": 1.7721140345526346e+19,
+            "generated": 0.0,
+            "abs_err": 1.7721140345526346e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[2]",
+            "spec": 6.1965411503974e+17,
+            "generated": 0.0,
+            "abs_err": 6.1965411503974e+17,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[3]",
+            "spec": 1.2895791972201239e+19,
+            "generated": 0.0,
+            "abs_err": 1.2895791972201239e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[4]",
+            "spec": 9.1230612425317e+18,
+            "generated": 0.0,
+            "abs_err": 9.1230612425317e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[5]",
+            "spec": 7.621676633328051e+17,
+            "generated": 0.0,
+            "abs_err": 7.621676633328051e+17,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[6]",
+            "spec": 9.694304586122062e+18,
+            "generated": 0.0,
+            "abs_err": 9.694304586122062e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[7]",
+            "spec": 1.2846004649248487e+19,
+            "generated": 0.0,
+            "abs_err": 1.2846004649248487e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[8]",
+            "spec": 1.246791189461109e+19,
+            "generated": 0.0,
+            "abs_err": 1.246791189461109e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[9]",
+            "spec": 1.7470762145451682e+19,
+            "generated": 0.0,
+            "abs_err": 1.7470762145451682e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[10]",
+            "spec": 1.091439726320715e+19,
+            "generated": 0.0,
+            "abs_err": 1.091439726320715e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[11]",
+            "spec": 1.0513552306704247e+19,
+            "generated": 0.0,
+            "abs_err": 1.0513552306704247e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[12]",
+            "spec": 2.430433050790046e+18,
+            "generated": 0.0,
+            "abs_err": 2.430433050790046e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[13]",
+            "spec": 3.549708752516663e+18,
+            "generated": 0.0,
+            "abs_err": 3.549708752516663e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[14]",
+            "spec": 4.0757426398660096e+18,
+            "generated": 0.0,
+            "abs_err": 4.0757426398660096e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[15]",
+            "spec": 6.212273776511569e+17,
+            "generated": 0.0,
+            "abs_err": 6.212273776511569e+17,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[16]",
+            "spec": 5.241382130339349e+17,
+            "generated": 0.0,
+            "abs_err": 5.241382130339349e+17,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[17]",
+            "spec": 1.6664640197153681e+19,
+            "generated": 0.0,
+            "abs_err": 1.6664640197153681e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[18]",
+            "spec": 5.330957525456009e+18,
+            "generated": 0.0,
+            "abs_err": 5.330957525456009e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[19]",
+            "spec": 1.7672935259763907e+19,
+            "generated": 0.0,
+            "abs_err": 1.7672935259763907e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[20]",
+            "spec": 5.869865509225756e+18,
+            "generated": 0.0,
+            "abs_err": 5.869865509225756e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[21]",
+            "spec": 1.487104256446222e+19,
+            "generated": 0.0,
+            "abs_err": 1.487104256446222e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[22]",
+            "spec": 1.2316305429778586e+19,
+            "generated": 0.0,
+            "abs_err": 1.2316305429778586e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[23]",
+            "spec": 2.878111235474831e+18,
+            "generated": 0.0,
+            "abs_err": 2.878111235474831e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[24]",
+            "spec": 7.705918056582842e+18,
+            "generated": 0.0,
+            "abs_err": 7.705918056582842e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[25]",
+            "spec": 1.6516846173275271e+19,
+            "generated": 0.0,
+            "abs_err": 1.6516846173275271e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[26]",
+            "spec": 1.0317113667125207e+18,
+            "generated": 0.0,
+            "abs_err": 1.0317113667125207e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[27]",
+            "spec": 8.199185577026986e+18,
+            "generated": 0.0,
+            "abs_err": 8.199185577026986e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[28]",
+            "spec": 1.266664682528519e+19,
+            "generated": 0.0,
+            "abs_err": 1.266664682528519e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[29]",
+            "spec": 3.5437975988937615e+18,
+            "generated": 0.0,
+            "abs_err": 3.5437975988937615e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "witness_chain_state",
+            "stat": "chain_value_mismatch",
+            "spec": "0x8caf04c26c3d0b4f",
+            "generated": "0x0000000000000000",
+            "abs_err": Infinity,
+            "atol": 0.0,
+            "rel_err": Infinity
+          }
+        ],
+        "max_relative_error": null,
+        "summary": "FAIL: 34 discrepancy(ies) found across 2 block(s) compared.\n  [final_hashes] min: spec=13058933328726.0, generated=0.0, abs_err=1.306e+13 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] max: spec=1.8446708140361578e+19, generated=0.0, abs_err=1.845e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] mean: spec=9.219768973910814e+18, generated=0.0, abs_err=9.220e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[0]: spec=2.6606483444900475e+18, generated=0.0, abs_err=2.661e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[1]: spec=1.7721140345526346e+19, generated=0.0, abs_err=1.772e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[2]: spec=6.1965411503974e+17, generated=0.0, abs_err=6.197e+17 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[3]: spec=1.2895791972201239e+19, generated=0.0, abs_err=1.290e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[4]: spec=9.1230612425317e+18, generated=0.0, abs_err=9.123e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[5]: spec=7.621676633328051e+17, generated=0.0, abs_err=7.622e+17 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[6]: spec=9.694304586122062e+18, generated=0.0, abs_err=9.694e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[7]: spec=1.2846004649248487e+19, generated=0.0, abs_err=1.285e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[8]: spec=1.246791189461109e+19, generated=0.0, abs_err=1.247e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[9]: spec=1.7470762145451682e+19, generated=0.0, abs_err=1.747e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[10]: spec=1.091439726320715e+19, generated=0.0, abs_err=1.091e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[11]: spec=1.0513552306704247e+19, generated=0.0, abs_err=1.051e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[12]: spec=2.430433050790046e+18, generated=0.0, abs_err=2.430e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[13]: spec=3.549708752516663e+18, generated=0.0, abs_err=3.550e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[14]: spec=4.0757426398660096e+18, generated=0.0, abs_err=4.076e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[15]: spec=6.212273776511569e+17, generated=0.0, abs_err=6.212e+17 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[16]: spec=5.241382130339349e+17, generated=0.0, abs_err=5.241e+17 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[17]: spec=1.6664640197153681e+19, generated=0.0, abs_err=1.666e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[18]: spec=5.330957525456009e+18, generated=0.0, abs_err=5.331e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[19]: spec=1.7672935259763907e+19, generated=0.0, abs_err=1.767e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[20]: spec=5.869865509225756e+18, generated=0.0, abs_err=5.870e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[21]: spec=1.487104256446222e+19, generated=0.0, abs_err=1.487e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[22]: spec=1.2316305429778586e+19, generated=0.0, abs_err=1.232e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[23]: spec=2.878111235474831e+18, generated=0.0, abs_err=2.878e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[24]: spec=7.705918056582842e+18, generated=0.0, abs_err=7.706e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[25]: spec=1.6516846173275271e+19, generated=0.0, abs_err=1.652e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[26]: spec=1.0317113667125207e+18, generated=0.0, abs_err=1.032e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[27]: spec=8.199185577026986e+18, generated=0.0, abs_err=8.199e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[28]: spec=1.266664682528519e+19, generated=0.0, abs_err=1.267e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[29]: spec=3.5437975988937615e+18, generated=0.0, abs_err=3.544e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [witness_chain_state] chain_value_mismatch: spec=0x8caf04c26c3d0b4f, generated=0x0000000000000000 (64-bit chain hash; exact-match required)",
+        "per_block_tolerance": {
+          "final_hashes": {
+            "type": "uint64_t",
+            "max_magnitude": 1.8446708140361578e+19,
+            "buffer_size": 1500000,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 5,
+      "verdict": "FAIL",
+      "diagnostic": {
+        "verdict": "FAIL",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [
+          {
+            "label": "final_hashes",
+            "stat": "min",
+            "spec": 13058933328726.0,
+            "generated": 0.0,
+            "abs_err": 13058933328726.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "max",
+            "spec": 1.8446708140361578e+19,
+            "generated": 0.0,
+            "abs_err": 1.8446708140361578e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "mean",
+            "spec": 9.219768973910814e+18,
+            "generated": 0.0,
+            "abs_err": 9.219768973910814e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[0]",
+            "spec": 2.6606483444900475e+18,
+            "generated": 0.0,
+            "abs_err": 2.6606483444900475e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[1]",
+            "spec": 1.7721140345526346e+19,
+            "generated": 0.0,
+            "abs_err": 1.7721140345526346e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[2]",
+            "spec": 6.1965411503974e+17,
+            "generated": 0.0,
+            "abs_err": 6.1965411503974e+17,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[3]",
+            "spec": 1.2895791972201239e+19,
+            "generated": 0.0,
+            "abs_err": 1.2895791972201239e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[4]",
+            "spec": 9.1230612425317e+18,
+            "generated": 0.0,
+            "abs_err": 9.1230612425317e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[5]",
+            "spec": 7.621676633328051e+17,
+            "generated": 0.0,
+            "abs_err": 7.621676633328051e+17,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[6]",
+            "spec": 9.694304586122062e+18,
+            "generated": 0.0,
+            "abs_err": 9.694304586122062e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[7]",
+            "spec": 1.2846004649248487e+19,
+            "generated": 0.0,
+            "abs_err": 1.2846004649248487e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[8]",
+            "spec": 1.246791189461109e+19,
+            "generated": 0.0,
+            "abs_err": 1.246791189461109e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[9]",
+            "spec": 1.7470762145451682e+19,
+            "generated": 0.0,
+            "abs_err": 1.7470762145451682e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[10]",
+            "spec": 1.091439726320715e+19,
+            "generated": 0.0,
+            "abs_err": 1.091439726320715e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[11]",
+            "spec": 1.0513552306704247e+19,
+            "generated": 0.0,
+            "abs_err": 1.0513552306704247e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[12]",
+            "spec": 2.430433050790046e+18,
+            "generated": 0.0,
+            "abs_err": 2.430433050790046e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[13]",
+            "spec": 3.549708752516663e+18,
+            "generated": 0.0,
+            "abs_err": 3.549708752516663e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[14]",
+            "spec": 4.0757426398660096e+18,
+            "generated": 0.0,
+            "abs_err": 4.0757426398660096e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[15]",
+            "spec": 6.212273776511569e+17,
+            "generated": 0.0,
+            "abs_err": 6.212273776511569e+17,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[16]",
+            "spec": 5.241382130339349e+17,
+            "generated": 0.0,
+            "abs_err": 5.241382130339349e+17,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[17]",
+            "spec": 1.6664640197153681e+19,
+            "generated": 0.0,
+            "abs_err": 1.6664640197153681e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[18]",
+            "spec": 5.330957525456009e+18,
+            "generated": 0.0,
+            "abs_err": 5.330957525456009e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[19]",
+            "spec": 1.7672935259763907e+19,
+            "generated": 0.0,
+            "abs_err": 1.7672935259763907e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[20]",
+            "spec": 5.869865509225756e+18,
+            "generated": 0.0,
+            "abs_err": 5.869865509225756e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[21]",
+            "spec": 1.487104256446222e+19,
+            "generated": 0.0,
+            "abs_err": 1.487104256446222e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[22]",
+            "spec": 1.2316305429778586e+19,
+            "generated": 0.0,
+            "abs_err": 1.2316305429778586e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[23]",
+            "spec": 2.878111235474831e+18,
+            "generated": 0.0,
+            "abs_err": 2.878111235474831e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[24]",
+            "spec": 7.705918056582842e+18,
+            "generated": 0.0,
+            "abs_err": 7.705918056582842e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[25]",
+            "spec": 1.6516846173275271e+19,
+            "generated": 0.0,
+            "abs_err": 1.6516846173275271e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[26]",
+            "spec": 1.0317113667125207e+18,
+            "generated": 0.0,
+            "abs_err": 1.0317113667125207e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[27]",
+            "spec": 8.199185577026986e+18,
+            "generated": 0.0,
+            "abs_err": 8.199185577026986e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[28]",
+            "spec": 1.266664682528519e+19,
+            "generated": 0.0,
+            "abs_err": 1.266664682528519e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[29]",
+            "spec": 3.5437975988937615e+18,
+            "generated": 0.0,
+            "abs_err": 3.5437975988937615e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "witness_chain_state",
+            "stat": "chain_value_mismatch",
+            "spec": "0x8caf04c26c3d0b4f",
+            "generated": "0x0000000000000000",
+            "abs_err": Infinity,
+            "atol": 0.0,
+            "rel_err": Infinity
+          }
+        ],
+        "max_relative_error": null,
+        "summary": "FAIL: 34 discrepancy(ies) found across 2 block(s) compared.\n  [final_hashes] min: spec=13058933328726.0, generated=0.0, abs_err=1.306e+13 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] max: spec=1.8446708140361578e+19, generated=0.0, abs_err=1.845e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] mean: spec=9.219768973910814e+18, generated=0.0, abs_err=9.220e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[0]: spec=2.6606483444900475e+18, generated=0.0, abs_err=2.661e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[1]: spec=1.7721140345526346e+19, generated=0.0, abs_err=1.772e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[2]: spec=6.1965411503974e+17, generated=0.0, abs_err=6.197e+17 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[3]: spec=1.2895791972201239e+19, generated=0.0, abs_err=1.290e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[4]: spec=9.1230612425317e+18, generated=0.0, abs_err=9.123e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[5]: spec=7.621676633328051e+17, generated=0.0, abs_err=7.622e+17 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[6]: spec=9.694304586122062e+18, generated=0.0, abs_err=9.694e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[7]: spec=1.2846004649248487e+19, generated=0.0, abs_err=1.285e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[8]: spec=1.246791189461109e+19, generated=0.0, abs_err=1.247e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[9]: spec=1.7470762145451682e+19, generated=0.0, abs_err=1.747e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[10]: spec=1.091439726320715e+19, generated=0.0, abs_err=1.091e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[11]: spec=1.0513552306704247e+19, generated=0.0, abs_err=1.051e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[12]: spec=2.430433050790046e+18, generated=0.0, abs_err=2.430e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[13]: spec=3.549708752516663e+18, generated=0.0, abs_err=3.550e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[14]: spec=4.0757426398660096e+18, generated=0.0, abs_err=4.076e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[15]: spec=6.212273776511569e+17, generated=0.0, abs_err=6.212e+17 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[16]: spec=5.241382130339349e+17, generated=0.0, abs_err=5.241e+17 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[17]: spec=1.6664640197153681e+19, generated=0.0, abs_err=1.666e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[18]: spec=5.330957525456009e+18, generated=0.0, abs_err=5.331e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[19]: spec=1.7672935259763907e+19, generated=0.0, abs_err=1.767e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[20]: spec=5.869865509225756e+18, generated=0.0, abs_err=5.870e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[21]: spec=1.487104256446222e+19, generated=0.0, abs_err=1.487e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[22]: spec=1.2316305429778586e+19, generated=0.0, abs_err=1.232e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[23]: spec=2.878111235474831e+18, generated=0.0, abs_err=2.878e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[24]: spec=7.705918056582842e+18, generated=0.0, abs_err=7.706e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[25]: spec=1.6516846173275271e+19, generated=0.0, abs_err=1.652e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[26]: spec=1.0317113667125207e+18, generated=0.0, abs_err=1.032e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[27]: spec=8.199185577026986e+18, generated=0.0, abs_err=8.199e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[28]: spec=1.266664682528519e+19, generated=0.0, abs_err=1.267e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[29]: spec=3.5437975988937615e+18, generated=0.0, abs_err=3.544e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [witness_chain_state] chain_value_mismatch: spec=0x8caf04c26c3d0b4f, generated=0x0000000000000000 (64-bit chain hash; exact-match required)",
+        "per_block_tolerance": {
+          "final_hashes": {
+            "type": "uint64_t",
+            "max_magnitude": 1.8446708140361578e+19,
+            "buffer_size": 1500000,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 5,
+      "verdict": "FAIL",
+      "diagnostic": {
+        "verdict": "FAIL",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [
+          {
+            "label": "final_hashes",
+            "stat": "min",
+            "spec": 13058933328726.0,
+            "generated": 0.0,
+            "abs_err": 13058933328726.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "max",
+            "spec": 1.8446708140361578e+19,
+            "generated": 0.0,
+            "abs_err": 1.8446708140361578e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "mean",
+            "spec": 9.219768973910814e+18,
+            "generated": 0.0,
+            "abs_err": 9.219768973910814e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[0]",
+            "spec": 2.6606483444900475e+18,
+            "generated": 0.0,
+            "abs_err": 2.6606483444900475e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[1]",
+            "spec": 1.7721140345526346e+19,
+            "generated": 0.0,
+            "abs_err": 1.7721140345526346e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[2]",
+            "spec": 6.1965411503974e+17,
+            "generated": 0.0,
+            "abs_err": 6.1965411503974e+17,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[3]",
+            "spec": 1.2895791972201239e+19,
+            "generated": 0.0,
+            "abs_err": 1.2895791972201239e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[4]",
+            "spec": 9.1230612425317e+18,
+            "generated": 0.0,
+            "abs_err": 9.1230612425317e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[5]",
+            "spec": 7.621676633328051e+17,
+            "generated": 0.0,
+            "abs_err": 7.621676633328051e+17,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[6]",
+            "spec": 9.694304586122062e+18,
+            "generated": 0.0,
+            "abs_err": 9.694304586122062e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[7]",
+            "spec": 1.2846004649248487e+19,
+            "generated": 0.0,
+            "abs_err": 1.2846004649248487e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[8]",
+            "spec": 1.246791189461109e+19,
+            "generated": 0.0,
+            "abs_err": 1.246791189461109e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[9]",
+            "spec": 1.7470762145451682e+19,
+            "generated": 0.0,
+            "abs_err": 1.7470762145451682e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[10]",
+            "spec": 1.091439726320715e+19,
+            "generated": 0.0,
+            "abs_err": 1.091439726320715e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[11]",
+            "spec": 1.0513552306704247e+19,
+            "generated": 0.0,
+            "abs_err": 1.0513552306704247e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[12]",
+            "spec": 2.430433050790046e+18,
+            "generated": 0.0,
+            "abs_err": 2.430433050790046e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[13]",
+            "spec": 3.549708752516663e+18,
+            "generated": 0.0,
+            "abs_err": 3.549708752516663e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[14]",
+            "spec": 4.0757426398660096e+18,
+            "generated": 0.0,
+            "abs_err": 4.0757426398660096e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[15]",
+            "spec": 6.212273776511569e+17,
+            "generated": 0.0,
+            "abs_err": 6.212273776511569e+17,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[16]",
+            "spec": 5.241382130339349e+17,
+            "generated": 0.0,
+            "abs_err": 5.241382130339349e+17,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[17]",
+            "spec": 1.6664640197153681e+19,
+            "generated": 0.0,
+            "abs_err": 1.6664640197153681e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[18]",
+            "spec": 5.330957525456009e+18,
+            "generated": 0.0,
+            "abs_err": 5.330957525456009e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[19]",
+            "spec": 1.7672935259763907e+19,
+            "generated": 0.0,
+            "abs_err": 1.7672935259763907e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[20]",
+            "spec": 5.869865509225756e+18,
+            "generated": 0.0,
+            "abs_err": 5.869865509225756e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[21]",
+            "spec": 1.487104256446222e+19,
+            "generated": 0.0,
+            "abs_err": 1.487104256446222e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[22]",
+            "spec": 1.2316305429778586e+19,
+            "generated": 0.0,
+            "abs_err": 1.2316305429778586e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[23]",
+            "spec": 2.878111235474831e+18,
+            "generated": 0.0,
+            "abs_err": 2.878111235474831e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[24]",
+            "spec": 7.705918056582842e+18,
+            "generated": 0.0,
+            "abs_err": 7.705918056582842e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[25]",
+            "spec": 1.6516846173275271e+19,
+            "generated": 0.0,
+            "abs_err": 1.6516846173275271e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[26]",
+            "spec": 1.0317113667125207e+18,
+            "generated": 0.0,
+            "abs_err": 1.0317113667125207e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[27]",
+            "spec": 8.199185577026986e+18,
+            "generated": 0.0,
+            "abs_err": 8.199185577026986e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[28]",
+            "spec": 1.266664682528519e+19,
+            "generated": 0.0,
+            "abs_err": 1.266664682528519e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_hashes",
+            "stat": "sample[29]",
+            "spec": 3.5437975988937615e+18,
+            "generated": 0.0,
+            "abs_err": 3.5437975988937615e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "witness_chain_state",
+            "stat": "chain_value_mismatch",
+            "spec": "0x8caf04c26c3d0b4f",
+            "generated": "0x0000000000000000",
+            "abs_err": Infinity,
+            "atol": 0.0,
+            "rel_err": Infinity
+          }
+        ],
+        "max_relative_error": null,
+        "summary": "FAIL: 34 discrepancy(ies) found across 2 block(s) compared.\n  [final_hashes] min: spec=13058933328726.0, generated=0.0, abs_err=1.306e+13 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] max: spec=1.8446708140361578e+19, generated=0.0, abs_err=1.845e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] mean: spec=9.219768973910814e+18, generated=0.0, abs_err=9.220e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[0]: spec=2.6606483444900475e+18, generated=0.0, abs_err=2.661e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[1]: spec=1.7721140345526346e+19, generated=0.0, abs_err=1.772e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[2]: spec=6.1965411503974e+17, generated=0.0, abs_err=6.197e+17 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[3]: spec=1.2895791972201239e+19, generated=0.0, abs_err=1.290e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[4]: spec=9.1230612425317e+18, generated=0.0, abs_err=9.123e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[5]: spec=7.621676633328051e+17, generated=0.0, abs_err=7.622e+17 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[6]: spec=9.694304586122062e+18, generated=0.0, abs_err=9.694e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[7]: spec=1.2846004649248487e+19, generated=0.0, abs_err=1.285e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[8]: spec=1.246791189461109e+19, generated=0.0, abs_err=1.247e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[9]: spec=1.7470762145451682e+19, generated=0.0, abs_err=1.747e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[10]: spec=1.091439726320715e+19, generated=0.0, abs_err=1.091e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[11]: spec=1.0513552306704247e+19, generated=0.0, abs_err=1.051e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[12]: spec=2.430433050790046e+18, generated=0.0, abs_err=2.430e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[13]: spec=3.549708752516663e+18, generated=0.0, abs_err=3.550e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[14]: spec=4.0757426398660096e+18, generated=0.0, abs_err=4.076e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[15]: spec=6.212273776511569e+17, generated=0.0, abs_err=6.212e+17 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[16]: spec=5.241382130339349e+17, generated=0.0, abs_err=5.241e+17 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[17]: spec=1.6664640197153681e+19, generated=0.0, abs_err=1.666e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[18]: spec=5.330957525456009e+18, generated=0.0, abs_err=5.331e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[19]: spec=1.7672935259763907e+19, generated=0.0, abs_err=1.767e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[20]: spec=5.869865509225756e+18, generated=0.0, abs_err=5.870e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[21]: spec=1.487104256446222e+19, generated=0.0, abs_err=1.487e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[22]: spec=1.2316305429778586e+19, generated=0.0, abs_err=1.232e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[23]: spec=2.878111235474831e+18, generated=0.0, abs_err=2.878e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[24]: spec=7.705918056582842e+18, generated=0.0, abs_err=7.706e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[25]: spec=1.6516846173275271e+19, generated=0.0, abs_err=1.652e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[26]: spec=1.0317113667125207e+18, generated=0.0, abs_err=1.032e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[27]: spec=8.199185577026986e+18, generated=0.0, abs_err=8.199e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[28]: spec=1.266664682528519e+19, generated=0.0, abs_err=1.267e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_hashes] sample[29]: spec=3.5437975988937615e+18, generated=0.0, abs_err=3.544e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [witness_chain_state] chain_value_mismatch: spec=0x8caf04c26c3d0b4f, generated=0x0000000000000000 (64-bit chain hash; exact-match required)",
+        "per_block_tolerance": {
+          "final_hashes": {
+            "type": "uint64_t",
+            "max_magnitude": 1.8446708140361578e+19,
+            "buffer_size": 1500000,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 6,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_hashes": {
+            "type": "uint64_t",
+            "max_magnitude": 1.8446708140361578e+19,
+            "buffer_size": 1500000,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 7,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_hashes": {
+            "type": "uint64_t",
+            "max_magnitude": 1.8446708140361578e+19,
+            "buffer_size": 1500000,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 8,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_hashes": {
+            "type": "uint64_t",
+            "max_magnitude": 1.8446708140361578e+19,
+            "buffer_size": 1500000,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 9,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_hashes": {
+            "type": "uint64_t",
+            "max_magnitude": 1.8446708140361578e+19,
+            "buffer_size": 1500000,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    }
+  ],
+  "tier2_pass_count": 6,
+  "judge_discrepancies": [
+    {
+      "code_version": 2,
+      "zero_shot": true,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs according to your requirements.\n\n---\n\n## 1. **Functional Equivalence**\n\n### **a. MurmurHash3 Implementation**\n\n- Both codes implement the MurmurHash3_x64_128 hash function, including the same logic for block reading, tail processing, and finalization.\n- The refactored code uses a slightly different `getblock64` implementation for device code (using `memcpy` for alignment), but this is functionally equivalent for little-endian architectures and is a common CUDA optimization. The host path is identical to the original.\n\n### **b. Data Generation and Layout**\n\n- Both codes:\n  - Generate random key lengths (up to 9999).\n  - Allocate and fill key data with `c % 256`.\n  - Compute the reference hash on the host.\n  - Flatten the keys into a contiguous buffer for device transfer.\n  - Build an offset array for key locations.\n\n- The refactored code uses a single contiguous buffer for all keys and for all outputs, which is more efficient but functionally equivalent to the original's per-key allocations.\n\n### **c. Device Offloading and Kernel Launch**\n\n- Both codes launch a CUDA kernel that computes the hash for each key, using the same logic and parameters.\n- The refactored code uses pinned memory and asynchronous copies for improved performance, but the data transferred and the kernel logic are unchanged.\n- The kernel itself is functionally identical, with only variable renaming for clarity.\n\n### **d. Verification**\n\n- Both codes compare the device output to the host reference and print \"SUCCESS\" or \"FAIL\" accordingly.\n\n### **e. Cleanup**\n\n- Both codes free all allocated resources.\n\n---\n\n## 2. **Standard Output Equivalence**\n\n- Both codes print:\n  ```\n  Average kernel execution time <float> (s)\n  SUCCESS\n  ```\n- The numerical value for kernel time is slightly different (as expected due to system and code changes), but the format and content are equivalent.\n- The \"SUCCESS\" message is printed in both cases, indicating correct output.\n\n---\n\n## 3. **Minor Acceptable Differences**\n\n- The refactored code uses pinned memory and asynchronous copies for better performance, which is a reasonable and expected change for energy efficiency and speed.\n- The use of `memcpy` in device code for `getblock64` is a standard CUDA optimization and does not change the result for the supported architectures.\n- The output formatting and content are preserved.\n\n---\n\n## 4. **Conclusion**\n\n- **Functionality is preserved**: All steps, from data generation to hashing to verification, are present and equivalent.\n- **Standard output is preserved**: The output is nearly identical in format and content.\n- **Any differences are justified** by performance improvements and do not affect correctness.\n\n---\n\n**Final verdict:**\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "FAIL",
+      "final_verdict": "INVALID"
+    },
+    {
+      "code_version": 3,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's systematically compare the SOURCE CODE and REFACTORED CODE for both (1) functional equivalence and (2) standard output equivalence.\n\n---\n\n### 1. FUNCTIONAL EQUIVALENCE\n\n#### a. Core Algorithm\n- Both codes implement the MurmurHash3_x64_128 hash function identically.\n- The kernel and host-side hash calls are unchanged in logic and parameters.\n\n#### b. Data Preparation and Memory Management\n- Both codes allocate and initialize key arrays, length arrays, and output arrays in the same way.\n- The device memory allocations and host-to-device copies are identical in logic and size.\n\n#### c. Kernel Launch and Verification\n- Both codes launch the kernel with the same grid/block configuration and arguments.\n- Both codes copy results back and verify by comparing device output to host-computed hashes.\n\n#### d. LASSI-VERIFY Instrumentation\n- The REFACTORED CODE introduces LASSI-VERIFY witness chain blocks (WITNESS_CHAIN) for operational verification. These do not alter the functional logic of the hash computation or verification, but provide additional instrumentation for verification.\n- The presence of these blocks does not interfere with the hash computation or output.\n\n#### e. Minor Refactor in getblock64\n- The REFACTORED CODE uses `memcpy` to load 8 bytes at once in `getblock64`, which is functionally equivalent to the byte-by-byte construction in the SOURCE CODE on little-endian platforms (which CUDA GPUs and x86 CPUs are). This preserves output for the same input data.\n\n#### f. Output Verification\n- The verification loop and logic are unchanged.\n\n#### g. No changes to randomization, key generation, or hash parameters.\n\n#### h. No changes to error handling or memory cleanup.\n\n---\n\n### 2. STANDARD OUTPUT EQUIVALENCE\n\n#### a. Output Content\n- Both codes print:\n  - \"Average kernel execution time ...\" (with a floating-point value)\n  - \"SUCCESS\" (if hashes match)\n- The REFACTORED CODE adds a blank line before \"SUCCESS\", but this is a minor formatting difference and does not affect the content or meaning.\n\n#### b. Output Values\n- The average kernel execution time differs slightly (0.031185 vs 0.030770), which is expected due to minor runtime fluctuations and is within the acceptable range for performance improvements.\n- The \"SUCCESS\" message is present and in the same context.\n\n#### c. Output Layout\n- The layout is nearly identical: timing line, then \"SUCCESS\" on its own line.\n- Minor whitespace differences are allowed per the instructions.\n\n---\n\n### 3. METRICS\n\n- The code execution durations are nearly identical (19.9443 vs 19.7506 seconds), indicating no regression or major change in workload.\n\n---\n\n### 4. CONCLUSION\n\n- **Functionality is preserved**: The hash computation, kernel execution, and verification are unchanged in logic and effect.\n- **Output is preserved**: The printed output is nearly identical in content and layout, with only minor formatting differences that are allowed.\n- **LASSI-VERIFY blocks**: Their presence does not affect output or functionality and is required to be preserved.\n\n---\n\n**Final Judgment:**\n\n**VALID**\n\nThe REFACTORED CODE is functionally equivalent to the SOURCE CODE and produces nearly identical standard output, as required.",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 4,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's break down the evaluation into the two required axes: (1) functional equivalence and (2) standard output equivalence.\n\n---\n\n## 1. Functional Equivalence\n\n### Core Algorithm\n\n- **Hash Function**: The MurmurHash3_x64_128 function is preserved verbatim in both codes. The refactored code changes only the implementation of `getblock64` to use a `memcpy` for 8-byte loads, which is functionally equivalent on little-endian platforms (the only platforms supported by CUDA GPUs and most x86 CPUs). The hash output will be identical for the same input.\n- **Kernel**: The kernel invocation and logic are unchanged except for the addition of LASSI-VERIFY blocks in the refactored code, which do not affect the hash computation.\n\n### Data Preparation\n\n- **Key Storage**: The source code allocates each key and output as a separate heap allocation (`malloc` per key). The refactored code allocates a single contiguous buffer for all keys and all outputs, then sets up the pointer arrays to point into these buffers. This is a standard optimization and does not change the data layout or content.\n- **Key Initialization**: Both codes initialize each key with `keys[i][c] = c % 256;` for all keys, so the input data is identical.\n- **Output Verification**: Both codes compute the hash on the CPU and compare the GPU output to the CPU reference. The verification loop is identical.\n\n### Memory Management\n\n- The refactored code eliminates unnecessary heap allocations and a redundant `memcmp` sanity check, which does not affect correctness.\n\n### LASSI-VERIFY Instrumentation\n\n- The refactored code preserves all LASSI-VERIFY blocks exactly as required.\n\n### Device/Host Transfers\n\n- All device memory allocations and host-to-device/device-to-host transfers are preserved and correct.\n\n### Conclusion: **Functionality is preserved.**\n\n---\n\n## 2. Standard Output Equivalence\n\n### Output Comparison\n\n#### SOURCE CODE\n```\nAverage kernel execution time 0.031185 (s)\nSUCCESS\n```\n\n#### REFACTORED CODE\n```\nRefactor change: eliminate per-key heap allocations by building packed key storage and flat reference output directly, while preserving compatibility pointer arrays for LASSI verification blocks and removing the redundant extra memcmp sanity loop.\n\nAverage kernel execution time 0.030723 (s)\n\nSUCCESS\n```\n\n### Analysis\n\n- The refactored code adds a single extra line at the top describing the refactor. This is a reasonable and informative addition, not a loss of information.\n- The kernel execution time is printed in the same format, with a slightly different value (which is expected due to improved efficiency and run-to-run variation).\n- The \"SUCCESS\" message is printed identically.\n- The output layout and content are nearly identical, with only the addition of the refactor note.\n\n### Metrics\n\n- The code execution duration is slightly improved in the refactored code, which is expected and desirable.\n\n### Conclusion: **Standard output is nearly equivalent, with only an informative extra line.**\n\n---\n\n## 3. Minor Acceptable Differences\n\n- The only difference is the extra explanatory line at the top, which does not affect downstream parsing or correctness.\n- The kernel execution time is slightly lower, which is consistent with the refactor's intent.\n\n---\n\n## 4. Final Verdict\n\n- **Functionality is preserved.**\n- **Standard output is nearly identical, with only an extra informative line.**\n\n---\n\n**Conclusion:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 5,
+      "zero_shot": false,
+      "judge_baseline_verdict": "INVALID",
+      "judge_response_text": "Let's analyze both the SOURCE CODE and the REFACTORED CODE for the two required criteria:\n\n---\n\n## 1. **Functional Equivalence**\n\n### **Key Points of the SOURCE CODE:**\n- Generates `numKeys` random-length keys, each filled with a deterministic pattern.\n- Computes MurmurHash3_x64_128 for each key on the host and stores the result.\n- Packs all keys into a single contiguous buffer for device use, with an offset array.\n- Copies data to device, launches a CUDA kernel to compute hashes in parallel.\n- After kernel execution, copies device results back and compares them to the host-computed reference.\n- Prints \"SUCCESS\" if all hashes match, \"FAIL\" otherwise.\n\n### **Key Points of the REFACTORED CODE:**\n- Largely follows the same logic: generates keys, fills them, computes reference hashes, packs data, launches CUDA kernel, compares results.\n- Adds LASSI-VERIFY witness chain instrumentation (which is not relevant to correctness, as per instructions).\n- Uses a slightly different memory allocation for reference outputs (a flat array instead of per-key malloc).\n- Uses OpenMP for the verification loop if available (should not affect correctness).\n- Uses reinterpret_cast in `getblock64` for 64-bit loads (instead of bytewise construction).\n- Uses `BIG_CONSTANT(x##ULL)` instead of `x##LU` (should be equivalent for 64-bit constants).\n- Checks for CUDA allocation errors (but does not abort if they occur).\n- **Most importantly: The output is \"FAIL\", indicating the device and host results do not match.**\n\n---\n\n## 2. **Standard Output Equivalence**\n\n- Both codes print the average kernel execution time and either \"SUCCESS\" or \"FAIL\".\n- The REFACTORED CODE prints \"FAIL\", while the SOURCE CODE prints \"SUCCESS\".\n- The kernel execution time is much lower in the REFACTORED CODE, but this is not the main issue (as per instructions, minor numerical differences are allowed).\n\n---\n\n## 3. **Analysis of the Difference**\n\n### **Why does the REFACTORED CODE fail?**\n\n- The main difference in the hash computation is in the `getblock64` function:\n    - **SOURCE CODE:** Constructs a 64-bit value from 8 bytes, byte by byte, which is safe for unaligned data.\n    - **REFACTORED CODE:** Uses `reinterpret_cast<const uint64_t*>(p)[i]`, which assumes the pointer is 8-byte aligned.\n- In this code, the packed key buffer (`d_keys`) is not guaranteed to be 8-byte aligned for every key, especially since key lengths are random and not necessarily multiples of 8.\n- On the host, the reference computation uses the same function, but the memory is allocated with `malloc`, which is typically aligned, but not guaranteed for subarrays.\n- On the device, unaligned access via `reinterpret_cast<const uint64_t*>` can produce incorrect results or even cause faults, depending on the hardware and CUDA version.\n- This difference in how the key data is read causes the device and host to compute different hash values, leading to the \"FAIL\" output.\n\n---\n\n## 4. **Conclusion**\n\n- **Functional Equivalence:** The REFACTORED CODE does not preserve the intended functionality of the SOURCE CODE. The device and host results do not match due to a change in how key data is read (`getblock64`).\n- **Standard Output Equivalence:** The output is not equivalent; \"FAIL\" is printed instead of \"SUCCESS\".\n\n---\n\n## **Final Verdict**\n\n**INVALID**\n\n---\n\n**Reasoning:**  \nThe REFACTORED CODE introduces a subtle but critical bug by changing the implementation of `getblock64` to use potentially unaligned 64-bit loads, which is not safe for arbitrary byte arrays. This causes the device and host hash computations to diverge, breaking functional equivalence and resulting in a \"FAIL\" output. The standard output is not nearly equivalent, as the main success/failure indicator differs.",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "FAIL",
+      "tier3_verdict": "SKIP",
+      "final_verdict": "INVALID"
+    },
+    {
+      "code_version": 6,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's break down the comparison step by step:\n\n## 1. FUNCTIONALITY\n\n### a. Core Algorithm\n- Both codes implement the MurmurHash3_x64_128 hash function, including the same logic for block and tail processing, and the same kernel for GPU execution.\n- The kernel invocation, memory allocation, and device/host data movement are functionally identical.\n- The refactored code introduces OpenMP parallelization for the host-side initialization and reference hash computation, but this does not change the logic or output, only the speed.\n\n### b. Input/Output\n- Both codes take the same command-line arguments and use them identically.\n- Both codes generate the same random lengths and key data (using `srand(3)` and the same logic).\n- Both codes verify the GPU output against the CPU reference and print \"SUCCESS\" or \"FAIL\" accordingly.\n\n### c. LASSI-VERIFY Instrumentation\n- The refactored code **preserves all LASSI-VERIFY blocks verbatim**, as required.\n\n### d. Memory Management\n- The refactored code uses a flat buffer for the reference output (`ref_out_flat`) and assigns slices to `out[i]`, which is functionally equivalent to the original per-key allocation.\n- All device and host memory is freed appropriately.\n\n### e. Device Kernel\n- The kernel logic is unchanged.\n\n### f. Minor Changes\n- The `getblock64` function is refactored to use `memcpy` for 8-byte loads, which is safe and functionally equivalent on little-endian platforms (which is the standard for CUDA GPUs and x86 CPUs). This is a performance improvement but does not affect correctness.\n\n## 2. STANDARD OUTPUT\n\n### a. Output Content\n- **SOURCE CODE:**\n  ```\n  Average kernel execution time 0.031185 (s)\n  SUCCESS\n  ```\n- **REFACTORED CODE:**\n  ```\n  Refactor change: parallelize host-side packed key initialization and CPU reference hashing after deterministic length generation/prefix sums, preserving all outputs and all LASSI verification blocks exactly.\n\n  Average kernel execution time 0.030733 (s)\n\n  SUCCESS\n  ```\n\n### b. Differences\n- The refactored code prints an additional line at the start describing the refactor. This is acceptable as per the instructions (\"formatting differences are acceptable as long as key details are included\").\n- The kernel execution time is slightly different, as expected due to system and code changes, but the format and meaning are the same.\n- The \"SUCCESS\" message is present and identical in both outputs.\n\n## 3. METRICS\n\n- The refactored code is slightly faster (17.9985s vs 19.9443s), which is expected and acceptable.\n\n## 4. CONCLUSION\n\n- **Functionality is preserved:** All logic, data, and verification are equivalent.\n- **Output is nearly equivalent:** The only difference is the presence of an extra informative line, which does not affect the meaning or structure of the output.\n- **LASSI-VERIFY blocks are preserved exactly.**\n- **Performance is improved.**\n\n**Verdict:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 7,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs for functional and output equivalence.\n\n---\n\n## 1. FUNCTIONALITY\n\n### a. Core Algorithm\n- Both codes implement the MurmurHash3_x64_128 hash function, with identical logic for hashing.\n- The CUDA kernel launches are equivalent: each thread hashes one key using the same parameters.\n- Both codes generate random key lengths, fill each key with a deterministic byte pattern, and hash them both on CPU (for reference) and GPU (for test).\n\n### b. Data Preparation\n- **SOURCE CODE:** Fills `length`, allocates each `keys[i]` and `out[i]` separately, then fills each key and hashes it serially.\n- **REFACTORED CODE:** Fills `length` array first, then constructs a single contiguous `d_keys` buffer, and uses OpenMP to parallelize the filling of keys and reference hashing. Each `keys[i]` is set to point into the correct offset of `d_keys`, and `out[i]` into a flat output buffer.\n\n### c. Device Data Layout\n- Both codes create a flat buffer for all keys and a prefix sum array for offsets.\n- Both copy the same data to the device and launch the kernel with the same logic.\n\n### d. Verification\n- Both codes compare the device output to the CPU reference and print \"SUCCESS\" or \"FAIL\".\n\n### e. LASSI-VERIFY Instrumentation\n- The REFACTORED CODE preserves all LASSI-VERIFY blocks exactly as required.\n\n### f. Memory Management\n- Both codes free all allocated memory at the end.\n\n### g. Minor Differences\n- The REFACTORED CODE uses OpenMP for parallelism in the host-side key filling and reference hashing, which is a performance optimization but does not change the output or logic.\n- The REFACTORED CODE prints an extra line at the start describing the refactor, which is allowed by the instructions.\n\n---\n\n## 2. STANDARD OUTPUT\n\n### a. Output Content\n- **SOURCE CODE:**\n  ```\n  Average kernel execution time 0.031185 (s)\n  SUCCESS\n  ```\n- **REFACTORED CODE:**\n  ```\n  Refactor change: parallelize independent host-side key filling and CPU reference hashing after deterministic length generation/prefix-sum construction, preserving all outputs and LASSI verification structure.\n\n  Average kernel execution time 0.030903 (s)\n\n  SUCCESS\n  ```\n\n### b. Output Equivalence\n- The kernel execution time is nearly identical (minor differences are expected).\n- The \"SUCCESS\" message is present and in the same format.\n- The only difference is the extra explanatory line at the start, which is permitted by the instructions.\n\n---\n\n## 3. METRICS\n\n- The code execution duration is slightly improved in the REFACTORED CODE (as expected due to parallelism).\n- No functional difference is implied by this.\n\n---\n\n## 4. EDGE CASES\n\n- The refactored code handles all memory allocations, kernel launches, and verification identically.\n- The OpenMP parallelization is guarded by `if(numKeys > 1)`, so behavior for `numKeys == 0` or `1` is preserved.\n- The LASSI-VERIFY blocks are preserved verbatim.\n\n---\n\n## 5. CONCLUSION\n\n- **Functionality:** The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.\n- **Standard Output:** The REFACTORED CODE produces nearly equivalent standard output, with only a permitted extra line describing the refactor.\n- **LASSI-VERIFY:** All instrumentation blocks are preserved exactly.\n\n**Therefore, the REFACTORED CODE is functionally equivalent and meets the requirements.**\n\n---\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 8,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs in detail.\n\n---\n\n## 1. FUNCTIONALITY\n\n### a. Core Algorithm\n\nBoth codes implement the MurmurHash3_x64_128 hash function and use CUDA to parallelize hashing of multiple keys. The hash function and its kernel are unchanged in logic and signature.\n\n### b. Data Preparation\n\n- **SOURCE CODE**:\n  - Allocates per-key buffers (`keys[i]`), fills each with a pattern, and computes a reference hash for each key, storing results in `out[i]`.\n  - Then, packs all keys into a single contiguous buffer (`d_keys`) for device use, using `memcpy`.\n  - Builds a prefix sum array (`d_length`) for key offsets.\n\n- **REFACTORED CODE**:\n  - First, generates all key lengths.\n  - Then, allocates a single contiguous buffer (`d_keys`) and a flat output buffer (`ref_out_flat`).\n  - Uses OpenMP to parallelize the initialization of each key's data and reference hash, writing directly into the packed buffer and output array.\n  - Sets up `keys[i]` and `out[i]` as pointers into the packed buffers, matching the original logic but with improved parallelism and memory efficiency.\n\n### c. Device Execution\n\nBoth codes:\n- Allocate device buffers for keys, offsets, lengths, and output.\n- Copy host data to device.\n- Launch the CUDA kernel for hashing, with the same grid/block configuration.\n- Copy results back and verify against the CPU reference.\n\n### d. Verification\n\nBoth codes:\n- Compare device output to CPU reference and print \"SUCCESS\" or \"FAIL\".\n\n### e. LASSI-VERIFY Instrumentation\n\n- The REFACTORED CODE includes LASSI-VERIFY witness chain blocks, which are not present in the SOURCE CODE. These blocks are required to be preserved if present, but their presence does not alter the functional output of the hash computation or verification.\n\n---\n\n## 2. STANDARD OUTPUT\n\n### a. Output Content\n\n- **SOURCE CODE**:\n  ```\n  Average kernel execution time 0.031185 (s)\n  SUCCESS\n  ```\n\n- **REFACTORED CODE**:\n  ```\n  Refactor change: parallelize independent host-side packed key initialization and CPU reference hashing after deterministic length generation/prefix-sum construction, preserving all outputs and verification blocks.\n\n  Average kernel execution time 0.030902 (s)\n\n  SUCCESS\n  ```\n\n### b. Output Layout\n\n- The REFACTORED CODE adds a single informative line at the top, describing the refactor. This is acceptable as per the instructions: \"Formatting differences are acceptable as long as key details are included that are seen in the standard output of the SOURCE CODE.\"\n- The kernel execution time and \"SUCCESS\" lines are present and formatted equivalently.\n- Minor difference in the kernel execution time value is expected and reasonable.\n\n---\n\n## 3. METRICS\n\n- **SOURCE CODE**: 19.9443 seconds\n- **REFACTORED CODE**: 18.1286 seconds\n\nThe REFACTORED CODE is slightly faster, which is expected due to parallelized host-side initialization.\n\n---\n\n## 4. DETAILED FUNCTIONALITY CHECK\n\n- **Hashing logic**: Identical.\n- **Data packing**: Equivalent, but more efficient in the REFACTORED CODE.\n- **Reference output**: Still computed and compared.\n- **CUDA kernel launch and verification**: Unchanged.\n- **Memory management**: Equivalent, but REFACTORED CODE uses a single packed buffer for keys and outputs, which is more efficient.\n- **LASSI-VERIFY blocks**: Present and preserved as required.\n\n---\n\n## 5. CONCLUSION\n\n- The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.\n- The printed standard output is nearly equivalent, with only an extra informative line at the top, which is allowed.\n- All key details and output content are present and correct.\n- Minor numerical and formatting differences are acceptable and justified.\n\n---\n\n**Final verdict:**\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 9,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs for functional and output equivalence.\n\n---\n\n## 1. FUNCTIONALITY COMPARISON\n\n### a. Core Algorithm\n\n- **Hash Function**: Both codes use the same MurmurHash3_x64_128 implementation, including the same getblock64, fmix64, and kernel logic.\n- **Kernel Launch**: Both launch the same CUDA kernel with the same parameters and logic.\n- **Verification**: Both compare the GPU output against a CPU reference implementation and print \"SUCCESS\" or \"FAIL\".\n\n### b. Data Preparation\n\n- **SOURCE CODE**:\n  - Generates random lengths and allocates each key as a separate malloc'd buffer.\n  - Fills each key sequentially, then copies all keys into a single packed buffer for device transfer.\n  - Builds a prefix sum for offsets.\n  - CPU reference hashes are computed sequentially.\n\n- **REFACTORED CODE**:\n  - Generates random lengths in a first loop.\n  - Builds prefix sum for offsets.\n  - Allocates a single packed buffer for all keys.\n  - Uses OpenMP (if available) to parallelize filling the packed buffer and computing the CPU reference hashes.\n  - Uses a flat output buffer for CPU reference hashes, but pointers are set up so the rest of the code is unchanged.\n  - The rest of the host/device memory management and kernel launch is unchanged.\n\n**Conclusion**: The refactored code preserves all data structures, memory layouts, and hash logic. The only difference is that the host-side key generation and reference hashing are parallelized for performance, but the logic and results are the same.\n\n### c. LASSI-VERIFY Instrumentation\n\n- The refactored code preserves all LASSI-VERIFY blocks, copying them verbatim and in the correct locations.\n- No blocks are missing, reordered, or altered.\n\n---\n\n## 2. STANDARD OUTPUT COMPARISON\n\n### a. Output Content\n\n- **SOURCE CODE**:\n  ```\n  Average kernel execution time 0.031185 (s)\n  SUCCESS\n  ```\n\n- **REFACTORED CODE**:\n  ```\n  Refactor change: parallelize host-side packed key generation and CPU reference hashing after deterministic sequential length generation/prefix-sum construction, preserving all outputs and verification blocks.\n\n  Average kernel execution time 0.030912 (s)\n\n  SUCCESS\n  ```\n\n### b. Output Layout\n\n- The refactored code adds a single informative line at the top, describing the refactor.\n- The kernel execution time and SUCCESS/FAIL output are present and formatted equivalently.\n- The numerical value for kernel time is slightly different, but this is expected due to system noise and is within a reasonable range.\n- The output is otherwise identical in content and layout.\n\n### c. Acceptability\n\n- The extra line is an informative message about the refactor, not a functional or result output.\n- The key outputs (\"Average kernel execution time ...\" and \"SUCCESS\") are present and formatted as in the source.\n- Minor timing differences are acceptable and expected.\n\n---\n\n## 3. METRICS\n\n- The refactored code is slightly faster (18.08s vs 19.94s), which is expected due to host-side parallelization.\n- No evidence of functional regression.\n\n---\n\n## 4. EDGE CASES & CORNER CASES\n\n- The refactored code preserves all memory allocation, initialization, and verification logic.\n- The parallelization is only applied after deterministic length and prefix sum generation, so it does not affect the randomness or determinism of the test.\n- The code is robust to numKeys == 0.\n\n---\n\n## 5. CONCLUSION\n\n- **Functionality**: The refactored code is functionally equivalent to the source code. All logic, data structures, and verification are preserved.\n- **Output**: The standard output is nearly identical, with only an extra informative line at the top (which is acceptable), and the key outputs are present and formatted as in the source.\n- **LASSI-VERIFY**: All instrumentation blocks are preserved exactly.\n\n---\n\n**Final verdict:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    }
+  ],
+  "tier3_enabled": true,
+  "tier3_tolerance": 1e-05,
+  "tier3_contract": {
+    "relations": [
+      {
+        "name": "key_byte_sensitivity",
+        "type": "SENSITIVITY",
+        "description": "MurmurHash3 is a data-dependent hash with avalanche behavior, so perturbing one byte in the packed key buffer must change the final 128-bit hash output statistics or samples.",
+        "factor": null,
+        "input_variables": [
+          "d_keys"
+        ],
+        "observation_points": [
+          "final_hashes"
+        ],
+        "expected_relationship": "output must differ from original_output beyond tolerance in at least one reported statistic or sample",
+        "tolerance": 1e-05,
+        "cost": "cheap",
+        "source_status": "PASS",
+        "perturbations": [
+          {
+            "id": "p_small",
+            "spec": "A MINIMAL perturbation: the smallest change that could plausibly produce a measurable kernel response \u2014 e.g. flip the least-significant bit of one byte, or add 1 to one element of the chosen input array. Prefer a single-bit or single-element change so the response is attributable to that input dimension."
+          },
+          {
+            "id": "p_outlier",
+            "spec": "A LARGE OUTLIER perturbation: set ONE element of the chosen input array to a value FAR OUTSIDE the observed range of the sampled input \u2014 e.g. well beyond the current min/max of that array, or several orders of magnitude larger in magnitude. This guarantees a response from rank / threshold / argmax / comparison-based kernels where a minimal bump may not cross a decision boundary. Express it GENERICALLY in terms of the input's own observed range (scan the array for its min/max first, then push one element past it) \u2014 do NOT hard-code a value specific to any particular kernel. IMPORTANT: 'far outside the observed range' means far outside the range actually seen in THIS array \u2014 not the full numeric range of the storage type. If the code elsewhere reveals a hard domain constraint on this input (e.g. a fixed-size lookup/histogram table indexed directly by the value, or an existing invariant-assertion checking the value's range), the outlier must stay within that declared domain \u2014 push it toward the domain's boundary rather than past it, so it remains a value the kernel is actually designed to process."
+          }
+        ],
+        "canonical_transform": {
+          "p_small": "  if (total_length > 0) d_keys[0] ^= 0x01;",
+          "p_outlier": "  {\n    if (total_length > 0) {\n      uint8_t mt_min = d_keys[0];\n      uint8_t mt_max = d_keys[0];\n      for (uint32_t mt_i = 1; mt_i < total_length; ++mt_i) {\n        if (d_keys[mt_i] < mt_min) mt_min = d_keys[mt_i];\n        if (d_keys[mt_i] > mt_max) mt_max = d_keys[mt_i];\n      }\n      uint32_t mt_target_idx = 0;\n      uint32_t mt_span = (uint32_t)mt_max - (uint32_t)mt_min;\n      if (mt_span < 255U) {\n        d_keys[mt_target_idx] = (uint8_t)((mt_max < 255U) ? 255U : 0U);\n      } else {\n        d_keys[mt_target_idx] ^= 0x01u;\n      }\n    }\n  }"
+        },
+        "canonical_target_index": {},
+        "active_perturbations": [
+          "p_small",
+          "p_outlier"
+        ]
+      },
+      {
+        "name": "seed_index_sensitivity",
+        "type": "SENSITIVITY",
+        "description": "The kernel uses the key index i as the MurmurHash seed, so perturbing the per-key seed dimension by swapping key metadata/order consistently must change the corresponding final hash output.",
+        "factor": null,
+        "input_variables": [
+          "d_length",
+          "length"
+        ],
+        "observation_points": [
+          "final_hashes"
+        ],
+        "expected_relationship": "output must differ from original_output beyond tolerance in at least one reported statistic or sample",
+        "tolerance": 1e-05,
+        "cost": "cheap",
+        "source_status": "PASS",
+        "perturbations": [
+          {
+            "id": "p_small",
+            "spec": "A MINIMAL perturbation: the smallest change that could plausibly produce a measurable kernel response \u2014 e.g. flip the least-significant bit of one byte, or add 1 to one element of the chosen input array. Prefer a single-bit or single-element change so the response is attributable to that input dimension."
+          },
+          {
+            "id": "p_outlier",
+            "spec": "A LARGE OUTLIER perturbation: set ONE element of the chosen input array to a value FAR OUTSIDE the observed range of the sampled input \u2014 e.g. well beyond the current min/max of that array, or several orders of magnitude larger in magnitude. This guarantees a response from rank / threshold / argmax / comparison-based kernels where a minimal bump may not cross a decision boundary. Express it GENERICALLY in terms of the input's own observed range (scan the array for its min/max first, then push one element past it) \u2014 do NOT hard-code a value specific to any particular kernel. IMPORTANT: 'far outside the observed range' means far outside the range actually seen in THIS array \u2014 not the full numeric range of the storage type. If the code elsewhere reveals a hard domain constraint on this input (e.g. a fixed-size lookup/histogram table indexed directly by the value, or an existing invariant-assertion checking the value's range), the outlier must stay within that declared domain \u2014 push it toward the domain's boundary rather than past it, so it remains a value the kernel is actually designed to process."
+          }
+        ],
+        "canonical_transform": {
+          "p_small": "  if (numKeys > 1) {\n    uint32_t mt_tmp = length[0];\n    length[0] = length[1];\n    length[1] = mt_tmp;\n  } else if (numKeys > 0) {\n    length[0] += 1;\n  }",
+          "p_outlier": "  {\n    if (numKeys > 1) {\n      uint32_t mt_min_len = length[0];\n      uint32_t mt_max_len = length[0];\n      for (uint32_t mt_i = 1; mt_i < numKeys; mt_i++) {\n        if (length[mt_i] < mt_min_len) mt_min_len = length[mt_i];\n        if (length[mt_i] > mt_max_len) mt_max_len = length[mt_i];\n      }\n      uint32_t mt_idx = numKeys / 2;\n      uint32_t mt_domain_cap = 9999;\n      uint32_t mt_range = mt_max_len - mt_min_len;\n      uint32_t mt_push = (mt_range > 0 && mt_range <= (mt_domain_cap - mt_max_len)) ? mt_range : (mt_domain_cap - mt_max_len);\n      if (mt_push == 0 && mt_max_len < mt_domain_cap) mt_push = mt_domain_cap - mt_max_len;\n      uint32_t mt_new_len = mt_max_len + mt_push;\n      if (mt_new_len > mt_domain_cap) mt_new_len = mt_domain_cap;\n      if (mt_new_len == length[mt_idx] && mt_new_len < mt_domain_cap) mt_new_len++;\n      if (mt_new_len > mt_domain_cap) mt_new_len = mt_domain_cap;\n      if (mt_new_len != length[mt_idx]) {\n        uint32_t mt_old_len = length[mt_idx];\n        uint8_t* mt_new_key = (uint8_t*) realloc(keys[mt_idx], mt_new_len);\n        if (mt_new_key != NULL) {\n          keys[mt_idx] = mt_new_key;\n          for (uint32_t mt_c = mt_old_len; mt_c < mt_new_len; mt_c++) {\n            keys[mt_idx][mt_c] = mt_c % 256;\n          }\n          length[mt_idx] = mt_new_len;\n          MurmurHash3_x64_128 (keys[mt_idx], length[mt_idx], mt_idx, out[mt_idx]);\n        }\n      }\n    }\n  }"
+        },
+        "canonical_target_index": {},
+        "active_perturbations": [
+          "p_small"
+        ]
+      }
+    ]
+  },
+  "tier3_active_relations": [
+    "key_byte_sensitivity",
+    "seed_index_sensitivity"
+  ],
+  "tier3_results": [
+    {
+      "code_version": 3,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "key_byte_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        },
+        {
+          "name": "seed_index_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 4,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "key_byte_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        },
+        {
+          "name": "seed_index_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 6,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "key_byte_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        },
+        {
+          "name": "seed_index_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 7,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "key_byte_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        },
+        {
+          "name": "seed_index_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 8,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "key_byte_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        },
+        {
+          "name": "seed_index_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 9,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "key_byte_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        },
+        {
+          "name": "seed_index_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS"
+          }
+        }
+      ]
+    }
+  ],
+  "tier3_pass_count": 6,
+  "verify_zeroshot": true,
+  "zeroshot_tier1_verdict": "PASS",
+  "zeroshot_tier2_verdict": "PASS",
+  "zeroshot_tier3_verdict": "FAIL",
+  "zeroshot_empirical_verdict": "FAIL",
+  "witness_chain_status": "applied_decision_tree_case_7",
+  "source_verify_consistency_verdict": "PASS",
+  "source_verify_consistency_mismatches": [],
+  "source_verify_consistency_run2_status": "0",
+  "tier2_per_block_tolerance": {
+    "final_hashes": {
+      "type": "uint64_t",
+      "max_magnitude": 1.8446708140361578e+19,
+      "buffer_size": 1500000,
+      "N_safety_factor": 0,
+      "atol": 0.0,
+      "rtol": 0.0,
+      "tolerance_source": "default_exact_integer"
+    }
+  },
+  "tier2_tolerance_atol_max": 0.0,
+  "tier2_tolerance_rtol_max": 0.0,
+  "tolerance_safety_factor": null,
+  "zeroshot_tier1_diagnostic": {
+    "verdict": "PASS",
+    "failing_labels": [],
+    "passing_labels": [
+      "main_params_valid",
+      "problem_spec_block_size_unchanged",
+      "host_allocations_valid",
+      "generated_inputs_valid",
+      "packed_host_allocations_valid",
+      "packed_offsets_valid",
+      "packed_key_buffer_valid",
+      "packed_keys_match_original",
+      "pre_h2d_keys_valid",
+      "pre_h2d_offsets_valid",
+      "pre_h2d_lengths_valid",
+      "launch_preconditions_valid",
+      "post_d2h_output_buffer_valid",
+      "final_status_state_valid"
+    ],
+    "pass_count": 14,
+    "fail_count": 0,
+    "summary": "PASS: All assertion(s) passed (sentinel confirmed, no failures detected)."
+  },
+  "zeroshot_tier2_diagnostic": {
+    "verdict": "PASS",
+    "method": "deterministic",
+    "tolerance": 1e-06,
+    "blocks_compared": 2,
+    "failures": [],
+    "max_relative_error": 0.0,
+    "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+    "per_block_tolerance": {
+      "final_hashes": {
+        "type": "uint64_t",
+        "max_magnitude": 1.8446708140361578e+19,
+        "buffer_size": 1500000,
+        "N_safety_factor": 0,
+        "atol": 0.0,
+        "rtol": 0.0,
+        "tolerance_source": "default_exact_integer"
+      }
+    }
+  },
+  "zeroshot_tier3_diagnostic": {
+    "verdict": "FAIL",
+    "relation_name": "key_byte_sensitivity",
+    "reason": "instrument_error",
+    "summary": "FAIL: active relation 'key_byte_sensitivity__p_small' could not be tested on generated code (compile error; instrument_error after 2 repair attempts). This is an instrumentation failure, not a mathematical property violation."
+  },
+  "zeroshot_tier3_results": [
+    {
+      "name": "key_byte_sensitivity",
+      "verdict": "SKIP",
+      "perturbation_verdicts": {
+        "p_small": "SKIP"
+      }
+    },
+    {
+      "name": "seed_index_sensitivity",
+      "verdict": "SKIP",
+      "perturbation_verdicts": {}
+    }
+  ]
+}

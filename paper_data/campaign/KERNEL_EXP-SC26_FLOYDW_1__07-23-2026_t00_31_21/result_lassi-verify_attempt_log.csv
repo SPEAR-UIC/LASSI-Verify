@@ -1,0 +1,642 @@
+app_name,trial_number,code_block_index,attempt_number,is_final_attempt,attempt_id,generation_type,self_correction_trigger,llm_temperature,compile_status,execute_status,runtime_s,energy_J,ave_power_W,tier1_verdict,tier1_instrumented_labels,tier1_assertions_total,tier1_assertions_passed,tier1_assertions_failed,tier1_sentinel_present,tier1_failed_labels,tier2_verdict,tier2_instrumented_labels,tier2_blocks_total,tier2_blocks_matched,tier2_blocks_failed,tier2_failed_labels,tier2_max_relative_error,tier3_verdict,tier3_tested_relation_names,tier3_relations_tested,tier3_relations_passed,tier3_relations_failed,tier3_failed_relation,tier3_failed_type,judge_baseline_verdict,judge_response_text,final_verdict,override_applied,is_best_code
+floydwarshall-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_FLOYDW_1,1,2,1,True,floydwarshall-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_FLOYDW_1_T01_cb2_a1,zeroshot,,0.2,success,success,10.299842357635498,0.0,0,PASS,,0,0,0,True,,PASS,,0,0,0,,,PASS,,0,0,0,,,VALID,"Let's break down the evaluation according to your two requirements:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Initialization and Input Handling**
+- Both codes parse the same three command-line arguments: number of nodes, iterations, block size.
+- Both ensure `numNodes` is a multiple of `blockSize`.
+- Both initialize the adjacency matrix (`pathDistanceMatrix`) and path matrix (`pathMatrix`) identically, using the same random seed and logic.
+- Both allocate and initialize verification matrices for CPU reference checking.
+
+### **Kernel Launch and Algorithm**
+- **SOURCE CODE:**  
+  - Launches a simple kernel (`floydWarshallPass`) for each pass `k`, with a 2D grid covering the matrix.
+  - Each thread computes one element, using global memory for all accesses.
+- **REFACTORED CODE:**  
+  - Launches an optimized kernel (`floydWarshallPassTiled`) for each pass `k`, with a 2D grid covering the matrix.
+  - Uses shared memory to stage row and column `k` for the block, reducing redundant global memory loads.
+  - The logic for updating the distance and path matrices is unchanged (the update rule and indices are the same).
+  - The kernel is launched with the same number of passes and covers the same matrix elements.
+
+### **Host/Device Memory Management**
+- Both codes copy the input matrix from host to device for each iteration and copy the result back once at the end.
+- The REFACTORED CODE uses `cudaMallocHost` for pinned host memory and asynchronous copies, but this does not affect correctness.
+- Both codes allocate and free device and host memory appropriately.
+
+### **Verification**
+- Both codes run the reference CPU implementation and compare the device result to the CPU result.
+- Both print `PASS` or `FAIL` and, for small matrices, print the host and device matrices for debugging.
+
+### **Conclusion on Functionality**
+- The REFACTORED CODE preserves all the intended functionality of the SOURCE CODE.  
+- The algorithm, data initialization, and correctness checking are unchanged.
+- The only difference is the use of shared memory and pinned host memory for performance, which does not affect correctness.
+
+---
+
+## 2. **Printed Standard Output Equivalence**
+
+### **Output Comparison**
+- **SOURCE CODE:**  
+  ```
+  Average kernel execution time 0.041411 (s)
+  PASS
+  ```
+- **REFACTORED CODE:**  
+  ```
+  Average kernel execution time 0.052891 (s)
+  PASS
+  ```
+- The output format is identical:  
+  - The first line prints the average kernel execution time in seconds, with the same label and format.
+  - The second line prints `PASS`.
+- The only difference is the numerical value of the execution time, which is expected to vary due to optimizations, hardware, or measurement differences. This is explicitly allowed by your instructions.
+
+### **Error/Debug Output**
+- Both codes print the same debug output in the event of a `FAIL` (not triggered here).
+
+---
+
+## **Summary Table**
+
+| Aspect                | SOURCE CODE                | REFACTORED CODE             | Equivalent? |
+|-----------------------|----------------------------|-----------------------------|-------------|
+| Input parsing         | Yes                        | Yes                         | Yes         |
+| Matrix initialization | Yes                        | Yes                         | Yes         |
+| Kernel logic          | FloydWarshall, global mem  | FloydWarshall, shared mem   | Yes         |
+| Kernel launch         | Per-pass, 2D grid          | Per-pass, 2D grid           | Yes         |
+| Output format         | Average time, PASS         | Average time, PASS          | Yes         |
+| Correctness check     | Yes                        | Yes                         | Yes         |
+
+---
+
+## **Conclusion**
+
+- **The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.**
+- **The REFACTORED CODE produces nearly identical printed standard output, with only the allowed difference in the execution time value.**
+
+---
+
+**VALID**",VALID,none,False
+floydwarshall-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_FLOYDW_1,1,3,1,True,floydwarshall-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_FLOYDW_1_T01_cb3_a1,lassi_fresh,,0.2,success,success,8.660237073898315,0.0,0,PASS,"entry_args_config_valid,adjusted_dims_valid,host_allocs_valid,input_distance_matrix_valid,path_matrix_init_valid,pretransfer_launch_valid,output_distance_matrix_valid,final_host_state_valid",8,8,0,True,,PASS,"witness_chain_state,final_path_distance_matrix",2,2,0,,0.0,PASS,distance_matrix_reversal_invariance,1,1,0,,,VALID,"Let's analyze the two codes and their outputs in detail.
+
+---
+
+## 1. FUNCTIONALITY COMPARISON
+
+### A. Core Algorithm
+
+- **Both codes** implement the Floyd-Warshall algorithm on the GPU, with a CPU reference for verification.
+- The CUDA kernel (`floydWarshallPass`) is unchanged in logic and structure.
+- Host-side initialization, memory allocation, and verification are all preserved.
+
+### B. Refactoring Changes
+
+- The **refactored code** introduces:
+  - CUDA error checking macro (`CUDA_CHECK`).
+  - CUDA event-based timing instead of `std::chrono` and `cudaDeviceSynchronize()` for kernel timing.
+  - LASSI-VERIFY witness chain instrumentation blocks (which are required to be preserved and do not affect the algorithm).
+  - An informational print statement about the refactor.
+- All other logic, including:
+  - Matrix initialization,
+  - Kernel launch structure,
+  - Verification,
+  - Output printing,
+  is preserved.
+
+### C. Output and Verification
+
+- Both codes perform a CPU reference computation and compare the device result to the CPU result.
+- Both print ""PASS"" if the results match, ""FAIL"" otherwise, and dump matrices if small.
+
+---
+
+## 2. STANDARD OUTPUT COMPARISON
+
+### A. Output Content
+
+- **Source Output:**
+  ```
+  Average kernel execution time 0.041411 (s)
+  PASS
+  ```
+- **Refactored Output:**
+  ```
+  Refactor change: replaced host std::chrono timing plus full-device synchronizations with CUDA event-based kernel timing, while preserving the original kernel structure and all outputs.
+
+  Average kernel execution time 0.037761 (s)
+
+  PASS
+  ```
+
+### B. Differences
+
+- The refactored code adds a single informational line at the top explaining the timing change.
+- The average kernel execution time is slightly lower in the refactored code (expected, as CUDA events are more precise and efficient for timing).
+- The ""PASS"" line is present and unaltered in both.
+- The formatting is nearly identical, with only an extra newline in the refactored output.
+
+### C. Acceptability
+
+- The extra informational line is acceptable as per the instructions (""formatting differences are acceptable as long as key details are included"").
+- The kernel execution time difference is reasonable and expected due to improved timing methodology and possibly improved efficiency.
+- The ""PASS"" result is preserved, indicating functional equivalence.
+
+---
+
+## 3. METRICS
+
+- The refactored code is faster (8.66s vs 14.25s), which is consistent with improved efficiency and does not indicate a functional change.
+
+---
+
+## 4. LASSI-VERIFY BLOCKS
+
+- All LASSI-VERIFY blocks are present and unmodified in the refactored code.
+
+---
+
+## 5. CONCLUSION
+
+- **Functionality is preserved**: The algorithm, verification, and output logic are unchanged.
+- **Output is nearly equivalent**: The only difference is an extra informational line and a slightly different timing value, both of which are acceptable and expected.
+- **All required instrumentation is preserved**.
+
+---
+
+**Final Judgment:**
+
+**VALID**",VALID,none,False
+floydwarshall-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_FLOYDW_1,1,4,1,False,floydwarshall-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_FLOYDW_1_T01_cb4_a1,lassi_fresh,,0.2,compile_error,skipped,,,,SKIP,,0,0,0,False,,SKIP,,0,0,0,,,SKIP,,0,0,0,,,,,,,False
+floydwarshall-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_FLOYDW_1,1,4,2,True,floydwarshall-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_FLOYDW_1_T01_cb4_a2,self_correction_compile,compile_error,0.2,success,success,7.606053352355957,0.0,0,PASS,"entry_args_config_valid,adjusted_dims_valid,host_allocs_valid,input_distance_matrix_valid,path_matrix_init_valid,pretransfer_launch_valid,output_distance_matrix_valid,final_host_state_valid",8,8,0,True,,PASS,"witness_chain_state,final_path_distance_matrix",2,2,0,,0.0,PASS,distance_matrix_reversal_invariance,1,1,0,,,VALID,"Let's systematically compare the SOURCE CODE and the REFACTORED CODE with respect to the two criteria:
+
+**1. Functional Equivalence**
+
+**Algorithmic Functionality:**
+- Both codes implement the Floyd-Warshall algorithm for all-pairs shortest paths on a weighted graph.
+- The SOURCE CODE uses a naive approach: for each pass (intermediate node k), it launches a kernel that updates the full matrix.
+- The REFACTORED CODE uses a blocked (tiled) shared-memory implementation, splitting the computation into four phases (Phase 1: diagonal tile, Phase 2: row/col tiles, Phase 3: remaining tiles), which is a well-known optimization for Floyd-Warshall on GPUs.
+- Both codes initialize the path and distance matrices identically, including random initialization and diagonal zeroing.
+- Both codes copy the input data to the device, run the GPU computation, copy the result back, and verify against a CPU reference implementation.
+- Both codes check for correctness by comparing the device result to the CPU reference and print ""PASS"" or ""FAIL"" accordingly.
+- Both codes free all allocated memory at the end.
+
+**Instrumentation and Verification:**
+- The REFACTORED CODE preserves all LASSI-VERIFY instrumentation blocks exactly as required, including the witness chain harness and pre/post kernel hooks.
+- The REFACTORED CODE preserves the function names and the CPU reference implementation verbatim.
+
+**Edge Cases:**
+- Both codes handle the case where numNodes is not a multiple of blockSize by rounding up.
+- Both codes print the full matrices if a mismatch is detected and numNodes <= 8.
+
+**2. Standard Output Equivalence**
+
+**Output Content:**
+- Both codes print the average kernel execution time in seconds, with similar formatting:  
+  - SOURCE: `Average kernel execution time 0.041411 (s)`
+  - REFACTORED: `Average kernel execution time 0.024634 (s)`
+- Both codes print ""PASS"" if the results match, ""FAIL"" otherwise.
+- The REFACTORED CODE adds a single extra line at the start:  
+  `Refactor change: replaced the naive per-pass full-matrix kernel loop with a blocked shared-memory Floyd-Warshall implementation, while preserving all outputs, function names, and LASSI-VERIFY blocks.`
+  This is an informational message about the refactor and does not affect correctness or output equivalence.
+
+**Output Layout:**
+- The layout and order of the output are preserved:  
+  - (Optional) informational message  
+  - Average kernel execution time  
+  - PASS/FAIL
+
+**Numerical Output:**
+- The kernel execution time is lower in the REFACTORED CODE (as expected due to the optimization), but the format and meaning are preserved.
+- The ""PASS"" message is present in both, indicating functional correctness.
+
+**Conclusion**
+
+- The REFACTORED CODE preserves all intended functionality of the SOURCE CODE, including correctness, memory management, and verification.
+- The REFACTORED CODE produces nearly equivalent standard output: the only difference is an extra informational line at the start, which is acceptable per the instructions.
+- The numerical values (kernel time) differ, but this is expected and acceptable due to improved efficiency.
+- The LASSI-VERIFY instrumentation blocks are preserved exactly as required.
+
+**Final Judgment:**  
+**VALID**",VALID,none,True
+floydwarshall-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_FLOYDW_1,1,5,1,True,floydwarshall-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_FLOYDW_1_T01_cb5_a1,lassi_fresh,,0.2,success,success,7.627729177474976,0.0,0,PASS,"entry_args_config_valid,adjusted_dims_valid,host_allocs_valid,input_distance_matrix_valid,path_matrix_init_valid,pretransfer_launch_valid,output_distance_matrix_valid,final_host_state_valid",8,8,0,True,,PASS,"witness_chain_state,final_path_distance_matrix",2,2,0,,0.0,PASS,distance_matrix_reversal_invariance,1,1,0,,,VALID,"Let's carefully compare the SOURCE CODE and REFACTORED CODE for the two criteria:
+
+---
+
+## 1. Functional Equivalence
+
+### Algorithm
+
+- **SOURCE CODE** uses a simple, unblocked Floyd-Warshall CUDA kernel (`floydWarshallPass`) and launches it in a loop for each pass (for each intermediate node `k`).
+- **REFACTORED CODE** implements a *blocked* (tiled) version of Floyd-Warshall, splitting the computation into four phases per tile (Phase 1: diagonal tile, Phase 2: row/col tiles, Phase 3: remaining tiles), using shared memory for each tile, and launches only the necessary tiles (skipping pivot tiles for phases 2/3).
+
+### Data Initialization
+
+- Both codes initialize the adjacency matrix and path matrix identically, with the same random seed and logic.
+
+### Device/Host Memory
+
+- Both allocate and copy matrices to/from device, and both verify the result against a CPU reference implementation.
+
+### Output Verification
+
+- Both codes compare the device result to the CPU reference and print ""PASS"" or ""FAIL"" accordingly.
+- Both codes print the matrices if verification fails and the matrix is small.
+
+### LASSI-VERIFY Instrumentation
+
+- The REFACTORED CODE contains all the LASSI-VERIFY blocks as required, copied verbatim.
+
+### Other
+
+- The REFACTORED CODE prints an extra line describing the refactor at the start, but this does not affect functionality.
+
+### Conclusion on Functionality
+
+- The REFACTORED CODE implements the same Floyd-Warshall algorithm, but in a more efficient, blocked manner.
+- The CPU reference and verification logic is unchanged.
+- The output matrices are compared for exact equality.
+- The LASSI-VERIFY blocks are preserved.
+- The only difference is the use of a more efficient GPU kernel, which is a valid refactor as long as the results match.
+
+---
+
+## 2. Standard Output Equivalence
+
+### Output Comparison
+
+#### SOURCE CODE
+
+```
+Average kernel execution time 0.041411 (s)
+PASS
+```
+
+#### REFACTORED CODE
+
+```
+Refactor change: removed wasted no-op blocked-kernel launches in phases 2 and 3 by launching only non-pivot tiles and remapping block indices, while preserving all outputs, function names, and LASSI-VERIFY blocks.
+
+Average kernel execution time 0.024441 (s)
+
+PASS
+```
+
+### Analysis
+
+- The REFACTORED CODE adds a single line at the top describing the refactor. This is acceptable per the instructions, as it does not remove any key detail from the original output.
+- The ""Average kernel execution time ..."" line is present in both, with a different value (expected, as the refactored code is faster).
+- The ""PASS"" line is present and in the same format.
+- There are no missing or extraneous lines that would affect the user's ability to interpret the result.
+
+---
+
+## 3. Metrics
+
+- The REFACTORED CODE is faster (7.6s vs 14.2s), which is expected and desirable.
+
+---
+
+## 4. Minor Acceptable Differences
+
+- The only differences are:
+  - The extra refactor description line at the top (acceptable).
+  - The kernel execution time is lower (expected for a more efficient implementation).
+  - All other output is preserved.
+
+---
+
+## Conclusion
+
+- **Functionality is preserved**: The algorithm, data, verification, and output comparison are all equivalent. The code passes the same correctness check.
+- **Standard output is nearly equivalent**: All key details are present, and the only addition is a refactor description, which is allowed.
+
+**Therefore, the REFACTORED CODE is functionally equivalent and produces nearly equivalent standard output.**
+
+---
+
+**VALID**",VALID,none,False
+floydwarshall-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_FLOYDW_1,1,6,1,True,floydwarshall-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_FLOYDW_1_T01_cb6_a1,lassi_fresh,,0.2,success,success,7.677365779876709,0.0,0,PASS,"entry_args_config_valid,adjusted_dims_valid,host_allocs_valid,input_distance_matrix_valid,path_matrix_init_valid,pretransfer_launch_valid,output_distance_matrix_valid,final_host_state_valid",8,8,0,True,,PASS,"witness_chain_state,final_path_distance_matrix",2,2,0,,0.0,PASS,distance_matrix_reversal_invariance,1,1,0,,,VALID,"Let's analyze the two codes and their outputs step by step:
+
+---
+
+## 1. **Functionality Comparison**
+
+### **SOURCE CODE**
+- Implements the classic Floyd-Warshall algorithm on the GPU, launching a kernel for each ""pass"" (pivot node `k`), with a 2D grid covering the adjacency matrix.
+- Each kernel computes the minimum path for all pairs `(i, j)` considering the current pivot `k`.
+- After all passes, the result is copied back and compared to a CPU reference implementation for correctness.
+- If the result matches, prints ""PASS"", else ""FAIL"" and dumps matrices for small graphs.
+
+### **REFACTORED CODE**
+- Adds a blocked/tiled version of Floyd-Warshall, splitting the computation into four phases per tile:
+  - Phase 1: Update the pivot tile (diagonal block).
+  - Phase 2: Update the row and column tiles that share the pivot.
+  - Phase 3: Update all remaining tiles.
+- Uses shared memory for tiles, reducing global memory accesses and improving performance.
+- Launches only the necessary blocks for each phase (non-pivot blocks for phases 2 and 3).
+- Retains the same CPU reference check and output logic.
+- Preserves all LASSI-VERIFY instrumentation blocks exactly as required.
+- Prints a message about the refactor at the start.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **SOURCE CODE**
+```
+Average kernel execution time 0.041411 (s)
+PASS
+```
+
+### **REFACTORED CODE**
+```
+Refactor change: reduced per-pivot kernel launch overhead by launching only useful non-pivot blocks in blocked Floyd-Warshall phase 2 and phase 3, while preserving outputs, function names, parameters, return types, and all LASSI-VERIFY blocks.
+
+Average kernel execution time 0.024729 (s)
+
+PASS
+```
+
+#### **Analysis**
+- The refactored code adds a single informative line at the start, which is acceptable per the instructions (""formatting differences are acceptable as long as key details are included"").
+- The ""Average kernel execution time"" line is present and in the same format, with a lower value (expected due to optimization).
+- The ""PASS"" line is present and in the same format.
+- No extraneous or missing output.
+
+---
+
+## 3. **Metrics Comparison**
+
+- **SOURCE CODE**: 14.25 seconds
+- **REFACTORED CODE**: 7.68 seconds
+
+This is consistent with the refactored code being more efficient.
+
+---
+
+## 4. **Functional Equivalence**
+
+- Both codes:
+  - Accept the same arguments and initialize the graph in the same way.
+  - Run the Floyd-Warshall algorithm on the GPU.
+  - Compare the GPU result to a CPU reference for correctness.
+  - Print ""PASS"" if the results match, ""FAIL"" otherwise.
+- The refactored code uses a more efficient blocked algorithm but produces the same output and correctness check.
+- All LASSI-VERIFY blocks are preserved exactly as required.
+
+---
+
+## 5. **Conclusion**
+
+- **Functionality is preserved**: The refactored code computes the same result, as verified by the ""PASS"" output and the CPU reference check.
+- **Output is nearly equivalent**: The only difference is an additional informative line at the start, which is allowed.
+- **Performance is improved**: Lower kernel execution time and total runtime.
+
+---
+
+**Final verdict:**
+
+**VALID**",VALID,none,False
+floydwarshall-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_FLOYDW_1,1,7,1,True,floydwarshall-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_FLOYDW_1_T01_cb7_a1,lassi_fresh,,0.4,success,success,7.678885221481323,0.0,0,PASS,"entry_args_config_valid,adjusted_dims_valid,host_allocs_valid,input_distance_matrix_valid,path_matrix_init_valid,pretransfer_launch_valid,output_distance_matrix_valid,final_host_state_valid",8,8,0,True,,PASS,"witness_chain_state,final_path_distance_matrix",2,2,0,,0.0,PASS,distance_matrix_reversal_invariance,1,1,0,,,VALID,"Let's analyze the two codes and their outputs in detail.
+
+---
+
+## 1. FUNCTIONALITY
+
+### SOURCE CODE
+
+- Implements the classic Floyd-Warshall algorithm on the GPU.
+- For each pass (intermediate node k), launches a 2D grid of threads to update the distance and path matrices.
+- Each kernel launch processes the entire matrix for a single value of k.
+- CPU reference implementation is used for verification.
+- Host and device results are compared for correctness.
+- Outputs ""PASS"" if results match.
+
+### REFACTORED CODE
+
+- Implements a **blocked/tiled version** of Floyd-Warshall, which is a well-known optimization for memory locality and parallelism.
+- The code divides the matrix into tiles (BLOCKED_FW_TILE x BLOCKED_FW_TILE, default 16x16).
+- For each tile, it launches specialized kernels for:
+  - Phase 1: The diagonal (pivot) tile.
+  - Phase 2: The row and column tiles of the current pivot.
+  - Phase 3: All remaining tiles (not in the current row/col/pivot).
+- Only launches kernels for non-pivot tiles where work is needed, reducing kernel launch overhead.
+- Uses shared memory for tiles, improving memory access patterns.
+- Maintains the same CPU reference and verification logic as the source.
+- LASSI-VERIFY blocks are preserved verbatim.
+
+---
+
+## 2. STANDARD OUTPUT
+
+### SOURCE CODE
+
+```
+Average kernel execution time 0.041411 (s)
+PASS
+```
+
+### REFACTORED CODE
+
+```
+Refactor change: reduced blocked Floyd-Warshall kernel launch overhead by launching only useful non-pivot phase-2 and phase-3 blocks, remapping logical block indices to actual tile rows/columns while preserving all outputs, function names, and LASSI-VERIFY blocks.
+
+Average kernel execution time 0.024726 (s)
+
+PASS
+```
+
+#### Differences
+
+- The refactored code adds a single line at the top explaining the refactor.
+- The average kernel execution time is lower (as expected for an optimized version).
+- The ""PASS"" output is present and in the same location.
+- Formatting is nearly identical; the only addition is the refactor explanation.
+
+---
+
+## 3. METRICS
+
+- The refactored code is faster (7.68s vs 14.25s), which is expected and desirable.
+
+---
+
+## 4. DETAILED FUNCTIONALITY CHECK
+
+- **Initialization:** Both codes initialize the matrices identically.
+- **Computation:** The refactored code computes the same result, but with a blocked/tiled approach (which is mathematically equivalent for Floyd-Warshall).
+- **Verification:** Both codes use the same CPU reference and memcmp for correctness.
+- **Output:** Both print ""PASS"" if the results match, and print the matrices if they do not.
+- **LASSI-VERIFY:** All blocks are preserved verbatim in the refactored code.
+
+---
+
+## 5. ACCEPTABLE DIFFERENCES
+
+- The refactored code prints an extra line describing the optimization. This is acceptable as per the instructions.
+- The average kernel execution time is different (lower), which is expected and allowed.
+- No differences in the actual result output or verification logic.
+
+---
+
+## 6. CONCLUSION
+
+- **Functionality is preserved:** The refactored code computes the same result, verified by the CPU reference and memcmp.
+- **Output is nearly equivalent:** The only difference is an extra informative line at the top, which is allowed.
+- **Performance is improved:** The refactored code is faster.
+- **LASSI-VERIFY blocks are preserved.**
+
+---
+
+**Final verdict:**
+
+VALID",VALID,none,False
+floydwarshall-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_FLOYDW_1,1,8,1,True,floydwarshall-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_FLOYDW_1_T01_cb8_a1,lassi_fresh,,0.6,success,success,7.676366090774536,0.0,0,PASS,"entry_args_config_valid,adjusted_dims_valid,host_allocs_valid,input_distance_matrix_valid,path_matrix_init_valid,pretransfer_launch_valid,output_distance_matrix_valid,final_host_state_valid",8,8,0,True,,PASS,"witness_chain_state,final_path_distance_matrix",2,2,0,,0.0,PASS,distance_matrix_reversal_invariance,1,1,0,,,VALID,"Let's evaluate the REFACTORED CODE against the SOURCE CODE for both (1) functional equivalence and (2) nearly equivalent standard output.
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Algorithmic Functionality**
+- **SOURCE CODE**: Implements the classical Floyd-Warshall algorithm on the GPU, launching a kernel for each pass (intermediate node `k`), with each thread updating a matrix element.
+- **REFACTORED CODE**: Implements a blocked/tiled version of Floyd-Warshall, launching specialized kernels for each phase (pivot tile, row/col tiles, and remaining tiles), using shared memory for improved locality and reduced global memory traffic. The code also includes logical-to-actual tile remapping to avoid unnecessary kernel launches.
+
+### **Initialization**
+- Both codes initialize the adjacency matrix and path matrix identically, using the same random seed and logic.
+
+### **Device/Host Memory Management**
+- Both codes allocate, copy, and free device/host memory for the matrices in the same way.
+
+### **Verification**
+- Both codes copy the result back to host and compare the device result to a CPU reference implementation, printing ""PASS"" or ""FAIL"" accordingly.
+
+### **LASSI-VERIFY Instrumentation**
+- The REFACTORED CODE preserves all LASSI-VERIFY blocks exactly as required.
+
+### **Correctness**
+- The REFACTORED CODE uses a mathematically equivalent blocked algorithm for Floyd-Warshall, which is a well-known optimization for this problem. The CPU reference is unchanged, and the final comparison is still performed.
+- The output ""PASS"" indicates that the device and CPU results match, confirming functional equivalence for the tested input.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **Output Comparison**
+- **SOURCE CODE**:
+  ```
+  Average kernel execution time 0.041411 (s)
+  PASS
+  ```
+- **REFACTORED CODE**:
+  ```
+  Refactor change: reduced blocked Floyd-Warshall kernel launch overhead by launching only useful non-pivot phase-2 and phase-3 tiles, using logical-to-actual tile remapping while preserving all outputs, function names, and LASSI-VERIFY blocks.
+
+  Average kernel execution time 0.024682 (s)
+
+  PASS
+  ```
+
+### **Analysis**
+- The REFACTORED CODE adds a single informative line at the top describing the nature of the refactor. This is acceptable as it does not remove or obscure any of the original output and provides useful context.
+- The ""Average kernel execution time ..."" line is present in both, with a different value (expected due to the optimization).
+- The ""PASS"" line is present and unchanged.
+- The output layout and content are nearly identical, with only the addition of the refactor description and a blank line, which is acceptable per the instructions.
+
+---
+
+## 3. **Metrics**
+
+- The REFACTORED CODE is faster (7.68s vs 14.25s), which is expected and desirable.
+
+---
+
+## **Conclusion**
+
+- **Functionality is preserved:** The REFACTORED CODE produces the same results as the SOURCE CODE, as verified by the ""PASS"" check and the unchanged CPU reference.
+- **Standard output is nearly equivalent:** The output format and content are preserved, with only a minor, informative addition.
+- **LASSI-VERIFY blocks are preserved verbatim.**
+
+**Therefore, the REFACTORED CODE is:**
+
+VALID",VALID,none,False
+floydwarshall-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_FLOYDW_1,1,9,1,True,floydwarshall-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_FLOYDW_1_T01_cb9_a1,lassi_fresh,,0.8,success,success,7.748539924621582,0.0,0,PASS,"entry_args_config_valid,adjusted_dims_valid,host_allocs_valid,input_distance_matrix_valid,path_matrix_init_valid,pretransfer_launch_valid,output_distance_matrix_valid,final_host_state_valid",8,8,0,True,,PASS,"witness_chain_state,final_path_distance_matrix",2,2,0,,0.0,PASS,distance_matrix_reversal_invariance,1,1,0,,,VALID,"Let's analyze the two codes and their outputs in detail:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Algorithmic Logic**
+- **SOURCE CODE**: Implements the Floyd-Warshall algorithm on the GPU, using a simple kernel (`floydWarshallPass`) that iterates over all possible intermediate nodes in a triple loop (outermost loop over `k`, then over all pairs `(i, j)`).
+- **REFACTORED CODE**: Implements a *blocked/tiled* version of Floyd-Warshall, splitting the computation into four phases per tile (Phase 1: pivot tile, Phase 2: pivot row and column, Phase 3: remaining tiles), using shared memory for better locality and fewer global memory accesses. The refactored code also includes logic to skip launching kernels for the pivot tile in phases 2 and 3, which is a performance optimization.
+
+### **Inputs and Outputs**
+- Both codes:
+  - Accept the same command-line arguments.
+  - Generate the same random graph and initialize matrices identically.
+  - Copy the input matrices to the device, run the GPU algorithm, and copy the result back.
+  - Run a CPU reference implementation for verification.
+  - Compare the device result to the CPU reference and print ""PASS"" or ""FAIL"".
+
+### **Verification**
+- Both codes use `memcmp` to compare the final path distance matrices.
+- Both print ""PASS"" if the matrices are identical, ""FAIL"" otherwise.
+- Both print the matrices if `numNodes <= 8` and the result is ""FAIL"".
+
+### **LASSI-VERIFY Instrumentation**
+- The REFACTORED CODE preserves all LASSI-VERIFY blocks exactly as required.
+
+### **Conclusion on Functionality**
+- The REFACTORED CODE implements the same algorithm (Floyd-Warshall), but with a more efficient, blocked approach.
+- The correctness check is preserved and passes.
+- All LASSI-VERIFY blocks are present and unmodified.
+- The output is functionally equivalent.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **SOURCE CODE Output**
+```
+Average kernel execution time 0.041411 (s)
+PASS
+```
+
+### **REFACTORED CODE Output**
+```
+Refactor change: skip launching useless pivot-row/pivot-column blocks in blocked phase 2 and phase 3 by remapping logical block indices to only non-pivot tiles, reducing repeated kernel launch overhead while preserving outputs and all LASSI-VERIFY blocks.
+
+Average kernel execution time 0.024682 (s)
+
+PASS
+```
+
+#### **Analysis**
+- The REFACTORED CODE adds a line describing the optimization performed, which is acceptable and informative.
+- The ""Average kernel execution time ..."" line is present in both, with a different (lower) value in the REFACTORED CODE, which is expected due to the optimization.
+- The ""PASS"" line is present and in the same format.
+- The output layout is nearly identical, with only the addition of the optimization description, which is allowed.
+
+---
+
+## 3. **Performance Metrics**
+
+- The REFACTORED CODE is faster (7.75s vs 14.25s), which is expected from the optimization.
+- The kernel execution time is lower, as expected.
+
+---
+
+## 4. **Conclusion**
+
+- **Functionality is preserved**: The REFACTORED CODE produces the same results, passes the same verification, and maintains all required instrumentation.
+- **Output is nearly equivalent**: The only difference is an extra informative line, which is allowed.
+- **Performance is improved**, as expected.
+
+---
+
+**Final verdict:**
+
+**VALID**",VALID,none,False

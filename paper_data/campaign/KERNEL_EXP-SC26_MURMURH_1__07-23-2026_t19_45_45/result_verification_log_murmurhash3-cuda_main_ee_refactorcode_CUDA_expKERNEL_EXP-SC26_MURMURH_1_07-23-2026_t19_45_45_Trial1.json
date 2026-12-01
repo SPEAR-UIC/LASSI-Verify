@@ -1,0 +1,1168 @@
+{
+  "gpu_health_timeline": [
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 39,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pipeline_start",
+      "timestamp": "2026-07-23T19:45:45",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": "PASS",
+      "compute_test_detail": null,
+      "power_profile": {
+        "power_limit_w": null,
+        "power_default_limit_w": 80,
+        "power_min_limit_w": 5,
+        "power_max_limit_w": 95,
+        "persistence_mode": "Disabled",
+        "max_sm_clock_mhz": 3105,
+        "os_power_profile": "performance",
+        "ac_adapter_online": 1,
+        "battery_capacity_pct": 100
+      },
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pipeline_start] verdict=OK temp=39C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB compute=PASS"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 52,
+      "util_gpu_pct": 5,
+      "util_mem_pct": 1,
+      "power_draw_w": 65,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "post_source_pre_lassi",
+      "timestamp": "2026-07-23T19:56:02",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": "PASS",
+      "compute_test_detail": null,
+      "power_profile": {
+        "power_limit_w": null,
+        "power_default_limit_w": 80,
+        "power_min_limit_w": 5,
+        "power_max_limit_w": 95,
+        "persistence_mode": "Disabled",
+        "max_sm_clock_mhz": 3105,
+        "os_power_profile": "performance",
+        "ac_adapter_online": 1,
+        "battery_capacity_pct": 100
+      },
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | post_source_pre_lassi] verdict=OK temp=52C util=5% perf=P4 throttle=0x0000000000000000 mem=18/15947MB compute=PASS"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 52,
+      "util_gpu_pct": 5,
+      "util_mem_pct": 1,
+      "power_draw_w": 52,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v2",
+      "timestamp": "2026-07-23T19:56:03",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v2] verdict=OK temp=52C util=5% perf=P4 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 46,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 6,
+      "power_draw_w": 33,
+      "perf_state": "P2",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v3",
+      "timestamp": "2026-07-23T19:57:12",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v3] verdict=OK temp=46C util=100% perf=P2 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 51,
+      "util_gpu_pct": 46,
+      "util_mem_pct": 18,
+      "power_draw_w": 68,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v4",
+      "timestamp": "2026-07-23T20:05:22",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v4] verdict=OK temp=51C util=46% perf=P4 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 52,
+      "util_gpu_pct": 77,
+      "util_mem_pct": 12,
+      "power_draw_w": 71,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v5",
+      "timestamp": "2026-07-23T20:11:59",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v5] verdict=OK temp=52C util=77% perf=P4 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 53,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 41,
+      "power_draw_w": 68,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v6",
+      "timestamp": "2026-07-23T20:20:17",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v6] verdict=WARN: throttled (0x4) temp=53C util=100% perf=P4 throttle=0x0000000000000004 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 69,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 42,
+      "power_draw_w": 78,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v6",
+      "timestamp": "2026-07-23T20:28:44",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v6] verdict=WARN: throttled (0x4) temp=69C util=100% perf=P4 throttle=0x0000000000000004 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 69,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 42,
+      "power_draw_w": 76,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v6",
+      "timestamp": "2026-07-23T20:34:44",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v6] verdict=WARN: throttled (0x4) temp=69C util=100% perf=P4 throttle=0x0000000000000004 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 48,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 4,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v6",
+      "timestamp": "2026-07-23T20:36:29",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v6] verdict=OK temp=48C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 51,
+      "util_gpu_pct": 35,
+      "util_mem_pct": 6,
+      "power_draw_w": 68,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v7",
+      "timestamp": "2026-07-23T20:43:37",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v7] verdict=OK temp=51C util=35% perf=P4 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 52,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 41,
+      "power_draw_w": 60,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v8",
+      "timestamp": "2026-07-23T20:51:56",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v8] verdict=WARN: throttled (0x4) temp=52C util=100% perf=P4 throttle=0x0000000000000004 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 51,
+      "util_gpu_pct": 68,
+      "util_mem_pct": 25,
+      "power_draw_w": 59,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v9",
+      "timestamp": "2026-07-23T20:59:21",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v9] verdict=WARN: throttled (0x4) temp=51C util=68% perf=P4 throttle=0x0000000000000004 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 51,
+      "util_gpu_pct": 72,
+      "util_mem_pct": 12,
+      "power_draw_w": 63,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v10",
+      "timestamp": "2026-07-23T21:05:10",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v10] verdict=OK temp=51C util=72% perf=P4 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 49,
+      "util_gpu_pct": 3,
+      "util_mem_pct": 0,
+      "power_draw_w": 60,
+      "perf_state": "P4",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v11",
+      "timestamp": "2026-07-23T21:11:55",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v11] verdict=OK temp=49C util=3% perf=P4 throttle=0x0000000000000000 mem=18/15947MB"
+    }
+  ],
+  "witness_chain_seed": "0x043017007e2666dd",
+  "run_llm_judge": true,
+  "tier2_enabled": true,
+  "tier2_tolerance": 1e-06,
+  "tier2_results": [
+    {
+      "code_version": 3,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_gpu_hash_output": {
+            "type": "uint64_t",
+            "max_magnitude": 1.8446708140361578e+19,
+            "buffer_size": 1500000,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 4,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_gpu_hash_output": {
+            "type": "uint64_t",
+            "max_magnitude": 1.8446708140361578e+19,
+            "buffer_size": 1500000,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 5,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_gpu_hash_output": {
+            "type": "uint64_t",
+            "max_magnitude": 1.8446708140361578e+19,
+            "buffer_size": 1500000,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 6,
+      "verdict": "FAIL",
+      "diagnostic": {
+        "verdict": "FAIL",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [
+          {
+            "label": "witness_chain_state",
+            "stat": "chain_value_mismatch",
+            "spec": "0x17410b8862d67778",
+            "generated": "0x1681d3b5a3bf0ae2",
+            "abs_err": Infinity,
+            "atol": 0.0,
+            "rel_err": Infinity
+          },
+          {
+            "label": "final_gpu_hash_output",
+            "stat": "mean",
+            "spec": 9.219768973910814e+18,
+            "generated": 9.219768973910403e+18,
+            "abs_err": 410624.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_hash_output",
+            "stat": "sample[0]",
+            "spec": 2.6606483444900475e+18,
+            "generated": 6.024632206681199e+18,
+            "abs_err": 3.363983862191151e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_hash_output",
+            "stat": "sample[1]",
+            "spec": 1.7721140345526346e+19,
+            "generated": 1.357814793182306e+19,
+            "abs_err": 4.1429924137032847e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_hash_output",
+            "stat": "sample[2]",
+            "spec": 6.1965411503974e+17,
+            "generated": 9.10963637737901e+18,
+            "abs_err": 8.48998226233927e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_hash_output",
+            "stat": "sample[3]",
+            "spec": 1.2895791972201239e+19,
+            "generated": 7.786762962394735e+18,
+            "abs_err": 5.109029009806504e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_hash_output",
+            "stat": "sample[4]",
+            "spec": 9.1230612425317e+18,
+            "generated": 1.0793347328265277e+19,
+            "abs_err": 1.6702860857335777e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_hash_output",
+            "stat": "sample[5]",
+            "spec": 7.621676633328051e+17,
+            "generated": 1.810160301635246e+19,
+            "abs_err": 1.7339435353019656e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_hash_output",
+            "stat": "sample[6]",
+            "spec": 9.694304586122062e+18,
+            "generated": 1.6230109155423048e+19,
+            "abs_err": 6.535804569300986e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_hash_output",
+            "stat": "sample[7]",
+            "spec": 1.2846004649248487e+19,
+            "generated": 1.2501495512566948e+19,
+            "abs_err": 3.445091366815396e+17,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_hash_output",
+            "stat": "sample[8]",
+            "spec": 1.246791189461109e+19,
+            "generated": 3.6260836450622377e+18,
+            "abs_err": 8.841828249548851e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_hash_output",
+            "stat": "sample[9]",
+            "spec": 1.7470762145451682e+19,
+            "generated": 1.768618695824153e+19,
+            "abs_err": 2.1542481278984806e+17,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_hash_output",
+            "stat": "sample[10]",
+            "spec": 1.091439726320715e+19,
+            "generated": 1.805724565031664e+19,
+            "abs_err": 7.142848387109491e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_hash_output",
+            "stat": "sample[11]",
+            "spec": 1.0513552306704247e+19,
+            "generated": 7.394739926718655e+18,
+            "abs_err": 3.1188123799855913e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_hash_output",
+            "stat": "sample[12]",
+            "spec": 2.430433050790046e+18,
+            "generated": 1.2851450325622338e+19,
+            "abs_err": 1.0421017274832292e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_hash_output",
+            "stat": "sample[13]",
+            "spec": 3.549708752516663e+18,
+            "generated": 1.4835930523181713e+19,
+            "abs_err": 1.128622177066505e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_hash_output",
+            "stat": "sample[14]",
+            "spec": 4.0757426398660096e+18,
+            "generated": 1.7510949616790915e+18,
+            "abs_err": 2.324647678186918e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_hash_output",
+            "stat": "sample[15]",
+            "spec": 6.212273776511569e+17,
+            "generated": 1.5662840176778934e+19,
+            "abs_err": 1.5041612799127777e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_hash_output",
+            "stat": "sample[16]",
+            "spec": 5.241382130339349e+17,
+            "generated": 1.1448773940947145e+19,
+            "abs_err": 1.092463572791321e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_hash_output",
+            "stat": "sample[17]",
+            "spec": 1.6664640197153681e+19,
+            "generated": 1.3211747281518543e+19,
+            "abs_err": 3.4528929156351386e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_hash_output",
+            "stat": "sample[18]",
+            "spec": 5.330957525456009e+18,
+            "generated": 1.091439726320715e+19,
+            "abs_err": 5.58343973775114e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_hash_output",
+            "stat": "sample[19]",
+            "spec": 1.7672935259763907e+19,
+            "generated": 1.0513552306704247e+19,
+            "abs_err": 7.15938295305966e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_hash_output",
+            "stat": "sample[20]",
+            "spec": 5.869865509225756e+18,
+            "generated": 3.883372542901959e+18,
+            "abs_err": 1.9864929663237965e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_hash_output",
+            "stat": "sample[21]",
+            "spec": 1.487104256446222e+19,
+            "generated": 1.4357096074792559e+19,
+            "abs_err": 5.139464896696607e+17,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_hash_output",
+            "stat": "sample[22]",
+            "spec": 1.2316305429778586e+19,
+            "generated": 7.05203614679887e+18,
+            "abs_err": 5.264269282979716e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_hash_output",
+            "stat": "sample[23]",
+            "spec": 2.878111235474831e+18,
+            "generated": 1.721789908011181e+19,
+            "abs_err": 1.433978784463698e+19,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_hash_output",
+            "stat": "sample[24]",
+            "spec": 7.705918056582842e+18,
+            "generated": 1.394378434602775e+19,
+            "abs_err": 6.237866289444907e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_hash_output",
+            "stat": "sample[25]",
+            "spec": 1.6516846173275271e+19,
+            "generated": 7.245421726362921e+18,
+            "abs_err": 9.27142444691235e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_hash_output",
+            "stat": "sample[26]",
+            "spec": 1.0317113667125207e+18,
+            "generated": 3.4755359392433574e+17,
+            "abs_err": 6.84157772788185e+17,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_hash_output",
+            "stat": "sample[27]",
+            "spec": 8.199185577026986e+18,
+            "generated": 7.33235749759467e+18,
+            "abs_err": 8.668280794323159e+17,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_hash_output",
+            "stat": "sample[28]",
+            "spec": 1.266664682528519e+19,
+            "generated": 1.3802446771852837e+19,
+            "abs_err": 1.1357999465676472e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_hash_output",
+            "stat": "sample[29]",
+            "spec": 3.5437975988937615e+18,
+            "generated": 1.9435999206339602e+18,
+            "abs_err": 1.6001976782598013e+18,
+            "atol": 0.0,
+            "rtol": 0.0
+          }
+        ],
+        "max_relative_error": null,
+        "summary": "FAIL: 32 discrepancy(ies) found across 2 block(s) compared.\n  [witness_chain_state] chain_value_mismatch: spec=0x17410b8862d67778, generated=0x1681d3b5a3bf0ae2 (64-bit chain hash; exact-match required)\n  [final_gpu_hash_output] mean: spec=9.219768973910814e+18, generated=9.219768973910403e+18, abs_err=4.106e+05 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_hash_output] sample[0]: spec=2.6606483444900475e+18, generated=6.024632206681199e+18, abs_err=3.364e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_hash_output] sample[1]: spec=1.7721140345526346e+19, generated=1.357814793182306e+19, abs_err=4.143e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_hash_output] sample[2]: spec=6.1965411503974e+17, generated=9.10963637737901e+18, abs_err=8.490e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_hash_output] sample[3]: spec=1.2895791972201239e+19, generated=7.786762962394735e+18, abs_err=5.109e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_hash_output] sample[4]: spec=9.1230612425317e+18, generated=1.0793347328265277e+19, abs_err=1.670e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_hash_output] sample[5]: spec=7.621676633328051e+17, generated=1.810160301635246e+19, abs_err=1.734e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_hash_output] sample[6]: spec=9.694304586122062e+18, generated=1.6230109155423048e+19, abs_err=6.536e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_hash_output] sample[7]: spec=1.2846004649248487e+19, generated=1.2501495512566948e+19, abs_err=3.445e+17 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_hash_output] sample[8]: spec=1.246791189461109e+19, generated=3.6260836450622377e+18, abs_err=8.842e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_hash_output] sample[9]: spec=1.7470762145451682e+19, generated=1.768618695824153e+19, abs_err=2.154e+17 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_hash_output] sample[10]: spec=1.091439726320715e+19, generated=1.805724565031664e+19, abs_err=7.143e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_hash_output] sample[11]: spec=1.0513552306704247e+19, generated=7.394739926718655e+18, abs_err=3.119e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_hash_output] sample[12]: spec=2.430433050790046e+18, generated=1.2851450325622338e+19, abs_err=1.042e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_hash_output] sample[13]: spec=3.549708752516663e+18, generated=1.4835930523181713e+19, abs_err=1.129e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_hash_output] sample[14]: spec=4.0757426398660096e+18, generated=1.7510949616790915e+18, abs_err=2.325e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_hash_output] sample[15]: spec=6.212273776511569e+17, generated=1.5662840176778934e+19, abs_err=1.504e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_hash_output] sample[16]: spec=5.241382130339349e+17, generated=1.1448773940947145e+19, abs_err=1.092e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_hash_output] sample[17]: spec=1.6664640197153681e+19, generated=1.3211747281518543e+19, abs_err=3.453e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_hash_output] sample[18]: spec=5.330957525456009e+18, generated=1.091439726320715e+19, abs_err=5.583e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_hash_output] sample[19]: spec=1.7672935259763907e+19, generated=1.0513552306704247e+19, abs_err=7.159e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_hash_output] sample[20]: spec=5.869865509225756e+18, generated=3.883372542901959e+18, abs_err=1.986e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_hash_output] sample[21]: spec=1.487104256446222e+19, generated=1.4357096074792559e+19, abs_err=5.139e+17 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_hash_output] sample[22]: spec=1.2316305429778586e+19, generated=7.05203614679887e+18, abs_err=5.264e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_hash_output] sample[23]: spec=2.878111235474831e+18, generated=1.721789908011181e+19, abs_err=1.434e+19 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_hash_output] sample[24]: spec=7.705918056582842e+18, generated=1.394378434602775e+19, abs_err=6.238e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_hash_output] sample[25]: spec=1.6516846173275271e+19, generated=7.245421726362921e+18, abs_err=9.271e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_hash_output] sample[26]: spec=1.0317113667125207e+18, generated=3.4755359392433574e+17, abs_err=6.842e+17 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_hash_output] sample[27]: spec=8.199185577026986e+18, generated=7.33235749759467e+18, abs_err=8.668e+17 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_hash_output] sample[28]: spec=1.266664682528519e+19, generated=1.3802446771852837e+19, abs_err=1.136e+18 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_hash_output] sample[29]: spec=3.5437975988937615e+18, generated=1.9435999206339602e+18, abs_err=1.600e+18 (atol=0.000e+00, rtol=1.0e-06)",
+        "per_block_tolerance": {
+          "final_gpu_hash_output": {
+            "type": "uint64_t",
+            "max_magnitude": 1.8446708140361578e+19,
+            "buffer_size": 1500000,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 6,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_gpu_hash_output": {
+            "type": "uint64_t",
+            "max_magnitude": 1.8446708140361578e+19,
+            "buffer_size": 1500000,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 7,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_gpu_hash_output": {
+            "type": "uint64_t",
+            "max_magnitude": 1.8446708140361578e+19,
+            "buffer_size": 1500000,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 8,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_gpu_hash_output": {
+            "type": "uint64_t",
+            "max_magnitude": 1.8446708140361578e+19,
+            "buffer_size": 1500000,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 9,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_gpu_hash_output": {
+            "type": "uint64_t",
+            "max_magnitude": 1.8446708140361578e+19,
+            "buffer_size": 1500000,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 10,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_gpu_hash_output": {
+            "type": "uint64_t",
+            "max_magnitude": 1.8446708140361578e+19,
+            "buffer_size": 1500000,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    }
+  ],
+  "tier2_pass_count": 8,
+  "judge_discrepancies": [
+    {
+      "code_version": 3,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's evaluate the REFACTORED CODE against the SOURCE CODE for both (1) functional equivalence and (2) nearly equivalent standard output, as requested.\n\n---\n\n### 1. **Functional Equivalence**\n\n#### **Core Algorithm**\n- Both codes implement the MurmurHash3_x64_128 hash function, including the same logic for block processing, tail processing, and finalization.\n- The kernel `MurmurHash3_x64_128_kernel` is unchanged in its logic and interface.\n- The host-side code for generating random key lengths, filling key data, and computing reference hashes is unchanged.\n\n#### **Device Data Preparation**\n- Both codes flatten the keys into a single buffer, build an offset array, and copy all necessary data to the device.\n- The memory allocation and copy logic is unchanged.\n\n#### **Kernel Launch and Verification**\n- Both codes launch the kernel with the same grid/block configuration and repeat count.\n- Both codes copy the results back and compare them to the reference hashes, printing \"SUCCESS\" or \"FAIL\" accordingly.\n\n#### **Refactoring Differences**\n- The main algorithmic change is in `getblock64`, which now uses `memcpy` for 64-bit block loads instead of a byte-by-byte loop. This is a standard optimization for performance and preserves correctness on little-endian architectures (which CUDA targets).\n- The refactored code introduces LASSI-VERIFY witness chain instrumentation, but this is orthogonal to the hash computation and does not alter the hash logic or output.\n\n#### **Conclusion on Functionality**\n- The hash function, kernel, and all data movement/verification logic are preserved.\n- The only change is a performance optimization in block loading, which is safe and correct for the target platform.\n- The LASSI-VERIFY blocks do not interfere with the computation.\n\n---\n\n### 2. **Standard Output Equivalence**\n\n#### **SOURCE CODE Output**\n```\nAverage kernel execution time 0.030950 (s)\nSUCCESS\n```\n\n#### **REFACTORED CODE Output**\n```\nAverage kernel execution time 0.030903 (s)\n\nSUCCESS\n```\n\n#### **Analysis**\n- The only difference is a slightly different kernel execution time (as expected due to minor runtime variations and possible performance improvement).\n- There is an extra blank line before \"SUCCESS\" in the refactored code, which is a minor formatting difference and does not omit any information.\n- The output includes all key details: the average kernel execution time and the final \"SUCCESS\" or \"FAIL\" status.\n\n#### **Conclusion on Output**\n- The output is nearly identical in layout and content.\n- The minor formatting difference (extra newline) is acceptable per the problem statement.\n\n---\n\n### 3. **Summary Table**\n\n| Aspect                     | SOURCE CODE | REFACTORED CODE | Difference? | Acceptable? |\n|----------------------------|-------------|-----------------|-------------|-------------|\n| Hash logic                 | Yes         | Yes             | No          | Yes         |\n| Kernel logic               | Yes         | Yes             | No          | Yes         |\n| Data movement              | Yes         | Yes             | No          | Yes         |\n| Verification               | Yes         | Yes             | No          | Yes         |\n| Output content             | Yes         | Yes             | Minor (newline) | Yes         |\n| Output values              | Yes         | Yes             | Minor (timing)  | Yes         |\n\n---\n\n### **Final Judgment**\n\n- **Functionality is preserved.**\n- **Output is nearly equivalent.**\n- **All requirements are met.**\n\n---\n\n**Conclusion:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 4,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's carefully compare the SOURCE CODE and the REFACTORED CODE for both (1) functional equivalence and (2) nearly equivalent standard output.\n\n---\n\n## 1. FUNCTIONAL EQUIVALENCE\n\n### a. Core Algorithm\n\n- **Hash Function**: Both codes implement the same MurmurHash3_x64_128 function, with identical logic and constants.\n- **Kernel**: Both launch a CUDA kernel that computes the hash for each key, using the same logic and parameters.\n- **Verification**: Both codes compute reference hashes on the CPU and compare them against the GPU output for correctness.\n\n### b. Data Layout and Memory Management\n\n- **SOURCE**: \n  - Allocates each key as a separate heap allocation, then flattens all keys into a single buffer for device upload.\n  - Copies each key into the flat buffer with `memcpy`.\n- **REFACTORED**: \n  - Allocates a single flat buffer for all keys from the start.\n  - Assigns pointers into this buffer for each key, avoiding the need for a separate memcpy pass.\n  - Fills the buffer directly, then computes reference hashes.\n- **Effect**: This change is a host-side optimization that does not alter the data layout or the values seen by the device or the hash function. The kernel and its input/output are unchanged.\n\n### c. CUDA Launch and Error Handling\n\n- **SOURCE**: Uses raw CUDA API calls, no error checking.\n- **REFACTORED**: Adds a `CUDA_CHECK` macro for error checking after CUDA calls. This is a best practice and does not affect functionality.\n- **Kernel Launch**: Both codes launch the kernel the same number of times, with the same grid/block configuration.\n\n### d. LASSI-VERIFY Instrumentation\n\n- **REFACTORED**: Includes LASSI-VERIFY WITNESS_CHAIN blocks, which are not present in the SOURCE. These are required for verification and do not alter the core computation or output.\n\n### e. Output Verification\n\n- Both codes compare the GPU output to the CPU reference and print \"SUCCESS\" or \"FAIL\" accordingly.\n\n### f. Edge Cases\n\n- Both codes handle the case where `total_length == 0` (no keys) safely.\n- Both codes free all allocated memory.\n\n---\n\n## 2. STANDARD OUTPUT COMPARISON\n\n### a. Output Content\n\n- **SOURCE**:\n  ```\n  Average kernel execution time 0.030950 (s)\n  SUCCESS\n  ```\n- **REFACTORED**:\n  ```\n  Average kernel execution time 0.030730 (s)\n\n  SUCCESS\n  ```\n- The only difference is a slightly different kernel execution time (expected due to timing variability and possible host-side optimizations) and an extra newline before \"SUCCESS\" in the REFACTORED output.\n\n### b. Output Layout\n\n- Both print the average kernel execution time in the same format.\n- Both print \"SUCCESS\" (or \"FAIL\" if verification fails) on a new line.\n\n### c. Acceptable Differences\n\n- The difference in kernel execution time is minor and expected.\n- The extra newline before \"SUCCESS\" is a trivial formatting difference and does not affect the presence or clarity of the output.\n\n---\n\n## 3. METRICS\n\n- **Execution Duration**: The REFACTORED CODE is slightly faster (19.03s vs 20.98s), which is expected due to the host-side optimizations.\n\n---\n\n## 4. CONCLUSION\n\n- **Functionality**: The REFACTORED CODE preserves all intended functionality of the SOURCE CODE. The hash function, kernel, data layout, and verification logic are unchanged in effect.\n- **Output**: The printed output is nearly equivalent, with only a trivial formatting difference (extra newline) and a minor, expected change in timing.\n\n**Therefore, the REFACTORED CODE is functionally equivalent and produces nearly equivalent standard output.**\n\n---\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 5,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs for functional and output equivalence.\n\n---\n\n## 1. **Functionality Comparison**\n\n### **Core Algorithm**\n- Both codes implement the MurmurHash3_x64_128 hash function identically, including the CUDA kernel and host reference.\n- The CUDA kernel invocation, memory layout, and data movement are preserved.\n- The refactored code introduces a CUDA Graph to reduce kernel launch overhead, but the computation performed is unchanged.\n\n### **Witness Chain / Instrumentation**\n- The refactored code includes LASSI-VERIFY witness chain blocks, which are not present in the source code. However, these blocks are clearly marked as instrumentation and do not alter the program's logic or output, only adding verification for kernel execution.\n- The refactored code preserves all such blocks exactly as required.\n\n### **Input Generation**\n- Both codes generate the same random key lengths and key data, using the same seed (`srand(3)`).\n- Both codes fill the key data with a deterministic pattern (`key[c] = c % 256` in the source, `key_ptr[c] = static_cast<uint8_t>(c)` in the refactored code; these are equivalent for `c < 256` and for all `uint8_t` values).\n\n### **Hashing and Verification**\n- Both codes compute the reference hashes on the host, then run the CUDA kernel and compare device output to the reference.\n- Both codes print \"SUCCESS\" if all outputs match, \"FAIL\" otherwise.\n\n### **Memory Management**\n- Both codes allocate, fill, and free all necessary host and device memory.\n- The refactored code is slightly more robust in pointer initialization and error checking, but this does not affect functionality.\n\n### **Kernel Launch**\n- The source code launches the kernel in a loop, synchronizing after each launch.\n- The refactored code captures the kernel launch sequence (including witness chain kernels) in a CUDA Graph and replays it for each repeat, reducing CPU overhead.\n- The CUDA Graph approach is functionally equivalent for this use case.\n\n---\n\n## 2. **Standard Output Comparison**\n\n### **Printed Output**\n- **Source:**\n  ```\n  Average kernel execution time 0.030950 (s)\n  SUCCESS\n  ```\n- **Refactored:**\n  ```\n  Average kernel execution time 0.030906 (s)\n  SUCCESS\n  ```\n- The only difference is a tiny change in the timing value (0.030950 vs 0.030906), which is expected and reasonable due to system and optimization differences.\n- The layout, content, and wording are otherwise identical.\n\n### **Metrics**\n- The code execution duration is slightly lower for the refactored code (19.03s vs 20.98s), which is consistent with the expected performance improvement from using CUDA Graphs.\n\n---\n\n## 3. **Conclusion**\n\n- **Functionality:** The refactored code preserves all intended functionality of the source code, including hashing, verification, and output.\n- **Printed Output:** The standard output is nearly identical, with only a minor, expected difference in the timing value.\n- **Instrumentation:** All LASSI-VERIFY blocks are preserved exactly as required.\n\n---\n\n**Final Verdict:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 6,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs for functional and output equivalence.\n\n---\n\n### 1. **Functionality Comparison**\n\n#### **a. Hash Function Implementation**\n- Both codes implement the MurmurHash3_x64_128 function identically, including the block and tail processing logic.\n- The device kernel calls the same hash function per key.\n\n#### **b. Data Preparation**\n- **SOURCE CODE:** Allocates per-key buffers, fills them, then packs them into a single contiguous buffer for device use.\n- **REFACTORED CODE:** Allocates a single contiguous buffer up front, then assigns pointers for each key within that buffer. The filling logic is equivalent, just more direct.\n\n#### **c. Kernel Launch**\n- **SOURCE CODE:** Each thread processes at most one key (if i < numKeys).\n- **REFACTORED CODE:** Uses a grid-stride loop, so each thread can process multiple keys if the grid is smaller than numKeys. This is a standard CUDA optimization for better GPU utilization and does not change results.\n\n#### **d. Device Memory Management**\n- Both codes allocate and copy the same buffers to the device. The refactored code adds some null checks and uses a macro for error checking, which is best practice but does not affect functionality.\n\n#### **e. Output Verification**\n- Both codes compare the device output to the CPU reference and print \"SUCCESS\" or \"FAIL\" accordingly.\n\n#### **f. LASSI-VERIFY Instrumentation**\n- The refactored code includes LASSI-VERIFY WITNESS_CHAIN blocks, which are not present in the source. These are required for verification and do not affect the hash computation or output.\n\n#### **g. Other Differences**\n- The refactored code uses a tuned grid size based on the number of SMs, which is a performance optimization.\n- The refactored code uses a CUDA stream for kernel launches, which is also a performance optimization.\n- The refactored code uses a more robust getblock64 implementation (memcpy instead of manual byte shifting), which is functionally equivalent for little-endian architectures (the standard for CUDA GPUs).\n\n---\n\n### 2. **Standard Output Comparison**\n\n#### **SOURCE CODE OUTPUT**\n```\nAverage kernel execution time 0.030950 (s)\nSUCCESS\n```\n\n#### **REFACTORED CODE OUTPUT**\n```\nAverage kernel execution time 0.029895 (s)\n\nSUCCESS\n```\n\n- The outputs are nearly identical in content and layout.\n- The only difference is a blank line before \"SUCCESS\" in the refactored code, which is a minor formatting difference and does not affect the key details.\n- The kernel execution time is slightly lower in the refactored code, which is expected due to optimizations.\n\n---\n\n### 3. **Metrics Comparison**\n\n- The code execution duration is slightly lower in the refactored code (18.47s vs 20.98s), consistent with improved efficiency.\n- The kernel execution time is slightly lower as well.\n\n---\n\n### 4. **Potential Issues**\n\n- The only possible subtlety is the use of memcpy in getblock64, but this is the standard way to read unaligned 64-bit values and is safe for little-endian platforms (which CUDA GPUs are). The original code did manual byte shifting, which is more portable but less efficient. The refactored code's approach is correct for CUDA.\n- The refactored code's grid-stride loop is a standard CUDA optimization and does not change the mapping of keys to threads, only improves utilization.\n\n---\n\n### 5. **Conclusion**\n\n**Functionality:** The refactored code preserves all intended functionality of the source code.  \n**Standard Output:** The refactored code produces nearly equivalent standard output, with only a minor formatting difference (an extra blank line), and the key details are present and correct.\n\n**Therefore, the refactored code is:**\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 7,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs for functional and output equivalence.\n\n---\n\n## 1. **Functionality Comparison**\n\n### **Core Algorithm**\n- Both codes implement the MurmurHash3_x64_128 hash function, both on CPU and GPU.\n- The CUDA kernel in both codes computes the hash for each key in parallel.\n- Both codes generate random key lengths, fill keys with a deterministic pattern, and compute the hash both on CPU and GPU, then compare results for correctness.\n\n### **Data Preparation**\n- Both codes:\n  - Generate `numKeys` random key lengths.\n  - Allocate and fill key buffers.\n  - Compute reference hashes on the host.\n  - Pack all keys into a contiguous buffer for device transfer.\n  - Prepare an offset array for key starts.\n\n### **Kernel Launch**\n- **SOURCE CODE:**  \n  - Launches one thread per key:  \n    `i = blockDim.x * blockIdx.x + threadIdx.x; if (i < numKeys) ...`\n- **REFACTORED CODE:**  \n  - Uses a grid-stride loop for better occupancy:  \n    `for (i = ...; i < numKeys; i += blockDim.x * gridDim.x) ...`\n  - This is a best practice for large or variable workloads and does not change functionality.\n\n### **Host-Device Transfers**\n- **SOURCE CODE:**  \n  - Uses `malloc`/`free` for host buffers and synchronous `cudaMemcpy`.\n- **REFACTORED CODE:**  \n  - Uses `cudaMallocHost` (pinned memory) and `cudaMemcpyAsync` with a stream for all transfers.\n  - This improves performance but does not change the logic or data.\n\n### **Verification**\n- Both codes compare the GPU output to the CPU reference and print \"SUCCESS\" or \"FAIL\".\n\n### **LASSI-VERIFY Instrumentation**\n- The REFACTORED CODE includes LASSI-VERIFY witness chain blocks, which are not present in the SOURCE CODE. These are instrumentation for verification and do not affect the hash computation or output.\n\n---\n\n## 2. **Standard Output Comparison**\n\n### **SOURCE CODE Output**\n```\nAverage kernel execution time 0.030950 (s)\nSUCCESS\n```\n\n### **REFACTORED CODE Output**\n```\nAverage kernel execution time 0.030070 (s)\n\nSUCCESS\n```\n\n#### **Differences**\n- The kernel execution time differs slightly (as expected, due to system variability and optimizations).\n- The REFACTORED CODE has an extra blank line before \"SUCCESS\".\n- The content and layout are otherwise equivalent: both print the average kernel execution time and then \"SUCCESS\" or \"FAIL\".\n\n#### **Acceptability**\n- The extra blank line is a minor formatting difference and does not affect the meaning or information content.\n- The kernel execution time is slightly lower in the REFACTORED CODE, which is expected due to the use of pinned memory and async transfers.\n\n---\n\n## 3. **Other Observations**\n\n- The REFACTORED CODE uses pinned memory and asynchronous transfers, which are best practices for performance but do not change the results.\n- The grid-stride loop in the kernel is a standard CUDA optimization for better GPU utilization.\n- The LASSI-VERIFY blocks are instrumentation and do not affect the program's output or correctness.\n- Both codes free all allocated resources and check for errors.\n\n---\n\n## 4. **Conclusion**\n\n- **Functionality:** The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.\n- **Output:** The REFACTORED CODE produces nearly equivalent standard output, with only a minor formatting difference (an extra blank line), which is acceptable.\n\n**Therefore, the REFACTORED CODE is functionally equivalent and meets the output requirements.**\n\n---\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 8,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's break down the evaluation step by step, as requested:\n\n---\n\n## 1. **Functional Equivalence**\n\n### **a. Core Functionality**\n- Both codes implement the MurmurHash3_x64_128 hash function on the CPU and GPU.\n- Both codes generate random key lengths, fill each key with a deterministic pattern, and compute the hash on the CPU for reference.\n- Both codes pack all keys into a contiguous buffer, build an offset array, and launch a CUDA kernel to hash each key on the GPU.\n- Both codes verify that the GPU output matches the CPU reference and print \"SUCCESS\" or \"FAIL\".\n\n### **b. Kernel Launch**\n- **SOURCE CODE:** Each thread processes one key, using `MurmurHash3_x64_128 (d_keys+d_length[i], length[i], i, d_out+i*2);`.\n- **REFACTORED CODE:** Each thread processes multiple keys in a strided loop:\n  ```cpp\n  for (uint32_t i = blockDim.x * blockIdx.x + threadIdx.x; i < numKeys; i += blockDim.x * gridDim.x) {\n      MurmurHash3_x64_128(d_keys + d_length[i], d_length[i + 1] - d_length[i], length[i], d_out + i * 2);\n  }\n  ```\n  - This is a standard CUDA optimization for better occupancy and load balancing.\n  - The calculation of key length is now `d_length[i+1] - d_length[i]` (which is correct, as `d_length` is an offset array), and the seed is `length[i]` (which is set to `i` in the host code, matching the original).\n\n### **c. Memory Management**\n- **SOURCE CODE:** Uses `malloc` for host buffers, `cudaMalloc` for device buffers, and synchronous `cudaMemcpy`.\n- **REFACTORED CODE:** Uses `cudaMallocHost` for host buffers (pinned memory), `cudaMemcpyAsync` for transfers, and a CUDA stream for overlap and efficiency.\n- All allocations, initializations, and copies are functionally equivalent.\n\n### **d. LASSI-VERIFY Instrumentation**\n- The refactored code preserves all LASSI-VERIFY blocks exactly as required.\n\n### **e. Output Verification**\n- Both codes compare the GPU output to the CPU reference and print \"SUCCESS\" or \"FAIL\".\n\n---\n\n## 2. **Standard Output Equivalence**\n\n### **a. Output Content**\n- **SOURCE CODE:**\n  ```\n  Average kernel execution time 0.030950 (s)\n  SUCCESS\n  ```\n- **REFACTORED CODE:**\n  ```\n  Average kernel execution time 0.030075 (s)\n  SUCCESS\n  ```\n- The output format and content are nearly identical. The only difference is the numerical value of the kernel execution time, which is expected to change slightly due to optimizations and system noise.\n\n### **b. Output Layout**\n- Both codes print the average kernel execution time and the result (\"SUCCESS\" or \"FAIL\") on separate lines, matching the expected layout.\n\n---\n\n## 3. **Metrics and Performance**\n\n- The refactored code runs faster (18.8940s vs 20.9791s), which is expected due to the use of pinned memory and asynchronous transfers.\n- The kernel execution time is slightly lower in the refactored code, which is consistent with improved efficiency.\n\n---\n\n## 4. **Potential Issues**\n\n- The only minor difference is that the refactored code uses a strided kernel loop, but this is a standard CUDA optimization and does not change the functional result.\n- The calculation of key length in the kernel is correct in both codes.\n- All memory is properly allocated, initialized, and freed.\n- All verification and output checks are preserved.\n\n---\n\n## **Conclusion**\n\n- **Functionality:** The refactored code preserves all intended functionality of the source code.\n- **Output:** The printed output is nearly identical in layout and content, with only minor, expected differences in timing.\n\n**Verdict:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 9,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs according to your criteria:\n\n---\n\n## 1. **Functional Equivalence**\n\n### **Key Functionality in SOURCE CODE:**\n- Generates `numKeys` random-length keys, each filled with a deterministic pattern.\n- Computes MurmurHash3_x64_128 on CPU for each key, storing results.\n- Packs all keys into a contiguous buffer for GPU.\n- Launches a CUDA kernel to compute the hash for each key on GPU, using the same logic.\n- Compares CPU and GPU results for correctness.\n- Prints \"SUCCESS\" if all hashes match, \"FAIL\" otherwise.\n- Measures and prints average kernel execution time.\n\n### **Key Functionality in REFACTORED CODE:**\n- All of the above, but with the following changes:\n  - Uses pinned (page-locked) host memory for buffers involved in GPU transfers.\n  - Uses `cudaMemcpyAsync` and a CUDA stream for all host-device transfers.\n  - Uses a more robust kernel launch configuration (grid size based on SM count).\n  - The kernel now uses a for-loop to allow for more flexible grid/block sizing (strided access).\n  - Preserves all LASSI-VERIFY witness chain blocks verbatim.\n  - Uses a macro for CUDA error checking.\n  - Uses the same hash function and key generation logic.\n  - Compares CPU and GPU results for correctness.\n  - Prints \"SUCCESS\" if all hashes match, \"FAIL\" otherwise.\n  - Measures and prints average kernel execution time.\n\n### **Analysis:**\n- **Hashing logic:** The hash function and kernel are unchanged in their logic. The only difference is the kernel now uses a strided loop to allow for more flexible grid/block sizing, but this does not affect correctness.\n- **Key packing and offsets:** The refactored code still packs all keys into a contiguous buffer and computes offsets identically.\n- **Seed usage:** The seed for each hash is still the key index.\n- **CPU and GPU results:** Both codes compare the CPU and GPU results for each key and print \"SUCCESS\" if all match.\n- **Memory management:** The refactored code uses pinned memory for host buffers, which only affects performance, not correctness.\n- **LASSI-VERIFY blocks:** All are preserved verbatim.\n- **No logic is removed or altered in a way that would affect output or correctness.**\n\n---\n\n## 2. **Standard Output Equivalence**\n\n### **SOURCE CODE Output:**\n```\nAverage kernel execution time 0.030950 (s)\nSUCCESS\n```\n\n### **REFACTORED CODE Output:**\n```\nAverage kernel execution time 0.030025 (s)\nSUCCESS\n```\n\n### **Analysis:**\n- The output format is identical: the average kernel execution time is printed on one line, followed by either \"SUCCESS\" or \"FAIL\".\n- The numerical value for kernel execution time is slightly different, but this is expected due to performance improvements from pinned memory and asynchronous transfers. The value is of the same order of magnitude and is reasonable.\n- The \"SUCCESS\" line is present and in the same format.\n- No extraneous output is present.\n\n---\n\n## 3. **Conclusion**\n\n- **Functionality is preserved:** The refactored code computes the same hashes, checks them, and prints the same success/failure message.\n- **Output is nearly identical:** The only difference is the (expected) kernel timing, which is reasonable and consistent with the optimization.\n- **Formatting is preserved:** Output layout and content match the original.\n\n---\n\n**Final verdict:**\n\n**VALID**\n\nThe REFACTORED CODE preserves all intended functionality of the SOURCE CODE and produces nearly equivalent standard output, including layout and content. Minor differences in timing are expected and acceptable.",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 10,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs for functional and output equivalence.\n\n---\n\n## 1. **Functionality Comparison**\n\n### **Core Algorithm**\n- Both codes implement the MurmurHash3_x64_128 hash function and launch a CUDA kernel to compute hashes for a batch of variable-length keys.\n- The hash function implementation is unchanged and correct in both codes.\n\n### **Kernel Launch and Parallelism**\n- **SOURCE CODE:** Each thread processes one key if `i < numKeys`.\n- **REFACTORED CODE:** Each thread processes multiple keys in a strided loop (`i += blockDim.x * gridDim.x`). This is a standard CUDA optimization for better occupancy and load balancing, especially when `numKeys` is large. It does not change the output, only improves utilization.\n\n### **Memory Management**\n- **SOURCE CODE:** Uses `malloc` for host buffers, `cudaMalloc` for device, and synchronous `cudaMemcpy`.\n- **REFACTORED CODE:** Uses `cudaMallocHost` (pinned memory) for host buffers and `cudaMemcpyAsync` with a stream for transfers. This improves H2D/D2H transfer efficiency but does not change the data or logic.\n\n### **Key Packing and Offsets**\n- Both codes pack all keys into a contiguous buffer and use an offset array to locate each key.\n- The refactored code reuses the pinned buffer for both key storage and as the source for device transfer.\n\n### **Seed Handling**\n- Both codes use the key index as the seed for each hash, ensuring deterministic output.\n\n### **Verification**\n- Both codes compare the device-computed hashes to the CPU reference hashes and print \"SUCCESS\" or \"FAIL\" accordingly.\n\n### **LASSI-VERIFY Instrumentation**\n- The refactored code includes LASSI-VERIFY witness chain blocks, which are not present in the source. These blocks do not affect the hash computation or output, only add operational verification for kernel execution.\n\n---\n\n## 2. **Standard Output Comparison**\n\n### **Printed Output**\n- **SOURCE CODE:**\n  ```\n  Average kernel execution time 0.030950 (s)\n  SUCCESS\n  ```\n- **REFACTORED CODE:**\n  ```\n  Average kernel execution time 0.029917 (s)\n  SUCCESS\n  ```\n- The output format and content are nearly identical. The only difference is the numerical value of the kernel execution time, which is expected to vary slightly due to system load and optimization (and is even slightly improved in the refactored code).\n- The \"SUCCESS\" message is present and in the same format.\n\n---\n\n## 3. **Metrics Comparison**\n\n- **SOURCE CODE:** 20.9791 seconds\n- **REFACTORED CODE:** 19.0357 seconds\n- The refactored code is slightly faster, which is consistent with the intended optimizations.\n\n---\n\n## 4. **Potential Issues**\n\n- **Functional Equivalence:** The refactored code preserves all logic, data flow, and output. The only changes are performance optimizations and the addition of LASSI-VERIFY blocks (which do not affect output).\n- **Output Equivalence:** The output is nearly identical in format and content, with only the expected minor difference in kernel timing.\n\n---\n\n## 5. **Conclusion**\n\n- **Functionality is preserved.**\n- **Printed output is nearly exactly equivalent.**\n- **All requirements are met.**\n\n---\n\n**Final verdict:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    }
+  ],
+  "tier3_enabled": true,
+  "tier3_tolerance": 1e-05,
+  "tier3_contract": {
+    "relations": [
+      {
+        "name": "key_byte_perturbation_sensitivity",
+        "type": "SENSITIVITY",
+        "description": "MurmurHash3 is a nonlinear avalanche hash; perturbing the input key bytes in the flattened host key buffer must change the final 128-bit hash output statistics or samples for at least one observed position.",
+        "factor": null,
+        "input_variables": [
+          "d_keys"
+        ],
+        "observation_points": [
+          "final_gpu_hash_output"
+        ],
+        "expected_relationship": "output must differ from original_output beyond tolerance in at least one statistic or sampled position",
+        "tolerance": 1e-05,
+        "cost": "cheap",
+        "source_status": "PASS",
+        "perturbations": [
+          {
+            "id": "p_small",
+            "spec": "A MINIMAL perturbation: the smallest change that could plausibly produce a measurable kernel response \u2014 e.g. flip the least-significant bit of one byte, or add 1 to one element of the chosen input array. Prefer a single-bit or single-element change so the response is attributable to that input dimension."
+          },
+          {
+            "id": "p_outlier",
+            "spec": "A LARGE OUTLIER perturbation: set ONE element of the chosen input array to a value FAR OUTSIDE the observed range of the sampled input \u2014 e.g. well beyond the current min/max of that array, or several orders of magnitude larger in magnitude. This guarantees a response from rank / threshold / argmax / comparison-based kernels where a minimal bump may not cross a decision boundary. Express it GENERICALLY in terms of the input's own observed range (scan the array for its min/max first, then push one element past it) \u2014 do NOT hard-code a value specific to any particular kernel. IMPORTANT: 'far outside the observed range' means far outside the range actually seen in THIS array \u2014 not the full numeric range of the storage type. If the code elsewhere reveals a hard domain constraint on this input (e.g. a fixed-size lookup/histogram table indexed directly by the value, or an existing invariant-assertion checking the value's range), the outlier must stay within that declared domain \u2014 push it toward the domain's boundary rather than past it, so it remains a value the kernel is actually designed to process."
+          }
+        ],
+        "canonical_transform": {
+          "p_small": "  if (total_length > 0) d_keys[0] ^= 0x01;",
+          "p_outlier": "  if (total_length > 0) {\n    uint8_t mt_min = d_keys[0];\n    uint8_t mt_max = d_keys[0];\n    for (uint32_t mt_i = 1; mt_i < total_length; ++mt_i) {\n      if (d_keys[mt_i] < mt_min) mt_min = d_keys[mt_i];\n      if (d_keys[mt_i] > mt_max) mt_max = d_keys[mt_i];\n    }\n    uint32_t mt_target_idx = total_length / 2;\n    uint32_t mt_range = (uint32_t)mt_max - (uint32_t)mt_min;\n    uint32_t mt_candidate = (uint32_t)mt_max + (mt_range == 0 ? 1u : (mt_range + 17u));\n    if (mt_candidate > 255u) mt_candidate = 255u;\n    if (mt_candidate == (uint32_t)d_keys[mt_target_idx]) {\n      mt_candidate = ((uint32_t)d_keys[mt_target_idx] == 255u) ? 0u : 255u;\n    }\n    d_keys[mt_target_idx] = (uint8_t)mt_candidate;\n  }"
+        },
+        "canonical_target_index": {},
+        "active_perturbations": [
+          "p_small",
+          "p_outlier"
+        ]
+      },
+      {
+        "name": "seed_index_swap_permutation",
+        "type": "PERMUTATIVE",
+        "description": "Each thread hashes key i using seed i and writes result to slot i, so swapping two key records together with their length/offset metadata should swap the corresponding two output hash pairs while preserving aggregate output statistics.",
+        "factor": null,
+        "input_variables": [
+          "d_keys",
+          "d_length",
+          "length"
+        ],
+        "observation_points": [
+          "final_gpu_hash_output"
+        ],
+        "expected_relationship": "aggregate output statistics remain unchanged and the two swapped output positions exchange their original values",
+        "tolerance": 1e-05,
+        "cost": "cheap",
+        "source_status": "FAIL",
+        "canonical_transform": {
+          "default": "    if (numKeys > 20) {\n      const int swap_idx1 = 3;\n      const int swap_idx2 = (int)numKeys - 4;\n      uint32_t lv_len1 = length[swap_idx1];\n      uint32_t lv_len2 = length[swap_idx2];\n      uint32_t lv_off1 = d_length[swap_idx1];\n      uint32_t lv_off2 = d_length[swap_idx2];\n      uint8_t* lv_tmp1 = (uint8_t*)malloc((size_t)lv_len1);\n      uint8_t* lv_tmp2 = (uint8_t*)malloc((size_t)lv_len2);\n      if (lv_len1 > 0) memcpy(lv_tmp1, d_keys + lv_off1, lv_len1);\n      if (lv_len2 > 0) memcpy(lv_tmp2, d_keys + lv_off2, lv_len2);\n      {\n        uint32_t lv_min_len = (lv_len1 < lv_len2) ? lv_len1 : lv_len2;\n        if (lv_min_len > 0) {\n          memcpy(d_keys + lv_off1, lv_tmp2, lv_min_len);\n          memcpy(d_keys + lv_off2, lv_tmp1, lv_min_len);\n        }\n      }\n      length[swap_idx1] = lv_len2;\n      length[swap_idx2] = lv_len1;\n      uint32_t lv_running_total = 0;\n      d_length[0] = 0;\n      for (uint32_t lv_i = 0; lv_i < numKeys; lv_i++) {\n        lv_running_total += length[lv_i];\n        d_length[lv_i + 1] = lv_running_total;\n      }\n      free(lv_tmp1);\n      free(lv_tmp2);\n    } else if (numKeys > 9) {\n      const int swap_idx1 = 3;\n      const int swap_idx2 = 9;\n      uint32_t lv_len1 = length[swap_idx1];\n      uint32_t lv_len2 = length[swap_idx2];\n      uint32_t lv_off1 = d_length[swap_idx1];\n      uint32_t lv_off2 = d_length[swap_idx2];\n      uint8_t* lv_tmp1 = (uint8_t*)malloc((size_t)lv_len1);\n      uint8_t* lv_tmp2 = (uint8_t*)malloc((size_t)lv_len2);\n      if (lv_len1 > 0) memcpy(lv_tmp1, d_keys + lv_off1, lv_len1);\n      if (lv_len2 > 0) memcpy(lv_tmp2, d_keys + lv_off2, lv_len2);\n      {\n        uint32_t lv_min_len = (lv_len1 < lv_len2) ? lv_len1 : lv_len2;\n        if (lv_min_len > 0) {\n          memcpy(d_keys + lv_off1, lv_tmp2, lv_min_len);\n          memcpy(d_keys + lv_off2, lv_tmp1, lv_min_len);\n        }\n      }\n      length[swap_idx1] = lv_len2;\n      length[swap_idx2] = lv_len1;\n      uint32_t lv_running_total = 0;\n      d_length[0] = 0;\n      for (uint32_t lv_i = 0; lv_i < numKeys; lv_i++) {\n        lv_running_total += length[lv_i];\n        d_length[lv_i + 1] = lv_running_total;\n      }\n      free(lv_tmp1);\n      free(lv_tmp2);\n    }"
+        },
+        "canonical_target_index": {},
+        "_canonical_target_index": null
+      }
+    ]
+  },
+  "tier3_active_relations": [
+    "key_byte_perturbation_sensitivity"
+  ],
+  "tier3_results": [
+    {
+      "code_version": 3,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "key_byte_perturbation_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 4,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "key_byte_perturbation_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 5,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "key_byte_perturbation_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 6,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "key_byte_perturbation_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 7,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "key_byte_perturbation_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 8,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "key_byte_perturbation_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 9,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "key_byte_perturbation_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 10,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "key_byte_perturbation_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    }
+  ],
+  "tier3_pass_count": 8,
+  "verify_zeroshot": true,
+  "zeroshot_tier1_verdict": "SKIP",
+  "zeroshot_tier2_verdict": "SKIP",
+  "zeroshot_tier3_verdict": "SKIP",
+  "zeroshot_empirical_verdict": "SKIP",
+  "witness_chain_status": "applied_decision_tree_case_7",
+  "source_verify_consistency_verdict": "PASS",
+  "source_verify_consistency_mismatches": [],
+  "source_verify_consistency_run2_status": "0",
+  "tier2_per_block_tolerance": {
+    "final_gpu_hash_output": {
+      "type": "uint64_t",
+      "max_magnitude": 1.8446708140361578e+19,
+      "buffer_size": 1500000,
+      "N_safety_factor": 0,
+      "atol": 0.0,
+      "rtol": 0.0,
+      "tolerance_source": "default_exact_integer"
+    }
+  },
+  "tier2_tolerance_atol_max": 0.0,
+  "tier2_tolerance_rtol_max": 0.0,
+  "tolerance_safety_factor": null
+}

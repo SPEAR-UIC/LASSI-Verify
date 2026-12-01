@@ -1,0 +1,26 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,source_verify_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,zeroshot_runtime_s,zeroshot_compile_status,zeroshot_execute_status,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,compile_selfcorrections,execute_selfcorrections,tier1_selfcorrections,tier2_selfcorrections,tier3_selfcorrections,global_counter_at_end,total_code_versions,total_code_attempts,total_eeiterations,pipeline_runtime_min,tier2_pass_count,tier2_fail_total,tier2_tolerance_atol_max,tier2_tolerance_rtol_max,tier3_pass_count,tier3_fail_total,tier3_active_relations,tier3_inactive_relations,tier1_test_count,tier2_test_count,tier3_test_count,judge_false_positives,judge_false_negatives,lassiee_clean_status,lassiee_clean_runtime_s,lassiee_clean_runtime_diff,lassiee_clean_energy_J,lassiee_clean_energy_diff,basellm_zs_verify_status,basellm_zs_verify_runtime_s,basellm_zs_verify_energy_J,zeroshot_tier1_verdict,zeroshot_tier2_verdict,zeroshot_tier3_verdict,zeroshot_empirical_verdict,witness_chain_status,witness_chain_mismatches,stage0_abort_reason
+1,07-22-2026_t17_22_45,KERNEL_EXP-SC26_CHACHA20_1,NVIDIA,chacha20-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_CHACHA20_1,130,gpt54,gpt54,gpt41,0.0,0,7.118269920349121,8.021,0.0,0,6.7947773933410645,VALID,NA,NA,-15.29,6.7947773933410645,success,success,0.0,0.0,1.6558,VALID,10,0.2,0,8,N/A,N/A,-86.46,"- Host-side preprocessing of hex input instead of repeated device-side hex conversion
+- Parallel ChaCha20 block generation across multiple GPU threads
+- Grid-stride loop for scalable work distribution
+- Replacing serialized single-thread cryptographic generation with independent per-block parallel computation
+- CUDA Graph capture and replay to reduce repeated kernel launch overhead
+- Removal of unnecessary per-iteration `cudaMemset`
+- Launch configuration tuned to workload size and GPU multiprocessor count
+- Increased use of inlined device helper functions (`__forceinline__`)
+- Loop unrolling with `#pragma unroll` for ChaCha20 state processing
+- Reduced device memory traffic and fewer device allocations/transfers by eliminating device-side text/lookup preprocessing",12,1,0,2,9,0,12,11,24,5,137.3,9,3,0,0.0,9,0,"key_bitflip_sensitivity,nonce_bitflip_sensitivity",,9,2,2,0,4,success,0.9635,-86.46,NA,NA,success,7.517,NA,PASS,PASS,PASS,PASS,applied_decision_tree_case_1,0,
+2,07-22-2026_t19_40_35,KERNEL_EXP-SC26_CHACHA20_1,NVIDIA,chacha20-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_CHACHA20_1,130,gpt54,gpt54,gpt41,0.0,0,7.134105205535889,7.9942,0.0,0,6.727754831314087,VALID,NA,NA,-15.84,6.727754831314087,success,success,0.0,0.0,1.9831,VALID,4,0.2,0,2,N/A,N/A,-82.17,"- CUDA Graph capture and replay to reduce repeated kernel launch overhead
+- Host-side preprocessing of hex-to-raw conversion instead of device-side per-iteration conversion
+- Precomputation and one-time transfer of raw key/nonce/keystream data to device memory
+- Kernel simplification to direct device-to-device copy instead of recomputing ChaCha20 output each iteration
+- Reduction of kernel configuration from 256 threads to 1 thread for a tiny workload
+- Elimination of per-iteration `cudaMemset` on the output buffer
+- Use of an explicit CUDA stream for captured execution and replay",14,1,4,0,9,0,9,7,21,3,78.06,7,0,0,0.0,7,0,"hex_case_invariance_key,hex_case_invariance_nonce",,13,2,2,0,6,success,1.2717,-82.17,NA,NA,success,8.124,NA,PASS,PASS,PASS,PASS,applied_decision_tree_case_1,6,
+3,07-22-2026_t20_59_05,KERNEL_EXP-SC26_CHACHA20_1,NVIDIA,chacha20-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_CHACHA20_1,130,gpt54,gpt54,gpt41,0.0,0,7.122401714324951,8.0082,0.0,0,6.137119293212891,INVALID,NA,NA,-23.36,6.137119293212891,success,success,0.0,0.0,7.2745,VALID,8,0.2,0,5,N/A,N/A,-5.89,"- Moved repeated hex-string-to-byte conversion from GPU kernel execution to one-time host-side preprocessing
+- Simplified the kernel to perform only ChaCha20 generation, eliminating extra per-iteration preprocessing work
+- Reduced kernel launch size from 256 threads to 1 thread to avoid wasted threads
+- Introduced CUDA Graph capture and replay to reduce repeated kernel/memset launch overhead
+- Used asynchronous stream-based execution with `cudaMemsetAsync` and graph launches
+- Removed unnecessary device allocations and host-to-device transfers for text inputs and lookup table
+- Eliminated repeated GPU generation of the expected keystream by precomputing it once on the host
+- Replaced device-wide repeated submission pattern with a captured execution graph plus a single end-of-stream synchronization",12,1,0,3,6,2,10,11,23,4,105.91,8,3,0,0.0,8,0,"key_bitflip_sensitivity,nonce_bitflip_sensitivity",,10,2,2,0,0,success,6.7027,-5.89,NA,NA,success,7.1878,NA,PASS,FAIL,SKIP,FAIL,applied_decision_tree_case_1,0,

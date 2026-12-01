@@ -1,0 +1,1620 @@
+{
+  "gpu_health_timeline": [
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 40,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pipeline_start",
+      "timestamp": "2026-07-22T13:50:27",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": "PASS",
+      "compute_test_detail": null,
+      "power_profile": {
+        "power_limit_w": null,
+        "power_default_limit_w": 80,
+        "power_min_limit_w": 5,
+        "power_max_limit_w": 95,
+        "persistence_mode": "Disabled",
+        "max_sm_clock_mhz": 3105,
+        "os_power_profile": "performance",
+        "ac_adapter_online": 1,
+        "battery_capacity_pct": 100
+      },
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pipeline_start] verdict=OK temp=40C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB compute=PASS"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 54,
+      "util_gpu_pct": 91,
+      "util_mem_pct": 95,
+      "power_draw_w": 79,
+      "perf_state": "P1",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "post_source_pre_lassi",
+      "timestamp": "2026-07-22T14:02:01",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": "PASS",
+      "compute_test_detail": null,
+      "power_profile": {
+        "power_limit_w": null,
+        "power_default_limit_w": 80,
+        "power_min_limit_w": 5,
+        "power_max_limit_w": 95,
+        "persistence_mode": "Disabled",
+        "max_sm_clock_mhz": 3105,
+        "os_power_profile": "performance",
+        "ac_adapter_online": 1,
+        "battery_capacity_pct": 100
+      },
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | post_source_pre_lassi] verdict=WARN: throttled (0x4) temp=54C util=91% perf=P1 throttle=0x0000000000000004 mem=18/15947MB compute=PASS"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 54,
+      "util_gpu_pct": 91,
+      "util_mem_pct": 95,
+      "power_draw_w": 63,
+      "perf_state": "P1",
+      "throttle_reasons_hex": "0x0000000000000004",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v2",
+      "timestamp": "2026-07-22T14:02:01",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x4)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v2] verdict=WARN: throttled (0x4) temp=54C util=91% perf=P1 throttle=0x0000000000000004 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 38,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v3",
+      "timestamp": "2026-07-22T14:10:17",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v3] verdict=OK temp=38C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 45,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 0,
+      "power_draw_w": 65,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v4",
+      "timestamp": "2026-07-22T14:14:33",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v4] verdict=OK temp=45C util=100% perf=P3 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 45,
+      "util_gpu_pct": 99,
+      "util_mem_pct": 0,
+      "power_draw_w": 63,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v5",
+      "timestamp": "2026-07-22T14:19:00",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v5] verdict=OK temp=45C util=99% perf=P3 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 39,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v5",
+      "timestamp": "2026-07-22T14:22:21",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v5] verdict=OK temp=39C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 40,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v5",
+      "timestamp": "2026-07-22T14:24:11",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v5] verdict=OK temp=40C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 39,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v5",
+      "timestamp": "2026-07-22T14:25:56",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v5] verdict=OK temp=39C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 39,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v6",
+      "timestamp": "2026-07-22T14:29:15",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v6] verdict=OK temp=39C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 45,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 0,
+      "power_draw_w": 63,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v7",
+      "timestamp": "2026-07-22T14:33:00",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v7] verdict=OK temp=45C util=100% perf=P3 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 45,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 0,
+      "power_draw_w": 58,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v8",
+      "timestamp": "2026-07-22T14:38:25",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v8] verdict=OK temp=45C util=100% perf=P3 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 45,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 0,
+      "power_draw_w": 63,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v9",
+      "timestamp": "2026-07-22T14:42:03",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v9] verdict=OK temp=45C util=100% perf=P3 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 45,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 0,
+      "power_draw_w": 62,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v10",
+      "timestamp": "2026-07-22T14:48:03",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v10] verdict=OK temp=45C util=100% perf=P3 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 45,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 0,
+      "power_draw_w": 59,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v11",
+      "timestamp": "2026-07-22T14:52:18",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v11] verdict=OK temp=45C util=100% perf=P3 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 44,
+      "util_gpu_pct": 25,
+      "util_mem_pct": 1,
+      "power_draw_w": 57,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v12",
+      "timestamp": "2026-07-22T14:55:47",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v12] verdict=OK temp=44C util=25% perf=P3 throttle=0x0000000000000000 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 45,
+      "util_gpu_pct": 100,
+      "util_mem_pct": 0,
+      "power_draw_w": 57,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000000",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v13",
+      "timestamp": "2026-07-22T14:58:48",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v13] verdict=OK temp=45C util=100% perf=P3 throttle=0x0000000000000000 mem=18/15947MB"
+    }
+  ],
+  "witness_chain_seed": "0x92fd79a40c7d724e",
+  "run_llm_judge": true,
+  "tier2_enabled": true,
+  "tier2_tolerance": 1e-06,
+  "tier2_results": [
+    {
+      "code_version": 3,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 3,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 3 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_gpu_image": {
+            "type": "unsigned char",
+            "max_magnitude": 255.0,
+            "buffer_size": 196608,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_cpu_reference_image": {
+            "type": "unsigned char",
+            "max_magnitude": 255.0,
+            "buffer_size": 196608,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 4,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 3,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 3 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_gpu_image": {
+            "type": "unsigned char",
+            "max_magnitude": 255.0,
+            "buffer_size": 196608,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_cpu_reference_image": {
+            "type": "unsigned char",
+            "max_magnitude": 255.0,
+            "buffer_size": 196608,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 5,
+      "verdict": "FAIL",
+      "diagnostic": {
+        "verdict": "FAIL",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 3,
+        "failures": [
+          {
+            "label": "final_gpu_image",
+            "stat": "mean",
+            "spec": 147.5114288330078,
+            "generated": 105.23994445800781,
+            "abs_err": 42.271484375,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "sample[0]",
+            "spec": 191.0,
+            "generated": 255.0,
+            "abs_err": 64.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "sample[1]",
+            "spec": 39.0,
+            "generated": 255.0,
+            "abs_err": 216.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "sample[2]",
+            "spec": 0.0,
+            "generated": 255.0,
+            "abs_err": 255.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "sample[3]",
+            "spec": 191.0,
+            "generated": 253.0,
+            "abs_err": 62.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "sample[4]",
+            "spec": 38.0,
+            "generated": 252.0,
+            "abs_err": 214.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "sample[5]",
+            "spec": 0.0,
+            "generated": 255.0,
+            "abs_err": 255.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "sample[6]",
+            "spec": 191.0,
+            "generated": 251.0,
+            "abs_err": 60.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "sample[7]",
+            "spec": 38.0,
+            "generated": 250.0,
+            "abs_err": 212.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "sample[8]",
+            "spec": 0.0,
+            "generated": 255.0,
+            "abs_err": 255.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "sample[9]",
+            "spec": 191.0,
+            "generated": 249.0,
+            "abs_err": 58.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "sample[20]",
+            "spec": 7.0,
+            "generated": 255.0,
+            "abs_err": 248.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "sample[21]",
+            "spec": 83.0,
+            "generated": 35.0,
+            "abs_err": 48.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "sample[22]",
+            "spec": 47.0,
+            "generated": 34.0,
+            "abs_err": 13.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "sample[23]",
+            "spec": 255.0,
+            "generated": 56.0,
+            "abs_err": 199.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "sample[24]",
+            "spec": 255.0,
+            "generated": 0.0,
+            "abs_err": 255.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "sample[25]",
+            "spec": 255.0,
+            "generated": 191.0,
+            "abs_err": 64.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "sample[26]",
+            "spec": 255.0,
+            "generated": 191.0,
+            "abs_err": 64.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "sample[27]",
+            "spec": 255.0,
+            "generated": 145.0,
+            "abs_err": 110.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "sample[28]",
+            "spec": 252.0,
+            "generated": 116.0,
+            "abs_err": 136.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "sample[29]",
+            "spec": 8.0,
+            "generated": 0.0,
+            "abs_err": 8.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          }
+        ],
+        "max_relative_error": null,
+        "summary": "FAIL: 21 discrepancy(ies) found across 3 block(s) compared.\n  [final_gpu_image] mean: spec=147.5114288330078, generated=105.23994445800781, abs_err=4.227e+01 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] sample[0]: spec=191.0, generated=255.0, abs_err=6.400e+01 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] sample[1]: spec=39.0, generated=255.0, abs_err=2.160e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] sample[2]: spec=0.0, generated=255.0, abs_err=2.550e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] sample[3]: spec=191.0, generated=253.0, abs_err=6.200e+01 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] sample[4]: spec=38.0, generated=252.0, abs_err=2.140e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] sample[5]: spec=0.0, generated=255.0, abs_err=2.550e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] sample[6]: spec=191.0, generated=251.0, abs_err=6.000e+01 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] sample[7]: spec=38.0, generated=250.0, abs_err=2.120e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] sample[8]: spec=0.0, generated=255.0, abs_err=2.550e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] sample[9]: spec=191.0, generated=249.0, abs_err=5.800e+01 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] sample[20]: spec=7.0, generated=255.0, abs_err=2.480e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] sample[21]: spec=83.0, generated=35.0, abs_err=4.800e+01 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] sample[22]: spec=47.0, generated=34.0, abs_err=1.300e+01 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] sample[23]: spec=255.0, generated=56.0, abs_err=1.990e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] sample[24]: spec=255.0, generated=0.0, abs_err=2.550e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] sample[25]: spec=255.0, generated=191.0, abs_err=6.400e+01 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] sample[26]: spec=255.0, generated=191.0, abs_err=6.400e+01 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] sample[27]: spec=255.0, generated=145.0, abs_err=1.100e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] sample[28]: spec=252.0, generated=116.0, abs_err=1.360e+02 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] sample[29]: spec=8.0, generated=0.0, abs_err=8.000e+00 (atol=0.000e+00, rtol=1.0e-06)",
+        "per_block_tolerance": {
+          "final_gpu_image": {
+            "type": "unsigned char",
+            "max_magnitude": 255.0,
+            "buffer_size": 196608,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_cpu_reference_image": {
+            "type": "unsigned char",
+            "max_magnitude": 255.0,
+            "buffer_size": 196608,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 5,
+      "verdict": "FAIL",
+      "diagnostic": {
+        "verdict": "FAIL",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 3,
+        "failures": [
+          {
+            "label": "final_gpu_image",
+            "stat": "max",
+            "spec": 255.0,
+            "generated": 191.0,
+            "abs_err": 64.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "mean",
+            "spec": 147.5114288330078,
+            "generated": 94.3056131998698,
+            "abs_err": 53.205815633138016,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "sample[20]",
+            "spec": 7.0,
+            "generated": 1.0,
+            "abs_err": 6.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "sample[21]",
+            "spec": 83.0,
+            "generated": 0.0,
+            "abs_err": 83.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "sample[22]",
+            "spec": 47.0,
+            "generated": 0.0,
+            "abs_err": 47.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "sample[23]",
+            "spec": 255.0,
+            "generated": 191.0,
+            "abs_err": 64.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "sample[24]",
+            "spec": 255.0,
+            "generated": 191.0,
+            "abs_err": 64.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "sample[25]",
+            "spec": 255.0,
+            "generated": 191.0,
+            "abs_err": 64.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "sample[26]",
+            "spec": 255.0,
+            "generated": 191.0,
+            "abs_err": 64.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "sample[27]",
+            "spec": 255.0,
+            "generated": 191.0,
+            "abs_err": 64.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "sample[28]",
+            "spec": 252.0,
+            "generated": 188.0,
+            "abs_err": 64.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "sample[29]",
+            "spec": 8.0,
+            "generated": 0.0,
+            "abs_err": 8.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          }
+        ],
+        "max_relative_error": 1.0,
+        "summary": "FAIL: 12 discrepancy(ies) found across 3 block(s) compared.\n  [final_gpu_image] max: spec=255.0, generated=191.0, abs_err=6.400e+01 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] mean: spec=147.5114288330078, generated=94.3056131998698, abs_err=5.321e+01 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] sample[20]: spec=7.0, generated=1.0, abs_err=6.000e+00 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] sample[21]: spec=83.0, generated=0.0, abs_err=8.300e+01 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] sample[22]: spec=47.0, generated=0.0, abs_err=4.700e+01 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] sample[23]: spec=255.0, generated=191.0, abs_err=6.400e+01 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] sample[24]: spec=255.0, generated=191.0, abs_err=6.400e+01 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] sample[25]: spec=255.0, generated=191.0, abs_err=6.400e+01 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] sample[26]: spec=255.0, generated=191.0, abs_err=6.400e+01 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] sample[27]: spec=255.0, generated=191.0, abs_err=6.400e+01 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] sample[28]: spec=252.0, generated=188.0, abs_err=6.400e+01 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] sample[29]: spec=8.0, generated=0.0, abs_err=8.000e+00 (atol=0.000e+00, rtol=1.0e-06)",
+        "per_block_tolerance": {
+          "final_gpu_image": {
+            "type": "unsigned char",
+            "max_magnitude": 255.0,
+            "buffer_size": 196608,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_cpu_reference_image": {
+            "type": "unsigned char",
+            "max_magnitude": 255.0,
+            "buffer_size": 196608,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 5,
+      "verdict": "FAIL",
+      "diagnostic": {
+        "verdict": "FAIL",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 3,
+        "failures": [
+          {
+            "label": "final_gpu_image",
+            "stat": "mean",
+            "spec": 147.5114288330078,
+            "generated": 151.85293579101562,
+            "abs_err": 4.3415069580078125,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "sample[20]",
+            "spec": 7.0,
+            "generated": 16.0,
+            "abs_err": 9.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "sample[21]",
+            "spec": 83.0,
+            "generated": 90.0,
+            "abs_err": 7.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "sample[22]",
+            "spec": 47.0,
+            "generated": 55.0,
+            "abs_err": 8.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "sample[29]",
+            "spec": 8.0,
+            "generated": 17.0,
+            "abs_err": 9.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          }
+        ],
+        "max_relative_error": 1.2857142857142858,
+        "summary": "FAIL: 5 discrepancy(ies) found across 3 block(s) compared.\n  [final_gpu_image] mean: spec=147.5114288330078, generated=151.85293579101562, abs_err=4.342e+00 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] sample[20]: spec=7.0, generated=16.0, abs_err=9.000e+00 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] sample[21]: spec=83.0, generated=90.0, abs_err=7.000e+00 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] sample[22]: spec=47.0, generated=55.0, abs_err=8.000e+00 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] sample[29]: spec=8.0, generated=17.0, abs_err=9.000e+00 (atol=0.000e+00, rtol=1.0e-06)",
+        "per_block_tolerance": {
+          "final_gpu_image": {
+            "type": "unsigned char",
+            "max_magnitude": 255.0,
+            "buffer_size": 196608,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_cpu_reference_image": {
+            "type": "unsigned char",
+            "max_magnitude": 255.0,
+            "buffer_size": 196608,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 5,
+      "verdict": "FAIL",
+      "diagnostic": {
+        "verdict": "FAIL",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 3,
+        "failures": [
+          {
+            "label": "final_gpu_image",
+            "stat": "mean",
+            "spec": 147.5114288330078,
+            "generated": 151.85293579101562,
+            "abs_err": 4.3415069580078125,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "sample[20]",
+            "spec": 7.0,
+            "generated": 16.0,
+            "abs_err": 9.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "sample[21]",
+            "spec": 83.0,
+            "generated": 90.0,
+            "abs_err": 7.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "sample[22]",
+            "spec": 47.0,
+            "generated": 55.0,
+            "abs_err": 8.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          },
+          {
+            "label": "final_gpu_image",
+            "stat": "sample[29]",
+            "spec": 8.0,
+            "generated": 17.0,
+            "abs_err": 9.0,
+            "atol": 0.0,
+            "rtol": 0.0
+          }
+        ],
+        "max_relative_error": 1.2857142857142858,
+        "summary": "FAIL: 5 discrepancy(ies) found across 3 block(s) compared.\n  [final_gpu_image] mean: spec=147.5114288330078, generated=151.85293579101562, abs_err=4.342e+00 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] sample[20]: spec=7.0, generated=16.0, abs_err=9.000e+00 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] sample[21]: spec=83.0, generated=90.0, abs_err=7.000e+00 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] sample[22]: spec=47.0, generated=55.0, abs_err=8.000e+00 (atol=0.000e+00, rtol=1.0e-06)\n  [final_gpu_image] sample[29]: spec=8.0, generated=17.0, abs_err=9.000e+00 (atol=0.000e+00, rtol=1.0e-06)",
+        "per_block_tolerance": {
+          "final_gpu_image": {
+            "type": "unsigned char",
+            "max_magnitude": 255.0,
+            "buffer_size": 196608,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_cpu_reference_image": {
+            "type": "unsigned char",
+            "max_magnitude": 255.0,
+            "buffer_size": 196608,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 6,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 3,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 3 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_gpu_image": {
+            "type": "unsigned char",
+            "max_magnitude": 255.0,
+            "buffer_size": 196608,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_cpu_reference_image": {
+            "type": "unsigned char",
+            "max_magnitude": 255.0,
+            "buffer_size": 196608,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 7,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 3,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 3 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_gpu_image": {
+            "type": "unsigned char",
+            "max_magnitude": 255.0,
+            "buffer_size": 196608,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_cpu_reference_image": {
+            "type": "unsigned char",
+            "max_magnitude": 255.0,
+            "buffer_size": 196608,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 8,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 3,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 3 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_gpu_image": {
+            "type": "unsigned char",
+            "max_magnitude": 255.0,
+            "buffer_size": 196608,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_cpu_reference_image": {
+            "type": "unsigned char",
+            "max_magnitude": 255.0,
+            "buffer_size": 196608,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 9,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 3,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 3 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_gpu_image": {
+            "type": "unsigned char",
+            "max_magnitude": 255.0,
+            "buffer_size": 196608,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_cpu_reference_image": {
+            "type": "unsigned char",
+            "max_magnitude": 255.0,
+            "buffer_size": 196608,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 10,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 3,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 3 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_gpu_image": {
+            "type": "unsigned char",
+            "max_magnitude": 255.0,
+            "buffer_size": 196608,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_cpu_reference_image": {
+            "type": "unsigned char",
+            "max_magnitude": 255.0,
+            "buffer_size": 196608,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 11,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 3,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 3 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_gpu_image": {
+            "type": "unsigned char",
+            "max_magnitude": 255.0,
+            "buffer_size": 196608,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_cpu_reference_image": {
+            "type": "unsigned char",
+            "max_magnitude": 255.0,
+            "buffer_size": 196608,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 12,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 3,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 3 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_gpu_image": {
+            "type": "unsigned char",
+            "max_magnitude": 255.0,
+            "buffer_size": 196608,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_cpu_reference_image": {
+            "type": "unsigned char",
+            "max_magnitude": 255.0,
+            "buffer_size": 196608,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 13,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 3,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 3 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_gpu_image": {
+            "type": "unsigned char",
+            "max_magnitude": 255.0,
+            "buffer_size": 196608,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          },
+          "final_cpu_reference_image": {
+            "type": "unsigned char",
+            "max_magnitude": 255.0,
+            "buffer_size": 196608,
+            "N_safety_factor": 0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "tolerance_source": "default_exact_integer"
+          }
+        }
+      }
+    }
+  ],
+  "tier2_pass_count": 10,
+  "judge_discrepancies": [
+    {
+      "code_version": 2,
+      "zero_shot": true,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs step by step:\n\n---\n\n## 1. **Functionality Comparison**\n\n### **a. Color Wheel Construction**\n- **SOURCE CODE:** Builds the color wheel in every call to `computeColor` (on both host and device).\n- **REFACTORED CODE:** Builds the color wheel once on the host, copies it to constant device memory, and uses it in both host and device code.\n- **Assessment:** This is a performance improvement. The color wheel is constant and does not depend on pixel coordinates, so this is functionally equivalent.\n\n### **b. Host Reference Calculation**\n- Both codes compute a reference image on the host, using the same logic for pixel coordinates and color computation.\n- **Assessment:** The logic is preserved, only the color wheel construction is optimized.\n\n### **c. Device Kernel**\n- **SOURCE CODE:** The kernel reconstructs the color wheel for every pixel (inefficient), but otherwise computes the same color for each pixel as the host.\n- **REFACTORED CODE:** The kernel uses the color wheel in constant memory, which is more efficient and avoids redundant computation.\n- **Assessment:** The logic for pixel coordinate mapping and color computation is preserved.\n\n### **d. Axis Handling**\n- Both codes skip pixels where `x == half_size` or `y == half_size` (axes are black).\n- **Assessment:** This is preserved.\n\n### **e. Output Verification**\n- Both codes compare the host and device results, and print the maximum error if there is a mismatch.\n- **Assessment:** This is preserved.\n\n### **f. Error Handling**\n- The refactored code adds more robust error handling (e.g., CUDA error checks, argument validation, memory allocation checks).\n- **Assessment:** This is an improvement and does not alter functionality.\n\n---\n\n## 2. **Standard Output Comparison**\n\n### **a. Output Content**\n- Both codes print:\n  - \"Start execution on a device\"\n  - \"Average kernel execution time : ...\" (with a floating-point value in ms)\n  - \"Maximum error between host and device results: 1\" (since both have a max error of 1)\n- Both codes print \"PASS\" if the results match exactly, or the max error otherwise.\n\n### **b. Output Formatting**\n- The only difference is that the refactored code prints \"PASS\\n\" (no extra space), while the source code prints `printf(\"%s\\n\", \"PASS\");`. This is a negligible formatting difference.\n- The kernel execution time is much lower in the refactored code (expected due to the optimizations).\n\n### **c. Numerical Output**\n- The kernel execution time is much lower in the refactored code, which is expected and acceptable as per the instructions.\n- The maximum error is 1 in both cases.\n\n---\n\n## 3. **Other Observations**\n\n- The refactored code uses a different block/grid configuration (`blocks(32,8)` vs. `blocks(16,16)`), but this does not affect correctness.\n- The refactored code uses `cudaMemcpyToSymbol` to copy the color wheel to constant memory, which is a valid and efficient CUDA practice.\n- The refactored code uses `inv_truerange` to avoid division in the kernel, which is a standard optimization.\n\n---\n\n## 4. **Conclusion**\n\n- **Functionality:** The refactored code preserves all intended functionality of the source code.\n- **Standard Output:** The refactored code produces nearly equivalent standard output, with only minor formatting and expected numerical differences (kernel time), and the same maximum error.\n\n---\n\n**Final verdict:**\n\n**VALID**\n\nThe refactored code is functionally equivalent and produces nearly identical standard output to the source code.",
+      "tier1_verdict": "INSTRUMENT_ERROR",
+      "tier2_verdict": "SKIP",
+      "tier3_verdict": "SKIP",
+      "final_verdict": "INVALID"
+    },
+    {
+      "code_version": 3,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's evaluate the REFACTORED CODE against the SOURCE CODE for both (1) functional equivalence and (2) nearly equivalent standard output.\n\n---\n\n### 1. FUNCTIONAL EQUIVALENCE\n\n#### a. Core Algorithm and Output\n\n- **Purpose**: Both codes generate a color-encoded image of flow vectors, using a color wheel mapping, on both CPU and GPU, and compare results.\n- **Algorithm**: The main computation is the same: for each pixel (except axes), compute a color based on normalized coordinates and a color wheel, and write to an output buffer.\n- **Verification**: Both codes compare the CPU and GPU results with `memcmp`, reporting the maximum error if any.\n\n#### b. Refactoring Changes\n\n- **Color Wheel Construction**:\n  - *SOURCE CODE*: Rebuilds the color wheel inside every call to `computeColor` (per-pixel, both CPU and GPU).\n  - *REFACTORED CODE*: Builds the color wheel once on the host, copies it to constant memory on the device, and reuses it in all `computeColor` calls.\n  - *Effect*: This is a pure optimization; it does not change the output, only improves efficiency by removing redundant work.\n\n- **LASSI-VERIFY Instrumentation**:\n  - The REFACTORED CODE adds LASSI-VERIFY witness chain blocks, but these do not affect the main computation or output\u2014they are for verification and instrumentation only.\n\n- **Kernel Launch and Memory Management**:\n  - Both codes allocate device memory, launch the kernel the same number of times, and copy results back for comparison.\n  - The REFACTORED CODE adds a `cudaMemcpyToSymbol` to copy the color wheel to device constant memory, which is correct and necessary for the new approach.\n\n#### c. Output Comparison\n\n- **Maximum Error**: Both codes report `Maximum error between host and device results: 1`, indicating that the GPU and CPU results are nearly identical (likely due to floating-point rounding differences, which is expected and acceptable).\n- **PASS/FAIL**: Both codes would print \"PASS\" if there is no error, or the maximum error otherwise.\n\n#### d. Side Effects\n\n- No side effects or changes to the output logic are introduced by the refactoring.\n\n---\n\n### 2. STANDARD OUTPUT EQUIVALENCE\n\n#### a. Output Content\n\n- **SOURCE CODE**:\n  ```\n  Start execution on a device\n  Average kernel execution time : 0.058570 (ms)\n  Maximum error between host and device results: 1\n  ```\n\n- **REFACTORED CODE**:\n  ```\n  Start execution on a device\n\n  Average kernel execution time : 0.006397 (ms)\n\n  Maximum error between host and device results: 1\n  ```\n\n#### b. Output Layout\n\n- The REFACTORED CODE adds extra blank lines before and after the kernel timing output and before the maximum error line.\n- The content and key details (\"Start execution on a device\", \"Average kernel execution time\", \"Maximum error between host and device results\") are all present and in the same order.\n- The kernel execution time is much lower in the REFACTORED CODE, which is expected due to the optimization (removing redundant color wheel construction).\n\n#### c. Acceptable Differences\n\n- Minor formatting differences (extra blank lines) are acceptable as per the instructions.\n- The lower execution time is consistent with improved efficiency and is reasonable.\n\n---\n\n### 3. METRICS\n\n- The REFACTORED CODE is much faster (3.4s vs 42s), which is expected and desirable.\n\n---\n\n### 4. CONCLUSION\n\n- **Functionality**: The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.\n- **Output**: The printed output is nearly equivalent in content and layout, with only minor, acceptable formatting differences and a justifiably improved timing metric.\n\n**Final verdict:**\n\nVALID",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 4,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs in detail:\n\n---\n\n## 1. FUNCTIONALITY\n\n### **SOURCE CODE**\n- Builds a color wheel in every call to `computeColor` (per-pixel, both CPU and GPU).\n- CPU reference image is generated serially.\n- GPU kernel is launched for `repeat` iterations, and the result is compared to the CPU reference.\n- Reports the maximum error between CPU and GPU results.\n- Prints \"PASS\" if all pixels match exactly.\n\n### **REFACTORED CODE**\n- **Color wheel is precomputed once** on the host and copied to constant memory on the device. Both CPU and GPU use this precomputed wheel.\n- **CPU reference generation is parallelized** across rows with OpenMP (if available).\n- **Division replaced with multiplication** for coordinate normalization (minor efficiency improvement).\n- **LASSI-VERIFY witness chain blocks** are present and preserved exactly as required.\n- The rest of the logic (kernel launch, result comparison, error reporting) is unchanged in intent and structure.\n\n---\n\n## 2. STANDARD OUTPUT\n\n### **SOURCE CODE**\n```\nStart execution on a device\nAverage kernel execution time : 0.058570 (ms)\nMaximum error between host and device results: 1\n```\n\n### **REFACTORED CODE**\n```\nStart execution on a device\n\nAverage kernel execution time : 0.006348 (ms)\n\nMaximum error between host and device results: 1\n```\n\n#### **Comparison**\n- The output lines are the same in content and order.\n- The only differences are:\n  - The kernel execution time is much lower in the refactored code (expected, due to optimizations).\n  - There is an extra blank line before \"Average kernel execution time\" and before \"Maximum error...\" in the refactored code. This is a minor formatting difference and does not affect the information content.\n- The maximum error is identical (`1`), indicating the GPU and CPU results are still nearly identical.\n\n---\n\n## 3. METRICS\n\n- **Execution time** is much lower in the refactored code (from ~42s to ~3.3s), which is expected due to parallelization and avoiding redundant work.\n\n---\n\n## 4. FUNCTIONAL EQUIVALENCE\n\n- **All functional steps are preserved:**\n  - The color wheel is built identically (just once, not per-pixel).\n  - The CPU and GPU both use the same color wheel and normalization logic.\n  - The kernel is launched the same number of times.\n  - The output is compared in the same way.\n  - The maximum error is reported and is the same.\n  - The LASSI-VERIFY blocks are present and unmodified.\n- **No changes to the algorithm or output semantics.**\n- **Any numerical differences are within the allowed tolerance (max error = 1).**\n- **All required output lines and information are present.**\n\n---\n\n## 5. CONCLUSION\n\n- **The refactored code preserves all intended functionality of the source code.**\n- **The printed standard output is nearly equivalent, with only minor formatting differences and a much improved kernel execution time (which is allowed and expected).**\n- **All LASSI-VERIFY instrumentation is preserved exactly.**\n\n---\n\n**Final verdict:**\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 5,
+      "zero_shot": false,
+      "judge_baseline_verdict": "INVALID",
+      "judge_response_text": "Let's analyze both the SOURCE CODE and the REFACTORED CODE with respect to the two criteria:\n\n1. **Functional Equivalence**  \n2. **Printed Standard Output Equivalence**\n\n---\n\n## 1. Functional Equivalence\n\n### a. **Core Algorithm and Output**\n\n- **Purpose:**  \n  Both codes generate a color wheel image, encoding flow vectors as colors, both on the CPU (for reference) and on the GPU (for performance), then compare the results.\n\n- **Host Reference:**  \n  Both codes compute the reference image on the host using the same logic, though the REFACTORED CODE uses OpenMP for parallelism.\n\n- **Device Kernel:**  \n  Both codes launch a CUDA kernel to compute the image on the device. The kernel logic is functionally the same: for each pixel (except axes), compute the color using the same color wheel and mapping.\n\n- **Comparison:**  \n  Both codes compare the host and device results using `memcmp` and, if there is a mismatch, compute and print the maximum error.\n\n- **LASSI-VERIFY Instrumentation:**  \n  The REFACTORED CODE includes LASSI-VERIFY blocks as required, which do not affect the core computation.\n\n### b. **Differences in Implementation**\n\n- **Color Wheel Storage:**  \n  - SOURCE: The color wheel is constructed on the fly in each call to `computeColor`.\n  - REFACTORED: The color wheel is precomputed on the host and copied to constant memory on the device, reducing redundant computation and improving performance.\n\n- **Coordinate Mapping:**  \n  - SOURCE:  \n    ```\n    float fx = (float)x / (float)half_size * range - range;\n    ```\n  - REFACTORED:  \n    ```\n    float fx = (float)x * cpu_scale - range;\n    ```\n    where `cpu_scale = range / half_size`.\n    This is mathematically equivalent.\n\n- **Kernel Launch Parameters:**  \n  - SOURCE: 16x16 blocks.\n  - REFACTORED: 32x8 blocks.\n    Both are valid; the REFACTORED CODE may achieve better occupancy.\n\n- **OpenMP Parallelism:**  \n  The REFACTORED CODE uses OpenMP for the host-side reference computation, which is an optimization and does not change functionality.\n\n- **CUDA Error Checking:**  \n  The REFACTORED CODE adds robust CUDA error checking, which is good practice.\n\n- **Kernel Timing:**  \n  - SOURCE: Uses `std::chrono` to time kernel execution.\n  - REFACTORED: Uses CUDA events, which is more accurate for GPU timing.\n\n### c. **Maximum Error**\n\n- **SOURCE:** Maximum error between host and device results: 1\n- **REFACTORED:** Maximum error between host and device results: 64\n\nThis is a significant difference. The expectation is that the device and host computations should match closely, with only minor differences due to floating-point rounding. An error of 1 is expected; an error of 64 is not.\n\n#### **Potential Source of Error**\n\nUpon inspection, both codes use the same color computation logic. However, the REFACTORED CODE uses `__constant__` memory for the color wheel and accesses it in device code, while the host uses the precomputed color wheel in RAM. If there is any difference in how the color wheel is constructed or accessed, or if there is a mismatch in coordinate scaling, this could cause larger errors.\n\nBut the color wheel initialization code is functionally identical, and the coordinate mapping is mathematically equivalent.\n\nHowever, the REFACTORED CODE uses `cpu_scale` for both the host and device, but passes `range` as the last argument to the kernel, which is used as `truerange` in the kernel. In the kernel, the computation is:\n\n```\nfloat fx = (float)x * range - truerange;\n...\ncomputeColor(fx / truerange, fy / truerange, ...)\n```\n\nBut in the host code, it's:\n\n```\nfloat fx = (float)x * cpu_scale - range;\n...\ncomputeColor(fx / truerange, fy / truerange, ...)\n```\n\nBut in the kernel, `range` is `cpu_scale` and `truerange` is `range` (which is actually 1.04 * truerange). This is a mismatch.\n\n#### **Parameter Passing Bug**\n\n- In the kernel launch:\n  ```\n  color<<<grids, blocks>>>(d_pix, size, half_size, cpu_scale, range);\n  ```\n  - `cpu_scale` is `range / half_size`\n  - `range` is `1.04 * truerange`\n\n- In the kernel:\n  ```\n  float fx = (float)x * range - truerange;\n  float fy = (float)y * range - truerange;\n  ...\n  computeColor(fx / truerange, fy / truerange, ...)\n  ```\n\nBut in the host, the equivalent is:\n  ```\n  float fx = (float)x * cpu_scale - range;\n  ...\n  computeColor(fx / truerange, ...)\n  ```\n\nSo, in the kernel, `range` is `cpu_scale`, and `truerange` is `range` (1.04 * truerange). This is a bug: the kernel is using the wrong scaling factors, leading to a mismatch in the computed colors.\n\nThis explains the higher maximum error (64 vs 1).\n\n---\n\n## 2. Printed Standard Output Equivalence\n\n- Both codes print:\n  - \"Start execution on a device\"\n  - \"Average kernel execution time : ... (ms)\"\n  - \"Maximum error between host and device results: ...\"\n\n- The formatting is nearly identical, except for a blank line in the REFACTORED CODE before the average kernel execution time, which is acceptable.\n\n- The content is similar, but the maximum error is much higher in the REFACTORED CODE, which is not expected.\n\n---\n\n## **Conclusion**\n\n- **Functional Equivalence:**  \n  The REFACTORED CODE does **not** preserve functional equivalence due to a bug in the parameter passing to the kernel, resulting in a much higher maximum error between host and device results.\n\n- **Printed Output:**  \n  The output is similar in format, but the content (maximum error) is not consistent with the intended purpose.\n\n---\n\n**Final Judgment:**  \n**INVALID**\n\n**Reason:** The REFACTORED CODE introduces a bug in the coordinate scaling passed to the kernel, resulting in a significant mismatch between host and device results (maximum error of 64 vs 1). This violates the requirement for functional equivalence and nearly equivalent output.",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "FAIL",
+      "tier3_verdict": "SKIP",
+      "final_verdict": "INVALID"
+    },
+    {
+      "code_version": 6,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs in detail:\n\n---\n\n## 1. **Functional Equivalence**\n\n### **Core Functionality**\n- **Purpose:** Both codes generate a color wheel image based on vector field encoding, using both CPU and GPU implementations, and compare their results for correctness.\n- **Inputs:** Both take three command-line arguments: `<range> <size> <repeat>`.\n- **Outputs:** Both print the average kernel execution time and the maximum error between host and device results.\n\n### **Key Differences in Implementation**\n- **Color Wheel Construction:**  \n  - **SOURCE:** Constructs the color wheel in every call to `computeColor` (inefficient, but functionally correct).\n  - **REFACTORED:** Constructs the color wheel once on the host, copies it to constant memory on the device, and uses it in both host and device code. This is a clear optimization and does not change functionality.\n\n- **Arithmetic Hoisting:**  \n  - **SOURCE:** Computes `fx`, `fy`, and normalization inside the kernel.\n  - **REFACTORED:** Precomputes scaling factors on the host and passes them as kernel arguments, reducing redundant computation. This is a performance optimization, not a functional change.\n\n- **OpenMP Parallelization:**  \n  - **REFACTORED:** Uses OpenMP to parallelize the CPU-side reference computation for large images. This does not affect correctness.\n\n- **LASSI-VERIFY Instrumentation:**  \n  - **REFACTORED:** Adds LASSI-VERIFY witness chain blocks for operational verification. These do not affect the core computation or output.\n\n- **Indexing and Types:**  \n  - **REFACTORED:** Uses `size_t` for indexing to avoid overflow and for correctness on large images. This is a best practice and does not change output for reasonable image sizes.\n\n- **Memory Management and Kernel Launch:**  \n  - Both codes allocate memory, launch the kernel(s), and compare results.\n\n### **Result Verification**\n- Both codes compare the CPU and GPU results using `memcmp`, and if there is a difference, print the maximum error.\n\n---\n\n## 2. **Standard Output Comparison**\n\n### **SOURCE OUTPUT**\n```\nStart execution on a device\nAverage kernel execution time : 0.058570 (ms)\nMaximum error between host and device results: 1\n```\n\n### **REFACTORED OUTPUT**\n```\nStart execution on a device\n\nAverage kernel execution time : 0.006280 (ms)\n\nMaximum error between host and device results: 1\n```\n\n#### **Analysis**\n- **Content:** All key lines are present: start message, average kernel time, and maximum error.\n- **Formatting:** The refactored code adds blank lines before and after the kernel time line. This is a minor formatting difference and does not affect the content or clarity.\n- **Numerical Values:** The kernel time is much lower in the refactored code, which is expected due to optimizations. The maximum error remains 1 in both, indicating functional equivalence.\n\n---\n\n## 3. **Conclusion**\n\n- **Functionality:** The refactored code preserves all intended functionality. The image generation, GPU computation, and result verification are equivalent.\n- **Output:** The printed output is nearly equivalent in layout and content. The only differences are minor formatting (extra blank lines) and improved kernel time (expected and acceptable).\n- **Instrumentation:** All LASSI-VERIFY blocks are present and unmodified.\n\n---\n\n**Final Verdict:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 7,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's carefully evaluate the REFACTORED CODE against the SOURCE CODE based on the two criteria:\n\n1. **Functional Equivalence**  \n2. **Nearly Equivalent Standard Output (layout and content)**\n\n---\n\n## 1. Functional Equivalence\n\n### Core Algorithm\n\n- **Color Wheel Construction**:  \n  - Both codes construct the color wheel identically, with the refactored code moving the color wheel to constant memory on the device for efficiency. The logic and values are unchanged.\n- **computeColor Function**:  \n  - The logic for converting (fx, fy) to a color is preserved. The refactored code uses the color wheel from constant memory on device and from a static array on host, but the computation is the same.\n- **Host Reference Computation**:  \n  - Both codes compute a reference image on the host using the same logic.\n- **Kernel**:  \n  - The kernel logic is preserved, with the only difference being the use of precomputed scale and inv_truerange for efficiency. The mapping from (x, y) to (fx, fy) is mathematically equivalent.\n- **Verification**:  \n  - Both codes compare the device result to the host reference and report the maximum error.\n\n### Improvements (not affecting correctness)\n\n- **CUDA Error Checking**:  \n  - The refactored code adds error checking for CUDA API calls and kernel launches, which does not affect functionality.\n- **CUDA Events for Timing**:  \n  - The refactored code uses CUDA events for more accurate kernel timing, but this does not affect the computation.\n- **OpenMP Parallelization**:  \n  - The host reference computation is parallelized with OpenMP for large images, but the logic is unchanged.\n- **Block/Thread Geometry**:  \n  - The refactored code uses a 32x8 block size for potentially better memory coalescing, but the coverage and mapping are equivalent.\n\n### LASSI-VERIFY Instrumentation\n\n- The REFACTORED CODE preserves all LASSI-VERIFY blocks exactly as required.\n\n---\n\n## 2. Standard Output Comparison\n\n### SOURCE CODE Output\n\n```\nStart execution on a device\nAverage kernel execution time : 0.058570 (ms)\nMaximum error between host and device results: 1\n```\n\n### REFACTORED CODE Output\n\n```\nStart execution on a device\n\nAverage kernel execution time : 0.006314 (ms)\n\nMaximum error between host and device results: 1\n```\n\n#### Differences:\n\n- The refactored code adds a blank line before and after the \"Average kernel execution time\" line. This is a minor formatting difference and does not omit any information.\n- The numerical value for kernel execution time is much lower in the refactored code, which is expected due to the optimizations (constant memory, better launch geometry, reduced host-device sync, etc.).\n- The \"Maximum error between host and device results: 1\" is preserved, indicating the device and host computations are still in close agreement (maximum error of 1, likely due to rounding).\n- The \"PASS\" message is not printed in the refactored code's output, but this is because the maximum error is 1, so the else branch is not taken, which matches the SOURCE CODE's behavior for this input.\n\n---\n\n## 3. Metrics\n\n- The code execution duration is much shorter in the refactored code (3.4s vs 42s), which is expected and desirable.\n\n---\n\n## Conclusion\n\n- **All core functionality is preserved.**\n- **All LASSI-VERIFY blocks are preserved verbatim.**\n- **Standard output is nearly equivalent, with only minor formatting changes and improved timing, which is consistent with the optimizations.**\n- **Maximum error is identical.**\n- **No information is omitted from the output.**\n\n**Therefore, the REFACTORED CODE is functionally equivalent and produces nearly equivalent standard output.**\n\n---\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 8,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs according to your criteria:\n\n---\n\n## 1. **Functional Equivalence**\n\n### **Key Functional Steps in Both Codes**\n\n- **Color Wheel Initialization:**  \n  - *Source*: Builds color wheel in every call to `computeColor` (on both host and device).\n  - *Refactored*: Builds color wheel once on host, copies to `__constant__` memory for device, and uses a static host copy for CPU-side computation.\n\n- **Host-Side Reference Image:**  \n  - Both codes generate a reference image on the host using the same logic, though the refactored code parallelizes this with OpenMP for large images.\n\n- **Device-Side Kernel:**  \n  - Both codes launch a CUDA kernel to compute the color-encoded image on the GPU.\n  - The kernel logic is equivalent, except the refactored code uses precomputed color wheel in constant memory for efficiency.\n\n- **Verification:**  \n  - Both codes compare the host and device results using `memcmp` and, if different, print the maximum error.\n\n- **Output:**  \n  - Both print \"Start execution on a device\", the average kernel execution time, and the maximum error (or \"PASS\" if no error).\n\n- **LASSI-VERIFY Instrumentation:**  \n  - The refactored code adds LASSI-VERIFY witness chain blocks, but these are non-intrusive and do not affect output or functional correctness.\n\n### **Differences and Their Impact**\n\n- **Color Wheel Construction:**  \n  - The refactored code is more efficient (avoids repeated construction), but the logic and values are the same.\n  - The use of `__constant__` memory for the device is a best practice for small, read-only lookup tables.\n\n- **Kernel Arguments:**  \n  - The refactored code passes `scale` and `inv_truerange` instead of `range` and `truerange`, but the math is equivalent.\n\n- **Host Reference Calculation:**  \n  - The refactored code parallelizes the host computation with OpenMP, but the logic is unchanged.\n\n- **Timing:**  \n  - The refactored code uses CUDA events for timing, which is more accurate for GPU kernel timing.\n\n- **LASSI-VERIFY Blocks:**  \n  - These do not affect the functional output or correctness.\n\n---\n\n## 2. **Standard Output Equivalence**\n\n### **Source Output**\n```\nStart execution on a device\nAverage kernel execution time : 0.058570 (ms)\nMaximum error between host and device results: 1\n```\n\n### **Refactored Output**\n```\nStart execution on a device\n\nAverage kernel execution time : 0.006308 (ms)\n\nMaximum error between host and device results: 1\n```\n\n#### **Analysis**\n- **Content:**  \n  - All key lines are present: start message, average kernel time, and maximum error.\n- **Formatting:**  \n  - The refactored code adds blank lines before and after the kernel time line. This is a minor formatting difference and does not omit any information.\n- **Numerical Values:**  \n  - The kernel time is much lower in the refactored code, which is expected due to optimizations (constant memory, better timing, etc.).\n  - The maximum error is identical (`1`), indicating the device and host results match to the same degree as before.\n\n---\n\n## 3. **Conclusion**\n\n- **Functionality:**  \n  - The refactored code preserves all intended functionality. The logic for color encoding, device computation, host reference, and verification is equivalent.\n  - The use of constant memory and OpenMP are best-practice optimizations that do not change the output.\n  - LASSI-VERIFY blocks are present as required.\n\n- **Output:**  \n  - The printed output is nearly equivalent. All key information is present, with only minor formatting differences (extra blank lines).\n  - The numerical difference in kernel time is expected and reasonable due to improved efficiency.\n\n---\n\n**Final Judgment:**  \nThe REFACTORED CODE is **functionally equivalent** to the SOURCE CODE and produces nearly equivalent standard output.\n\n---\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 9,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs step by step:\n\n---\n\n## 1. **Functional Equivalence**\n\n### **a. Core Algorithm**\n- **Purpose:** Both codes generate a color-encoded image of flow vectors using a color wheel, both on host and device, and compare the results.\n- **Host-side:** Both codes compute the reference image on the host using the same logic.\n- **Device-side:** Both codes launch a CUDA kernel to compute the image on the device.\n- **Verification:** Both codes compare the host and device results using `memcmp` and report the maximum error if any.\n\n### **b. Color Wheel Construction**\n- **SOURCE CODE:** Constructs the color wheel inside `computeColor` on every call (inefficient).\n- **REFACTORED CODE:** Constructs the color wheel once on the host (`initColorWheelHost`), copies it to constant memory (`d_colorwheel`), and uses it in both host and device code. This is a clear optimization and does not change the output.\n\n### **c. Kernel Launch and Parameters**\n- **SOURCE CODE:** Passes `range` and `truerange` to the kernel, computes `fx`/`fy` as:\n  ```\n  fx = (float)x / (float)half_size * range - range;\n  fy = (float)y / (float)half_size * range - range;\n  ```\n- **REFACTORED CODE:** Passes `scale` and `inv_truerange`, computes:\n  ```\n  fx = (float)x * scale - (float)half_size * scale;\n  fy = (float)y * scale - (float)half_size * scale;\n  ```\n  This is mathematically equivalent:\n  - In SOURCE: `fx = (x/half_size)*range - range = range*(x/half_size - 1)`\n  - In REFACTORED: `fx = x*scale - half_size*scale = scale*(x - half_size) = (range/half_size)*(x - half_size) = range*(x/half_size - 1)`\n  - So, the mapping is identical.\n\n### **d. Output Verification**\n- Both codes use `memcmp` and, if a mismatch is found, compute and print the maximum error.\n\n### **e. LASSI-VERIFY Instrumentation**\n- The REFACTORED CODE preserves all LASSI-VERIFY blocks exactly as required.\n\n### **f. Parallelism**\n- The REFACTORED CODE adds OpenMP parallelization for the host-side reference computation, which is a performance improvement but does not affect correctness.\n\n---\n\n## 2. **Standard Output Equivalence**\n\n### **a. Output Content**\n- **SOURCE CODE:**\n  ```\n  Start execution on a device\n  Average kernel execution time : 0.058570 (ms)\n  Maximum error between host and device results: 1\n  ```\n- **REFACTORED CODE:**\n  ```\n  Start execution on a device\n\n  Average kernel execution time : 0.006261 (ms)\n\n  Maximum error between host and device results: 1\n  ```\n\n### **b. Output Layout**\n- The REFACTORED CODE adds an extra blank line before and after the kernel timing line, but all key details are present and in the same order:\n  - \"Start execution on a device\"\n  - \"Average kernel execution time : ...\" (value is much lower, which is expected due to better timing and optimizations)\n  - \"Maximum error between host and device results: 1\"\n\n### **c. Numerical Differences**\n- The kernel execution time is much lower in the REFACTORED CODE, which is expected due to:\n  - Use of CUDA events for more accurate timing (excluding host overhead)\n  - Use of constant memory for the color wheel\n  - Potentially better memory access patterns\n- The maximum error remains 1, which matches the SOURCE CODE.\n\n### **d. Acceptable Formatting Differences**\n- The extra blank lines are minor and do not omit any information.\n\n---\n\n## 3. **Conclusion**\n\n### **a. Functionality**\n- The REFACTORED CODE preserves all intended functionality:\n  - Host and device computations are mathematically equivalent.\n  - Output verification is identical.\n  - All LASSI-VERIFY blocks are preserved verbatim.\n\n### **b. Output**\n- The printed output is nearly equivalent in layout and content.\n- Numerical differences are expected and justified by improved efficiency.\n- Formatting differences are minor and acceptable.\n\n---\n\n**Final Judgment:**  \n**VALID** \u2014 The REFACTORED CODE is functionally equivalent to the SOURCE CODE and produces nearly equivalent standard output.",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 10,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's break down the evaluation into the two required axes: **(1) functional equivalence** and **(2) standard output equivalence**.\n\n---\n\n## 1. Functional Equivalence\n\n### Core Functionality\n\n- **Purpose**: Both codes generate a color-encoded image (in host and device memory) using a color wheel mapping, then compare the device and host results for correctness.\n- **Host-side computation**: Both codes compute the reference image on the host using the same logic (with the refactored code optionally parallelizing with OpenMP).\n- **Device-side computation**: Both codes launch a CUDA kernel to compute the image on the device, using the same color wheel mapping and coordinate logic.\n- **Verification**: Both codes compare the host and device results using `memcmp`, and print the maximum error if any mismatch occurs.\n\n### Refactoring Changes\n\n- **Color wheel**: The refactored code precomputes the color wheel on the host and copies it to constant memory on the device, improving efficiency but not changing the logic.\n- **Kernel launch configuration**: The refactored code uses a 32x8 block size instead of 16x16, which may improve memory coalescing but does not affect correctness.\n- **Indexing**: The refactored code computes row base and uses size_t for indices, which is more robust for large images but functionally equivalent.\n- **Host-side parallelism**: The refactored code uses OpenMP for the host-side reference computation, which is optional and does not affect correctness.\n- **Timing**: The refactored code uses CUDA events for timing, which is more accurate for GPU kernel timing but does not affect computation.\n- **LASSI-VERIFY blocks**: The refactored code includes all LASSI-VERIFY blocks verbatim, as required.\n\n### Output Comparison\n\n- **Maximum error**: Both codes report a maximum error of 1 between host and device results, which is expected due to floating-point rounding differences and is acceptable.\n- **PASS/FAIL logic**: Both codes print \"PASS\" if the results match, or the maximum error otherwise.\n\n### Conclusion on Functionality\n\n**The refactored code preserves all intended functionality of the source code.**\n\n---\n\n## 2. Standard Output Equivalence\n\n### Output Content\n\n- **Start message**: Both codes print \"Start execution on a device\".\n- **Kernel timing**: Both codes print \"Average kernel execution time : ...\" with a floating-point value in milliseconds.\n- **Verification**: Both codes print \"Maximum error between host and device results: 1\".\n\n### Output Formatting\n\n- **Whitespace**: The refactored code introduces extra blank lines before/after the timing and verification output. This is a minor formatting difference and does not omit any information.\n- **Numerical values**: The kernel execution time is much lower in the refactored code (0.006323 ms vs 0.058570 ms), which is expected due to optimizations and improved timing methodology.\n- **PASS/FAIL**: Both codes print the same verification message.\n\n### Layout\n\n- The order and content of the output messages are preserved, with only minor differences in whitespace and the expected difference in kernel timing.\n\n### Conclusion on Output\n\n**The refactored code produces nearly equivalent standard output, with all key details and layout preserved. Minor whitespace and timing differences are acceptable and expected.**\n\n---\n\n## Final Verdict\n\n**Reasoning**:  \n- The refactored code preserves all original functionality, including the color mapping, kernel logic, host/device verification, and LASSI-VERIFY instrumentation.\n- The standard output is nearly equivalent, with all key messages and layout preserved, and only minor, acceptable formatting and timing differences.\n\n**Conclusion**:  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 11,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs step by step.\n\n---\n\n### 1. **Functionality Comparison**\n\n#### **a. Core Algorithm**\n\n- **SOURCE CODE**:  \n  - Builds a color wheel on the fly in `computeColor` (on both host and device).\n  - Host-side reference image is computed serially.\n  - Device kernel is launched with 16x16 blocks.\n  - Device kernel builds the color wheel in registers for every pixel.\n  - Verification: compares host and device results, prints max error.\n\n- **REFACTORED CODE**:  \n  - Color wheel is precomputed once on the host and copied to constant memory on the device.\n  - Host-side reference image is computed, but now with OpenMP parallelization for speed.\n  - Device kernel is launched with 32x8 blocks (more efficient for row-major memory).\n  - Device kernel reads the color wheel from constant memory (much more efficient).\n  - Verification: identical logic, compares host and device results, prints max error.\n  - Adds LASSI-VERIFY witness chain blocks (which are required to be preserved and do not affect functional output).\n\n#### **b. Output and Verification**\n\n- Both codes:\n  - Print \"Start execution on a device\".\n  - Print average kernel execution time.\n  - Print \"Maximum error between host and device results: 1\" (if there is a mismatch).\n  - Otherwise, print \"PASS\".\n\n- Both codes produce a maximum error of 1, which is within expected floating-point rounding differences.\n\n#### **c. Differences in Implementation**\n\n- The refactored code uses constant memory for the color wheel, which is a best practice for small lookup tables accessed by all threads.\n- The refactored code parallelizes the host-side reference computation with OpenMP, which is a valid optimization.\n- The refactored code uses more efficient kernel launch geometry (32x8 blocks).\n- The refactored code uses CUDA events for timing, which is more accurate for kernel timing than host-side wall clock.\n- The refactored code includes LASSI-VERIFY witness chain blocks, which do not affect the output or functional correctness.\n\n---\n\n### 2. **Standard Output Comparison**\n\n#### **a. Output Content**\n\n- **SOURCE CODE:**\n  ```\n  Start execution on a device\n  Average kernel execution time : 0.058570 (ms)\n  Maximum error between host and device results: 1\n  ```\n\n- **REFACTORED CODE:**\n  ```\n  Start execution on a device\n\n  Average kernel execution time : 0.006395 (ms)\n\n  Maximum error between host and device results: 1\n  ```\n\n#### **b. Output Layout**\n\n- The refactored code introduces extra blank lines between the output lines, but all key details are present:\n  - The \"Start execution on a device\" message.\n  - The average kernel execution time (with a much lower value, as expected due to optimizations).\n  - The maximum error message, with the same value.\n\n- The formatting difference (extra blank lines) is minor and does not affect the presence or clarity of the output.\n\n#### **c. Output Values**\n\n- The kernel execution time is much lower in the refactored code, which is expected and reasonable given the optimizations.\n- The maximum error is identical.\n- The output is functionally equivalent and nearly identical in content.\n\n---\n\n### 3. **Metrics**\n\n- The refactored code is much faster (3.4s vs 42s), which is expected and desirable.\n\n---\n\n### 4. **Conclusion**\n\n- **Functionality**: The refactored code preserves all intended functionality of the source code. The algorithm, verification, and output logic are unchanged except for optimizations that do not affect correctness.\n- **Standard Output**: The refactored code produces nearly equivalent standard output, with only minor formatting differences (extra blank lines) and improved kernel timing, which is expected and consistent with the code's purpose.\n- **Numerical Differences**: The maximum error is the same, and the output is consistent with the original intent.\n\n---\n\n**Final Judgment:**\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 12,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze both the SOURCE CODE and the REFACTORED CODE for functional equivalence and output similarity.\n\n---\n\n### 1. **Functional Equivalence**\n\n#### **Core Functionality**\n- **Purpose:** Both codes generate a color-encoded flow vector image, compute it on both host and device, and compare the results for correctness.\n- **Host-side computation:** Both codes compute the reference image on the CPU.\n- **Device-side computation:** Both codes launch a CUDA kernel to compute the image on the GPU.\n- **Comparison:** Both codes compare the host and device results using `memcmp` and print the maximum error if any.\n\n#### **Refactored Code Changes**\n- **Color Wheel Storage:** The refactored code moves the color wheel to constant memory (`__constant__ uchar d_colorwheel[MAXCOLS][3]`) and copies it from host to device. This is a standard optimization for lookup tables in CUDA.\n- **Kernel Launch Geometry:** The kernel launch configuration is changed from 16x16 blocks to 32x8 blocks, which can improve memory coalescing and warp utilization.\n- **Host-side Parallelism:** The refactored code uses OpenMP to parallelize the host-side image computation, improving CPU utilization.\n- **Kernel Arguments:** The refactored code passes `scale` and `inv_truerange` instead of `range` and `truerange`, but the math is equivalent.\n- **Event Timing:** The refactored code uses CUDA events for timing, which is more accurate for GPU kernel timing than `std::chrono` on the host.\n- **LASSI-VERIFY Instrumentation:** The refactored code adds LASSI-VERIFY witness chain blocks, but these do not affect the core computation or output.\n\n#### **Algorithmic Equivalence**\n- The core algorithm for color computation (`computeColor`) is preserved, with only the color wheel lookup source changed (host vs. device constant memory).\n- The logic for skipping the coordinate axes (`if (x == half_size || y == half_size)`) is preserved.\n- The output buffer indexing and pixel assignment are equivalent.\n\n#### **Output Verification**\n- Both codes compare the host and device results and print the maximum error.\n- In both outputs, the maximum error is `1`, which is within the expected tolerance for floating-point computations.\n\n---\n\n### 2. **Standard Output Equivalence**\n\n#### **SOURCE CODE Output**\n```\nStart execution on a device\nAverage kernel execution time : 0.058570 (ms)\nMaximum error between host and device results: 1\n```\n\n#### **REFACTORED CODE Output**\n```\nStart execution on a device\n\nAverage kernel execution time : 0.006305 (ms)\n\nMaximum error between host and device results: 1\n```\n\n#### **Comparison**\n- **Content:** All key lines are present: start message, average kernel time, and maximum error.\n- **Layout:** The refactored code adds an extra blank line between output sections, which is a minor formatting difference and acceptable per the instructions.\n- **Numerical Values:** The kernel execution time is much lower in the refactored code, which is expected due to optimizations (constant memory, better launch geometry, OpenMP on host). The maximum error remains `1`, matching the source.\n- **PASS/FAIL:** Both codes print the maximum error, and both would print \"PASS\" if there were no error. The output is functionally equivalent.\n\n---\n\n### 3. **Metrics**\n\n- **Execution Duration:** The refactored code is much faster (3.36s vs. 42.16s), which is consistent with the optimizations applied.\n\n---\n\n### 4. **Conclusion**\n\n- **Functionality:** The refactored code preserves all intended functionality of the source code.\n- **Output:** The printed output is nearly equivalent in layout and content, with only minor, acceptable formatting differences.\n- **Numerical Results:** The maximum error is identical and within tolerance.\n\n---\n\n**Final Verdict:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 13,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze both the SOURCE CODE and the REFACTORED CODE for functional equivalence and output similarity.\n\n---\n\n## 1. **Functional Equivalence**\n\n### **Core Algorithm**\n\n- **Purpose:** Both codes generate a color-encoded image of flow vectors, using a color wheel, and compare CPU and GPU results for correctness.\n- **Host-side (CPU) computation:** Both codes generate a reference image on the host using the same color encoding logic.\n- **Device-side (GPU) computation:** Both codes launch a CUDA kernel to compute the same image on the GPU.\n- **Verification:** Both codes compare the host and device results byte-for-byte and report the maximum error if any.\n\n### **Key Differences and Their Impact**\n\n#### **a. Color Wheel Construction**\n- **SOURCE:** Color wheel is constructed inside `computeColor()` on every call (inefficient, but functionally correct).\n- **REFACTORED:** Color wheel is constructed once on the host, copied to constant memory on the device, and used from there.\n    - **Impact:** This is a performance optimization; the color wheel values are identical, so functionality is preserved.\n\n#### **b. Kernel Launch Parameters**\n- **SOURCE:** Uses 16x16 blocks.\n- **REFACTORED:** Uses 32x8 blocks for better memory coalescing.\n    - **Impact:** This only affects performance, not output.\n\n#### **c. Floating Point Calculations**\n- **SOURCE:** \n    ```cpp\n    float fx = (float)x / (float)half_size * range - range;\n    ```\n- **REFACTORED:** \n    ```cpp\n    float scale = range / (float)half_size;\n    float fx = (float)x * scale - range;\n    ```\n    - **Impact:** These are mathematically equivalent.\n\n#### **d. OpenMP Parallelization**\n- **REFACTORED:** Uses OpenMP to parallelize the host-side reference image computation.\n    - **Impact:** Only improves CPU-side performance; does not affect output.\n\n#### **e. LASSI-VERIFY Instrumentation**\n- **REFACTORED:** Contains LASSI-VERIFY witness chain blocks for kernel execution verification.\n    - **Impact:** These do not affect the core algorithm or output.\n\n#### **f. Kernel Timing**\n- **SOURCE:** Uses `std::chrono` for timing.\n- **REFACTORED:** Uses CUDA events for more accurate GPU timing.\n    - **Impact:** Only affects the reported timing, not the computation.\n\n#### **g. Memory Handling**\n- Both codes allocate and free memory similarly.\n\n#### **h. Output Verification**\n- Both codes use `memcmp` to compare the host and device results and print the maximum error if any.\n\n---\n\n## 2. **Standard Output Comparison**\n\n### **SOURCE OUTPUT**\n```\nStart execution on a device\nAverage kernel execution time : 0.058570 (ms)\nMaximum error between host and device results: 1\n```\n\n### **REFACTORED OUTPUT**\n```\nStart execution on a device\n\nAverage kernel execution time : 0.006367 (ms)\n\nMaximum error between host and device results: 1\n```\n\n#### **Analysis**\n- **Content:** Both outputs contain the same three lines of information: start message, average kernel execution time, and maximum error.\n- **Formatting:** The REFACTORED output has extra blank lines, but all key details are present.\n- **Numerical Values:** The kernel execution time is much lower in the REFACTORED code, which is expected due to optimizations. The maximum error is identical (`1`), indicating functional equivalence.\n\n---\n\n## 3. **Conclusion**\n\n- **Functionality:** The REFACTORED CODE preserves all intended functionality of the SOURCE CODE. All algorithmic steps, data flow, and verification logic are present and correct.\n- **Output:** The printed output is nearly equivalent, with only minor formatting differences and improved timing (which is expected and acceptable).\n\n**Therefore, the REFACTORED CODE is:**\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    }
+  ],
+  "tier3_enabled": true,
+  "tier3_tolerance": 1e-05,
+  "tier3_contract": {
+    "relations": [
+      {
+        "name": "truerange_sensitivity",
+        "type": "SENSITIVITY",
+        "description": "The output image must change when the normalization parameter truerange is perturbed, because computeColor receives fx/truerange and fy/truerange and therefore hue/saturation depend on this magnitude normalization.",
+        "factor": null,
+        "input_variables": [
+          "truerange"
+        ],
+        "observation_points": [
+          "final_gpu_image"
+        ],
+        "expected_relationship": "output must differ from original_output beyond tolerance for source-active perturbations of truerange",
+        "tolerance": 1e-05,
+        "cost": "cheap",
+        "source_status": "PASS",
+        "perturbations": [
+          {
+            "id": "p_small",
+            "spec": "A MINIMAL perturbation: the smallest change that could plausibly produce a measurable kernel response \u2014 e.g. flip the least-significant bit of one byte, or add 1 to one element of the chosen input array. Prefer a single-bit or single-element change so the response is attributable to that input dimension."
+          },
+          {
+            "id": "p_outlier",
+            "spec": "A LARGE OUTLIER perturbation: set ONE element of the chosen input array to a value FAR OUTSIDE the observed range of the sampled input \u2014 e.g. well beyond the current min/max of that array, or several orders of magnitude larger in magnitude. This guarantees a response from rank / threshold / argmax / comparison-based kernels where a minimal bump may not cross a decision boundary. Express it GENERICALLY in terms of the input's own observed range (scan the array for its min/max first, then push one element past it) \u2014 do NOT hard-code a value specific to any particular kernel. IMPORTANT: 'far outside the observed range' means far outside the range actually seen in THIS array \u2014 not the full numeric range of the storage type. If the code elsewhere reveals a hard domain constraint on this input (e.g. a fixed-size lookup/histogram table indexed directly by the value, or an existing invariant-assertion checking the value's range), the outlier must stay within that declared domain \u2014 push it toward the domain's boundary rather than past it, so it remains a value the kernel is actually designed to process."
+          }
+        ],
+        "canonical_transform": {
+          "p_small": "  {\n      uint32_t mt_bits;\n      memcpy(&mt_bits, &mt_truerange, sizeof(mt_bits));\n      mt_bits ^= 0x01u;\n      memcpy(&mt_truerange, &mt_bits, sizeof(mt_truerange));\n  }",
+          "p_outlier": "  float mt_truerange_min = truerange;\n  float mt_truerange_max = truerange;\n  float mt_truerange_span = mt_truerange_max - mt_truerange_min;\n  float mt_truerange_perturbed = truerange;\n  if (std::isfinite(mt_truerange_span) && mt_truerange_span > 0.0f) {\n      mt_truerange_perturbed = mt_truerange_max + 10.0f * mt_truerange_span;\n  } else {\n      mt_truerange_perturbed = mt_truerange_max * 1000.0f;\n      if (!(std::isfinite(mt_truerange_perturbed)) || mt_truerange_perturbed <= 0.0f || mt_truerange_perturbed == truerange) {\n          mt_truerange_perturbed = mt_truerange_max + ((fabsf(mt_truerange_max) > 1.0f) ? fabsf(mt_truerange_max) : 1.0f) * 1000.0f;\n      }\n  }\n  if (!(std::isfinite(mt_truerange_perturbed)) || mt_truerange_perturbed <= 0.0f || mt_truerange_perturbed == truerange) {\n      mt_truerange_perturbed = truerange + ((fabsf(truerange) > 1.0f) ? fabsf(truerange) : 1.0f);\n  }"
+        },
+        "canonical_target_index": {},
+        "active_perturbations": [
+          "p_small",
+          "p_outlier"
+        ]
+      }
+    ]
+  },
+  "tier3_active_relations": [
+    "truerange_sensitivity"
+  ],
+  "tier3_results": [
+    {
+      "code_version": 3,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "truerange_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 4,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "truerange_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 6,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "truerange_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 7,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "truerange_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 8,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "truerange_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 9,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "truerange_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 10,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "truerange_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 11,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "truerange_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 12,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "truerange_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 13,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "truerange_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    }
+  ],
+  "tier3_pass_count": 10,
+  "verify_zeroshot": true,
+  "zeroshot_tier1_verdict": "INSTRUMENT_ERROR",
+  "zeroshot_tier2_verdict": "SKIP",
+  "zeroshot_tier3_verdict": "SKIP",
+  "zeroshot_empirical_verdict": "FAIL",
+  "witness_chain_status": "applied_decision_tree_case_1",
+  "source_verify_consistency_verdict": "PASS",
+  "source_verify_consistency_mismatches": [],
+  "source_verify_consistency_run2_status": "0",
+  "tier2_per_block_tolerance": {
+    "final_gpu_image": {
+      "type": "unsigned char",
+      "max_magnitude": 255.0,
+      "buffer_size": 196608,
+      "N_safety_factor": 0,
+      "atol": 0.0,
+      "rtol": 0.0,
+      "tolerance_source": "default_exact_integer"
+    },
+    "final_cpu_reference_image": {
+      "type": "unsigned char",
+      "max_magnitude": 255.0,
+      "buffer_size": 196608,
+      "N_safety_factor": 0,
+      "atol": 0.0,
+      "rtol": 0.0,
+      "tolerance_source": "default_exact_integer"
+    }
+  },
+  "tier2_tolerance_atol_max": 0.0,
+  "tier2_tolerance_rtol_max": 0.0,
+  "tolerance_safety_factor": null,
+  "zeroshot_tier1_diagnostic": {},
+  "zeroshot_tier2_diagnostic": {},
+  "zeroshot_tier3_diagnostic": {},
+  "zeroshot_tier3_results": []
+}

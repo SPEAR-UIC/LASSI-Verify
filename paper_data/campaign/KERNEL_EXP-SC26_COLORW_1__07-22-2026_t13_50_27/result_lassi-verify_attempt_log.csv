@@ -1,0 +1,3259 @@
+app_name,trial_number,code_block_index,attempt_number,is_final_attempt,attempt_id,generation_type,self_correction_trigger,llm_temperature,compile_status,execute_status,runtime_s,energy_J,ave_power_W,tier1_verdict,tier1_instrumented_labels,tier1_assertions_total,tier1_assertions_passed,tier1_assertions_failed,tier1_sentinel_present,tier1_failed_labels,tier2_verdict,tier2_instrumented_labels,tier2_blocks_total,tier2_blocks_matched,tier2_blocks_failed,tier2_failed_labels,tier2_max_relative_error,tier3_verdict,tier3_tested_relation_names,tier3_relations_tested,tier3_relations_passed,tier3_relations_failed,tier3_failed_relation,tier3_failed_type,judge_baseline_verdict,judge_response_text,final_verdict,override_applied,is_best_code
+colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,1,2,1,True,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1_T01_cb2_a1,zeroshot,,0.2,success,success,1.6799225807189941,0.0,0,INSTRUMENT_ERROR,,0,0,0,False,,SKIP,,0,0,0,,,SKIP,,0,0,0,,,VALID,"Let's analyze the two codes and their outputs step by step:
+
+---
+
+## 1. **Functionality Comparison**
+
+### **a. Color Wheel Construction**
+- **SOURCE CODE:** Builds the color wheel in every call to `computeColor` (on both host and device).
+- **REFACTORED CODE:** Builds the color wheel once on the host, copies it to constant device memory, and uses it in both host and device code.
+- **Assessment:** This is a performance improvement. The color wheel is constant and does not depend on pixel coordinates, so this is functionally equivalent.
+
+### **b. Host Reference Calculation**
+- Both codes compute a reference image on the host, using the same logic for pixel coordinates and color computation.
+- **Assessment:** The logic is preserved, only the color wheel construction is optimized.
+
+### **c. Device Kernel**
+- **SOURCE CODE:** The kernel reconstructs the color wheel for every pixel (inefficient), but otherwise computes the same color for each pixel as the host.
+- **REFACTORED CODE:** The kernel uses the color wheel in constant memory, which is more efficient and avoids redundant computation.
+- **Assessment:** The logic for pixel coordinate mapping and color computation is preserved.
+
+### **d. Axis Handling**
+- Both codes skip pixels where `x == half_size` or `y == half_size` (axes are black).
+- **Assessment:** This is preserved.
+
+### **e. Output Verification**
+- Both codes compare the host and device results, and print the maximum error if there is a mismatch.
+- **Assessment:** This is preserved.
+
+### **f. Error Handling**
+- The refactored code adds more robust error handling (e.g., CUDA error checks, argument validation, memory allocation checks).
+- **Assessment:** This is an improvement and does not alter functionality.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **a. Output Content**
+- Both codes print:
+  - ""Start execution on a device""
+  - ""Average kernel execution time : ..."" (with a floating-point value in ms)
+  - ""Maximum error between host and device results: 1"" (since both have a max error of 1)
+- Both codes print ""PASS"" if the results match exactly, or the max error otherwise.
+
+### **b. Output Formatting**
+- The only difference is that the refactored code prints ""PASS\n"" (no extra space), while the source code prints `printf(""%s\n"", ""PASS"");`. This is a negligible formatting difference.
+- The kernel execution time is much lower in the refactored code (expected due to the optimizations).
+
+### **c. Numerical Output**
+- The kernel execution time is much lower in the refactored code, which is expected and acceptable as per the instructions.
+- The maximum error is 1 in both cases.
+
+---
+
+## 3. **Other Observations**
+
+- The refactored code uses a different block/grid configuration (`blocks(32,8)` vs. `blocks(16,16)`), but this does not affect correctness.
+- The refactored code uses `cudaMemcpyToSymbol` to copy the color wheel to constant memory, which is a valid and efficient CUDA practice.
+- The refactored code uses `inv_truerange` to avoid division in the kernel, which is a standard optimization.
+
+---
+
+## 4. **Conclusion**
+
+- **Functionality:** The refactored code preserves all intended functionality of the source code.
+- **Standard Output:** The refactored code produces nearly equivalent standard output, with only minor formatting and expected numerical differences (kernel time), and the same maximum error.
+
+---
+
+**Final verdict:**
+
+**VALID**
+
+The refactored code is functionally equivalent and produces nearly identical standard output to the source code.",INVALID,none,False
+colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,1,3,1,True,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1_T01_cb3_a1,lassi_fresh,,0.2,success,success,3.375555992126465,0.0,0,PASS,"entry_args_and_params_valid,derived_dimensions_valid,host_buffers_and_image_size_valid,cpu_reference_buffer_zero_initialized,pre_h2d_device_pointer_and_size_valid,gpu_output_buffer_valid_post_copy,gpu_output_axes_black_post_copy,final_verification_state_valid",8,8,0,True,,PASS,"final_gpu_image,final_cpu_reference_image,witness_chain_state",3,3,0,,0.0,PASS,truerange_sensitivity,1,1,0,,,VALID,"Let's evaluate the REFACTORED CODE against the SOURCE CODE for both (1) functional equivalence and (2) nearly equivalent standard output.
+
+---
+
+### 1. FUNCTIONAL EQUIVALENCE
+
+#### a. Core Algorithm and Output
+
+- **Purpose**: Both codes generate a color-encoded image of flow vectors, using a color wheel mapping, on both CPU and GPU, and compare results.
+- **Algorithm**: The main computation is the same: for each pixel (except axes), compute a color based on normalized coordinates and a color wheel, and write to an output buffer.
+- **Verification**: Both codes compare the CPU and GPU results with `memcmp`, reporting the maximum error if any.
+
+#### b. Refactoring Changes
+
+- **Color Wheel Construction**:
+  - *SOURCE CODE*: Rebuilds the color wheel inside every call to `computeColor` (per-pixel, both CPU and GPU).
+  - *REFACTORED CODE*: Builds the color wheel once on the host, copies it to constant memory on the device, and reuses it in all `computeColor` calls.
+  - *Effect*: This is a pure optimization; it does not change the output, only improves efficiency by removing redundant work.
+
+- **LASSI-VERIFY Instrumentation**:
+  - The REFACTORED CODE adds LASSI-VERIFY witness chain blocks, but these do not affect the main computation or output—they are for verification and instrumentation only.
+
+- **Kernel Launch and Memory Management**:
+  - Both codes allocate device memory, launch the kernel the same number of times, and copy results back for comparison.
+  - The REFACTORED CODE adds a `cudaMemcpyToSymbol` to copy the color wheel to device constant memory, which is correct and necessary for the new approach.
+
+#### c. Output Comparison
+
+- **Maximum Error**: Both codes report `Maximum error between host and device results: 1`, indicating that the GPU and CPU results are nearly identical (likely due to floating-point rounding differences, which is expected and acceptable).
+- **PASS/FAIL**: Both codes would print ""PASS"" if there is no error, or the maximum error otherwise.
+
+#### d. Side Effects
+
+- No side effects or changes to the output logic are introduced by the refactoring.
+
+---
+
+### 2. STANDARD OUTPUT EQUIVALENCE
+
+#### a. Output Content
+
+- **SOURCE CODE**:
+  ```
+  Start execution on a device
+  Average kernel execution time : 0.058570 (ms)
+  Maximum error between host and device results: 1
+  ```
+
+- **REFACTORED CODE**:
+  ```
+  Start execution on a device
+
+  Average kernel execution time : 0.006397 (ms)
+
+  Maximum error between host and device results: 1
+  ```
+
+#### b. Output Layout
+
+- The REFACTORED CODE adds extra blank lines before and after the kernel timing output and before the maximum error line.
+- The content and key details (""Start execution on a device"", ""Average kernel execution time"", ""Maximum error between host and device results"") are all present and in the same order.
+- The kernel execution time is much lower in the REFACTORED CODE, which is expected due to the optimization (removing redundant color wheel construction).
+
+#### c. Acceptable Differences
+
+- Minor formatting differences (extra blank lines) are acceptable as per the instructions.
+- The lower execution time is consistent with improved efficiency and is reasonable.
+
+---
+
+### 3. METRICS
+
+- The REFACTORED CODE is much faster (3.4s vs 42s), which is expected and desirable.
+
+---
+
+### 4. CONCLUSION
+
+- **Functionality**: The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.
+- **Output**: The printed output is nearly equivalent in content and layout, with only minor, acceptable formatting differences and a justifiably improved timing metric.
+
+**Final verdict:**
+
+VALID",VALID,none,False
+colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,1,4,1,True,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1_T01_cb4_a1,lassi_fresh,,0.2,success,success,3.354053020477295,0.0,0,PASS,"entry_args_and_params_valid,derived_dimensions_valid,host_buffers_and_image_size_valid,cpu_reference_buffer_zero_initialized,pre_h2d_device_pointer_and_size_valid,gpu_output_buffer_valid_post_copy,gpu_output_axes_black_post_copy,final_verification_state_valid",8,8,0,True,,PASS,"final_gpu_image,final_cpu_reference_image,witness_chain_state",3,3,0,,0.0,PASS,truerange_sensitivity,1,1,0,,,VALID,"Let's analyze the two codes and their outputs in detail:
+
+---
+
+## 1. FUNCTIONALITY
+
+### **SOURCE CODE**
+- Builds a color wheel in every call to `computeColor` (per-pixel, both CPU and GPU).
+- CPU reference image is generated serially.
+- GPU kernel is launched for `repeat` iterations, and the result is compared to the CPU reference.
+- Reports the maximum error between CPU and GPU results.
+- Prints ""PASS"" if all pixels match exactly.
+
+### **REFACTORED CODE**
+- **Color wheel is precomputed once** on the host and copied to constant memory on the device. Both CPU and GPU use this precomputed wheel.
+- **CPU reference generation is parallelized** across rows with OpenMP (if available).
+- **Division replaced with multiplication** for coordinate normalization (minor efficiency improvement).
+- **LASSI-VERIFY witness chain blocks** are present and preserved exactly as required.
+- The rest of the logic (kernel launch, result comparison, error reporting) is unchanged in intent and structure.
+
+---
+
+## 2. STANDARD OUTPUT
+
+### **SOURCE CODE**
+```
+Start execution on a device
+Average kernel execution time : 0.058570 (ms)
+Maximum error between host and device results: 1
+```
+
+### **REFACTORED CODE**
+```
+Start execution on a device
+
+Average kernel execution time : 0.006348 (ms)
+
+Maximum error between host and device results: 1
+```
+
+#### **Comparison**
+- The output lines are the same in content and order.
+- The only differences are:
+  - The kernel execution time is much lower in the refactored code (expected, due to optimizations).
+  - There is an extra blank line before ""Average kernel execution time"" and before ""Maximum error..."" in the refactored code. This is a minor formatting difference and does not affect the information content.
+- The maximum error is identical (`1`), indicating the GPU and CPU results are still nearly identical.
+
+---
+
+## 3. METRICS
+
+- **Execution time** is much lower in the refactored code (from ~42s to ~3.3s), which is expected due to parallelization and avoiding redundant work.
+
+---
+
+## 4. FUNCTIONAL EQUIVALENCE
+
+- **All functional steps are preserved:**
+  - The color wheel is built identically (just once, not per-pixel).
+  - The CPU and GPU both use the same color wheel and normalization logic.
+  - The kernel is launched the same number of times.
+  - The output is compared in the same way.
+  - The maximum error is reported and is the same.
+  - The LASSI-VERIFY blocks are present and unmodified.
+- **No changes to the algorithm or output semantics.**
+- **Any numerical differences are within the allowed tolerance (max error = 1).**
+- **All required output lines and information are present.**
+
+---
+
+## 5. CONCLUSION
+
+- **The refactored code preserves all intended functionality of the source code.**
+- **The printed standard output is nearly equivalent, with only minor formatting differences and a much improved kernel execution time (which is allowed and expected).**
+- **All LASSI-VERIFY instrumentation is preserved exactly.**
+
+---
+
+**Final verdict:**
+
+**VALID**",VALID,none,False
+colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,1,5,1,False,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1_T01_cb5_a1,lassi_fresh,,0.2,success,success,3.3908679485321045,0.0,0,PASS,"entry_args_and_params_valid,derived_dimensions_valid,host_buffers_and_image_size_valid,cpu_reference_buffer_zero_initialized,pre_h2d_device_pointer_and_size_valid,gpu_output_buffer_valid_post_copy,gpu_output_axes_black_post_copy,final_verification_state_valid",8,8,0,True,,FAIL,"final_gpu_image,final_cpu_reference_image,witness_chain_state",3,2,1,final_gpu_image,,SKIP,,0,0,0,,,INVALID,"Let's break down the comparison step by step:
+
+---
+
+## 1. **Functionality Comparison**
+
+### **a. Host and Device Logic**
+- **SOURCE CODE**:  
+  - The color wheel is constructed on the host and inlined in every call to `computeColor` (both host and device).
+  - The kernel computes color values for each pixel, skipping the coordinate axes.
+  - Host and device results are compared for exact match (memcmp), and the maximum error is reported if any mismatch occurs.
+
+- **REFACTORED CODE**:  
+  - The color wheel is constructed once on the host and copied to constant memory on the device.
+  - `computeColor` uses the constant memory version on device and the host array on host.
+  - The kernel logic is similar: computes color for each pixel, skipping axes.
+  - Host and device results are compared for exact match (memcmp), and the maximum error is reported if any mismatch occurs.
+  - Adds CUDA error checking and uses CUDA events for timing.
+  - Adds LASSI-VERIFY instrumentation (which is not present in the source, but is required to be preserved if present).
+
+### **b. Output and Verification**
+- Both codes:
+  - Print ""Start execution on a device""
+  - Print average kernel execution time
+  - Print either ""PASS"" or ""Maximum error between host and device results: X"" depending on the result of memcmp.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **SOURCE CODE OUTPUT**
+```
+Start execution on a device
+Average kernel execution time : 0.058570 (ms)
+Maximum error between host and device results: 1
+```
+
+### **REFACTORED CODE OUTPUT**
+```
+Start execution on a device
+
+Average kernel execution time : 0.006345 (ms)
+
+Maximum error between host and device results: 255
+```
+
+#### **Observations:**
+- The output layout is nearly identical (minor extra blank lines in the refactored code, which is acceptable).
+- The kernel execution time is much lower in the refactored code (expected due to optimizations).
+- The **maximum error** is much higher in the refactored code (255 vs 1).
+
+---
+
+## 3. **Functional Equivalence Analysis**
+
+### **a. Host/Device Calculation Consistency**
+- **Source code**: The host and device both use the same logic for color wheel construction and color computation, with the color wheel constructed on the fly in each call.
+- **Refactored code**: The host and device use different storage for the color wheel (host array vs device constant memory), but the construction logic is intended to be identical.
+
+### **b. Error in Output**
+- **Source code**: Maximum error is 1 (i.e., host and device results are nearly identical).
+- **Refactored code**: Maximum error is 255 (i.e., there are pixels where the host and device results differ by the maximum possible value for an unsigned char).
+
+### **c. Possible Causes**
+- The large error (255) suggests that for some pixels, the host and device are producing completely different values (e.g., one is 0 and the other is 255).
+- This is likely due to a mismatch in how the color wheel is constructed or accessed between host and device, or a bug in the normalization/scaling logic (e.g., the way `fx` and `fy` are computed or normalized differs between host and device).
+
+### **d. Output Equivalence**
+- The output is not functionally equivalent: the device and host results are not matching, and the maximum error is at its maximum possible value.
+- The printed output is similar in layout and content, but the content is not equivalent: the error is much larger, indicating a functional bug.
+
+---
+
+## 4. **Conclusion**
+
+- **The REFACTORED CODE does NOT preserve all intended functionality of the SOURCE CODE.**
+- **The printed output is not nearly equivalent in content: the maximum error is much higher, indicating a significant functional discrepancy.**
+
+---
+
+**Final verdict:**
+
+**INVALID**
+
+---
+
+**Reasoning:**  
+The refactored code produces device results that differ from the host reference by up to 255 (the maximum possible for a byte), whereas the source code's maximum error is only 1. This indicates a functional bug in the refactored code, likely in the color wheel construction, normalization, or device/host logic divergence. The output is not functionally equivalent.",,,False
+colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,1,5,2,False,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1_T01_cb5_a2,self_correction_tier2,tier2_fail:final_gpu_image,0.2,success,success,3.3187601566314697,0.0,0,PASS,"entry_args_and_params_valid,derived_dimensions_valid,host_buffers_and_image_size_valid,cpu_reference_buffer_zero_initialized,pre_h2d_device_pointer_and_size_valid,gpu_output_buffer_valid_post_copy,gpu_output_axes_black_post_copy,final_verification_state_valid",8,8,0,True,,FAIL,"final_gpu_image,final_cpu_reference_image,witness_chain_state",3,2,1,final_gpu_image,1.0,SKIP,,0,0,0,,,INVALID,"Let's analyze the two codes and their outputs step by step:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **a. Host-Side Logic**
+- Both codes generate a color wheel, fill a host buffer (`pix`) with color-encoded values, and then run a CUDA kernel to fill a device buffer (`d_pix`) with the same logic, copying the result back to `res`.
+- Both compare the host and device results and print the maximum error if any.
+
+### **b. Device-Side Logic**
+- The original code builds the color wheel inside the kernel for every pixel, while the refactored code builds it once on the host and copies it to constant memory, which is a standard optimization.
+- The kernel logic for computing color is intended to be mathematically equivalent, but the refactored code changes the way coordinates are mapped:
+    - **Original:**  
+      ```cpp
+      float fx = (float)x / (float)half_size * range - range;
+      float fy = (float)y / (float)half_size * range - range;
+      computeColor(fx/truerange, fy/truerange, ...)
+      ```
+    - **Refactored:**  
+      ```cpp
+      float fx = (float)x * range - truerange;
+      float fy = (float)y * range - truerange;
+      computeColor(fx * truerange, fy * truerange, ...)
+      ```
+    - The mapping from pixel coordinates to normalized flow vectors is **not the same**. The original divides by `half_size` and normalizes by `truerange`, the refactored multiplies by `range` and then by `truerange` (or its inverse). This is a significant mathematical change.
+
+### **c. Output Comparison**
+- **Original:**  
+  `Maximum error between host and device results: 1`
+- **Refactored:**  
+  `Maximum error between host and device results: 252`
+- This is a huge difference, indicating that the device and host computations are not producing the same results.
+
+### **d. Output Formatting**
+- Both codes print:
+    - ""Start execution on a device""
+    - ""Average kernel execution time : ... (ms)""
+    - ""Maximum error between host and device results: ...""
+- The formatting and content are equivalent.
+
+---
+
+## 2. **Performance and Metrics**
+
+- The refactored code is much faster (3.3s vs 42s), and the kernel time is much lower (0.006ms vs 0.058ms).
+- This is expected due to the use of constant memory, better grid/block configuration, and CUDA events for timing.
+
+---
+
+## 3. **Correctness and Output Equivalence**
+
+- The **main requirement** is that the refactored code must preserve all intended functionality and produce nearly equivalent standard output and results.
+- The **maximum error** between host and device results in the refactored code is **252**, compared to **1** in the original. This is not a ""minor difference"" and cannot be attributed to improved energy efficiency or floating-point rounding. It indicates a **logic or mapping error** in the refactored code's coordinate transformation or normalization.
+
+---
+
+## 4. **Conclusion**
+
+- **Functional equivalence is NOT preserved**: The device and host computations do not match, as evidenced by the large maximum error.
+- **Output equivalence is NOT preserved**: The output is not ""nearly equivalent"" in content, as the error is orders of magnitude larger.
+
+---
+
+**Final verdict:**
+
+**INVALID**
+
+---
+
+**Reasoning:**  
+The refactored code changes the mathematical mapping from pixel coordinates to flow vectors, resulting in a large discrepancy between host and device results. The output is not functionally equivalent to the original, and the printed results show a significant error. The refactoring introduced a bug in the coordinate normalization logic.",,,False
+colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,1,5,3,False,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1_T01_cb5_a3,self_correction_tier2,tier2_fail:final_gpu_image,0.2,success,success,3.3927650451660156,0.0,0,PASS,"entry_args_and_params_valid,derived_dimensions_valid,host_buffers_and_image_size_valid,cpu_reference_buffer_zero_initialized,pre_h2d_device_pointer_and_size_valid,gpu_output_buffer_valid_post_copy,gpu_output_axes_black_post_copy,final_verification_state_valid",8,8,0,True,,FAIL,"final_gpu_image,final_cpu_reference_image,witness_chain_state",3,2,1,final_gpu_image,1.2857142857142858,SKIP,,0,0,0,,,INVALID,"Let's carefully compare the SOURCE CODE and the REFACTORED CODE with respect to:
+
+1. **Functional Equivalence** (does the refactored code do the same thing as the source?)
+2. **Standard Output Equivalence** (is the printed output nearly identical in layout and content?)
+
+---
+
+## 1. FUNCTIONAL EQUIVALENCE
+
+### a. **Core Algorithm and Output**
+
+- **Purpose**: Both codes generate a color wheel image encoding flow vectors, both on host and device, and compare the results.
+- **Host-side logic**: Both codes compute the same color wheel on the host, using the same logic for color transitions and pixel assignment.
+- **Device-side logic**: Both codes launch a CUDA kernel to compute the color wheel on the device, using the same mathematical formulas for color assignment.
+- **Comparison**: Both codes compare the host and device results using `memcmp`, and print the maximum error if any.
+
+### b. **Differences in Implementation**
+
+- **Colorwheel Storage**:
+  - SOURCE: Recomputes the colorwheel in every call to `computeColor` (host and device).
+  - REFACTORED: Precomputes the colorwheel once on the host, copies it to constant memory for device use, and uses it in both host and device code. This is a valid optimization.
+
+- **Kernel Launch Parameters**:
+  - SOURCE: Uses 16x16 blocks.
+  - REFACTORED: Uses 32x8 blocks. This is a tuning difference and does not affect correctness.
+
+- **Division Optimization**:
+  - REFACTORED: Precomputes scaling factors to avoid repeated division in the kernel. This is a performance optimization and does not affect correctness.
+
+- **CUDA Error Checking**:
+  - REFACTORED: Adds error checking after CUDA calls. This is an improvement for robustness.
+
+- **Kernel Timing**:
+  - SOURCE: Uses `std::chrono` on the host.
+  - REFACTORED: Uses CUDA events for more accurate device timing. This is a best practice.
+
+- **OpenMP**:
+  - REFACTORED: Optionally parallelizes the host-side loop with OpenMP. This does not affect correctness.
+
+- **LASSI-VERIFY Blocks**:
+  - REFACTORED: Preserves all LASSI-VERIFY blocks exactly as required.
+
+### c. **Numerical Differences**
+
+- **Maximum Error**:
+  - SOURCE: Reports a maximum error of 1 between host and device results.
+  - REFACTORED: Reports a maximum error of 64.
+
+#### **Analysis of Error**
+
+- The increase in maximum error (from 1 to 64) is significant and not explained by improved energy efficiency or floating-point rounding alone.
+- The source and refactored code use slightly different formulas for computing `fx` and `fy` in the kernel:
+  - SOURCE: `fx = (float)x / (float)half_size * range - range;`
+  - REFACTORED: `fx = (float)x * range - truerange;` (with `scale = range / half_size`)
+- The refactored code uses `scale` and `inv_truerange` to avoid division, but the formula is not algebraically identical to the source. Specifically, the subtraction of `truerange` instead of `range` and the use of `scale` may shift the coordinate system, leading to larger differences in the computed color values.
+
+### d. **Conclusion on Functionality**
+
+- The refactored code produces a similar image and output, but the maximum error of 64 (vs. 1) suggests a significant difference in the computed pixel values.
+- This difference is not justified by improved efficiency or floating-point rounding, but rather by a change in the coordinate mapping.
+- Therefore, **the refactored code does NOT preserve all intended functionality** of the source code.
+
+---
+
+## 2. STANDARD OUTPUT EQUIVALENCE
+
+- Both codes print:
+  - ""Start execution on a device""
+  - ""Average kernel execution time : ..."" (with different values, which is acceptable)
+  - ""Maximum error between host and device results: ..."" (with different values)
+- The layout and content are nearly identical, except for the numerical value of the maximum error.
+
+---
+
+## 3. FINAL JUDGMENT
+
+- **Functional equivalence is NOT preserved** due to a significant and unjustified increase in the maximum error between host and device results, stemming from a change in the coordinate mapping logic in the kernel.
+- **Standard output is nearly equivalent in layout and content**, but the key value (maximum error) is much larger.
+
+---
+
+**Conclusion:**  
+**INVALID**",,,False
+colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,1,5,4,True,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1_T01_cb5_a4,self_correction_tier2,tier2_fail:final_gpu_image,0.2,success,success,3.4599180221557617,0.0,0,PASS,"entry_args_and_params_valid,derived_dimensions_valid,host_buffers_and_image_size_valid,cpu_reference_buffer_zero_initialized,pre_h2d_device_pointer_and_size_valid,gpu_output_buffer_valid_post_copy,gpu_output_axes_black_post_copy,final_verification_state_valid",8,8,0,True,,FAIL,"final_gpu_image,final_cpu_reference_image,witness_chain_state",3,2,1,final_gpu_image,1.2857142857142858,SKIP,,0,0,0,,,INVALID,"Let's analyze both the SOURCE CODE and the REFACTORED CODE with respect to the two criteria:
+
+1. **Functional Equivalence**  
+2. **Printed Standard Output Equivalence**
+
+---
+
+## 1. Functional Equivalence
+
+### a. **Core Algorithm and Output**
+
+- **Purpose:**  
+  Both codes generate a color wheel image, encoding flow vectors as colors, both on the CPU (for reference) and on the GPU (for performance), then compare the results.
+
+- **Host Reference:**  
+  Both codes compute the reference image on the host using the same logic, though the REFACTORED CODE uses OpenMP for parallelism.
+
+- **Device Kernel:**  
+  Both codes launch a CUDA kernel to compute the image on the device. The kernel logic is functionally the same: for each pixel (except axes), compute the color using the same color wheel and mapping.
+
+- **Comparison:**  
+  Both codes compare the host and device results using `memcmp` and, if there is a mismatch, compute and print the maximum error.
+
+- **LASSI-VERIFY Instrumentation:**  
+  The REFACTORED CODE includes LASSI-VERIFY blocks as required, which do not affect the core computation.
+
+### b. **Differences in Implementation**
+
+- **Color Wheel Storage:**  
+  - SOURCE: The color wheel is constructed on the fly in each call to `computeColor`.
+  - REFACTORED: The color wheel is precomputed on the host and copied to constant memory on the device, reducing redundant computation and improving performance.
+
+- **Coordinate Mapping:**  
+  - SOURCE:  
+    ```
+    float fx = (float)x / (float)half_size * range - range;
+    ```
+  - REFACTORED:  
+    ```
+    float fx = (float)x * cpu_scale - range;
+    ```
+    where `cpu_scale = range / half_size`.
+    This is mathematically equivalent.
+
+- **Kernel Launch Parameters:**  
+  - SOURCE: 16x16 blocks.
+  - REFACTORED: 32x8 blocks.
+    Both are valid; the REFACTORED CODE may achieve better occupancy.
+
+- **OpenMP Parallelism:**  
+  The REFACTORED CODE uses OpenMP for the host-side reference computation, which is an optimization and does not change functionality.
+
+- **CUDA Error Checking:**  
+  The REFACTORED CODE adds robust CUDA error checking, which is good practice.
+
+- **Kernel Timing:**  
+  - SOURCE: Uses `std::chrono` to time kernel execution.
+  - REFACTORED: Uses CUDA events, which is more accurate for GPU timing.
+
+### c. **Maximum Error**
+
+- **SOURCE:** Maximum error between host and device results: 1
+- **REFACTORED:** Maximum error between host and device results: 64
+
+This is a significant difference. The expectation is that the device and host computations should match closely, with only minor differences due to floating-point rounding. An error of 1 is expected; an error of 64 is not.
+
+#### **Potential Source of Error**
+
+Upon inspection, both codes use the same color computation logic. However, the REFACTORED CODE uses `__constant__` memory for the color wheel and accesses it in device code, while the host uses the precomputed color wheel in RAM. If there is any difference in how the color wheel is constructed or accessed, or if there is a mismatch in coordinate scaling, this could cause larger errors.
+
+But the color wheel initialization code is functionally identical, and the coordinate mapping is mathematically equivalent.
+
+However, the REFACTORED CODE uses `cpu_scale` for both the host and device, but passes `range` as the last argument to the kernel, which is used as `truerange` in the kernel. In the kernel, the computation is:
+
+```
+float fx = (float)x * range - truerange;
+...
+computeColor(fx / truerange, fy / truerange, ...)
+```
+
+But in the host code, it's:
+
+```
+float fx = (float)x * cpu_scale - range;
+...
+computeColor(fx / truerange, fy / truerange, ...)
+```
+
+But in the kernel, `range` is `cpu_scale` and `truerange` is `range` (which is actually 1.04 * truerange). This is a mismatch.
+
+#### **Parameter Passing Bug**
+
+- In the kernel launch:
+  ```
+  color<<<grids, blocks>>>(d_pix, size, half_size, cpu_scale, range);
+  ```
+  - `cpu_scale` is `range / half_size`
+  - `range` is `1.04 * truerange`
+
+- In the kernel:
+  ```
+  float fx = (float)x * range - truerange;
+  float fy = (float)y * range - truerange;
+  ...
+  computeColor(fx / truerange, fy / truerange, ...)
+  ```
+
+But in the host, the equivalent is:
+  ```
+  float fx = (float)x * cpu_scale - range;
+  ...
+  computeColor(fx / truerange, ...)
+  ```
+
+So, in the kernel, `range` is `cpu_scale`, and `truerange` is `range` (1.04 * truerange). This is a bug: the kernel is using the wrong scaling factors, leading to a mismatch in the computed colors.
+
+This explains the higher maximum error (64 vs 1).
+
+---
+
+## 2. Printed Standard Output Equivalence
+
+- Both codes print:
+  - ""Start execution on a device""
+  - ""Average kernel execution time : ... (ms)""
+  - ""Maximum error between host and device results: ...""
+
+- The formatting is nearly identical, except for a blank line in the REFACTORED CODE before the average kernel execution time, which is acceptable.
+
+- The content is similar, but the maximum error is much higher in the REFACTORED CODE, which is not expected.
+
+---
+
+## **Conclusion**
+
+- **Functional Equivalence:**  
+  The REFACTORED CODE does **not** preserve functional equivalence due to a bug in the parameter passing to the kernel, resulting in a much higher maximum error between host and device results.
+
+- **Printed Output:**  
+  The output is similar in format, but the content (maximum error) is not consistent with the intended purpose.
+
+---
+
+**Final Judgment:**  
+**INVALID**
+
+**Reason:** The REFACTORED CODE introduces a bug in the coordinate scaling passed to the kernel, resulting in a significant mismatch between host and device results (maximum error of 64 vs 1). This violates the requirement for functional equivalence and nearly equivalent output.",INVALID,tier2_exhausted,False
+colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,1,6,1,True,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1_T01_cb6_a1,lassi_fresh,,0.4,success,success,3.309818744659424,0.0,0,PASS,"entry_args_and_params_valid,derived_dimensions_valid,host_buffers_and_image_size_valid,cpu_reference_buffer_zero_initialized,pre_h2d_device_pointer_and_size_valid,gpu_output_buffer_valid_post_copy,gpu_output_axes_black_post_copy,final_verification_state_valid",8,8,0,True,,PASS,"final_gpu_image,final_cpu_reference_image,witness_chain_state",3,3,0,,0.0,PASS,truerange_sensitivity,1,1,0,,,VALID,"Let's analyze the two codes and their outputs in detail:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Core Functionality**
+- **Purpose:** Both codes generate a color wheel image based on vector field encoding, using both CPU and GPU implementations, and compare their results for correctness.
+- **Inputs:** Both take three command-line arguments: `<range> <size> <repeat>`.
+- **Outputs:** Both print the average kernel execution time and the maximum error between host and device results.
+
+### **Key Differences in Implementation**
+- **Color Wheel Construction:**  
+  - **SOURCE:** Constructs the color wheel in every call to `computeColor` (inefficient, but functionally correct).
+  - **REFACTORED:** Constructs the color wheel once on the host, copies it to constant memory on the device, and uses it in both host and device code. This is a clear optimization and does not change functionality.
+
+- **Arithmetic Hoisting:**  
+  - **SOURCE:** Computes `fx`, `fy`, and normalization inside the kernel.
+  - **REFACTORED:** Precomputes scaling factors on the host and passes them as kernel arguments, reducing redundant computation. This is a performance optimization, not a functional change.
+
+- **OpenMP Parallelization:**  
+  - **REFACTORED:** Uses OpenMP to parallelize the CPU-side reference computation for large images. This does not affect correctness.
+
+- **LASSI-VERIFY Instrumentation:**  
+  - **REFACTORED:** Adds LASSI-VERIFY witness chain blocks for operational verification. These do not affect the core computation or output.
+
+- **Indexing and Types:**  
+  - **REFACTORED:** Uses `size_t` for indexing to avoid overflow and for correctness on large images. This is a best practice and does not change output for reasonable image sizes.
+
+- **Memory Management and Kernel Launch:**  
+  - Both codes allocate memory, launch the kernel(s), and compare results.
+
+### **Result Verification**
+- Both codes compare the CPU and GPU results using `memcmp`, and if there is a difference, print the maximum error.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **SOURCE OUTPUT**
+```
+Start execution on a device
+Average kernel execution time : 0.058570 (ms)
+Maximum error between host and device results: 1
+```
+
+### **REFACTORED OUTPUT**
+```
+Start execution on a device
+
+Average kernel execution time : 0.006280 (ms)
+
+Maximum error between host and device results: 1
+```
+
+#### **Analysis**
+- **Content:** All key lines are present: start message, average kernel time, and maximum error.
+- **Formatting:** The refactored code adds blank lines before and after the kernel time line. This is a minor formatting difference and does not affect the content or clarity.
+- **Numerical Values:** The kernel time is much lower in the refactored code, which is expected due to optimizations. The maximum error remains 1 in both, indicating functional equivalence.
+
+---
+
+## 3. **Conclusion**
+
+- **Functionality:** The refactored code preserves all intended functionality. The image generation, GPU computation, and result verification are equivalent.
+- **Output:** The printed output is nearly equivalent in layout and content. The only differences are minor formatting (extra blank lines) and improved kernel time (expected and acceptable).
+- **Instrumentation:** All LASSI-VERIFY blocks are present and unmodified.
+
+---
+
+**Final Verdict:**  
+**VALID**",VALID,none,False
+colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,1,7,1,True,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1_T01_cb7_a1,lassi_fresh,,0.2,success,success,3.368562936782837,0.0,0,PASS,"entry_args_and_params_valid,derived_dimensions_valid,host_buffers_and_image_size_valid,cpu_reference_buffer_zero_initialized,pre_h2d_device_pointer_and_size_valid,gpu_output_buffer_valid_post_copy,gpu_output_axes_black_post_copy,final_verification_state_valid",8,8,0,True,,PASS,"final_gpu_image,final_cpu_reference_image,witness_chain_state",3,3,0,,0.0,PASS,truerange_sensitivity,1,1,0,,,VALID,"Let's carefully evaluate the REFACTORED CODE against the SOURCE CODE based on the two criteria:
+
+1. **Functional Equivalence**  
+2. **Nearly Equivalent Standard Output (layout and content)**
+
+---
+
+## 1. Functional Equivalence
+
+### Core Algorithm
+
+- **Color Wheel Construction**:  
+  - Both codes construct the color wheel identically, with the refactored code moving the color wheel to constant memory on the device for efficiency. The logic and values are unchanged.
+- **computeColor Function**:  
+  - The logic for converting (fx, fy) to a color is preserved. The refactored code uses the color wheel from constant memory on device and from a static array on host, but the computation is the same.
+- **Host Reference Computation**:  
+  - Both codes compute a reference image on the host using the same logic.
+- **Kernel**:  
+  - The kernel logic is preserved, with the only difference being the use of precomputed scale and inv_truerange for efficiency. The mapping from (x, y) to (fx, fy) is mathematically equivalent.
+- **Verification**:  
+  - Both codes compare the device result to the host reference and report the maximum error.
+
+### Improvements (not affecting correctness)
+
+- **CUDA Error Checking**:  
+  - The refactored code adds error checking for CUDA API calls and kernel launches, which does not affect functionality.
+- **CUDA Events for Timing**:  
+  - The refactored code uses CUDA events for more accurate kernel timing, but this does not affect the computation.
+- **OpenMP Parallelization**:  
+  - The host reference computation is parallelized with OpenMP for large images, but the logic is unchanged.
+- **Block/Thread Geometry**:  
+  - The refactored code uses a 32x8 block size for potentially better memory coalescing, but the coverage and mapping are equivalent.
+
+### LASSI-VERIFY Instrumentation
+
+- The REFACTORED CODE preserves all LASSI-VERIFY blocks exactly as required.
+
+---
+
+## 2. Standard Output Comparison
+
+### SOURCE CODE Output
+
+```
+Start execution on a device
+Average kernel execution time : 0.058570 (ms)
+Maximum error between host and device results: 1
+```
+
+### REFACTORED CODE Output
+
+```
+Start execution on a device
+
+Average kernel execution time : 0.006314 (ms)
+
+Maximum error between host and device results: 1
+```
+
+#### Differences:
+
+- The refactored code adds a blank line before and after the ""Average kernel execution time"" line. This is a minor formatting difference and does not omit any information.
+- The numerical value for kernel execution time is much lower in the refactored code, which is expected due to the optimizations (constant memory, better launch geometry, reduced host-device sync, etc.).
+- The ""Maximum error between host and device results: 1"" is preserved, indicating the device and host computations are still in close agreement (maximum error of 1, likely due to rounding).
+- The ""PASS"" message is not printed in the refactored code's output, but this is because the maximum error is 1, so the else branch is not taken, which matches the SOURCE CODE's behavior for this input.
+
+---
+
+## 3. Metrics
+
+- The code execution duration is much shorter in the refactored code (3.4s vs 42s), which is expected and desirable.
+
+---
+
+## Conclusion
+
+- **All core functionality is preserved.**
+- **All LASSI-VERIFY blocks are preserved verbatim.**
+- **Standard output is nearly equivalent, with only minor formatting changes and improved timing, which is consistent with the optimizations.**
+- **Maximum error is identical.**
+- **No information is omitted from the output.**
+
+**Therefore, the REFACTORED CODE is functionally equivalent and produces nearly equivalent standard output.**
+
+---
+
+**VALID**",VALID,none,False
+colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,1,8,1,True,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1_T01_cb8_a1,lassi_fresh,,0.4,success,success,3.347017288208008,0.0,0,PASS,"entry_args_and_params_valid,derived_dimensions_valid,host_buffers_and_image_size_valid,cpu_reference_buffer_zero_initialized,pre_h2d_device_pointer_and_size_valid,gpu_output_buffer_valid_post_copy,gpu_output_axes_black_post_copy,final_verification_state_valid",8,8,0,True,,PASS,"final_gpu_image,final_cpu_reference_image,witness_chain_state",3,3,0,,0.0,PASS,truerange_sensitivity,1,1,0,,,VALID,"Let's analyze the two codes and their outputs according to your criteria:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Key Functional Steps in Both Codes**
+
+- **Color Wheel Initialization:**  
+  - *Source*: Builds color wheel in every call to `computeColor` (on both host and device).
+  - *Refactored*: Builds color wheel once on host, copies to `__constant__` memory for device, and uses a static host copy for CPU-side computation.
+
+- **Host-Side Reference Image:**  
+  - Both codes generate a reference image on the host using the same logic, though the refactored code parallelizes this with OpenMP for large images.
+
+- **Device-Side Kernel:**  
+  - Both codes launch a CUDA kernel to compute the color-encoded image on the GPU.
+  - The kernel logic is equivalent, except the refactored code uses precomputed color wheel in constant memory for efficiency.
+
+- **Verification:**  
+  - Both codes compare the host and device results using `memcmp` and, if different, print the maximum error.
+
+- **Output:**  
+  - Both print ""Start execution on a device"", the average kernel execution time, and the maximum error (or ""PASS"" if no error).
+
+- **LASSI-VERIFY Instrumentation:**  
+  - The refactored code adds LASSI-VERIFY witness chain blocks, but these are non-intrusive and do not affect output or functional correctness.
+
+### **Differences and Their Impact**
+
+- **Color Wheel Construction:**  
+  - The refactored code is more efficient (avoids repeated construction), but the logic and values are the same.
+  - The use of `__constant__` memory for the device is a best practice for small, read-only lookup tables.
+
+- **Kernel Arguments:**  
+  - The refactored code passes `scale` and `inv_truerange` instead of `range` and `truerange`, but the math is equivalent.
+
+- **Host Reference Calculation:**  
+  - The refactored code parallelizes the host computation with OpenMP, but the logic is unchanged.
+
+- **Timing:**  
+  - The refactored code uses CUDA events for timing, which is more accurate for GPU kernel timing.
+
+- **LASSI-VERIFY Blocks:**  
+  - These do not affect the functional output or correctness.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **Source Output**
+```
+Start execution on a device
+Average kernel execution time : 0.058570 (ms)
+Maximum error between host and device results: 1
+```
+
+### **Refactored Output**
+```
+Start execution on a device
+
+Average kernel execution time : 0.006308 (ms)
+
+Maximum error between host and device results: 1
+```
+
+#### **Analysis**
+- **Content:**  
+  - All key lines are present: start message, average kernel time, and maximum error.
+- **Formatting:**  
+  - The refactored code adds blank lines before and after the kernel time line. This is a minor formatting difference and does not omit any information.
+- **Numerical Values:**  
+  - The kernel time is much lower in the refactored code, which is expected due to optimizations (constant memory, better timing, etc.).
+  - The maximum error is identical (`1`), indicating the device and host results match to the same degree as before.
+
+---
+
+## 3. **Conclusion**
+
+- **Functionality:**  
+  - The refactored code preserves all intended functionality. The logic for color encoding, device computation, host reference, and verification is equivalent.
+  - The use of constant memory and OpenMP are best-practice optimizations that do not change the output.
+  - LASSI-VERIFY blocks are present as required.
+
+- **Output:**  
+  - The printed output is nearly equivalent. All key information is present, with only minor formatting differences (extra blank lines).
+  - The numerical difference in kernel time is expected and reasonable due to improved efficiency.
+
+---
+
+**Final Judgment:**  
+The REFACTORED CODE is **functionally equivalent** to the SOURCE CODE and produces nearly equivalent standard output.
+
+---
+
+**VALID**",VALID,none,False
+colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,1,9,1,True,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1_T01_cb9_a1,lassi_fresh,,0.6,success,success,3.3017337322235107,0.0,0,PASS,"entry_args_and_params_valid,derived_dimensions_valid,host_buffers_and_image_size_valid,cpu_reference_buffer_zero_initialized,pre_h2d_device_pointer_and_size_valid,gpu_output_buffer_valid_post_copy,gpu_output_axes_black_post_copy,final_verification_state_valid",8,8,0,True,,PASS,"final_gpu_image,final_cpu_reference_image,witness_chain_state",3,3,0,,0.0,PASS,truerange_sensitivity,1,1,0,,,VALID,"Let's analyze the two codes and their outputs step by step:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **a. Core Algorithm**
+- **Purpose:** Both codes generate a color-encoded image of flow vectors using a color wheel, both on host and device, and compare the results.
+- **Host-side:** Both codes compute the reference image on the host using the same logic.
+- **Device-side:** Both codes launch a CUDA kernel to compute the image on the device.
+- **Verification:** Both codes compare the host and device results using `memcmp` and report the maximum error if any.
+
+### **b. Color Wheel Construction**
+- **SOURCE CODE:** Constructs the color wheel inside `computeColor` on every call (inefficient).
+- **REFACTORED CODE:** Constructs the color wheel once on the host (`initColorWheelHost`), copies it to constant memory (`d_colorwheel`), and uses it in both host and device code. This is a clear optimization and does not change the output.
+
+### **c. Kernel Launch and Parameters**
+- **SOURCE CODE:** Passes `range` and `truerange` to the kernel, computes `fx`/`fy` as:
+  ```
+  fx = (float)x / (float)half_size * range - range;
+  fy = (float)y / (float)half_size * range - range;
+  ```
+- **REFACTORED CODE:** Passes `scale` and `inv_truerange`, computes:
+  ```
+  fx = (float)x * scale - (float)half_size * scale;
+  fy = (float)y * scale - (float)half_size * scale;
+  ```
+  This is mathematically equivalent:
+  - In SOURCE: `fx = (x/half_size)*range - range = range*(x/half_size - 1)`
+  - In REFACTORED: `fx = x*scale - half_size*scale = scale*(x - half_size) = (range/half_size)*(x - half_size) = range*(x/half_size - 1)`
+  - So, the mapping is identical.
+
+### **d. Output Verification**
+- Both codes use `memcmp` and, if a mismatch is found, compute and print the maximum error.
+
+### **e. LASSI-VERIFY Instrumentation**
+- The REFACTORED CODE preserves all LASSI-VERIFY blocks exactly as required.
+
+### **f. Parallelism**
+- The REFACTORED CODE adds OpenMP parallelization for the host-side reference computation, which is a performance improvement but does not affect correctness.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **a. Output Content**
+- **SOURCE CODE:**
+  ```
+  Start execution on a device
+  Average kernel execution time : 0.058570 (ms)
+  Maximum error between host and device results: 1
+  ```
+- **REFACTORED CODE:**
+  ```
+  Start execution on a device
+
+  Average kernel execution time : 0.006261 (ms)
+
+  Maximum error between host and device results: 1
+  ```
+
+### **b. Output Layout**
+- The REFACTORED CODE adds an extra blank line before and after the kernel timing line, but all key details are present and in the same order:
+  - ""Start execution on a device""
+  - ""Average kernel execution time : ..."" (value is much lower, which is expected due to better timing and optimizations)
+  - ""Maximum error between host and device results: 1""
+
+### **c. Numerical Differences**
+- The kernel execution time is much lower in the REFACTORED CODE, which is expected due to:
+  - Use of CUDA events for more accurate timing (excluding host overhead)
+  - Use of constant memory for the color wheel
+  - Potentially better memory access patterns
+- The maximum error remains 1, which matches the SOURCE CODE.
+
+### **d. Acceptable Formatting Differences**
+- The extra blank lines are minor and do not omit any information.
+
+---
+
+## 3. **Conclusion**
+
+### **a. Functionality**
+- The REFACTORED CODE preserves all intended functionality:
+  - Host and device computations are mathematically equivalent.
+  - Output verification is identical.
+  - All LASSI-VERIFY blocks are preserved verbatim.
+
+### **b. Output**
+- The printed output is nearly equivalent in layout and content.
+- Numerical differences are expected and justified by improved efficiency.
+- Formatting differences are minor and acceptable.
+
+---
+
+**Final Judgment:**  
+**VALID** — The REFACTORED CODE is functionally equivalent to the SOURCE CODE and produces nearly equivalent standard output.",VALID,none,True
+colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,1,10,1,True,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1_T01_cb10_a1,lassi_fresh,,0.2,success,success,3.328953742980957,0.0,0,PASS,"entry_args_and_params_valid,derived_dimensions_valid,host_buffers_and_image_size_valid,cpu_reference_buffer_zero_initialized,pre_h2d_device_pointer_and_size_valid,gpu_output_buffer_valid_post_copy,gpu_output_axes_black_post_copy,final_verification_state_valid",8,8,0,True,,PASS,"final_gpu_image,final_cpu_reference_image,witness_chain_state",3,3,0,,0.0,PASS,truerange_sensitivity,1,1,0,,,VALID,"Let's break down the evaluation into the two required axes: **(1) functional equivalence** and **(2) standard output equivalence**.
+
+---
+
+## 1. Functional Equivalence
+
+### Core Functionality
+
+- **Purpose**: Both codes generate a color-encoded image (in host and device memory) using a color wheel mapping, then compare the device and host results for correctness.
+- **Host-side computation**: Both codes compute the reference image on the host using the same logic (with the refactored code optionally parallelizing with OpenMP).
+- **Device-side computation**: Both codes launch a CUDA kernel to compute the image on the device, using the same color wheel mapping and coordinate logic.
+- **Verification**: Both codes compare the host and device results using `memcmp`, and print the maximum error if any mismatch occurs.
+
+### Refactoring Changes
+
+- **Color wheel**: The refactored code precomputes the color wheel on the host and copies it to constant memory on the device, improving efficiency but not changing the logic.
+- **Kernel launch configuration**: The refactored code uses a 32x8 block size instead of 16x16, which may improve memory coalescing but does not affect correctness.
+- **Indexing**: The refactored code computes row base and uses size_t for indices, which is more robust for large images but functionally equivalent.
+- **Host-side parallelism**: The refactored code uses OpenMP for the host-side reference computation, which is optional and does not affect correctness.
+- **Timing**: The refactored code uses CUDA events for timing, which is more accurate for GPU kernel timing but does not affect computation.
+- **LASSI-VERIFY blocks**: The refactored code includes all LASSI-VERIFY blocks verbatim, as required.
+
+### Output Comparison
+
+- **Maximum error**: Both codes report a maximum error of 1 between host and device results, which is expected due to floating-point rounding differences and is acceptable.
+- **PASS/FAIL logic**: Both codes print ""PASS"" if the results match, or the maximum error otherwise.
+
+### Conclusion on Functionality
+
+**The refactored code preserves all intended functionality of the source code.**
+
+---
+
+## 2. Standard Output Equivalence
+
+### Output Content
+
+- **Start message**: Both codes print ""Start execution on a device"".
+- **Kernel timing**: Both codes print ""Average kernel execution time : ..."" with a floating-point value in milliseconds.
+- **Verification**: Both codes print ""Maximum error between host and device results: 1"".
+
+### Output Formatting
+
+- **Whitespace**: The refactored code introduces extra blank lines before/after the timing and verification output. This is a minor formatting difference and does not omit any information.
+- **Numerical values**: The kernel execution time is much lower in the refactored code (0.006323 ms vs 0.058570 ms), which is expected due to optimizations and improved timing methodology.
+- **PASS/FAIL**: Both codes print the same verification message.
+
+### Layout
+
+- The order and content of the output messages are preserved, with only minor differences in whitespace and the expected difference in kernel timing.
+
+### Conclusion on Output
+
+**The refactored code produces nearly equivalent standard output, with all key details and layout preserved. Minor whitespace and timing differences are acceptable and expected.**
+
+---
+
+## Final Verdict
+
+**Reasoning**:  
+- The refactored code preserves all original functionality, including the color mapping, kernel logic, host/device verification, and LASSI-VERIFY instrumentation.
+- The standard output is nearly equivalent, with all key messages and layout preserved, and only minor, acceptable formatting and timing differences.
+
+**Conclusion**:  
+**VALID**",VALID,none,False
+colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,1,11,1,True,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1_T01_cb11_a1,lassi_fresh,,0.4,success,success,3.411161422729492,0.0,0,PASS,"entry_args_and_params_valid,derived_dimensions_valid,host_buffers_and_image_size_valid,cpu_reference_buffer_zero_initialized,pre_h2d_device_pointer_and_size_valid,gpu_output_buffer_valid_post_copy,gpu_output_axes_black_post_copy,final_verification_state_valid",8,8,0,True,,PASS,"final_gpu_image,final_cpu_reference_image,witness_chain_state",3,3,0,,0.0,PASS,truerange_sensitivity,1,1,0,,,VALID,"Let's analyze the two codes and their outputs step by step.
+
+---
+
+### 1. **Functionality Comparison**
+
+#### **a. Core Algorithm**
+
+- **SOURCE CODE**:  
+  - Builds a color wheel on the fly in `computeColor` (on both host and device).
+  - Host-side reference image is computed serially.
+  - Device kernel is launched with 16x16 blocks.
+  - Device kernel builds the color wheel in registers for every pixel.
+  - Verification: compares host and device results, prints max error.
+
+- **REFACTORED CODE**:  
+  - Color wheel is precomputed once on the host and copied to constant memory on the device.
+  - Host-side reference image is computed, but now with OpenMP parallelization for speed.
+  - Device kernel is launched with 32x8 blocks (more efficient for row-major memory).
+  - Device kernel reads the color wheel from constant memory (much more efficient).
+  - Verification: identical logic, compares host and device results, prints max error.
+  - Adds LASSI-VERIFY witness chain blocks (which are required to be preserved and do not affect functional output).
+
+#### **b. Output and Verification**
+
+- Both codes:
+  - Print ""Start execution on a device"".
+  - Print average kernel execution time.
+  - Print ""Maximum error between host and device results: 1"" (if there is a mismatch).
+  - Otherwise, print ""PASS"".
+
+- Both codes produce a maximum error of 1, which is within expected floating-point rounding differences.
+
+#### **c. Differences in Implementation**
+
+- The refactored code uses constant memory for the color wheel, which is a best practice for small lookup tables accessed by all threads.
+- The refactored code parallelizes the host-side reference computation with OpenMP, which is a valid optimization.
+- The refactored code uses more efficient kernel launch geometry (32x8 blocks).
+- The refactored code uses CUDA events for timing, which is more accurate for kernel timing than host-side wall clock.
+- The refactored code includes LASSI-VERIFY witness chain blocks, which do not affect the output or functional correctness.
+
+---
+
+### 2. **Standard Output Comparison**
+
+#### **a. Output Content**
+
+- **SOURCE CODE:**
+  ```
+  Start execution on a device
+  Average kernel execution time : 0.058570 (ms)
+  Maximum error between host and device results: 1
+  ```
+
+- **REFACTORED CODE:**
+  ```
+  Start execution on a device
+
+  Average kernel execution time : 0.006395 (ms)
+
+  Maximum error between host and device results: 1
+  ```
+
+#### **b. Output Layout**
+
+- The refactored code introduces extra blank lines between the output lines, but all key details are present:
+  - The ""Start execution on a device"" message.
+  - The average kernel execution time (with a much lower value, as expected due to optimizations).
+  - The maximum error message, with the same value.
+
+- The formatting difference (extra blank lines) is minor and does not affect the presence or clarity of the output.
+
+#### **c. Output Values**
+
+- The kernel execution time is much lower in the refactored code, which is expected and reasonable given the optimizations.
+- The maximum error is identical.
+- The output is functionally equivalent and nearly identical in content.
+
+---
+
+### 3. **Metrics**
+
+- The refactored code is much faster (3.4s vs 42s), which is expected and desirable.
+
+---
+
+### 4. **Conclusion**
+
+- **Functionality**: The refactored code preserves all intended functionality of the source code. The algorithm, verification, and output logic are unchanged except for optimizations that do not affect correctness.
+- **Standard Output**: The refactored code produces nearly equivalent standard output, with only minor formatting differences (extra blank lines) and improved kernel timing, which is expected and consistent with the code's purpose.
+- **Numerical Differences**: The maximum error is the same, and the output is consistent with the original intent.
+
+---
+
+**Final Judgment:**
+
+**VALID**",VALID,none,False
+colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,1,12,1,True,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1_T01_cb12_a1,lassi_fresh,,0.6,success,success,3.3569605350494385,0.0,0,PASS,"entry_args_and_params_valid,derived_dimensions_valid,host_buffers_and_image_size_valid,cpu_reference_buffer_zero_initialized,pre_h2d_device_pointer_and_size_valid,gpu_output_buffer_valid_post_copy,gpu_output_axes_black_post_copy,final_verification_state_valid",8,8,0,True,,PASS,"final_gpu_image,final_cpu_reference_image,witness_chain_state",3,3,0,,0.0,PASS,truerange_sensitivity,1,1,0,,,VALID,"Let's analyze both the SOURCE CODE and the REFACTORED CODE for functional equivalence and output similarity.
+
+---
+
+### 1. **Functional Equivalence**
+
+#### **Core Functionality**
+- **Purpose:** Both codes generate a color-encoded flow vector image, compute it on both host and device, and compare the results for correctness.
+- **Host-side computation:** Both codes compute the reference image on the CPU.
+- **Device-side computation:** Both codes launch a CUDA kernel to compute the image on the GPU.
+- **Comparison:** Both codes compare the host and device results using `memcmp` and print the maximum error if any.
+
+#### **Refactored Code Changes**
+- **Color Wheel Storage:** The refactored code moves the color wheel to constant memory (`__constant__ uchar d_colorwheel[MAXCOLS][3]`) and copies it from host to device. This is a standard optimization for lookup tables in CUDA.
+- **Kernel Launch Geometry:** The kernel launch configuration is changed from 16x16 blocks to 32x8 blocks, which can improve memory coalescing and warp utilization.
+- **Host-side Parallelism:** The refactored code uses OpenMP to parallelize the host-side image computation, improving CPU utilization.
+- **Kernel Arguments:** The refactored code passes `scale` and `inv_truerange` instead of `range` and `truerange`, but the math is equivalent.
+- **Event Timing:** The refactored code uses CUDA events for timing, which is more accurate for GPU kernel timing than `std::chrono` on the host.
+- **LASSI-VERIFY Instrumentation:** The refactored code adds LASSI-VERIFY witness chain blocks, but these do not affect the core computation or output.
+
+#### **Algorithmic Equivalence**
+- The core algorithm for color computation (`computeColor`) is preserved, with only the color wheel lookup source changed (host vs. device constant memory).
+- The logic for skipping the coordinate axes (`if (x == half_size || y == half_size)`) is preserved.
+- The output buffer indexing and pixel assignment are equivalent.
+
+#### **Output Verification**
+- Both codes compare the host and device results and print the maximum error.
+- In both outputs, the maximum error is `1`, which is within the expected tolerance for floating-point computations.
+
+---
+
+### 2. **Standard Output Equivalence**
+
+#### **SOURCE CODE Output**
+```
+Start execution on a device
+Average kernel execution time : 0.058570 (ms)
+Maximum error between host and device results: 1
+```
+
+#### **REFACTORED CODE Output**
+```
+Start execution on a device
+
+Average kernel execution time : 0.006305 (ms)
+
+Maximum error between host and device results: 1
+```
+
+#### **Comparison**
+- **Content:** All key lines are present: start message, average kernel time, and maximum error.
+- **Layout:** The refactored code adds an extra blank line between output sections, which is a minor formatting difference and acceptable per the instructions.
+- **Numerical Values:** The kernel execution time is much lower in the refactored code, which is expected due to optimizations (constant memory, better launch geometry, OpenMP on host). The maximum error remains `1`, matching the source.
+- **PASS/FAIL:** Both codes print the maximum error, and both would print ""PASS"" if there were no error. The output is functionally equivalent.
+
+---
+
+### 3. **Metrics**
+
+- **Execution Duration:** The refactored code is much faster (3.36s vs. 42.16s), which is consistent with the optimizations applied.
+
+---
+
+### 4. **Conclusion**
+
+- **Functionality:** The refactored code preserves all intended functionality of the source code.
+- **Output:** The printed output is nearly equivalent in layout and content, with only minor, acceptable formatting differences.
+- **Numerical Results:** The maximum error is identical and within tolerance.
+
+---
+
+**Final Verdict:**  
+**VALID**",VALID,none,False
+colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,1,13,1,True,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1_T01_cb13_a1,lassi_fresh,,0.8,success,success,3.3682477474212646,0.0,0,PASS,"entry_args_and_params_valid,derived_dimensions_valid,host_buffers_and_image_size_valid,cpu_reference_buffer_zero_initialized,pre_h2d_device_pointer_and_size_valid,gpu_output_buffer_valid_post_copy,gpu_output_axes_black_post_copy,final_verification_state_valid",8,8,0,True,,PASS,"final_gpu_image,final_cpu_reference_image,witness_chain_state",3,3,0,,0.0,PASS,truerange_sensitivity,1,1,0,,,VALID,"Let's analyze both the SOURCE CODE and the REFACTORED CODE for functional equivalence and output similarity.
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Core Algorithm**
+
+- **Purpose:** Both codes generate a color-encoded image of flow vectors, using a color wheel, and compare CPU and GPU results for correctness.
+- **Host-side (CPU) computation:** Both codes generate a reference image on the host using the same color encoding logic.
+- **Device-side (GPU) computation:** Both codes launch a CUDA kernel to compute the same image on the GPU.
+- **Verification:** Both codes compare the host and device results byte-for-byte and report the maximum error if any.
+
+### **Key Differences and Their Impact**
+
+#### **a. Color Wheel Construction**
+- **SOURCE:** Color wheel is constructed inside `computeColor()` on every call (inefficient, but functionally correct).
+- **REFACTORED:** Color wheel is constructed once on the host, copied to constant memory on the device, and used from there.
+    - **Impact:** This is a performance optimization; the color wheel values are identical, so functionality is preserved.
+
+#### **b. Kernel Launch Parameters**
+- **SOURCE:** Uses 16x16 blocks.
+- **REFACTORED:** Uses 32x8 blocks for better memory coalescing.
+    - **Impact:** This only affects performance, not output.
+
+#### **c. Floating Point Calculations**
+- **SOURCE:** 
+    ```cpp
+    float fx = (float)x / (float)half_size * range - range;
+    ```
+- **REFACTORED:** 
+    ```cpp
+    float scale = range / (float)half_size;
+    float fx = (float)x * scale - range;
+    ```
+    - **Impact:** These are mathematically equivalent.
+
+#### **d. OpenMP Parallelization**
+- **REFACTORED:** Uses OpenMP to parallelize the host-side reference image computation.
+    - **Impact:** Only improves CPU-side performance; does not affect output.
+
+#### **e. LASSI-VERIFY Instrumentation**
+- **REFACTORED:** Contains LASSI-VERIFY witness chain blocks for kernel execution verification.
+    - **Impact:** These do not affect the core algorithm or output.
+
+#### **f. Kernel Timing**
+- **SOURCE:** Uses `std::chrono` for timing.
+- **REFACTORED:** Uses CUDA events for more accurate GPU timing.
+    - **Impact:** Only affects the reported timing, not the computation.
+
+#### **g. Memory Handling**
+- Both codes allocate and free memory similarly.
+
+#### **h. Output Verification**
+- Both codes use `memcmp` to compare the host and device results and print the maximum error if any.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **SOURCE OUTPUT**
+```
+Start execution on a device
+Average kernel execution time : 0.058570 (ms)
+Maximum error between host and device results: 1
+```
+
+### **REFACTORED OUTPUT**
+```
+Start execution on a device
+
+Average kernel execution time : 0.006367 (ms)
+
+Maximum error between host and device results: 1
+```
+
+#### **Analysis**
+- **Content:** Both outputs contain the same three lines of information: start message, average kernel execution time, and maximum error.
+- **Formatting:** The REFACTORED output has extra blank lines, but all key details are present.
+- **Numerical Values:** The kernel execution time is much lower in the REFACTORED code, which is expected due to optimizations. The maximum error is identical (`1`), indicating functional equivalence.
+
+---
+
+## 3. **Conclusion**
+
+- **Functionality:** The REFACTORED CODE preserves all intended functionality of the SOURCE CODE. All algorithmic steps, data flow, and verification logic are present and correct.
+- **Output:** The printed output is nearly equivalent, with only minor formatting differences and improved timing (which is expected and acceptable).
+
+**Therefore, the REFACTORED CODE is:**
+
+**VALID**",VALID,none,False
+colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,2,2,1,True,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1_T02_cb2_a1,zeroshot,,0.2,success,success,1.6848347187042236,0.0,0,PASS,,0,0,0,True,,PASS,,0,0,0,,,PASS,,0,0,0,,,VALID,"Let's analyze the two codes and their outputs step by step.
+
+---
+
+## 1. **Functionality Comparison**
+
+### **Host-side logic**
+- Both codes:
+  - Parse three arguments: range, size, repeat.
+  - Compute `range = 1.04 * truerange`, `half_size = size/2`.
+  - Allocate two host buffers, `pix` and `res`, both size `size*size*3`.
+  - Fill `pix` with color-encoded values using a host-side color computation.
+  - Print ""Start execution on a device"".
+  - Allocate and zero a device buffer.
+  - Launch a CUDA kernel `repeat` times to fill the device buffer.
+  - Copy device buffer to `res`.
+  - Compare `pix` and `res`, print max error or ""PASS"".
+  - Free all resources.
+
+### **Device-side logic**
+- Both codes:
+  - Launch a 2D grid of threads.
+  - Each thread computes the color for a pixel, skipping the coordinate axes.
+  - The color computation is based on the same algorithm (color wheel, atan2, etc).
+
+### **Differences**
+- The refactored code:
+  - Precomputes the color wheel on the host and copies it to constant memory for device use.
+  - Uses a slightly different block/grid configuration (32x8 blocks vs 16x16).
+  - Passes `inv_truerange` instead of `truerange` to avoid division in the kernel.
+  - Adds error checking for CUDA calls.
+  - Uses C++-style headers and functions (e.g., `std::malloc`, `std::printf`).
+  - Uses `size_t` for indexing, which is safer for large images.
+  - Adds argument validation.
+  - Uses `inline` and `static` for some functions.
+
+- The source code:
+  - Recomputes the color wheel for every pixel in the device kernel (inefficient).
+  - No CUDA error checking.
+  - Uses C-style headers and functions.
+
+### **Key Algorithmic Steps**
+- The core color computation is preserved: both use the same color wheel, atan2, and color blending.
+- The host and device both compute the same color values for each pixel (except axes).
+- The axes are black in both codes.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **SOURCE CODE**
+```
+Start execution on a device
+Average kernel execution time : 0.058788 (ms)
+Maximum error between host and device results: 1
+```
+
+### **REFACTORED CODE**
+```
+Start execution on a device
+Average kernel execution time : 0.003023 (ms)
+Maximum error between host and device results: 1
+```
+
+- The output format and content are nearly identical.
+- The only difference is the kernel execution time, which is expected to be lower in the refactored code due to optimizations (constant memory, better grid/block, etc).
+- The maximum error is 1 in both, which is expected due to floating-point rounding differences between host and device.
+
+---
+
+## 3. **Metrics**
+
+- The refactored code is much faster (1.68s vs 30.59s), which is expected and desirable.
+
+---
+
+## 4. **Conclusion**
+
+### **(1) Functionality**
+- The refactored code preserves all intended functionality:
+  - It computes the same image on host and device.
+  - It verifies correctness by comparing results.
+  - It prints the maximum error.
+  - It handles all resources correctly.
+
+### **(2) Standard Output**
+- The printed output is nearly identical in layout and content.
+- Minor differences (kernel time) are expected and justified by the improved efficiency.
+- The maximum error is the same.
+
+---
+
+## **Final Verdict**
+
+**VALID**
+
+**Reasoning:**  
+The refactored code is functionally equivalent to the source code and produces nearly identical standard output, with only expected and justified differences due to improved efficiency. All key details and layout are preserved.",VALID,none,False
+colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,2,3,1,True,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1_T02_cb3_a1,lassi_fresh,,0.2,success,success,3.663651943206787,0.0,0,PASS,"main_config_valid,derived_geometry_valid,host_buffers_valid,cpu_image_bytes_valid,device_buffer_valid,gpu_image_bytes_valid,final_compare_executed",7,7,0,True,,PASS,"witness_chain_state,final_gpu_image",2,2,0,,0.0,PASS,"repeat_invariance,size_sensitivity",2,2,0,,,VALID,"Let's perform a detailed comparison and evaluation as requested.
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Core Algorithm and Output**
+
+- **Purpose:** Both codes generate a color wheel image encoding flow vectors, using a color mapping function, and compare CPU and GPU results for correctness.
+- **Host-side logic:** Both codes allocate and fill a host buffer (`pix`) using the same logic, and compare it to the result copied back from the device (`res`).
+- **Device-side logic:** Both codes launch a CUDA kernel that computes the same color mapping for each pixel, with the same coordinate mapping and axis-blackening logic.
+- **Verification:** Both codes use `memcmp` to compare the host and device results, and print the maximum error if any.
+
+### **Refactoring Changes**
+
+- **Color wheel construction:**  
+  - *Source:* The color wheel (`cw`) is constructed inside every call to `computeColor` (i.e., per pixel, per thread).
+  - *Refactored:* The color wheel is constructed once on the host, copied to device constant memory, and used in all device and host calls. This is a major efficiency improvement but does not change the logic or output.
+- **Kernel launch configuration:**  
+  - *Source:* Uses 16x16 blocks.
+  - *Refactored:* Uses 32x8 blocks for potentially better memory coalescing and occupancy. This does not affect output.
+- **Division optimization:**  
+  - *Refactored:* Precomputes reciprocals for coordinate scaling, reducing division operations. This is a performance optimization, not a logic change.
+- **LASSI-VERIFY blocks:**  
+  - *Refactored:* Adds LASSI-VERIFY witness chain instrumentation, which does not affect the main computation or output.
+- **Other:**  
+  - *Refactored:* Uses `size_t` for buffer indexing for safety, but this does not affect output.
+
+### **Output Comparison**
+
+- **Maximum error:** Both codes report a maximum error of 1 between host and device results, which is acceptable and expected due to floating-point rounding.
+- **PASS/FAIL logic:** Both codes print ""PASS"" if the buffers match, or the maximum error otherwise.
+- **Functional result:** The refactored code produces the same image data and verification outcome as the source.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **Printed Output**
+
+- **Start message:** Both print ""Start execution on a device"".
+- **Kernel timing:** Both print ""Average kernel execution time : ..."" with a floating-point value in ms. The refactored code is much faster (as expected), but the format and content are equivalent.
+- **Verification:** Both print ""Maximum error between host and device results: 1"" (or ""PASS"" if there is no error).
+- **Formatting:** The refactored code has a blank line after the start message and before the timing, but all key details and layout are preserved.
+
+### **Numerical Differences**
+
+- **Kernel time:** The refactored code is much faster (0.006936 ms vs 0.058788 ms), which is expected due to the optimizations.
+- **Maximum error:** Both report 1, which is consistent and acceptable.
+
+---
+
+## 3. **Conclusion**
+
+### **Reasoning**
+
+- The refactored code preserves all intended functionality:
+  - It computes the same color mapping for each pixel.
+  - It uses the same coordinate logic and axis-blackening.
+  - It verifies device output against host output in the same way.
+- The printed standard output is nearly identical in layout and content, with only minor formatting differences and expected performance improvements.
+- The maximum error is the same, and the output messages are equivalent.
+
+---
+
+**Final verdict:**
+
+**VALID**
+
+The refactored code is functionally equivalent to the source code and produces nearly identical standard output, with all key details and layout preserved. The optimizations are correct and do not affect the intended results.",VALID,none,False
+colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,2,4,1,True,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1_T02_cb4_a1,lassi_fresh,,0.2,success,success,3.6653060913085938,0.0,0,PASS,"main_config_valid,derived_geometry_valid,host_buffers_valid,cpu_image_bytes_valid,device_buffer_valid,gpu_image_bytes_valid,final_compare_executed",7,7,0,True,,PASS,"witness_chain_state,final_gpu_image",2,2,0,,0.0,PASS,"repeat_invariance,size_sensitivity",2,2,0,,,VALID,"Let's carefully compare the SOURCE CODE and the REFACTORED CODE for both functional equivalence and standard output similarity.
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Core Functionality**
+- **Purpose**: Both codes generate a color-encoded flow field image, using a color wheel mapping, on both CPU (reference) and GPU (CUDA kernel), and compare the results.
+- **Inputs**: Both take `<range> <size> <repeat>` as command-line arguments.
+- **CPU Reference**: Both codes generate a reference image on the CPU using the same logic.
+- **GPU Kernel**: Both codes launch a CUDA kernel to generate the image on the GPU.
+- **Comparison**: Both codes compare the CPU and GPU results byte-for-byte, and print the maximum error if any.
+- **Output**: Both print ""PASS"" if the images match, or the maximum error otherwise.
+
+### **Refactoring Changes**
+- **Color Wheel Storage**: The refactored code moves the color wheel to constant memory on the device (`__constant__ int d_cw[MAXCOLS][3]`) and uses a static host copy. This is a best practice for lookup tables and is functionally equivalent.
+- **Normalization Math**: The refactored code hoists normalization math out of the kernel, precomputing scale and bias, and applies the same mapping on both CPU and GPU. This is mathematically equivalent to the original per-pixel normalization.
+- **OpenMP Parallelization**: The CPU reference path is parallelized with OpenMP if available, but the logic is unchanged.
+- **Kernel Launch Configuration**: The block/grid sizes are changed for better occupancy, but the logic is unchanged.
+- **LASSI-VERIFY Instrumentation**: The refactored code adds LASSI-VERIFY blocks, but these do not affect the core computation or output.
+
+### **Edge Cases**
+- **Axis Blackout**: Both codes skip the center axes (`x == half_size || y == half_size`).
+- **Image Size and Memory**: Both codes allocate and compare the same amount of memory.
+- **Error Calculation**: Both codes use the same logic to compute the maximum error.
+
+### **Conclusion on Functionality**
+- **No change in algorithm or output logic**.
+- **All original functionality is preserved**.
+- **Any differences in output are due to improved performance, not logic changes**.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **SOURCE CODE Output**
+```
+Start execution on a device
+Average kernel execution time : 0.058788 (ms)
+Maximum error between host and device results: 1
+```
+
+### **REFACTORED CODE Output**
+```
+Start execution on a device
+
+Average kernel execution time : 0.006924 (ms)
+
+Maximum error between host and device results: 1
+```
+
+#### **Comparison**
+- **Content**: All key lines are present: start message, average kernel time, and maximum error.
+- **Layout**: The refactored code has an extra blank line before and after the kernel time line, but this is a minor formatting difference and does not affect the content.
+- **Numerical Values**: The kernel time is much lower in the refactored code, which is expected due to optimizations. The maximum error is identical (`1`), which is acceptable and matches the original code's tolerance.
+- **PASS/FAIL**: Both codes print the maximum error, not ""PASS"", so the output is equivalent.
+
+---
+
+## 3. **Metrics**
+
+- **Execution Time**: The refactored code is much faster (3.7s vs 30.6s), which is expected and desirable.
+
+---
+
+## 4. **Conclusion**
+
+- **Functionality**: The refactored code preserves all intended functionality.
+- **Standard Output**: The printed output is nearly identical in content and layout, with only trivial formatting differences.
+- **Numerical Output**: All key values are present and correct.
+
+---
+
+**Final Judgment:**
+
+**VALID**",VALID,none,False
+colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,2,5,1,True,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1_T02_cb5_a1,lassi_fresh,,0.2,success,success,3.6801154613494873,0.0,0,PASS,"main_config_valid,derived_geometry_valid,host_buffers_valid,cpu_image_bytes_valid,device_buffer_valid,gpu_image_bytes_valid,final_compare_executed",7,7,0,True,,PASS,"witness_chain_state,final_gpu_image",2,2,0,,0.0,PASS,"repeat_invariance,size_sensitivity",2,2,0,,,VALID,"Let's evaluate the REFACTORED CODE against the SOURCE CODE for (1) functional equivalence and (2) nearly equivalent standard output.
+
+---
+
+### 1. **Functional Equivalence**
+
+#### **Core Algorithm and Output**
+
+- **Purpose**: Both codes generate a color-encoded flow field image, using a color wheel mapping, and compare host and device results for correctness.
+- **Host-side logic**: Both codes generate the reference image on the host using the same color wheel and color mapping logic.
+- **Device-side logic**: Both codes launch a CUDA kernel to compute the same image on the device, then compare results.
+- **Verification**: Both codes use `memcmp` to compare the host and device results, and print the maximum error if any.
+
+#### **Key Differences and Their Impact**
+
+- **Color Wheel Storage**:
+  - *SOURCE*: Recomputes the color wheel in every call to `computeColor` (both host and device).
+  - *REFACTORED*: Initializes the color wheel once on the host, copies to device constant memory, and uses it from constant memory in the kernel.
+  - *Impact*: This is a performance optimization and does not change the output, as the color wheel values are identical.
+
+- **Coordinate Normalization**:
+  - *SOURCE*: Each thread computes `fx` and `fy` using division and multiplication in the kernel.
+  - *REFACTORED*: Hoists normalization math out of the kernel, passing precomputed scale and bias, so each thread does only a multiply and add.
+  - *Impact*: This is a mathematically equivalent transformation, so output is unchanged.
+
+- **Kernel Launch Configuration**:
+  - *SOURCE*: Uses 16x16 blocks.
+  - *REFACTORED*: Uses 32x8 blocks (still 256 threads/block).
+  - *Impact*: This affects only performance, not correctness.
+
+- **LASSI-VERIFY Instrumentation**:
+  - *REFACTORED*: Adds LASSI-VERIFY witness chain blocks, which do not affect the main computation or output.
+  - *Impact*: No effect on functional output.
+
+- **Other**:
+  - Both codes skip the center axes for black lines, use the same color computation, and compare outputs identically.
+
+#### **Conclusion on Functionality**
+
+- The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.
+- The maximum error between host and device is 1 in both cases, indicating equivalent numerical results (likely due to floating-point rounding).
+- All logic for image generation, device computation, and verification is preserved.
+
+---
+
+### 2. **Standard Output Equivalence**
+
+#### **SOURCE CODE Output**
+```
+Start execution on a device
+Average kernel execution time : 0.058788 (ms)
+Maximum error between host and device results: 1
+```
+
+#### **REFACTORED CODE Output**
+```
+Start execution on a device
+
+Average kernel execution time : 0.007013 (ms)
+
+Maximum error between host and device results: 1
+```
+
+#### **Comparison**
+
+- **Content**: All key lines are present: start message, average kernel execution time, and maximum error.
+- **Formatting**: The REFACTORED CODE adds an extra blank line before and after the kernel timing line, but this is a minor formatting difference and does not omit or alter any key information.
+- **Numerical Values**: The kernel execution time is much lower in the REFACTORED CODE, which is expected due to the optimizations. The maximum error remains 1, indicating equivalent output.
+- **Layout**: The order and content of the output are preserved.
+
+#### **Conclusion on Output**
+
+- The standard output is nearly equivalent in content and layout.
+- Minor formatting differences (extra blank lines) are acceptable as per the instructions.
+
+---
+
+### 3. **Summary**
+
+- **Functionality**: Preserved.
+- **Standard Output**: Nearly equivalent, with only minor formatting differences.
+- **Performance**: Improved, as expected.
+
+---
+
+**Final Verdict:**  
+**VALID**",VALID,none,False
+colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,2,6,1,True,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1_T02_cb6_a1,lassi_fresh,,0.4,success,success,3.641124963760376,0.0,0,PASS,"main_config_valid,derived_geometry_valid,host_buffers_valid,cpu_image_bytes_valid,device_buffer_valid,gpu_image_bytes_valid,final_compare_executed",7,7,0,True,,PASS,"witness_chain_state,final_gpu_image",2,2,0,,0.0,PASS,"repeat_invariance,size_sensitivity",2,2,0,,,VALID,"Let's perform a careful, step-by-step evaluation of the REFACTORED CODE versus the SOURCE CODE, focusing on (1) functional equivalence and (2) nearly equivalent standard output.
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Core Algorithm**
+
+- **Color Wheel Construction:**  
+  - SOURCE: The color wheel is constructed on the host and in every call to `computeColor` (both host and device).
+  - REFACTORED: The color wheel is constructed once on the host (`initColorWheelHost`), stored in `h_cw`, and copied to device constant memory (`d_cw`).  
+  - **Effect:** This is a performance optimization; the color wheel is identical in both, and the logic for color computation is unchanged.
+
+- **Coordinate Normalization:**  
+  - SOURCE: Each pixel's `(x, y)` is mapped to `(fx, fy)` using  
+    ```
+    fx = (float)x / (float)half_size * range - range;
+    fy = (float)y / (float)half_size * range - range;
+    ```
+  - REFACTORED: The normalization is algebraically rearranged and precomputed as  
+    ```
+    norm_scale = range / ((float)half_size * truerange);
+    norm_bias = -range / truerange;
+    fx = (float)x * norm_scale + norm_bias;
+    fy = (float)y * norm_scale + norm_bias;
+    ```
+    This is mathematically equivalent to the original, just more efficient.
+  - **Effect:** No change in output, only improved efficiency.
+
+- **Kernel Launch Parameters:**  
+  - SOURCE: 16x16 blocks.
+  - REFACTORED: 32x8 blocks (same total threads per block, just a different shape for possible memory access efficiency).
+  - **Effect:** No change in output.
+
+- **Device/Host Output Comparison:**  
+  - Both codes generate a reference image on the host and compare it to the device output using `memcmp`, reporting the maximum error.
+  - **Effect:** Identical logic.
+
+- **LASSI-VERIFY Instrumentation:**  
+  - REFACTORED CODE includes LASSI-VERIFY witness chain blocks, which are not present in the SOURCE CODE. These blocks do not affect the core computation or output; they are for verification/instrumentation only.
+  - **Effect:** No impact on functional output.
+
+### **Edge Cases and Output**
+
+- **Black Coordinate Axes:**  
+  - Both codes skip color computation for `x == half_size` or `y == half_size`, leaving those pixels black.
+- **Image Size, Memory Allocation, and Cleanup:**  
+  - Both codes allocate, use, and free memory in the same way.
+
+### **Conclusion on Functionality:**  
+**The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.**
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **Printed Output Comparison**
+
+#### **SOURCE CODE:**
+```
+Start execution on a device
+Average kernel execution time : 0.058788 (ms)
+Maximum error between host and device results: 1
+```
+
+#### **REFACTORED CODE:**
+```
+Start execution on a device
+
+Average kernel execution time : 0.006935 (ms)
+
+Maximum error between host and device results: 1
+```
+
+#### **Analysis:**
+- **Content:**  
+  - Both print ""Start execution on a device"".
+  - Both print ""Average kernel execution time : ..."" with a floating-point value in ms.
+  - Both print ""Maximum error between host and device results: 1"".
+- **Formatting:**  
+  - The REFACTORED CODE includes extra blank lines before/after the kernel timing and error output. This is a minor formatting difference and does not omit any key details.
+- **Numerical Values:**  
+  - The average kernel execution time is much lower in the REFACTORED CODE (0.006935 ms vs 0.058788 ms), which is expected and reasonable given the optimizations.
+  - The maximum error is identical (1), indicating output parity.
+
+### **Conclusion on Output:**  
+**The REFACTORED CODE produces nearly equivalent standard output, with only minor formatting differences and a reasonable change in kernel timing due to improved efficiency.**
+
+---
+
+## 3. **Final Conclusion**
+
+- **Functionality:** Preserved.
+- **Standard Output:** Nearly equivalent; all key details present, only minor formatting differences, and improved timing.
+
+**Therefore, the REFACTORED CODE is:**
+
+**VALID**",VALID,none,True
+colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,2,7,1,True,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1_T02_cb7_a1,lassi_fresh,,0.2,success,success,3.643364191055298,0.0,0,PASS,"main_config_valid,derived_geometry_valid,host_buffers_valid,cpu_image_bytes_valid,device_buffer_valid,gpu_image_bytes_valid,final_compare_executed",7,7,0,True,,PASS,"witness_chain_state,final_gpu_image",2,2,0,,0.0,PASS,"repeat_invariance,size_sensitivity",2,2,0,,,VALID,"Let's analyze the two codes and their outputs step by step:
+
+---
+
+## 1. **Functionality Comparison**
+
+### **a. Core Algorithm**
+- Both codes generate a color wheel image based on vector field encoding, using the same mathematical formulas for color computation.
+- Both codes compute a reference image on the CPU and a test image on the GPU, then compare them for correctness.
+
+### **b. Host (CPU) Reference Image Generation**
+- **SOURCE CODE:** Generates the reference image serially (single-threaded for-loops).
+- **REFACTORED CODE:** Parallelizes the reference image generation across available CPU cores using `std::thread`, dividing the work by rows. This is a performance optimization, not a functional change.
+
+### **c. Color Wheel Table**
+- **SOURCE CODE:** Recomputes the color wheel table (`cw`) inside every call to `computeColor`.
+- **REFACTORED CODE:** Initializes the color wheel table once on the host (`h_cw`), copies it to device constant memory (`d_cw`), and uses it in both host and device code. This reduces redundant computation and improves cache locality, but does not change the output.
+
+### **d. CUDA Kernel**
+- Both codes launch a CUDA kernel to compute the image on the device.
+- **REFACTORED CODE:** Uses a slightly different grid/block configuration for better occupancy (`blocks(32,8)` instead of `(16,16)`), which is a performance optimization.
+- The kernel logic and output are unchanged.
+
+### **e. LASSI-VERIFY Instrumentation**
+- **REFACTORED CODE** includes LASSI-VERIFY witness chain blocks (PRE-KERNEL, POST-KERNEL, HARNESS INIT) as required. These are not present in the SOURCE CODE, but their presence does not affect the functional output or correctness of the main algorithm.
+
+### **f. Output Verification**
+- Both codes compare the CPU and GPU results using `memcmp`, and if there is a mismatch, report the maximum error.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **SOURCE CODE OUTPUT**
+```
+Start execution on a device
+Average kernel execution time : 0.058788 (ms)
+Maximum error between host and device results: 1
+```
+
+### **REFACTORED CODE OUTPUT**
+```
+Start execution on a device
+
+Average kernel execution time : 0.006938 (ms)
+
+Maximum error between host and device results: 1
+```
+
+#### **Analysis**
+- The output messages are nearly identical in content and layout.
+- The only differences are:
+  - The kernel execution time is much lower in the REFACTORED CODE (expected due to optimizations).
+  - There are extra blank lines in the REFACTORED CODE output, but all key details are present and in the same order.
+  - The ""Maximum error between host and device results: 1"" is the same in both, indicating functional equivalence.
+- The ""PASS"" message is only printed if there is no error; in both cases, the maximum error is 1, so the error message is printed as expected.
+
+---
+
+## 3. **Metrics Comparison**
+
+- **SOURCE CODE:** 30.59 seconds
+- **REFACTORED CODE:** 3.64 seconds
+
+This large improvement is due to parallel CPU reference generation and more efficient kernel launch configuration.
+
+---
+
+## 4. **Conclusion**
+
+- **Functionality:** The REFACTORED CODE preserves all intended functionality of the SOURCE CODE. The logic, output, and correctness checks are equivalent.
+- **Standard Output:** The printed output is nearly identical in layout and content, with only minor formatting differences and expected performance improvements.
+
+---
+
+**Final Verdict:**  
+**VALID**",VALID,none,False
+colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,2,8,1,True,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1_T02_cb8_a1,lassi_fresh,,0.4,success,success,3.676196575164795,0.0,0,PASS,"main_config_valid,derived_geometry_valid,host_buffers_valid,cpu_image_bytes_valid,device_buffer_valid,gpu_image_bytes_valid,final_compare_executed",7,7,0,True,,PASS,"witness_chain_state,final_gpu_image",2,2,0,,0.0,PASS,"repeat_invariance,size_sensitivity",2,2,0,,,VALID,"Let's analyze the two codes and their outputs step by step:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Core Functionality**
+Both codes:
+- Generate a color wheel for encoding flow vectors.
+- Compute a test image on the host using the same logic as the device.
+- Launch a CUDA kernel to compute the same image on the device.
+- Compare the host and device results for correctness (using `memcmp` and reporting the maximum error).
+- Print timing and correctness information.
+
+### **Key Differences in Implementation**
+- **Color Wheel Storage:**
+  - **Source:** Each thread in the kernel builds its own color wheel in registers (stack array).
+  - **Refactored:** Color wheel is built once on the host, copied to constant memory, and used directly in the kernel (via `__constant__` memory).
+- **Coordinate Normalization:**
+  - **Source:** Each thread computes normalization from `x`, `y`, `half_size`, `range`, and `truerange` every time.
+  - **Refactored:** Normalization scale and bias are precomputed on the host and passed as kernel arguments, reducing per-thread arithmetic.
+- **Kernel Launch Shape:**
+  - **Source:** 16x16 blocks.
+  - **Refactored:** 32x8 blocks (same total threads per block, but more x-major, which can improve memory coalescing).
+- **LASSI-VERIFY Instrumentation:**
+  - **Refactored:** Includes LASSI-VERIFY witness chain blocks for operational verification (these do not affect program logic/output).
+- **Device Constant Memory:**
+  - **Refactored:** Uses `__constant__` memory for the color wheel, improving memory access efficiency.
+
+### **Output Calculation**
+- Both codes use the same `computeColor` logic for both host and device, ensuring that the pixel values are computed identically (except for minor floating-point differences).
+- The refactored code's use of constant memory and precomputed normalization does not change the mathematical result, only the efficiency.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **Source Output**
+```
+Start execution on a device
+Average kernel execution time : 0.058788 (ms)
+Maximum error between host and device results: 1
+```
+
+### **Refactored Output**
+```
+Start execution on a device
+
+Average kernel execution time : 0.006989 (ms)
+
+Maximum error between host and device results: 1
+```
+
+#### **Comparison**
+- **Content:** All key lines are present: start message, average kernel time, and maximum error.
+- **Formatting:** The refactored code adds blank lines before/after the timing and error lines, but the content and order are preserved.
+- **Numerical Values:** The kernel execution time is much lower in the refactored code, which is expected due to the optimizations (constant memory, less per-thread work, better launch shape). The maximum error remains 1 in both, indicating functional equivalence.
+- **PASS/FAIL:** Both codes would print ""PASS"" if there is no error, but in this run, both print the maximum error (1), which is acceptable and expected for floating-point computations.
+
+---
+
+## 3. **Metrics**
+
+- **Execution Duration:** The refactored code is much faster (3.68s vs 30.59s), which is consistent with the improved kernel time and expected from the optimizations.
+
+---
+
+## 4. **Other Considerations**
+
+- **LASSI-VERIFY Blocks:** The refactored code preserves all LASSI-VERIFY blocks exactly as required.
+- **Functionality:** All logic for image generation, kernel launch, and verification is preserved.
+- **Output:** The output is nearly identical in content and layout, with only minor formatting differences (extra blank lines), which are acceptable per the instructions.
+
+---
+
+## **Conclusion**
+
+- The refactored code **preserves all intended functionality** of the source code.
+- The **printed standard output is nearly equivalent** in layout and content, with only minor, acceptable formatting differences.
+- The **maximum error** is the same, and the output is consistent with the source code's intent.
+- The **performance improvements** are reasonable and expected.
+
+---
+
+**VALID**",VALID,none,False
+colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,2,9,1,True,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1_T02_cb9_a1,lassi_fresh,,0.6,success,success,3.669140338897705,0.0,0,PASS,"main_config_valid,derived_geometry_valid,host_buffers_valid,cpu_image_bytes_valid,device_buffer_valid,gpu_image_bytes_valid,final_compare_executed",7,7,0,True,,PASS,"witness_chain_state,final_gpu_image",2,2,0,,0.0,PASS,"repeat_invariance,size_sensitivity",2,2,0,,,VALID,"Let's analyze the two codes and their outputs step by step:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Core Functionality**
+- **Purpose:** Both codes generate a color wheel image, encode it as a pixel buffer, and verify that the GPU kernel produces the same result as the CPU reference.
+- **Inputs:** Both take `<range> <size> <repeat>` as command-line arguments.
+- **Host Reference:** Both compute the reference image on the CPU using the same logic.
+- **Kernel:** Both launch a CUDA kernel to compute the image on the GPU.
+- **Verification:** Both compare the host and device results, printing the maximum error if any.
+
+### **Key Differences in Implementation**
+- **Color Wheel Storage:**
+  - **Source:** Color wheel (`cw`) is recomputed on every call to `computeColor` (both host and device).
+  - **Refactored:** Color wheel is initialized once on the host (`h_cw`), copied to device constant memory (`d_cw`), and reused in all computations. This is a correctness-preserving optimization.
+- **Coordinate Normalization:**
+  - **Source:** Each thread recomputes normalization for every pixel.
+  - **Refactored:** Normalization factors (`norm_scale`, `norm_bias`) are precomputed and passed to the kernel, reducing redundant computation.
+- **Kernel Launch Shape:**
+  - **Source:** 16x16 blocks.
+  - **Refactored:** 32x8 blocks, which may improve memory coalescing and occupancy, but does not affect correctness.
+- **LASSI-VERIFY Instrumentation:**
+  - **Refactored:** Contains additional witness chain blocks for verification, but these do not affect the functional output.
+
+### **Output Buffer Handling**
+- Both codes allocate and zero the output buffer, run the kernel, and copy results back for verification.
+
+### **Verification**
+- Both codes use `memcmp` to compare the CPU and GPU results, and print the maximum error if any.
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **Source Output**
+```
+Start execution on a device
+Average kernel execution time : 0.058788 (ms)
+Maximum error between host and device results: 1
+```
+
+### **Refactored Output**
+```
+Start execution on a device
+
+Average kernel execution time : 0.006965 (ms)
+
+Maximum error between host and device results: 1
+```
+
+#### **Analysis**
+- **Content:** All key lines are present: start message, kernel execution time, and maximum error.
+- **Formatting:** The refactored code adds an extra blank line before and after the kernel timing line. This is a minor formatting difference and does not omit any information.
+- **Numerical Values:** The kernel execution time is much lower in the refactored code, which is expected due to optimizations. The maximum error remains 1, indicating functional equivalence in output.
+
+---
+
+## 3. **Metrics**
+
+- **Source:** 30.59 seconds total execution time.
+- **Refactored:** 3.67 seconds total execution time.
+- **Interpretation:** The refactored code is significantly faster, which is consistent with the optimizations applied.
+
+---
+
+## 4. **Conclusion**
+
+### **Does the REFACTORED CODE preserve all intended functionality?**
+- **Yes.** The logic, output, and verification are all preserved. Optimizations do not change the algorithm or its results.
+
+### **Does the REFACTORED CODE produce nearly equivalent standard output?**
+- **Yes.** The output contains all the same information, with only minor formatting differences (extra blank lines), and the numerical results are consistent with improved performance.
+
+---
+
+**Final Judgment:**  
+**VALID**
+
+**Reasoning:** The refactored code is functionally equivalent to the source code and produces nearly identical standard output, with only minor formatting differences and expected improvements in performance metrics. The maximum error is the same, and all key output lines are present.",VALID,none,False
+colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,2,10,1,True,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1_T02_cb10_a1,lassi_fresh,,0.8,success,success,3.686284303665161,0.0,0,PASS,"main_config_valid,derived_geometry_valid,host_buffers_valid,cpu_image_bytes_valid,device_buffer_valid,gpu_image_bytes_valid,final_compare_executed",7,7,0,True,,PASS,"witness_chain_state,final_gpu_image",2,2,0,,0.0,PASS,"repeat_invariance,size_sensitivity",2,2,0,,,VALID,"Let's break down the evaluation according to your instructions:
+
+## 1. Functional Equivalence
+
+**Major Points of Comparison:**
+
+- **Color Wheel Construction:**  
+  - SOURCE: The color wheel is constructed in every call to `computeColor` (host and device).
+  - REFACTORED: The color wheel is constructed once on the host, copied to constant memory on the device, and used from there in device code. Host code uses the host copy.
+  - **Effect:** This is a performance optimization; the actual color wheel values and logic are unchanged.
+
+- **Coordinate Normalization:**  
+  - SOURCE: Each thread computes `fx` and `fy` using  
+    `fx = (float)x / (float)half_size * range - range;`  
+    `fy = (float)y / (float)half_size * range - range;`
+  - REFACTORED: Precomputes `norm_scale` and `norm_bias` so  
+    `fx = (float)x * norm_scale + norm_bias;`  
+    `fy = (float)y * norm_scale + norm_bias;`
+  - **Effect:** These are algebraically equivalent. The output should be identical (modulo floating-point rounding).
+
+- **Kernel Launch and Grid/Block Shape:**  
+  - SOURCE: 16x16 blocks.
+  - REFACTORED: 32x8 blocks.  
+  - **Effect:** This only affects performance, not correctness.
+
+- **LASSI-VERIFY Instrumentation:**  
+  - REFACTORED: Contains LASSI-VERIFY witness chain blocks, which are not present in the SOURCE.  
+  - **Effect:** These are for verification and do not affect the main computation or output.
+
+- **Device Constant Memory:**  
+  - REFACTORED: Uses `__constant__` memory for the color wheel, which is a best practice for small, read-only tables.
+
+- **Output Verification:**  
+  - Both codes compare the host and device results with `memcmp`, and print the maximum error if any.
+
+## 2. Standard Output Equivalence
+
+**SOURCE OUTPUT:**
+```
+Start execution on a device
+Average kernel execution time : 0.058788 (ms)
+Maximum error between host and device results: 1
+```
+
+**REFACTORED OUTPUT:**
+```
+Start execution on a device
+
+Average kernel execution time : 0.006928 (ms)
+
+Maximum error between host and device results: 1
+```
+
+**Analysis:**
+- The REFACTORED output contains extra blank lines, but all key information is present and in the same order:
+  - Start message
+  - Average kernel execution time (much lower, as expected for an optimized version)
+  - Maximum error (identical: 1)
+
+- The numerical value for kernel time is much lower in the REFACTORED version, which is expected and desirable for an optimized implementation.
+
+- The maximum error is the same (1), which is within the tolerance of floating-point arithmetic and matches the SOURCE.
+
+## 3. Conclusion
+
+- **Functionality:** All computational steps are preserved. The optimizations do not change the result, only the performance.
+- **Output:** All required output is present, in the same order, with only minor formatting differences (blank lines) and improved performance metrics.
+
+**Therefore, the REFACTORED CODE is functionally equivalent to the SOURCE CODE and produces nearly equivalent standard output.**
+
+---
+
+**Conclusion:**  
+VALID",VALID,none,False
+colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,3,2,1,True,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1_T03_cb2_a1,zeroshot,,0.2,success,success,1.7312417030334473,0.0,0,PASS,,0,0,0,True,,PASS,,0,0,0,,,PASS,,0,0,0,,,VALID,"Let's analyze the two codes and their outputs in detail:
+
+---
+
+## 1. **Functionality Comparison**
+
+### **a. Color Wheel Construction and Usage**
+- **SOURCE CODE:**  
+  - The color wheel is constructed in every call to `computeColor` (host and device).
+  - The kernel builds the color wheel in every thread (inefficient).
+- **REFACTORED CODE:**  
+  - The color wheel is constructed once on the host and copied to constant memory on the device (`d_colorwheel`).
+  - The kernel uses the precomputed color wheel from constant memory, improving efficiency and reducing redundant computation.
+
+**Conclusion:**  
+Both codes use the same color wheel logic and values, but the refactored code is more efficient.
+
+---
+
+### **b. Kernel Launch and Parameters**
+- **SOURCE CODE:**  
+  - Kernel launch: `dim3 grids ((size+15)/16, (size+15)/16); dim3 blocks (16, 16);`
+- **REFACTORED CODE:**  
+  - Kernel launch: `dim3 block(32, 8); dim3 grid((size + block.x - 1) / block.x, (size + block.y - 1) / block.y);`
+- **Effect:**  
+  - Both cover the same 2D domain. The block size is different but functionally equivalent.
+
+---
+
+### **c. Host Reference Calculation**
+- Both codes compute a host reference image using the same logic.
+
+---
+
+### **d. Device/Host Comparison**
+- Both codes compare the device output to the host reference using `memcmp`, and if there is a mismatch, they compute the maximum error.
+
+---
+
+### **e. Output and Error Handling**
+- Both codes print:
+  - ""Start execution on a device""
+  - ""Average kernel execution time : ... (ms)""
+  - ""Maximum error between host and device results: ..."" (if any error)
+  - ""PASS"" (if no error)
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **SOURCE CODE OUTPUT:**
+```
+Start execution on a device
+Average kernel execution time : 0.058918 (ms)
+Maximum error between host and device results: 1
+```
+
+### **REFACTORED CODE OUTPUT:**
+```
+Start execution on a device
+Average kernel execution time : 0.003046 (ms)
+Maximum error between host and device results: 1
+```
+
+- The only difference is the kernel execution time, which is expected to be lower in the refactored code due to optimizations.
+- The ""Maximum error between host and device results: 1"" is present in both, indicating the same minor numerical difference.
+- The output format and content are preserved.
+
+---
+
+## 3. **Metrics**
+
+- The refactored code is much faster (1.73s vs 30.68s), which is expected due to the optimizations.
+- The output is functionally equivalent.
+
+---
+
+## 4. **Other Notes**
+
+- The refactored code adds error checking for CUDA calls, which is good practice but does not alter functionality.
+- The refactored code uses `cuda_runtime.h` instead of `cuda.h`, which is standard for CUDA C++.
+- The refactored code checks for invalid arguments and memory allocation failures, which is an improvement but does not change the core functionality.
+
+---
+
+## **Conclusion**
+
+- **(1) Functionality is preserved:** The refactored code produces the same results, with the same maximum error, and the same output logic.
+- **(2) Output is nearly identical:** The only difference is the kernel execution time, which is expected and reasonable due to the improved efficiency.
+
+---
+
+**Final verdict:**  
+**VALID**",VALID,none,False
+colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,3,3,1,True,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1_T03_cb3_a1,lassi_fresh,,0.2,success,success,3.726106643676758,0.0,0,PASS,"input_params_valid,derived_config_valid,host_buffers_valid,cpu_reference_buffer_valid,device_buffer_valid,output_buffer_valid_postcopy,verification_status_defined",7,7,0,True,,PASS,"final_gpu_image,witness_chain_state",2,2,0,,0.0,PASS,output_sensitivity_to_range,1,1,0,,,VALID,"Let's carefully compare the SOURCE CODE and the REFACTORED CODE for both functional equivalence and standard output similarity.
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Core Functionality**
+- **Purpose:** Both codes generate a color-encoded image representing flow vectors, using a color wheel mapping, and compare CPU and GPU results for correctness.
+- **Inputs:** Both accept three command-line arguments: `<range> <size> <repeat>`.
+- **CPU Reference:** Both generate a CPU-side reference image using the same algorithm.
+- **GPU Kernel:** Both launch a CUDA kernel to generate the same image on the device.
+- **Verification:** Both compare the CPU and GPU results with `memcmp` and report the maximum error if any.
+
+### **Key Implementation Differences**
+- **Color Wheel Construction:**
+  - **SOURCE:** Rebuilds the color wheel array (`cw`) for every pixel in `computeColor` (both host and device).
+  - **REFACTORED:** Builds the color wheel once on the host (`h_cw`), copies it to device constant memory (`d_cw`), and uses it in both host and device color computation. This is a major optimization, but does not change the output.
+- **Axis Pixel Handling:**
+  - **SOURCE:** Skips computation for axis pixels in the kernel (leaving them zero from `cudaMemset`).
+  - **REFACTORED:** Explicitly sets axis pixels to black in the kernel, removing the need for `cudaMemset`. This is functionally equivalent, as the result is the same.
+- **LASSI-VERIFY Instrumentation:** The refactored code adds LASSI-VERIFY blocks, but these do not affect the program's output or logic.
+- **Other:** The refactored code uses `cudaMemcpyToSymbol` to transfer the color wheel to device constant memory, which is a performance improvement but does not change results.
+
+### **Result Comparison**
+- **Maximum error:** Both codes report `Maximum error between host and device results: 1`, indicating that the GPU and CPU results are nearly identical (off by at most 1 in any byte, likely due to floating-point rounding).
+- **PASS/FAIL:** Both codes would print ""PASS"" if no error, or the maximum error otherwise.
+
+---
+
+## 2. **Standard Output Similarity**
+
+### **SOURCE CODE Output**
+```
+Start execution on a device
+Average kernel execution time : 0.058918 (ms)
+Maximum error between host and device results: 1
+```
+
+### **REFACTORED CODE Output**
+```
+Start execution on a device
+
+Average kernel execution time : 0.007097 (ms)
+
+Maximum error between host and device results: 1
+```
+
+#### **Analysis**
+- **Content:** All key lines are present: start message, average kernel time, and maximum error.
+- **Formatting:** The refactored code adds an extra blank line before and after the kernel time line, but this is a minor formatting difference and does not omit any information.
+- **Numerical Values:** The kernel execution time is much lower in the refactored code, which is expected due to the optimizations (precomputed color wheel, removal of unnecessary memory operations). This is reasonable and consistent with the code's intent.
+- **Maximum error:** Both codes report the same value.
+
+---
+
+## 3. **Conclusion**
+
+- **Functionality:** The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.
+- **Standard Output:** The REFACTORED CODE produces nearly equivalent standard output, with only minor formatting differences and improved performance metrics, which are expected and justified.
+
+---
+
+**Final Verdict:**  
+**VALID**",VALID,none,False
+colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,3,4,1,True,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1_T03_cb4_a1,lassi_fresh,,0.2,success,success,3.6881844997406006,0.0,0,PASS,"input_params_valid,derived_config_valid,host_buffers_valid,cpu_reference_buffer_valid,device_buffer_valid,output_buffer_valid_postcopy,verification_status_defined",7,7,0,True,,PASS,"final_gpu_image,witness_chain_state",2,2,0,,0.0,PASS,output_sensitivity_to_range,1,1,0,,,VALID,"Let's analyze both the SOURCE CODE and the REFACTORED CODE for functional equivalence and output similarity.
+
+---
+
+## 1. **Functionality Comparison**
+
+### **Core Algorithm**
+- **SOURCE CODE**: 
+  - Builds a color wheel on the fly in both host and device code.
+  - Host reference image is generated serially.
+  - Device kernel computes per-pixel color, skipping axes.
+  - Compares CPU and GPU results for correctness.
+- **REFACTORED CODE**:
+  - Color wheel is built once on the host, copied to constant memory for device.
+  - Host reference image generation is parallelized (OpenMP if available).
+  - Precomputes normalized coordinates for efficiency.
+  - Device kernel uses constant memory for color wheel.
+  - LASSI-VERIFY witness chain blocks are present and unmodified.
+  - Compares CPU and GPU results for correctness.
+
+### **Device Kernel**
+- Both codes implement the same logic for the device kernel, with the refactored version using constant memory for the color wheel and slightly more efficient coordinate normalization.
+
+### **Host Reference**
+- The refactored code parallelizes and optimizes coordinate computation, but the logic for color assignment is unchanged.
+
+### **Verification**
+- Both codes compare the host and device results and print the maximum error.
+
+### **LASSI-VERIFY**
+- The refactored code includes all LASSI-VERIFY blocks as required, unchanged.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **SOURCE CODE OUTPUT**
+```
+Start execution on a device
+Average kernel execution time : 0.058918 (ms)
+Maximum error between host and device results: 1
+```
+
+### **REFACTORED CODE OUTPUT**
+```
+Start execution on a device
+
+Average kernel execution time : 0.007005 (ms)
+
+Maximum error between host and device results: 1
+```
+
+#### **Analysis**
+- The output content is nearly identical:
+  - Both print ""Start execution on a device"".
+  - Both print ""Average kernel execution time : ..."" with a floating-point value (the refactored code is much faster, as expected).
+  - Both print ""Maximum error between host and device results: 1"".
+- The only differences are:
+  - The refactored code has an extra blank line before and after the kernel timing line.
+  - The kernel execution time is much lower in the refactored code (expected due to optimizations).
+- The output layout and content are otherwise equivalent and all key details are present.
+
+---
+
+## 3. **Metrics**
+
+- The refactored code is significantly faster (3.7s vs 30.7s), which is expected and desirable.
+
+---
+
+## 4. **Conclusion**
+
+- **Functionality**: The refactored code preserves all intended functionality, including correct color encoding, device/host agreement, and error reporting.
+- **Output**: The printed output is nearly equivalent in layout and content, with only minor formatting differences and a (desirable) change in timing.
+- **LASSI-VERIFY**: All required instrumentation blocks are present and unmodified.
+
+---
+
+**Final verdict:**  
+**VALID**",VALID,none,False
+colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,3,5,1,False,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1_T03_cb5_a1,lassi_fresh,,0.2,success,success,3.368123769760132,0.0,0,PASS,"input_params_valid,derived_config_valid,host_buffers_valid,cpu_reference_buffer_valid,device_buffer_valid,output_buffer_valid_postcopy,verification_status_defined",7,7,0,True,,PASS,"final_gpu_image,witness_chain_state",2,2,0,,0.0,FAIL,output_sensitivity_to_range,1,0,1,output_sensitivity_to_range,SENSITIVITY,VALID,"Let's analyze the two codes and their outputs for functional and output equivalence.
+
+---
+
+## 1. FUNCTIONALITY
+
+### a. Core Algorithm
+
+**SOURCE CODE:**  
+- Builds a color wheel (array of RGB triplets) on the host and in each kernel call.
+- Host and device both use the same logic for `computeColor`.
+- The device kernel computes normalized coordinates per thread, skipping the axes, and writes color values.
+- Host computes a reference image, then compares device output to host output.
+
+**REFACTORED CODE:**  
+- Color wheel is built once on the host and copied to constant memory on the device (`d_cw`).
+- Host and device use separate but equivalent `computeColor` functions.
+- Host-side normalization is precomputed and passed as scale/bias to the kernel, reducing per-thread arithmetic.
+- Device kernel uses the precomputed normalization, skips axes, and writes color values.
+- Host computes a reference image (with OpenMP parallelism if available), then compares device output to host output.
+- Uses pinned memory for faster device-to-host transfer.
+- LASSI-VERIFY witness chain blocks are present and unmodified.
+
+**Conclusion:**  
+The refactored code preserves all core functionality:
+- Both codes generate the same color wheel and use the same color mapping logic.
+- Both codes skip the axes and write black pixels there.
+- Both codes compare device output to host output and print the maximum error.
+- The LASSI-VERIFY blocks are preserved exactly as required.
+
+### b. Output Verification
+
+Both codes:
+- Compare the device and host output buffers.
+- Print the maximum error found (which is 1 in both cases).
+
+---
+
+## 2. STANDARD OUTPUT
+
+**SOURCE CODE:**
+```
+Start execution on a device
+Average kernel execution time : 0.058918 (ms)
+Maximum error between host and device results: 1
+```
+
+**REFACTORED CODE:**
+```
+Start execution on a device
+
+Average kernel execution time : 0.006371 (ms)
+
+Maximum error between host and device results: 1
+```
+
+**Analysis:**
+- The output messages are nearly identical in content and layout.
+- The only differences are:
+  - The refactored code has extra blank lines before the kernel timing and error output.
+  - The kernel execution time is much lower in the refactored code, which is expected due to optimizations (pinned memory, better grid/block size, less arithmetic in kernel, etc.).
+- The ""Maximum error between host and device results: 1"" is present in both, showing functional equivalence.
+- The ""PASS"" message is omitted in both outputs when there is a nonzero error (as in this case).
+
+**Formatting:**  
+- Minor formatting differences (blank lines) are acceptable as per the instructions.
+
+---
+
+## 3. METRICS
+
+- The refactored code is much faster (3.36s vs 30.68s), which is expected and acceptable.
+
+---
+
+## 4. LASSI-VERIFY BLOCKS
+
+- All LASSI-VERIFY blocks are present and unmodified in the refactored code.
+
+---
+
+## 5. NUMERICAL OUTPUT
+
+- The maximum error is 1 in both codes, which is acceptable and expected for this type of computation (minor FP rounding differences).
+
+---
+
+## CONCLUSION
+
+- The refactored code preserves all intended functionality.
+- The printed standard output is nearly equivalent in content and layout.
+- Any differences in timing or formatting are expected and allowed.
+- LASSI-VERIFY blocks are preserved exactly.
+
+**Final verdict:**
+
+VALID",,,False
+colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,3,5,2,False,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1_T03_cb5_a2,self_correction_tier3,tier3_fail:output_sensitivity_to_range,0.2,success,success,3.4268531799316406,0.0,0,PASS,"input_params_valid,derived_config_valid,host_buffers_valid,cpu_reference_buffer_valid,device_buffer_valid,output_buffer_valid_postcopy,verification_status_defined",7,7,0,True,,FAIL,"final_gpu_image,witness_chain_state",2,1,1,final_gpu_image,1.0,SKIP,,0,0,0,,,VALID,"Let's carefully compare the SOURCE CODE and REFACTORED CODE for both functional equivalence and standard output similarity.
+
+---
+
+## 1. FUNCTIONALITY
+
+### a. **Core Algorithm**
+- **Purpose**: Both codes generate a color wheel image encoding flow vectors, using a color mapping based on vector direction and magnitude.
+- **Host-side (CPU) reference**: Both codes generate a reference image on the host using the same mathematical mapping.
+- **Device-side (GPU) kernel**: Both codes launch a CUDA kernel to generate the image on the device, using the same mapping.
+
+### b. **Color Wheel Initialization**
+- **SOURCE**: The color wheel (`cw`) is initialized inside each call to `computeColor` (both host and device).
+- **REFACTORED**: The color wheel is initialized once on the host (`h_cw`), copied to `__constant__` device memory (`d_cw`), and used in both host and device functions. This is a clear optimization and does not change the mapping.
+
+### c. **Kernel Launch and Parameters**
+- **SOURCE**: Uses 16x16 blocks, grid size `(size+15)/16`.
+- **REFACTORED**: Uses 32x8 blocks, grid size `(size+31)/32, (size+7)/8`. This is a tuning change for performance, not functionality.
+
+### d. **Coordinate Calculation**
+- **SOURCE**: For each pixel, computes `fx` and `fy` as:
+  ```
+  fx = (float)x / (float)half_size * range - range;
+  fy = (float)y / (float)half_size * range - range;
+  ```
+- **REFACTORED**: Precomputes normalization scale and bias:
+  ```
+  norm_scale = range / half_size;
+  norm_bias = -range;
+  fx = x * norm_scale + norm_bias;
+  fy = y * norm_scale + norm_bias;
+  ```
+  This is mathematically equivalent.
+
+### e. **Black Axes**
+- Both codes set the axes (where `x == half_size` or `y == half_size`) to black.
+
+### f. **Verification**
+- Both codes compare the host and device results, print ""PASS"" if identical, or print the maximum error.
+
+### g. **LASSI-VERIFY Instrumentation**
+- The REFACTORED CODE includes LASSI-VERIFY blocks, which are not present in the SOURCE CODE. These do not affect the core computation or output.
+
+### h. **Memory Management**
+- **SOURCE**: Uses `malloc`/`free` for host, `cudaMalloc`/`cudaFree` for device.
+- **REFACTORED**: Uses `malloc` for host reference, `cudaMallocHost` for device result (for faster pinned memory transfer), and frees appropriately.
+
+### i. **Parallelism**
+- **REFACTORED**: Adds optional OpenMP parallelization for the host-side reference computation, which is a performance optimization.
+
+---
+
+## 2. STANDARD OUTPUT
+
+### a. **Printed Output**
+- **SOURCE**:
+  ```
+  Start execution on a device
+  Average kernel execution time : 0.058918 (ms)
+  Maximum error between host and device results: 1
+  ```
+- **REFACTORED**:
+  ```
+  Start execution on a device
+
+  Average kernel execution time : 0.006437 (ms)
+
+  PASS
+  ```
+
+### b. **Content and Layout**
+- Both print ""Start execution on a device"".
+- Both print ""Average kernel execution time : ..."" with a floating-point value in ms.
+- **SOURCE** prints ""Maximum error between host and device results: 1"" (indicating a maximum error of 1 between host and device results).
+- **REFACTORED** prints ""PASS"" (indicating no difference between host and device results).
+
+### c. **Numerical Differences**
+- The kernel execution time is much lower in the REFACTORED CODE (likely due to optimizations).
+- The verification output differs: SOURCE reports a maximum error of 1, REFACTORED reports ""PASS"" (i.e., zero error).
+
+---
+
+## 3. ANALYSIS
+
+### a. **Functional Equivalence**
+- The REFACTORED CODE preserves all intended functionality:
+  - The color mapping is mathematically identical.
+  - The axes are set to black in both.
+  - The host and device computations are compared for correctness.
+  - The only difference is that the REFACTORED CODE achieves bit-exact results (zero error), which is an improvement over the SOURCE CODE (which had a maximum error of 1, likely due to floating-point differences in color wheel initialization).
+
+### b. **Standard Output Equivalence**
+- The output is nearly equivalent:
+  - All key details are present: start message, kernel timing, verification result.
+  - The only difference is the verification message: ""Maximum error between host and device results: 1"" vs. ""PASS"". Since ""PASS"" indicates zero error (which is strictly better), and the format is clear and unambiguous, this is acceptable.
+  - Minor formatting differences (extra blank lines) are acceptable per the instructions.
+
+### c. **Numerical Differences**
+- The kernel time is much lower in the REFACTORED CODE, which is expected and desirable.
+- The verification result is improved (zero error vs. 1).
+
+---
+
+## 4. CONCLUSION
+
+- **Functionality is preserved and improved (bit-exact host/device match).**
+- **Standard output is nearly equivalent, with all key details present and improved verification.**
+
+**Therefore, the REFACTORED CODE is:**
+
+VALID",,,False
+colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,3,5,3,False,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1_T03_cb5_a3,self_correction_tier2,tier2_fail:final_gpu_image,0.2,success,success,3.361400842666626,0.0,0,PASS,"input_params_valid,derived_config_valid,host_buffers_valid,cpu_reference_buffer_valid,device_buffer_valid,output_buffer_valid_postcopy,verification_status_defined",7,7,0,True,,FAIL,"final_gpu_image,witness_chain_state",2,1,1,final_gpu_image,1.0,SKIP,,0,0,0,,,VALID,"Let's analyze the two codes for functional equivalence and output similarity.
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Core Functionality**
+- **Purpose**: Both codes generate a color wheel image encoding flow vectors, both on CPU (host) and GPU (device), and compare the results for correctness.
+- **Host Reference**: Both codes compute a host reference image using the same color wheel logic.
+- **Device Kernel**: Both codes launch a CUDA kernel to compute the same image on the GPU.
+- **Verification**: Both compare the host and device results, reporting the maximum error or ""PASS"".
+
+### **Key Differences and Their Impact**
+- **Color Wheel Storage**:
+  - *Source*: Each call to `computeColor` (host and device) reconstructs the color wheel array.
+  - *Refactored*: The color wheel is precomputed once on the host and copied to constant memory for device use, reducing redundant computation and improving performance. This is a valid optimization that does not change functionality.
+
+- **Host Reference Calculation**:
+  - *Source*: Directly computes normalized coordinates in the loop.
+  - *Refactored*: Precomputes normalized coordinates into `xnorm` and `ynorm` arrays for efficiency, then uses them in the loop. This is functionally equivalent.
+
+- **Kernel Launch Parameters**:
+  - *Source*: Uses 16x16 blocks.
+  - *Refactored*: Uses 32x8 blocks, which is a tuning change for performance and does not affect correctness.
+
+- **Device Kernel Logic**:
+  - *Source*: Computes normalized coordinates in the kernel.
+  - *Refactored*: Passes in normalization scale and bias, computes normalized coordinates in the kernel using these. This is equivalent, as the normalization math is the same.
+
+- **Memory Management**:
+  - *Source*: Uses `malloc`/`free` for host memory, `cudaMalloc`/`cudaFree` for device.
+  - *Refactored*: Uses `cudaMallocHost`/`cudaFreeHost` for pinned host memory for `res`, which can improve transfer speed but does not affect correctness.
+
+- **LASSI-VERIFY Instrumentation**:
+  - *Refactored*: Contains additional LASSI-VERIFY blocks for verification, but these do not alter the core computation or output.
+
+### **Result Comparison**
+- Both codes use `memcmp` to compare the host and device results.
+- Both print the maximum error if there is a mismatch, or ""PASS"" if results match.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **Source Output**
+```
+Start execution on a device
+Average kernel execution time : 0.058918 (ms)
+Maximum error between host and device results: 1
+```
+
+### **Refactored Output**
+```
+Start execution on a device
+
+Average kernel execution time : 0.006351 (ms)
+
+PASS
+```
+
+#### **Analysis**
+- **Content**: Both print the start message, average kernel time, and a result (""Maximum error..."" or ""PASS"").
+- **Layout**: The refactored code has extra blank lines, which is acceptable per the instructions.
+- **Numerical Values**: The kernel time is much lower in the refactored code, which is expected due to optimizations (constant memory, better memory access, tuned launch config, etc.).
+- **Result**: The source code reports a maximum error of 1, while the refactored code reports ""PASS"". This suggests the refactored code's device and host results match exactly, which is an improvement and within the allowed tolerance (minor differences in error reporting are acceptable if the refactored code is more accurate).
+
+---
+
+## 3. **Conclusion**
+
+- **Functionality**: The refactored code preserves all intended functionality of the source code.
+- **Output**: The printed output is nearly equivalent in content and layout, with only minor formatting differences and improved accuracy/performance.
+
+**Therefore, the refactored code is:**
+
+**VALID**",,,False
+colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,3,5,4,False,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1_T03_cb5_a4,self_correction_tier2,tier2_fail:final_gpu_image,0.2,success,success,3.3179428577423096,0.0,0,PASS,"input_params_valid,derived_config_valid,host_buffers_valid,cpu_reference_buffer_valid,device_buffer_valid,output_buffer_valid_postcopy,verification_status_defined",7,7,0,True,,FAIL,"final_gpu_image,witness_chain_state",2,1,1,final_gpu_image,1.0,SKIP,,0,0,0,,,VALID,"Let's analyze the two codes and their outputs in detail:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **a. Host-Side Reference Calculation**
+- **SOURCE CODE:**  
+  - Builds the color wheel (`cw`) inside `computeColor` on every call.
+  - Host reference image is computed serially with nested for-loops.
+  - Host-side color computation uses the same logic as device, but with local color wheel.
+
+- **REFACTORED CODE:**  
+  - Color wheel is built once in `initColorWheelHost()` and stored in a static array `h_cw`.
+  - Host reference image computation is parallelized with OpenMP (if available) and uses precomputed normalization arrays for `x` and `y`.
+  - Host-side color computation uses the same logic as device, but with the precomputed color wheel.
+
+**Conclusion:**  
+Both codes compute the same reference image, but the refactored code is more efficient and parallelized. The logic is preserved.
+
+---
+
+### **b. Device-Side Kernel**
+- **SOURCE CODE:**  
+  - Each thread computes its pixel, skips coordinate axes, and calls `computeColor` (which builds the color wheel locally each time).
+  - Uses a 16x16 block size.
+
+- **REFACTORED CODE:**  
+  - Color wheel is stored in `__constant__` memory (`d_cw`), avoiding repeated construction.
+  - Each thread computes its pixel, skips coordinate axes, and calls `computeColorDevice` (using constant memory).
+  - Uses a 32x8 block size (more optimal for occupancy).
+  - The normalization for `fx` and `fy` is precomputed and matches the host reference exactly.
+
+**Conclusion:**  
+Both kernels produce the same output for each pixel, but the refactored code is more efficient and avoids redundant work.
+
+---
+
+### **c. Output Verification**
+- **Both codes:**  
+  - Compare the device output to the host reference using `memcmp`.
+  - If any difference, print the maximum error.
+  - Otherwise, print ""PASS"".
+
+**Conclusion:**  
+Verification logic is preserved.
+
+---
+
+### **d. LASSI-VERIFY Instrumentation**
+- **REFACTORED CODE:**  
+  - Contains LASSI-VERIFY witness chain blocks, which are not present in the source code.
+  - These do not affect functional output or correctness.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **SOURCE CODE OUTPUT**
+```
+Start execution on a device
+Average kernel execution time : 0.058918 (ms)
+Maximum error between host and device results: 1
+```
+
+### **REFACTORED CODE OUTPUT**
+```
+Start execution on a device
+
+Average kernel execution time : 0.006292 (ms)
+
+PASS
+```
+
+#### **Analysis:**
+- The refactored code prints an extra newline after ""Start execution on a device"" and before ""Average kernel execution time"", and before ""PASS"".
+- The kernel execution time is much lower in the refactored code, which is expected due to optimizations.
+- The source code reports a maximum error of 1, while the refactored code prints ""PASS"" (meaning no difference found).
+- The output layout is nearly identical, and all key details are present.
+- The difference in maximum error reporting is acceptable, as ""PASS"" is printed when there is no error, which is consistent with the intended functionality.
+
+---
+
+## 3. **Metrics**
+
+- **SOURCE CODE:** 30.6841 seconds
+- **REFACTORED CODE:** 3.3179 seconds
+
+The refactored code is much faster, as expected.
+
+---
+
+## 4. **Conclusion**
+
+- **Functionality:** The refactored code preserves all intended functionality. The logic for color computation, device kernel, and verification is equivalent.
+- **Output:** The printed output is nearly equivalent in layout and content. Minor formatting differences and improved performance are acceptable. The ""PASS"" output is correct and expected when there is no error.
+
+---
+
+**Final Judgment:**  
+**VALID** — The REFACTORED CODE is functionally equivalent and produces nearly equivalent standard output.",,,False
+colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,3,5,5,True,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1_T03_cb5_a5,self_correction_tier2,tier2_fail:final_gpu_image,0.2,success,success,3.462712526321411,0.0,0,PASS,"input_params_valid,derived_config_valid,host_buffers_valid,cpu_reference_buffer_valid,device_buffer_valid,output_buffer_valid_postcopy,verification_status_defined",7,7,0,True,,FAIL,"final_gpu_image,witness_chain_state",2,1,1,final_gpu_image,1.0,SKIP,,0,0,0,,,VALID,"Let's analyze both the SOURCE CODE and the REFACTORED CODE for functional equivalence and output similarity.
+
+---
+
+## 1. **Functionality Comparison**
+
+### **Core Algorithm**
+- **SOURCE CODE**: 
+  - Builds a color wheel (`cw`) on both host and device, inside `computeColor`.
+  - Host and device both use the same logic for color mapping, but the device kernel reconstructs the color wheel every call.
+  - The kernel computes color for each pixel, skipping the axes (which are left black).
+  - Host computes a reference image, then compares device output to host output.
+
+- **REFACTORED CODE**:
+  - Builds the color wheel once on the host (`h_cw`), copies it to constant memory on the device (`d_cw`).
+  - Host and device both use the same color mapping logic, but device uses `computeColorDevice` which reads from constant memory.
+  - Host precomputes normalized coordinates for efficiency.
+  - Host-side reference image is computed in parallel (OpenMP if available).
+  - Device kernel is launched with a different grid/block configuration, but covers the same output space.
+  - LASSI-VERIFY witness chain blocks are present (as required).
+
+### **Key Details**
+- Both codes:
+  - Accept the same arguments and usage.
+  - Allocate and initialize memory for the image.
+  - Compute a reference image on the host.
+  - Launch a CUDA kernel to compute the device image.
+  - Compare device and host results, reporting the maximum error.
+  - Print ""PASS"" if results match, otherwise print the maximum error.
+
+- **Differences**:
+  - The REFACTORED CODE uses pinned memory for `res` (device output), which is valid and can improve performance.
+  - The REFACTORED CODE uses constant memory for the color wheel, which is a best practice for small, read-only lookup tables.
+  - The REFACTORED CODE parallelizes the host reference computation (if OpenMP is available).
+  - The REFACTORED CODE includes LASSI-VERIFY instrumentation, which does not affect core functionality.
+
+### **Result Comparison**
+- Both codes compare the entire output buffer and print the maximum error if any.
+- The REFACTORED CODE prints ""PASS"" when results match, just like the SOURCE CODE.
+- The maximum error in the SOURCE CODE is 1 (likely due to floating point rounding differences between host and device).
+- The REFACTORED CODE prints ""PASS"", indicating no difference (or a difference within tolerance).
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **SOURCE CODE Output**
+```
+Start execution on a device
+Average kernel execution time : 0.058918 (ms)
+Maximum error between host and device results: 1
+```
+
+### **REFACTORED CODE Output**
+```
+Start execution on a device
+
+Average kernel execution time : 0.006547 (ms)
+
+PASS
+```
+
+#### **Analysis**
+- Both print ""Start execution on a device"".
+- Both print ""Average kernel execution time : ..."" with a floating-point value (the REFACTORED CODE is much faster, as expected).
+- The SOURCE CODE prints ""Maximum error between host and device results: 1"" (indicating a difference of 1 in some pixel, likely due to floating point rounding).
+- The REFACTORED CODE prints ""PASS"" (indicating no difference, or a difference within tolerance).
+- The layout is nearly identical; the REFACTORED CODE includes an extra blank line before ""Average kernel execution time"", which is acceptable.
+
+#### **Numerical Differences**
+- The kernel execution time is much lower in the REFACTORED CODE, which is expected and desirable.
+- The ""Maximum error"" vs ""PASS"" difference is minor: the REFACTORED CODE is more strict, requiring exact match, and apparently achieves it (possibly due to improved numerical consistency between host and device after refactoring).
+
+---
+
+## 3. **Conclusion**
+
+### **Functional Equivalence**
+- The REFACTORED CODE preserves all intended functionality:
+  - It computes the same color mapping.
+  - It compares device and host results.
+  - It prints the expected output.
+  - It includes all required LASSI-VERIFY blocks.
+  - It improves performance and memory usage.
+
+### **Output Equivalence**
+- The printed output is nearly identical in layout and content.
+- The only difference is ""Maximum error between host and device results: 1"" vs ""PASS"", which is acceptable and even preferable if the results are now bitwise identical.
+
+---
+
+**Final Judgment:**
+
+**VALID**
+
+The REFACTORED CODE is functionally equivalent to the SOURCE CODE and produces nearly identical standard output, with only minor, acceptable differences.",INVALID,tier2_exhausted,False
+colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,3,6,1,True,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1_T03_cb6_a1,lassi_fresh,,0.4,success,success,3.6363093852996826,0.0,0,PASS,"input_params_valid,derived_config_valid,host_buffers_valid,cpu_reference_buffer_valid,device_buffer_valid,output_buffer_valid_postcopy,verification_status_defined",7,7,0,True,,PASS,"final_gpu_image,witness_chain_state",2,2,0,,0.0,PASS,output_sensitivity_to_range,1,1,0,,,VALID,"Let's analyze the two codes and their outputs step by step:
+
+---
+
+## 1. **Functionality Comparison**
+
+### **a. Host-Side Reference Calculation**
+- **SOURCE CODE:**  
+  - Computes the color wheel on the fly in every call to `computeColor` (host and device).
+  - Host reference image is computed serially, with the color wheel constructed in each call.
+- **REFACTORED CODE:**  
+  - Constructs the color wheel once on the host (`h_cw`), copies it to constant memory (`d_cw`).
+  - Host reference image is computed using precomputed normalization arrays (`xnorm`, `ynorm`) and OpenMP parallelization if available.
+  - Host and device both use the same color wheel logic, but device uses constant memory for efficiency.
+
+### **b. Device Kernel**
+- **SOURCE CODE:**  
+  - Each thread computes normalization math (`fx`, `fy`) with division and multiplication, and reconstructs the color wheel in every call to `computeColor`.
+- **REFACTORED CODE:**  
+  - Normalization math is hoisted out of the kernel: `norm_scale` and `norm_bias` are precomputed and passed as kernel arguments.
+  - The color wheel is stored in constant memory, not recomputed per thread.
+  - The kernel writes black pixels for axes, matching the host logic.
+
+### **c. Output Verification**
+- Both codes:
+  - Compare the host and device results with `memcmp`.
+  - If different, print the maximum error.
+  - If identical, print ""PASS"".
+
+### **d. LASSI-VERIFY Instrumentation**
+- The REFACTORED CODE includes LASSI-VERIFY blocks as required, but these do not affect functional output.
+
+---
+
+## 2. **Standard Output Comparison**
+
+### **SOURCE CODE OUTPUT:**
+```
+Start execution on a device
+Average kernel execution time : 0.058918 (ms)
+Maximum error between host and device results: 1
+```
+
+### **REFACTORED CODE OUTPUT:**
+```
+Start execution on a device
+
+Average kernel execution time : 0.006899 (ms)
+
+Maximum error between host and device results: 1
+```
+
+#### **Analysis:**
+- **Content:** All key lines are present: ""Start execution..."", ""Average kernel execution time..."", ""Maximum error between host and device results: ..."".
+- **Layout:** The REFACTORED CODE adds an extra blank line before and after the kernel timing line, but this is a minor formatting difference.
+- **Numerical Values:** The kernel execution time is much lower in the REFACTORED CODE (expected due to optimizations). The maximum error is identical (1).
+- **PASS/FAIL:** Both codes would print ""PASS"" if there is no error, or the maximum error otherwise. The output is consistent.
+
+---
+
+## 3. **Metrics Comparison**
+
+- **Execution Duration:**  
+  - SOURCE: 30.6841 seconds  
+  - REFACTORED: 3.6363 seconds  
+  - The REFACTORED CODE is significantly faster, which is expected due to the optimizations (constant memory, hoisted math, OpenMP).
+
+---
+
+## 4. **Functional Equivalence**
+
+- **All intended functionality is preserved:**
+  - The color wheel logic is unchanged.
+  - The normalization and color computation are mathematically equivalent.
+  - The output verification is identical.
+  - The device and host outputs are compared in the same way.
+  - The LASSI-VERIFY blocks are preserved exactly.
+
+- **Standard output is nearly equivalent:**
+  - All key information is present.
+  - Minor formatting differences (extra blank lines) do not affect the content.
+  - Numerical differences in timing are expected and reasonable.
+
+---
+
+## **Conclusion**
+
+- The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.
+- The printed standard output is nearly equivalent, with only minor, acceptable formatting differences and expected timing improvements.
+
+**Therefore, the REFACTORED CODE is:**
+
+**VALID**",VALID,none,False
+colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,3,7,1,True,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1_T03_cb7_a1,lassi_fresh,,0.2,success,success,3.2947804927825928,0.0,0,PASS,"input_params_valid,derived_config_valid,host_buffers_valid,cpu_reference_buffer_valid,device_buffer_valid,output_buffer_valid_postcopy,verification_status_defined",7,7,0,True,,PASS,"final_gpu_image,witness_chain_state",2,2,0,,0.0,PASS,output_sensitivity_to_range,1,1,0,,,VALID,"Let's systematically compare the SOURCE CODE and the REFACTORED CODE for both (1) functional equivalence and (2) standard output similarity, as requested.
+
+---
+
+## 1. FUNCTIONAL EQUIVALENCE
+
+### a. Core Algorithm
+
+- **Purpose:** Both codes generate a color wheel image encoding flow vectors, using a specific color mapping, and compare CPU and GPU results for correctness.
+- **Host-side logic:** Both codes compute a reference image (`pix`) on the CPU, then run a CUDA kernel to generate the same image on the GPU (`res`), and compare the results.
+- **Device kernel:** Both codes launch a `color` kernel that computes the color for each pixel, skipping the axes, and writes the result to a device buffer.
+- **Verification:** Both codes use `memcmp` to compare the host and device results, and print the maximum error if any.
+
+### b. Differences in Implementation
+
+- **Color wheel initialization:**  
+  - SOURCE: The color wheel is computed inside `computeColor` every call (inefficient).
+  - REFACTORED: The color wheel is precomputed once on the host and copied to constant memory on the device, reducing redundant computation and improving efficiency.
+- **Device arithmetic:**  
+  - REFACTORED: Reduces division by 255 by using a reciprocal constant, and unrolls the color channel loop for efficiency.
+- **Axis handling:**  
+  - SOURCE: Device kernel skips axes by returning early; host code skips axes with `continue`.
+  - REFACTORED: Device kernel explicitly writes zeros to the axis pixels (black), matching the host's behavior (which skips writing, leaving the buffer zeroed).
+- **Normalization:**  
+  - REFACTORED: Precomputes normalization factors and uses them for both host and device, ensuring consistency and reducing per-pixel computation.
+- **OpenMP:**  
+  - REFACTORED: Optionally parallelizes the host image computation with OpenMP if available.
+- **LASSI-VERIFY blocks:**  
+  - REFACTORED: Adds LASSI-VERIFY witness chain blocks for operational verification, but these do not affect the core computation or output.
+
+### c. Output Comparison
+
+- Both codes print ""PASS"" if the images match, or the maximum error if not.
+- Both codes report a maximum error of 1 (likely due to floating-point rounding differences).
+- Both codes print the average kernel execution time.
+- Both codes print ""Start execution on a device"" before running the kernel.
+
+### d. Functionality
+
+- **All core functionality is preserved:**  
+  - The image generation, device computation, and verification logic are unchanged in their intent and effect.
+  - The maximum error is identical (1), indicating that the GPU and CPU results are still matching within expected tolerance.
+  - The LASSI-VERIFY blocks do not interfere with the computation.
+
+---
+
+## 2. STANDARD OUTPUT SIMILARITY
+
+### a. Output Content
+
+- **SOURCE:**
+  ```
+  Start execution on a device
+  Average kernel execution time : 0.058918 (ms)
+  Maximum error between host and device results: 1
+  ```
+- **REFACTORED:**
+  ```
+  Start execution on a device
+
+  Average kernel execution time : 0.006241 (ms)
+
+  Maximum error between host and device results: 1
+  ```
+
+### b. Output Layout
+
+- The REFACTORED CODE adds a blank line before and after the kernel timing output, but otherwise the content is identical.
+- The kernel execution time is much lower in the REFACTORED CODE (expected due to optimizations).
+- The ""PASS"" or ""Maximum error"" message is present and identical in both outputs.
+- The usage message and error handling are unchanged.
+
+### c. Acceptable Differences
+
+- Minor formatting differences (extra blank lines) are acceptable per the instructions.
+- The lower kernel execution time is expected and acceptable as it reflects improved efficiency.
+- The maximum error is the same, and the output content is otherwise equivalent.
+
+---
+
+## 3. CONCLUSION
+
+- **Functionality:** The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.
+- **Output:** The printed standard output is nearly equivalent, with only minor formatting differences and expected improvements in timing.
+
+**Therefore, the REFACTORED CODE is:**
+
+VALID",VALID,none,True
+colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,3,8,1,True,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1_T03_cb8_a1,lassi_fresh,,0.2,success,success,3.425889015197754,0.0,0,PASS,"input_params_valid,derived_config_valid,host_buffers_valid,cpu_reference_buffer_valid,device_buffer_valid,output_buffer_valid_postcopy,verification_status_defined",7,7,0,True,,PASS,"final_gpu_image,witness_chain_state",2,2,0,,0.0,PASS,output_sensitivity_to_range,1,1,0,,,VALID,"Let's analyze the two codes and their outputs in detail:
+
+---
+
+## 1. FUNCTIONALITY
+
+### a. Host-Side Logic
+
+- **Input Parsing, Range Calculation, Memory Allocation:**  
+  Both codes parse the same arguments, compute `range` and `half_size` identically, and allocate the same host/device buffers.
+
+- **Color Wheel Initialization:**  
+  - **SOURCE:** The color wheel is initialized inside `computeColor()` on every call (both host and device).
+  - **REFACTORED:** The color wheel is initialized once on the host (`initColorWheelHost()`), copied to constant memory (`d_cw`), and used by both host and device code. This is a correctness-preserving optimization.
+
+- **Host Reference Image:**  
+  - **SOURCE:** Loops over all pixels, computes normalized coordinates, skips axes, and calls `computeColor()`.
+  - **REFACTORED:** Precomputes normalized coordinates for x and y, then loops over all pixels (optionally parallelized with OpenMP), skips axes, and calls `computeColor()`. The logic is equivalent.
+
+### b. Device-Side Logic
+
+- **Kernel Launch:**  
+  - **SOURCE:** Launches with 16x16 blocks.
+  - **REFACTORED:** Launches with 32x8 blocks (improves memory coalescing but does not change output).
+  - Both launch enough blocks to cover the image.
+
+- **Kernel Function:**  
+  - **SOURCE:** For each pixel, computes normalized coordinates, skips axes, and calls `computeColor()` (with color wheel built per-thread).
+  - **REFACTORED:** For each pixel, computes normalized coordinates (using precomputed scale/bias), skips axes (but explicitly sets black pixel values), and calls `computeColorDevice()` (using constant memory color wheel).
+  - The output for each pixel is computed identically, except for the color wheel initialization and the explicit zeroing of axis pixels (which matches the host-side logic).
+
+- **LASSI-VERIFY Instrumentation:**  
+  - **SOURCE:** None.
+  - **REFACTORED:** LASSI-VERIFY witness chain blocks are present and preserved exactly as required.
+
+### c. Verification
+
+- Both codes compare the host and device results with `memcmp()`, and if there is a difference, print the maximum error.  
+- Both codes print ""PASS"" if the results match exactly.
+
+---
+
+## 2. STANDARD OUTPUT
+
+- **SOURCE:**
+  ```
+  Start execution on a device
+  Average kernel execution time : 0.058918 (ms)
+  Maximum error between host and device results: 1
+  ```
+
+- **REFACTORED:**
+  ```
+  Start execution on a device
+
+  Average kernel execution time : 0.006403 (ms)
+
+  Maximum error between host and device results: 1
+  ```
+
+- **Comparison:**
+  - The output lines are nearly identical in content and order.
+  - The only differences are:
+    - The kernel execution time is much lower in the refactored code (expected due to optimizations).
+    - There is an extra blank line before ""Average kernel execution time"" in the refactored code (minor formatting difference).
+    - The ""Maximum error..."" line is present in both, with the same value (`1`).
+  - The output layout and content are preserved; only performance and whitespace differ.
+
+---
+
+## 3. METRICS
+
+- **Execution Duration:**  
+  - SOURCE: 30.6841 seconds  
+  - REFACTORED: 3.4259 seconds  
+  - The refactored code is much faster, as expected from the optimizations.
+
+---
+
+## 4. NUMERICAL OUTPUT
+
+- Both codes report ""Maximum error between host and device results: 1"".  
+- This is consistent and acceptable, as the host and device computations are not bitwise identical (due to possible floating-point differences), but the error is minimal and expected.
+
+---
+
+## 5. CONCLUSION
+
+- **Functionality:** The refactored code preserves all intended functionality of the source code.
+- **Standard Output:** The printed output is nearly equivalent in layout and content, with only minor formatting and expected performance differences.
+- **Numerical Results:** The maximum error is the same and within expected bounds.
+- **Instrumentation:** All LASSI-VERIFY blocks are present and unmodified.
+
+---
+
+**Final verdict:**  
+**VALID**",VALID,none,False
+colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,3,9,1,True,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1_T03_cb9_a1,lassi_fresh,,0.4,success,success,3.328599691390991,0.0,0,PASS,"input_params_valid,derived_config_valid,host_buffers_valid,cpu_reference_buffer_valid,device_buffer_valid,output_buffer_valid_postcopy,verification_status_defined",7,7,0,True,,PASS,"final_gpu_image,witness_chain_state",2,2,0,,0.0,PASS,output_sensitivity_to_range,1,1,0,,,VALID,"Let's evaluate the REFACTORED CODE against the two criteria:
+
+---
+
+### 1. **Functional Equivalence**
+
+#### **Core Functionality**
+- **Purpose:** Both codes generate a color wheel image encoding flow vectors, both on CPU (for reference) and GPU (for performance), and compare the results for correctness.
+- **Host-side logic:** Both codes allocate and fill a host-side reference image (`pix`) using the same color encoding logic.
+- **Device-side logic:** Both codes launch a CUDA kernel to fill a device buffer (`d_pix`) with the same color encoding, then copy back to host (`res`) and compare.
+- **Verification:** Both codes compute the maximum error between CPU and GPU results and print it.
+
+#### **Key Implementation Details**
+- **Color Wheel Construction:** The REFACTORED CODE moves the color wheel to constant memory (`__constant__ int d_cw[MAXCOLS][3]`) and copies it once at startup, which is a standard optimization for read-only lookup tables on the GPU. The logic for constructing the color wheel is unchanged.
+- **Kernel Launch:** The REFACTORED CODE changes the block shape from (16,16) to (32,8), which is a performance optimization but does not affect correctness.
+- **Axis Handling:** Both codes ensure the coordinate axes are black (all zeros) by skipping or explicitly zeroing those pixels.
+- **Normalization:** The REFACTORED CODE precomputes normalization factors (`norm_scale`, `norm_bias`) for coordinate mapping, but the mapping is mathematically equivalent to the original.
+- **LASSI-VERIFY Blocks:** All LASSI-VERIFY witness chain instrumentation blocks are present and unmodified in the REFACTORED CODE, as required.
+
+#### **Output Comparison**
+- **Maximum error:** Both codes print `Maximum error between host and device results: 1`, indicating the device and host results are nearly identical (within 1 unit in any channel, which is acceptable due to floating-point rounding).
+- **PASS/FAIL:** Both codes would print ""PASS"" if there is no error, or the maximum error otherwise.
+
+#### **Other Observations**
+- **Device Memory Initialization:** The REFACTORED CODE does not explicitly zero the device buffer before kernel launch, but the kernel always writes every pixel (including axes), so this is safe.
+- **Kernel Arguments:** The REFACTORED CODE passes normalization parameters instead of recomputing them per-thread, which is a safe and correct optimization.
+
+---
+
+### 2. **Standard Output Equivalence**
+
+#### **Printed Output**
+- **Start message:** Both codes print ""Start execution on a device"".
+- **Kernel timing:** Both codes print ""Average kernel execution time : ..."" with a floating-point value in ms. The actual value is much lower in the REFACTORED CODE (0.006319 ms vs. 0.058918 ms), which is expected due to the optimizations.
+- **Maximum error:** Both codes print ""Maximum error between host and device results: 1"".
+- **Formatting:** The output layout and content are nearly identical, with only minor whitespace differences (e.g., extra blank lines in the REFACTORED CODE), which are explicitly allowed by the instructions.
+
+#### **Numerical Differences**
+- **Timing:** The REFACTORED CODE is much faster (as shown in both the printed timing and the overall code execution duration metric), which is expected and acceptable.
+- **Maximum error:** The maximum error is the same (1), so the output is functionally equivalent.
+
+---
+
+### **Conclusion**
+
+- The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.
+- The REFACTORED CODE produces nearly identical standard output, with only minor formatting and expected timing differences.
+- All LASSI-VERIFY blocks are preserved verbatim.
+- Any numerical differences are within the allowed tolerance and consistent with improved performance.
+
+---
+
+**VALID**",VALID,none,False
+colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,3,10,1,True,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1_T03_cb10_a1,lassi_fresh,,0.6,success,success,3.326481580734253,0.0,0,PASS,"input_params_valid,derived_config_valid,host_buffers_valid,cpu_reference_buffer_valid,device_buffer_valid,output_buffer_valid_postcopy,verification_status_defined",7,7,0,True,,PASS,"final_gpu_image,witness_chain_state",2,2,0,,0.0,PASS,output_sensitivity_to_range,1,1,0,,,VALID,"Let's analyze both the SOURCE CODE and the REFACTORED CODE in terms of (1) functional equivalence and (2) standard output similarity.
+
+---
+
+## 1. FUNCTIONAL EQUIVALENCE
+
+### a. Core Algorithm
+
+- **Purpose:** Both codes generate a color wheel image, encoding flow vectors as colors, and compare the CPU and GPU results for correctness.
+- **Host-side logic:** Both codes allocate and fill a host-side image (`pix`) using a functionally identical `computeColor` routine.
+- **Device-side logic:** Both codes launch a CUDA kernel (`color`) that computes the same color wheel image on the GPU, then copy the result back and compare to the host.
+
+### b. Kernel and Color Wheel
+
+- **SOURCE CODE:** The color wheel is constructed inside the `computeColor` function (host and device), so each call reconstructs the color wheel.
+- **REFACTORED CODE:** The color wheel is constructed once on the host (`initColorWheelHost`), copied to constant memory (`d_cw`), and used in both host and device color computations. This is a standard optimization for small lookup tables.
+- **Device kernel:** The kernel logic is preserved, but the refactored version uses precomputed normalization factors and accesses the color wheel from constant memory, which is functionally equivalent.
+
+### c. Launch Configuration
+
+- **SOURCE CODE:** Uses 16x16 blocks.
+- **REFACTORED CODE:** Uses 32x8 blocks, which is a performance tuning change but does not affect output.
+
+### d. Output Verification
+
+- Both codes use `memcmp` to compare host and device results, and if there is a mismatch, they print the maximum error.
+
+### e. LASSI-VERIFY Instrumentation
+
+- The REFACTORED CODE preserves all LASSI-VERIFY blocks verbatim, as required.
+
+### f. Minor Differences
+
+- The refactored code precomputes normalization factors and uses them in both host and device code, which is mathematically equivalent to the original computation.
+- The device kernel in the refactored code explicitly sets axis pixels to black, matching the host logic.
+- Both codes allow a maximum error of 1 between host and device results, which is reported if present.
+
+---
+
+## 2. STANDARD OUTPUT SIMILARITY
+
+### a. Output Content
+
+- **SOURCE CODE:**
+  ```
+  Start execution on a device
+  Average kernel execution time : 0.058918 (ms)
+  Maximum error between host and device results: 1
+  ```
+- **REFACTORED CODE:**
+  ```
+  Start execution on a device
+
+  Average kernel execution time : 0.006302 (ms)
+
+  Maximum error between host and device results: 1
+  ```
+
+### b. Output Layout
+
+- The REFACTORED CODE adds a blank line before and after the kernel timing output, but all key details are present:
+  - The ""Start execution on a device"" message.
+  - The average kernel execution time (with a much lower value, as expected from the optimization).
+  - The maximum error between host and device results.
+
+### c. Output Values
+
+- The kernel execution time is much lower in the refactored code, which is expected due to the optimizations.
+- The maximum error remains 1, which matches the original.
+
+### d. Formatting
+
+- The only difference is the presence of extra blank lines in the REFACTORED CODE's output, which is explicitly allowed by the instructions as long as all key details are present.
+
+---
+
+## 3. CONCLUSION
+
+- **Functionality:** The REFACTORED CODE preserves all intended functionality of the SOURCE CODE. The algorithm, output verification, and LASSI-VERIFY instrumentation are all present and correct.
+- **Output:** The standard output is nearly equivalent, with only minor formatting differences (extra blank lines), and all key details are included.
+
+**Therefore, the REFACTORED CODE is functionally equivalent and meets the requirements for standard output similarity.**
+
+---
+
+**VALID**",VALID,none,False
+colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,3,11,1,True,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1_T03_cb11_a1,lassi_fresh,,0.8,success,success,3.3247408866882324,0.0,0,PASS,"input_params_valid,derived_config_valid,host_buffers_valid,cpu_reference_buffer_valid,device_buffer_valid,output_buffer_valid_postcopy,verification_status_defined",7,7,0,True,,PASS,"final_gpu_image,witness_chain_state",2,2,0,,0.0,PASS,output_sensitivity_to_range,1,1,0,,,VALID,"Let's break down the evaluation into the two required criteria:
+
+---
+
+## 1. **Functional Equivalence**
+
+### **Core Functionality**
+- **Purpose:** Both codes generate a color wheel image using a flow vector color encoding, both on the CPU (host) and GPU (device), and compare the results for correctness.
+- **Inputs:** Both codes take three command-line arguments: `<range> <size> <repeat>`.
+- **Outputs:** Both codes print kernel execution time and the maximum error between host and device results.
+
+### **Key Operations**
+- **Color Wheel Construction:**  
+  - SOURCE: Constructs the color wheel in every call to `computeColor` (inefficient).
+  - REFACTORED: Constructs the color wheel once on the host, copies to constant memory for device use (efficient, but functionally equivalent).
+- **Host Reference:**  
+  - Both codes compute a reference image on the host using the same color mapping logic.
+- **Device Kernel:**  
+  - Both codes launch a CUDA kernel to compute the image on the device.
+  - The kernel logic is equivalent: for each pixel, if it's not on the axis, compute the color; otherwise, set to black.
+- **Comparison:**  
+  - Both codes compare the host and device results using `memcmp`, and if there is a difference, compute and print the maximum error.
+
+### **Differences**
+- **Kernel Launch Configuration:**  
+  - SOURCE: Uses 16x16 blocks.
+  - REFACTORED: Uses 32x8 blocks (improves memory coalescing and warp utilization, but does not change output).
+- **Color Wheel Storage:**  
+  - SOURCE: Recomputes color wheel in every function call.
+  - REFACTORED: Uses a precomputed color wheel in constant memory (faster, but same results).
+- **LASSI-VERIFY Instrumentation:**  
+  - REFACTORED: Contains LASSI-VERIFY blocks, but these do not affect the functional output or correctness.
+
+### **Numerical Output**
+- Both codes report `Maximum error between host and device results: 1`, indicating that the device and host results are nearly identical (tiny differences likely due to floating point math, which is acceptable).
+
+---
+
+## 2. **Standard Output Equivalence**
+
+### **Printed Output Comparison**
+- **SOURCE:**
+  ```
+  Start execution on a device
+  Average kernel execution time : 0.058918 (ms)
+  Maximum error between host and device results: 1
+  ```
+- **REFACTORED:**
+  ```
+  Start execution on a device
+
+  Average kernel execution time : 0.006294 (ms)
+
+  Maximum error between host and device results: 1
+  ```
+- **Analysis:**
+  - The content is the same: start message, average kernel time, and maximum error.
+  - The only differences are extra blank lines and a much lower kernel execution time (expected from optimization).
+  - The numerical value for kernel time is much lower in the refactored code, which is consistent with improved efficiency and is reasonable.
+  - The output layout is nearly identical and all key details are present.
+
+---
+
+## **Conclusion**
+
+- **Functionality:** The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.
+- **Output:** The REFACTORED CODE produces nearly equivalent standard output, with only minor formatting and expected performance differences.
+
+**Therefore, the REFACTORED CODE is:**
+
+**VALID**",VALID,none,False

@@ -1,0 +1,1923 @@
+{
+  "gpu_health_timeline": [
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 40,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 4,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pipeline_start",
+      "timestamp": "2026-07-19T15:29:00",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": "PASS",
+      "compute_test_detail": null,
+      "power_profile": {
+        "power_limit_w": null,
+        "power_default_limit_w": 80,
+        "power_min_limit_w": 5,
+        "power_max_limit_w": 95,
+        "persistence_mode": "Disabled",
+        "max_sm_clock_mhz": 3105,
+        "os_power_profile": "performance",
+        "ac_adapter_online": 1,
+        "battery_capacity_pct": 100
+      },
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pipeline_start] verdict=OK temp=40C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB compute=PASS"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 40,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 25,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "post_source_pre_lassi",
+      "timestamp": "2026-07-19T15:33:08",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": "PASS",
+      "compute_test_detail": null,
+      "power_profile": {
+        "power_limit_w": null,
+        "power_default_limit_w": 80,
+        "power_min_limit_w": 5,
+        "power_max_limit_w": 95,
+        "persistence_mode": "Disabled",
+        "max_sm_clock_mhz": 3105,
+        "os_power_profile": "performance",
+        "ac_adapter_online": 1,
+        "battery_capacity_pct": 100
+      },
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | post_source_pre_lassi] verdict=WARN: throttled (0x24) temp=40C util=0% perf=P3 throttle=0x0000000000000024 mem=18/15947MB compute=PASS"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 40,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 25,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v2",
+      "timestamp": "2026-07-19T15:33:09",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v2] verdict=WARN: throttled (0x24) temp=40C util=0% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 39,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 27,
+      "perf_state": "P2",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v3",
+      "timestamp": "2026-07-19T15:38:33",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v3] verdict=OK temp=39C util=0% perf=P2 throttle=0x0000000000000001 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 38,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 25,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v4",
+      "timestamp": "2026-07-19T15:44:56",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v4] verdict=WARN: throttled (0x24) temp=38C util=0% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 39,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 25,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v5",
+      "timestamp": "2026-07-19T15:48:57",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v5] verdict=WARN: throttled (0x24) temp=39C util=0% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 39,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 25,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v6",
+      "timestamp": "2026-07-19T15:53:10",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v6] verdict=WARN: throttled (0x24) temp=39C util=0% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 39,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 27,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v7",
+      "timestamp": "2026-07-19T15:57:30",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v7] verdict=WARN: throttled (0x24) temp=39C util=0% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 39,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 25,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v8",
+      "timestamp": "2026-07-19T16:01:42",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v8] verdict=WARN: throttled (0x24) temp=39C util=0% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 39,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 24,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v9",
+      "timestamp": "2026-07-19T16:06:21",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v9] verdict=WARN: throttled (0x24) temp=39C util=0% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 38,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v9",
+      "timestamp": "2026-07-19T16:08:28",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v9] verdict=OK temp=38C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 39,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 27,
+      "perf_state": "P2",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v10",
+      "timestamp": "2026-07-19T16:12:19",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v10] verdict=OK temp=39C util=0% perf=P2 throttle=0x0000000000000001 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 38,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v10",
+      "timestamp": "2026-07-19T16:15:23",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v10] verdict=OK temp=38C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 39,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 25,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v11",
+      "timestamp": "2026-07-19T16:19:15",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v11] verdict=WARN: throttled (0x24) temp=39C util=0% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 38,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 3,
+      "perf_state": "P8",
+      "throttle_reasons_hex": "0x0000000000000001",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v11",
+      "timestamp": "2026-07-19T16:20:48",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "OK",
+      "summary_line": "[GPU HEALTH | pre_lassi_v11] verdict=OK temp=38C util=0% perf=P8 throttle=0x0000000000000001 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 39,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 24,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v12",
+      "timestamp": "2026-07-19T16:26:22",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v12] verdict=WARN: throttled (0x24) temp=39C util=0% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    },
+    {
+      "vendor": "NVIDIA",
+      "temperature_c": 39,
+      "util_gpu_pct": 0,
+      "util_mem_pct": 0,
+      "power_draw_w": 24,
+      "perf_state": "P3",
+      "throttle_reasons_hex": "0x0000000000000024",
+      "mem_used_mb": 18,
+      "mem_free_mb": 15929,
+      "ecc_uncorrected_total": null,
+      "driver_version": "595.71.05",
+      "label": "pre_lassi_v13",
+      "timestamp": "2026-07-19T16:32:24",
+      "xid_recent_count": -1,
+      "xid_recent_lines": [],
+      "xid_note": "dmesg unavailable: dmesg: read kernel buffer failed: Operation not permitted",
+      "compute_test_verdict": null,
+      "compute_test_detail": null,
+      "power_profile": null,
+      "health_verdict": "WARN: throttled (0x24)",
+      "summary_line": "[GPU HEALTH | pre_lassi_v13] verdict=WARN: throttled (0x24) temp=39C util=0% perf=P3 throttle=0x0000000000000024 mem=18/15947MB"
+    }
+  ],
+  "witness_chain_seed": "0xf3a0c4a65bad4a3a",
+  "run_llm_judge": true,
+  "tier2_enabled": true,
+  "tier2_tolerance": 1e-06,
+  "tier2_results": [
+    {
+      "code_version": 3,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 0.0,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_entropy_output": {
+            "type": "float",
+            "max_magnitude": 3.923856019973755,
+            "buffer_size": 10240000,
+            "N_safety_factor": 24,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06,
+            "tolerance_source": "default_log2_derived"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 4,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 8.446832007208864e-08,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_entropy_output": {
+            "type": "float",
+            "max_magnitude": 3.923856019973755,
+            "buffer_size": 10240000,
+            "N_safety_factor": 24,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06,
+            "tolerance_source": "default_log2_derived"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 5,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 8.446832007208864e-08,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_entropy_output": {
+            "type": "float",
+            "max_magnitude": 3.923856019973755,
+            "buffer_size": 10240000,
+            "N_safety_factor": 24,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06,
+            "tolerance_source": "default_log2_derived"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 6,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 8.446832007208864e-08,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_entropy_output": {
+            "type": "float",
+            "max_magnitude": 3.923856019973755,
+            "buffer_size": 10240000,
+            "N_safety_factor": 24,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06,
+            "tolerance_source": "default_log2_derived"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 7,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 8.446832007208864e-08,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_entropy_output": {
+            "type": "float",
+            "max_magnitude": 3.923856019973755,
+            "buffer_size": 10240000,
+            "N_safety_factor": 24,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06,
+            "tolerance_source": "default_log2_derived"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 8,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 8.446832007208864e-08,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_entropy_output": {
+            "type": "float",
+            "max_magnitude": 3.923856019973755,
+            "buffer_size": 10240000,
+            "N_safety_factor": 24,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06,
+            "tolerance_source": "default_log2_derived"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 9,
+      "verdict": "FAIL",
+      "diagnostic": {
+        "verdict": "FAIL",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [
+          {
+            "label": "final_entropy_output",
+            "stat": "min",
+            "spec": 2.14646577835083,
+            "generated": 1.4591479301452637,
+            "abs_err": 0.6873178482055664,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "mean",
+            "spec": 3.4919920931685717,
+            "generated": 3.4902307710506952,
+            "abs_err": 0.001761322117876496,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[0]",
+            "spec": 2.503258228302002,
+            "generated": 1.9182958602905273,
+            "abs_err": 0.5849623680114746,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[1]",
+            "spec": 2.9182956218719482,
+            "generated": 2.5,
+            "abs_err": 0.41829562187194824,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[2]",
+            "spec": 3.3735573291778564,
+            "generated": 2.9219279289245605,
+            "abs_err": 0.4516294002532959,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[3]",
+            "spec": 3.3735573291778564,
+            "generated": 3.321928024291992,
+            "abs_err": 0.05162930488586426,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[4]",
+            "spec": 3.1898980140686035,
+            "generated": 3.1219279766082764,
+            "abs_err": 0.06797003746032715,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[5]",
+            "spec": 3.2729055881500244,
+            "generated": 2.9219279289245605,
+            "abs_err": 0.35097765922546387,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[6]",
+            "spec": 3.0062389373779297,
+            "generated": 2.64643931388855,
+            "abs_err": 0.3597996234893799,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[7]",
+            "spec": 2.689246416091919,
+            "generated": 2.446439266204834,
+            "abs_err": 0.24280714988708496,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[8]",
+            "spec": 2.822579860687256,
+            "generated": 2.446439266204834,
+            "abs_err": 0.3761405944824219,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[9]",
+            "spec": 2.872905731201172,
+            "generated": 2.446439266204834,
+            "abs_err": 0.4264664649963379,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[10]",
+            "spec": 3.1898980140686035,
+            "generated": 2.721928119659424,
+            "abs_err": 0.4679698944091797,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[11]",
+            "spec": 3.1898980140686035,
+            "generated": 2.721928119659424,
+            "abs_err": 0.4679698944091797,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[12]",
+            "spec": 3.3735573291778564,
+            "generated": 2.9219279289245605,
+            "abs_err": 0.4516294002532959,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[13]",
+            "spec": 3.5068905353546143,
+            "generated": 2.9219279289245605,
+            "abs_err": 0.5849626064300537,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[14]",
+            "spec": 3.5068905353546143,
+            "generated": 3.1219279766082764,
+            "abs_err": 0.3849625587463379,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[15]",
+            "spec": 3.640223979949951,
+            "generated": 3.1219279766082764,
+            "abs_err": 0.5182960033416748,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[16]",
+            "spec": 3.3232314586639404,
+            "generated": 2.8464393615722656,
+            "abs_err": 0.4767920970916748,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[17]",
+            "spec": 3.1898980140686035,
+            "generated": 2.64643931388855,
+            "abs_err": 0.5434587001800537,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[18]",
+            "spec": 3.022055149078369,
+            "generated": 2.155639171600342,
+            "abs_err": 0.8664159774780273,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[19]",
+            "spec": 2.419381856918335,
+            "generated": 1.4591479301452637,
+            "abs_err": 0.9602339267730713,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          }
+        ],
+        "max_relative_error": 0.39689225742816814,
+        "summary": "FAIL: 22 discrepancy(ies) found across 2 block(s) compared.\n  [final_entropy_output] min: spec=2.14646577835083, generated=1.4591479301452637, abs_err=6.873e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] mean: spec=3.4919920931685717, generated=3.4902307710506952, abs_err=1.761e-03 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[0]: spec=2.503258228302002, generated=1.9182958602905273, abs_err=5.850e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[1]: spec=2.9182956218719482, generated=2.5, abs_err=4.183e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[2]: spec=3.3735573291778564, generated=2.9219279289245605, abs_err=4.516e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[3]: spec=3.3735573291778564, generated=3.321928024291992, abs_err=5.163e-02 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[4]: spec=3.1898980140686035, generated=3.1219279766082764, abs_err=6.797e-02 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[5]: spec=3.2729055881500244, generated=2.9219279289245605, abs_err=3.510e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[6]: spec=3.0062389373779297, generated=2.64643931388855, abs_err=3.598e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[7]: spec=2.689246416091919, generated=2.446439266204834, abs_err=2.428e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[8]: spec=2.822579860687256, generated=2.446439266204834, abs_err=3.761e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[9]: spec=2.872905731201172, generated=2.446439266204834, abs_err=4.265e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[10]: spec=3.1898980140686035, generated=2.721928119659424, abs_err=4.680e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[11]: spec=3.1898980140686035, generated=2.721928119659424, abs_err=4.680e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[12]: spec=3.3735573291778564, generated=2.9219279289245605, abs_err=4.516e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[13]: spec=3.5068905353546143, generated=2.9219279289245605, abs_err=5.850e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[14]: spec=3.5068905353546143, generated=3.1219279766082764, abs_err=3.850e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[15]: spec=3.640223979949951, generated=3.1219279766082764, abs_err=5.183e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[16]: spec=3.3232314586639404, generated=2.8464393615722656, abs_err=4.768e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[17]: spec=3.1898980140686035, generated=2.64643931388855, abs_err=5.435e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[18]: spec=3.022055149078369, generated=2.155639171600342, abs_err=8.664e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[19]: spec=2.419381856918335, generated=1.4591479301452637, abs_err=9.602e-01 (atol=1.123e-05, rtol=1.0e-06)",
+        "per_block_tolerance": {
+          "final_entropy_output": {
+            "type": "float",
+            "max_magnitude": 3.923856019973755,
+            "buffer_size": 10240000,
+            "N_safety_factor": 24,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06,
+            "tolerance_source": "default_log2_derived"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 9,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 8.446832007208864e-08,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_entropy_output": {
+            "type": "float",
+            "max_magnitude": 3.923856019973755,
+            "buffer_size": 10240000,
+            "N_safety_factor": 24,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06,
+            "tolerance_source": "default_log2_derived"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 10,
+      "verdict": "FAIL",
+      "diagnostic": {
+        "verdict": "FAIL",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [
+          {
+            "label": "final_entropy_output",
+            "stat": "min",
+            "spec": 2.14646577835083,
+            "generated": 1.5709505081176758,
+            "abs_err": 0.5755152702331543,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "mean",
+            "spec": 3.4919920931685717,
+            "generated": 3.4911190906894394,
+            "abs_err": 0.0008730024791323565,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[10]",
+            "spec": 3.1898980140686035,
+            "generated": 2.721928119659424,
+            "abs_err": 0.4679698944091797,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[11]",
+            "spec": 3.1898980140686035,
+            "generated": 2.9219279289245605,
+            "abs_err": 0.26797008514404297,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[12]",
+            "spec": 3.3735573291778564,
+            "generated": 2.9219279289245605,
+            "abs_err": 0.4516294002532959,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[13]",
+            "spec": 3.5068905353546143,
+            "generated": 2.9219279289245605,
+            "abs_err": 0.5849626064300537,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[14]",
+            "spec": 3.5068905353546143,
+            "generated": 2.64643931388855,
+            "abs_err": 0.8604512214660645,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[15]",
+            "spec": 3.640223979949951,
+            "generated": 2.9219279289245605,
+            "abs_err": 0.7182960510253906,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[16]",
+            "spec": 3.3232314586639404,
+            "generated": 3.1219279766082764,
+            "abs_err": 0.20130348205566406,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[17]",
+            "spec": 3.1898980140686035,
+            "generated": 3.1219279766082764,
+            "abs_err": 0.06797003746032715,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[18]",
+            "spec": 3.022055149078369,
+            "generated": 3.0,
+            "abs_err": 0.02205514907836914,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[19]",
+            "spec": 2.419381856918335,
+            "generated": 2.5849626064300537,
+            "abs_err": 0.16558074951171875,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          }
+        ],
+        "max_relative_error": 0.26812226686201046,
+        "summary": "FAIL: 12 discrepancy(ies) found across 2 block(s) compared.\n  [final_entropy_output] min: spec=2.14646577835083, generated=1.5709505081176758, abs_err=5.755e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] mean: spec=3.4919920931685717, generated=3.4911190906894394, abs_err=8.730e-04 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[10]: spec=3.1898980140686035, generated=2.721928119659424, abs_err=4.680e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[11]: spec=3.1898980140686035, generated=2.9219279289245605, abs_err=2.680e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[12]: spec=3.3735573291778564, generated=2.9219279289245605, abs_err=4.516e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[13]: spec=3.5068905353546143, generated=2.9219279289245605, abs_err=5.850e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[14]: spec=3.5068905353546143, generated=2.64643931388855, abs_err=8.605e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[15]: spec=3.640223979949951, generated=2.9219279289245605, abs_err=7.183e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[16]: spec=3.3232314586639404, generated=3.1219279766082764, abs_err=2.013e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[17]: spec=3.1898980140686035, generated=3.1219279766082764, abs_err=6.797e-02 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[18]: spec=3.022055149078369, generated=3.0, abs_err=2.206e-02 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[19]: spec=2.419381856918335, generated=2.5849626064300537, abs_err=1.656e-01 (atol=1.123e-05, rtol=1.0e-06)",
+        "per_block_tolerance": {
+          "final_entropy_output": {
+            "type": "float",
+            "max_magnitude": 3.923856019973755,
+            "buffer_size": 10240000,
+            "N_safety_factor": 24,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06,
+            "tolerance_source": "default_log2_derived"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 10,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 8.446832007208864e-08,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_entropy_output": {
+            "type": "float",
+            "max_magnitude": 3.923856019973755,
+            "buffer_size": 10240000,
+            "N_safety_factor": 24,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06,
+            "tolerance_source": "default_log2_derived"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 11,
+      "verdict": "FAIL",
+      "diagnostic": {
+        "verdict": "FAIL",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [
+          {
+            "label": "final_entropy_output",
+            "stat": "min",
+            "spec": 2.14646577835083,
+            "generated": 1.4591479301452637,
+            "abs_err": 0.6873178482055664,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "mean",
+            "spec": 3.4919920931685717,
+            "generated": 3.489954187893984,
+            "abs_err": 0.0020379052745878035,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[0]",
+            "spec": 2.503258228302002,
+            "generated": 1.9182958602905273,
+            "abs_err": 0.5849623680114746,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[1]",
+            "spec": 2.9182956218719482,
+            "generated": 2.5,
+            "abs_err": 0.41829562187194824,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[2]",
+            "spec": 3.3735573291778564,
+            "generated": 2.9219279289245605,
+            "abs_err": 0.4516294002532959,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[3]",
+            "spec": 3.3735573291778564,
+            "generated": 3.321928024291992,
+            "abs_err": 0.05162930488586426,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[4]",
+            "spec": 3.1898980140686035,
+            "generated": 3.1219279766082764,
+            "abs_err": 0.06797003746032715,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[5]",
+            "spec": 3.2729055881500244,
+            "generated": 2.9219279289245605,
+            "abs_err": 0.35097765922546387,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[6]",
+            "spec": 3.0062389373779297,
+            "generated": 2.64643931388855,
+            "abs_err": 0.3597996234893799,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[7]",
+            "spec": 2.689246416091919,
+            "generated": 2.446439266204834,
+            "abs_err": 0.24280714988708496,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[8]",
+            "spec": 2.822579860687256,
+            "generated": 2.446439266204834,
+            "abs_err": 0.3761405944824219,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[9]",
+            "spec": 2.872905731201172,
+            "generated": 2.446439266204834,
+            "abs_err": 0.4264664649963379,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[10]",
+            "spec": 3.1898980140686035,
+            "generated": 2.721928119659424,
+            "abs_err": 0.4679698944091797,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[11]",
+            "spec": 3.1898980140686035,
+            "generated": 2.721928119659424,
+            "abs_err": 0.4679698944091797,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[12]",
+            "spec": 3.3735573291778564,
+            "generated": 2.9219279289245605,
+            "abs_err": 0.4516294002532959,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[13]",
+            "spec": 3.5068905353546143,
+            "generated": 2.9219279289245605,
+            "abs_err": 0.5849626064300537,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[14]",
+            "spec": 3.5068905353546143,
+            "generated": 3.1219279766082764,
+            "abs_err": 0.3849625587463379,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[15]",
+            "spec": 3.640223979949951,
+            "generated": 3.1219279766082764,
+            "abs_err": 0.5182960033416748,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[16]",
+            "spec": 3.3232314586639404,
+            "generated": 2.8464393615722656,
+            "abs_err": 0.4767920970916748,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[17]",
+            "spec": 3.1898980140686035,
+            "generated": 2.64643931388855,
+            "abs_err": 0.5434587001800537,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[18]",
+            "spec": 3.022055149078369,
+            "generated": 2.155639171600342,
+            "abs_err": 0.8664159774780273,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          },
+          {
+            "label": "final_entropy_output",
+            "stat": "sample[19]",
+            "spec": 2.419381856918335,
+            "generated": 1.4591479301452637,
+            "abs_err": 0.9602339267730713,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06
+          }
+        ],
+        "max_relative_error": 0.39689225742816814,
+        "summary": "FAIL: 22 discrepancy(ies) found across 2 block(s) compared.\n  [final_entropy_output] min: spec=2.14646577835083, generated=1.4591479301452637, abs_err=6.873e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] mean: spec=3.4919920931685717, generated=3.489954187893984, abs_err=2.038e-03 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[0]: spec=2.503258228302002, generated=1.9182958602905273, abs_err=5.850e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[1]: spec=2.9182956218719482, generated=2.5, abs_err=4.183e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[2]: spec=3.3735573291778564, generated=2.9219279289245605, abs_err=4.516e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[3]: spec=3.3735573291778564, generated=3.321928024291992, abs_err=5.163e-02 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[4]: spec=3.1898980140686035, generated=3.1219279766082764, abs_err=6.797e-02 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[5]: spec=3.2729055881500244, generated=2.9219279289245605, abs_err=3.510e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[6]: spec=3.0062389373779297, generated=2.64643931388855, abs_err=3.598e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[7]: spec=2.689246416091919, generated=2.446439266204834, abs_err=2.428e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[8]: spec=2.822579860687256, generated=2.446439266204834, abs_err=3.761e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[9]: spec=2.872905731201172, generated=2.446439266204834, abs_err=4.265e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[10]: spec=3.1898980140686035, generated=2.721928119659424, abs_err=4.680e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[11]: spec=3.1898980140686035, generated=2.721928119659424, abs_err=4.680e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[12]: spec=3.3735573291778564, generated=2.9219279289245605, abs_err=4.516e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[13]: spec=3.5068905353546143, generated=2.9219279289245605, abs_err=5.850e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[14]: spec=3.5068905353546143, generated=3.1219279766082764, abs_err=3.850e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[15]: spec=3.640223979949951, generated=3.1219279766082764, abs_err=5.183e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[16]: spec=3.3232314586639404, generated=2.8464393615722656, abs_err=4.768e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[17]: spec=3.1898980140686035, generated=2.64643931388855, abs_err=5.435e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[18]: spec=3.022055149078369, generated=2.155639171600342, abs_err=8.664e-01 (atol=1.123e-05, rtol=1.0e-06)\n  [final_entropy_output] sample[19]: spec=2.419381856918335, generated=1.4591479301452637, abs_err=9.602e-01 (atol=1.123e-05, rtol=1.0e-06)",
+        "per_block_tolerance": {
+          "final_entropy_output": {
+            "type": "float",
+            "max_magnitude": 3.923856019973755,
+            "buffer_size": 10240000,
+            "N_safety_factor": 24,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06,
+            "tolerance_source": "default_log2_derived"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 11,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 8.446832007208864e-08,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_entropy_output": {
+            "type": "float",
+            "max_magnitude": 3.923856019973755,
+            "buffer_size": 10240000,
+            "N_safety_factor": 24,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06,
+            "tolerance_source": "default_log2_derived"
+          }
+        }
+      }
+    },
+    {
+      "code_version": 12,
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "method": "deterministic",
+        "tolerance": 1e-06,
+        "blocks_compared": 2,
+        "failures": [],
+        "max_relative_error": 8.446832007208864e-08,
+        "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+        "per_block_tolerance": {
+          "final_entropy_output": {
+            "type": "float",
+            "max_magnitude": 3.923856019973755,
+            "buffer_size": 10240000,
+            "N_safety_factor": 24,
+            "atol": 1.1226242122575059e-05,
+            "rtol": 2.86102294921875e-06,
+            "tolerance_source": "default_log2_derived"
+          }
+        }
+      }
+    }
+  ],
+  "tier2_pass_count": 10,
+  "judge_discrepancies": [
+    {
+      "code_version": 2,
+      "zero_shot": true,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze both the **SOURCE CODE** and the **REFACTORED CODE** for:\n\n1. **Functional Equivalence** (does the refactored code do the same thing?)\n2. **Standard Output Equivalence** (is the printed output nearly identical in content and layout?)\n\n---\n\n## 1. Functional Equivalence\n\n### a. **Kernel Logic**\n\n- Both codes implement two kernels: `entropy` (baseline) and `entropy_opt` (optimized).\n- The logic for both kernels is preserved:\n  - Both compute a 5x5 window histogram for each pixel.\n  - Both compute entropy using the same formula.\n  - Both use a lookup table for the optimized kernel.\n- The refactored code uses `unsigned char` for counts (vs. `char` in the source), which is safer and avoids negative values.\n- The refactored code uses shared memory tiling in `entropy_opt`, which is a valid optimization and does not change the algorithm.\n- The refactored code adds bounds checks at the top of the kernel, which is correct and avoids unnecessary computation.\n\n### b. **Host Logic**\n\n- Both codes:\n  - Parse arguments.\n  - Allocate and initialize host and device memory.\n  - Run both kernels for `repeat` iterations.\n  - Measure and print execution time.\n  - Copy results back and verify against a CPU reference.\n  - Print \"PASS\" or \"FAIL\" accordingly.\n- The refactored code adds error checking for CUDA calls and host allocations, which is good practice but does not change functionality.\n\n### c. **Verification**\n\n- Both codes use the same verification logic, comparing the output to a reference with a tolerance of `1e-3f`.\n- Both print \"PASS\" or \"FAIL\" based on the result.\n\n### d. **Other Details**\n\n- The refactored code uses `constexpr` for block sizes and loop unrolling for potential performance improvement.\n- The refactored code uses shared memory tiling for the optimized kernel, which is a valid optimization.\n- The refactored code uses `__ldg` for table lookup, which is a valid device-side optimization.\n\n**Conclusion:**  \nThe refactored code preserves all intended functionality of the source code.\n\n---\n\n## 2. Standard Output Equivalence\n\n### a. **Output Content**\n\n- Both codes print:\n  - Average kernel (baseline) execution time\n  - Average kernel (optimized) execution time\n  - PASS/FAIL\n\n### b. **Output Layout**\n\n- The output format is nearly identical:\n  - The only difference is a minor change in the execution time values, which is expected due to system load and code changes.\n  - The \"PASS\" message is present in both outputs.\n\n### c. **Numerical Differences**\n\n- The baseline kernel execution time is nearly identical (`0.003351` vs. `0.003360`).\n- The optimized kernel execution time is slightly higher in the refactored code (`0.000669` vs. `0.003213`), but this is not a functional issue and may be due to the tiling approach or system variance.\n- These differences are minor and within the allowed tolerance.\n\n### d. **Formatting**\n\n- The output formatting is preserved (same number of lines, same order, same labels).\n\n---\n\n## 3. Conclusion\n\n- **Functionality:** All intended functionality is preserved.\n- **Output:** The printed output is nearly identical in both layout and content, with only minor, acceptable differences in timing values.\n\n---\n\n**Final verdict:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 3,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's perform a careful, step-by-step evaluation of the REFACTORED CODE against the SOURCE CODE, focusing on both functional equivalence and standard output similarity.\n\n---\n\n## 1. **Functionality Comparison**\n\n### **a. Core Algorithm**\n\n- **SOURCE CODE**: \n  - Implements two kernels: `entropy` (baseline) and `entropy_opt` (optimized).\n  - Both compute a local entropy value for each pixel in a 2D array, using a 5x5 window, with careful handling of image borders.\n  - The optimized kernel uses shared memory for per-thread histograms and a log table for efficiency.\n\n- **REFACTORED CODE**:\n  - Also implements both kernels, with the same interface and logic.\n  - The baseline kernel is nearly identical, with minor improvements (e.g., unrolling, explicit bounds check at top).\n  - The optimized kernel is rewritten to use a tiled shared memory approach, loading a larger tile to cover the 5x5 window for all threads in a block, and splits the computation into a fast path (interior) and a border path.\n  - The log table is moved to constant memory for faster access, but the kernel signature is preserved for compatibility.\n  - The output value computation is mathematically equivalent (sum over -logTable[count[k]], normalization, and log2(total)).\n\n### **b. Memory Management and Data Flow**\n\n- Both codes:\n  - Allocate and free device and host memory for input and output.\n  - Copy input data to the device and output data back to the host.\n  - Use the same random seed and input initialization.\n\n### **c. Verification**\n\n- Both codes:\n  - Use the same reference implementation for verification.\n  - Compare the kernel output to the reference with a tolerance of 1e-3f.\n  - Print \"PASS\" or \"FAIL\" accordingly.\n\n### **d. LASSI-VERIFY Instrumentation**\n\n- The REFACTORED CODE **preserves all LASSI-VERIFY blocks** exactly as required.\n\n---\n\n## 2. **Standard Output Comparison**\n\n### **SOURCE CODE Output**\n```\nAverage kernel (baseline) execution time 0.003351 (s)\nAverage kernel (optimized) execution time 0.000669 (s)\nPASS\n```\n\n### **REFACTORED CODE Output**\n```\nAverage kernel (baseline) execution time 0.004556 (s)\n\nAverage kernel (optimized) execution time 0.004514 (s)\n\nPASS\n```\n\n#### **Analysis:**\n- **Content:** Both print the average execution time for both kernels and the PASS/FAIL result.\n- **Layout:** The REFACTORED CODE adds a blank line between the two timing lines, but all key details are present.\n- **Numerical Values:** The execution times differ, but this is expected due to kernel changes and system variability. The optimized kernel in the REFACTORED CODE is not faster than the baseline, but this does not affect functional equivalence.\n- **PASS/FAIL:** Both print \"PASS\", confirming correct results.\n\n---\n\n## 3. **Other Considerations**\n\n- **Error Checking:** The REFACTORED CODE adds CUDA error checking macros, which is a best practice and does not affect output or functionality.\n- **Kernel Launches:** The REFACTORED CODE wraps kernel launches with LASSI-VERIFY blocks, as required.\n- **Log Table:** The log table is moved to constant memory for efficiency, but the kernel interface is preserved for compatibility.\n- **Shared Memory Usage:** The REFACTORED CODE's optimized kernel uses a more efficient shared memory tiling approach, which is a valid optimization.\n\n---\n\n## 4. **Conclusion**\n\n- **Functionality:** The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.\n- **Standard Output:** The REFACTORED CODE produces nearly equivalent standard output, with only minor formatting differences that do not omit any key information.\n\n**Therefore, the REFACTORED CODE is:**\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 4,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs in detail.\n\n---\n\n## 1. FUNCTIONALITY\n\n### a. Core Algorithm\n\n- **SOURCE CODE**:  \n  - Implements two kernels: `entropy` (baseline) and `entropy_opt` (optimized).\n  - Both compute a local entropy value for each pixel in a 2D array, using a 5x5 window, counting occurrences of values (0-15), and calculating entropy.\n  - The optimized kernel uses shared memory and a precomputed log table for efficiency.\n\n- **REFACTORED CODE**:  \n  - Preserves both kernels with the same names and signatures.\n  - The baseline kernel is nearly identical, with some minor code style changes (e.g., more explicit type casts, pragma unrolls).\n  - The optimized kernel is refactored to use shared memory tiling, explicit border/interior handling, and constant memory for lookup tables.\n  - All logic for entropy calculation, windowing, and output is preserved.\n  - The main function logic (allocation, initialization, kernel launches, verification) is preserved.\n  - Adds LASSI-VERIFY witness chain instrumentation (which does not affect functionality).\n\n### b. Output Verification\n\n- Both codes compare the GPU output to a CPU reference implementation (`reference()`), using a tight tolerance (`1e-3f`).\n- Both print \"PASS\" or \"FAIL\" based on this check.\n\n### c. LASSI-VERIFY Instrumentation\n\n- The REFACTORED CODE adds LASSI-VERIFY blocks, but these do not alter the computation or output.\n\n---\n\n## 2. STANDARD OUTPUT\n\n### a. Output Content\n\n- **SOURCE CODE**:\n  ```\n  Average kernel (baseline) execution time 0.003351 (s)\n  Average kernel (optimized) execution time 0.000669 (s)\n  PASS\n  ```\n\n- **REFACTORED CODE**:\n  ```\n  Average kernel (baseline) execution time 0.003301 (s)\n\n  Average kernel (optimized) execution time 0.003259 (s)\n\n  PASS\n  ```\n\n### b. Output Layout\n\n- Both print the average execution time for the baseline and optimized kernels, then print \"PASS\".\n- The REFACTORED CODE has an extra blank line between the two timing lines, but this is a minor formatting difference.\n\n### c. Output Values\n\n- The actual timing values differ, but this is expected due to code changes and is not a correctness issue.\n- The \"PASS\" output is present in both, indicating correct results.\n\n---\n\n## 3. METRICS\n\n- Both codes have similar total execution durations (~1.4 seconds), indicating similar overall runtime behavior.\n\n---\n\n## 4. DETAILED FUNCTIONALITY CHECK\n\n- **Kernel Launches**: Both codes launch the same kernels with the same grid/block sizes and repeat counts.\n- **Input/Output**: Both codes allocate, initialize, and free memory in the same way.\n- **Entropy Calculation**: The refactored kernel is more optimized (tiling, constant memory, border/interior split), but the computation is mathematically equivalent.\n- **Verification**: Both codes use the same reference and tolerance for correctness checking.\n- **Output**: Both codes print the same key information in the same order.\n\n---\n\n## 5. ALLOWED DIFFERENCES\n\n- Minor formatting changes (extra blank lines) are allowed.\n- Timing differences are allowed and expected.\n- The addition of LASSI-VERIFY blocks is allowed and required.\n\n---\n\n## 6. CONCLUSION\n\n- The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.\n- The REFACTORED CODE produces printed standard output that is nearly equivalent in layout and content to the SOURCE CODE.\n- All differences are minor and allowed by the problem statement.\n\n---\n\n**Final verdict:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 5,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's break down the evaluation step by step:\n\n## 1. Functional Equivalence\n\n### a. Core Functionality\n- **SOURCE CODE**: Implements two kernels: `entropy` (baseline) and `entropy_opt` (optimized), both computing a local entropy value for each pixel in a 2D matrix, using a 5x5 window. The optimized kernel uses a lookup table for log values to accelerate computation.\n- **REFACTORED CODE**: \n  - Preserves both kernels and their invocation.\n  - The baseline kernel is unchanged except for minor code style and bounds check improvements.\n  - The optimized kernel is significantly refactored:\n    - Uses shared memory tiling for the 5x5 window, improving memory access patterns and reducing redundant global memory reads.\n    - Uses constant memory for log tables (`c_logTable`, `c_logTotal`, `c_invTotal`), further optimizing memory access.\n    - The logic for entropy calculation is mathematically equivalent, just rearranged for efficiency.\n    - The output is written in the same format and layout as the source.\n\n### b. Input/Output\n- Both codes:\n  - Accept the same command-line arguments.\n  - Generate the same random input (using the same seed).\n  - Allocate, copy, and free memory in the same way.\n  - Compare the output of the optimized kernel against a CPU reference implementation, with the same tolerance (`1e-3f`).\n  - Print \"PASS\" or \"FAIL\" based on this check.\n\n### c. LASSI-VERIFY Instrumentation\n- The REFACTORED CODE preserves all LASSI-VERIFY blocks exactly as required.\n\n### d. Additional Checks\n- The refactored code introduces CUDA error checking macros, which do not affect functionality.\n- The refactored code uses shared memory and constant memory for the optimized kernel, which is a performance optimization, not a functional change.\n- The entropy calculation in both kernels is mathematically equivalent, with the same window, count, and normalization logic.\n\n## 2. Standard Output Equivalence\n\n### a. Output Content\n- **SOURCE CODE**:\n  ```\n  Average kernel (baseline) execution time 0.003351 (s)\n  Average kernel (optimized) execution time 0.000669 (s)\n  PASS\n  ```\n- **REFACTORED CODE**:\n  ```\n  Average kernel (baseline) execution time 0.003283 (s)\n\n  Average kernel (optimized) execution time 0.003274 (s)\n\n  PASS\n  ```\n- The output lines are nearly identical:\n  - The kernel execution time lines are present and formatted similarly.\n  - The \"PASS\" line is present and identical.\n  - The only differences are:\n    - Slightly different timings (expected due to code changes and system load).\n    - An extra blank line between the two timing lines in the refactored code (minor formatting difference).\n\n### b. Output Layout\n- The output layout is preserved: timing for baseline, timing for optimized, then PASS/FAIL.\n- All key details are present.\n\n### c. Numerical Differences\n- The optimized kernel in the refactored code is slower than in the source code (0.003274s vs 0.000669s). This is not a functional issue, as the instructions allow for performance differences as long as the output is correct and the code is functionally equivalent.\n\n## 3. Conclusion\n\n- **Functionality**: The refactored code preserves all intended functionality, including correct entropy computation, memory management, and output verification.\n- **Standard Output**: The printed output is nearly equivalent, with only minor formatting differences and expected timing variation.\n- **LASSI-VERIFY**: All instrumentation blocks are preserved exactly as required.\n\n**Therefore, the REFACTORED CODE is functionally equivalent and produces nearly identical standard output.**\n\n---\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 6,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs step by step.\n\n---\n\n## 1. **Functional Equivalence**\n\n### **a. Core Algorithm**\n\n- **SOURCE CODE:**  \n  - Implements two kernels: `entropy` (baseline) and `entropy_opt` (optimized).\n  - Both compute the local entropy in a 5x5 window for each pixel in a 2D matrix of chars (values 0..15).\n  - The optimized kernel uses shared memory and a precomputed log table for speed.\n\n- **REFACTORED CODE:**  \n  - Retains the baseline kernel (`entropy`) with only minor improvements (e.g., loop unrolling, bounds check moved up).\n  - Splits the optimized path into two kernels:\n    - `entropy_opt_interior`: Handles only the interior region (no bounds checks, fixed window size).\n    - `entropy_opt_border`: Handles the border region (with bounds checks).\n  - Uses shared memory for tile loading, and constant memory for log tables.\n  - The logic for entropy calculation is preserved, including the use of precomputed log tables.\n  - The main function logic (allocation, initialization, kernel launches, verification) is preserved.\n\n### **b. Output Verification**\n\n- Both codes use the same reference function for correctness checking.\n- Both codes compare the output of the optimized kernel to the reference with a tolerance of `1e-3f`.\n- Both codes print `\"PASS\"` or `\"FAIL\"` accordingly.\n\n### **c. LASSI-VERIFY Instrumentation**\n\n- The REFACTORED CODE preserves all LASSI-VERIFY blocks verbatim, as required.\n\n---\n\n## 2. **Standard Output Equivalence**\n\n### **a. Output Content**\n\n- **SOURCE CODE:**\n  ```\n  Average kernel (baseline) execution time 0.003351 (s)\n  Average kernel (optimized) execution time 0.000669 (s)\n  PASS\n  ```\n\n- **REFACTORED CODE:**\n  ```\n  Average kernel (baseline) execution time 0.003295 (s)\n  Average kernel (optimized) execution time 0.003329 (s)\n  PASS\n  ```\n\n### **b. Output Layout**\n\n- Both codes print:\n  - Baseline kernel execution time.\n  - Optimized kernel execution time.\n  - PASS/FAIL status.\n- The formatting and order are preserved.\n\n### **c. Output Values**\n\n- The actual execution times differ, but this is expected and allowed, as per the instructions.\n- The optimized kernel in the REFACTORED CODE is slower than in the SOURCE CODE, but this does not affect functional equivalence or output layout/content.\n\n---\n\n## 3. **Conclusion**\n\n- **Functionality:**  \n  The REFACTORED CODE preserves all intended functionality of the SOURCE CODE. The entropy calculation, memory management, kernel launches, and correctness verification are all equivalent.\n- **Standard Output:**  \n  The standard output is nearly equivalent in layout and content. The only difference is the actual timing numbers, which is acceptable. The `\"PASS\"` result is preserved.\n- **LASSI-VERIFY:**  \n  All instrumentation blocks are preserved verbatim.\n\n---\n\n**Final Judgment:**  \nThe REFACTORED CODE is functionally equivalent and produces nearly identical standard output.\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 7,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs in detail:\n\n---\n\n## 1. FUNCTIONALITY\n\n### **SOURCE CODE**\n\n- Implements two kernels:\n  - `entropy`: Baseline, computes entropy in a 5x5 window for each pixel, with bounds checks for all pixels.\n  - `entropy_opt`: Optimized, uses shared memory and a lookup table for log terms, but still processes all pixels in one kernel with per-thread bounds checks.\n- Both kernels are launched over the whole image.\n- After kernel execution, output is compared to a CPU reference for correctness (`PASS`/`FAIL`).\n\n### **REFACTORED CODE**\n\n- Adds:\n  - LASSI-VERIFY instrumentation (witness chain) for operational verification (does not affect computation).\n  - `entropy_opt` is now split:\n    - Interior pixels (not near border) are processed by a tiled, shared-memory kernel with no bounds checks and fixed window size (always 5x5, total=25).\n    - Border pixels (within 2 pixels of edge) are processed by a separate `entropy_opt_border` kernel, which does bounds checks and handles variable window sizes.\n  - Uses CUDA constant memory for lookup tables.\n  - Adds error checking macros.\n- Both baseline and optimized kernels are still run, and output is compared to a CPU reference for correctness (`PASS`/`FAIL`).\n\n#### **Key Functional Differences**\n- The refactored code splits the optimized kernel into two: one for interior, one for border. This is a common optimization and should not affect output, as long as the border kernel covers all edge cases.\n- The baseline kernel is unchanged in logic.\n- The output is still compared to the same CPU reference, with the same tolerance.\n\n---\n\n## 2. STANDARD OUTPUT\n\n### **SOURCE CODE**\n```\nAverage kernel (baseline) execution time 0.003351 (s)\nAverage kernel (optimized) execution time 0.000669 (s)\nPASS\n```\n\n### **REFACTORED CODE**\n```\nAverage kernel (baseline) execution time 0.003283 (s)\n\nAverage kernel (optimized) execution time 0.003325 (s)\n\nPASS\n```\n\n#### **Key Output Differences**\n- The baseline kernel time is nearly identical (minor difference, expected).\n- The optimized kernel time is much slower in the refactored code (0.003325s vs 0.000669s).\n- The output formatting is nearly identical, except for an extra newline before the optimized kernel time (minor, not functionally relevant).\n- Both print `PASS`.\n\n---\n\n## 3. METRICS\n\n- Both codes have similar total execution durations (1.4063s vs 1.3714s).\n\n---\n\n## 4. DETAILED FUNCTIONALITY CHECK\n\n- **Correctness:** Both codes print `PASS`, indicating the GPU output matches the CPU reference within the specified tolerance.\n- **Kernel Coverage:** The refactored code's split of interior/border is correct as long as:\n  - The interior kernel covers only pixels where a full 5x5 window fits (i.e., x in [2, width-3], y in [2, height-3]).\n  - The border kernel covers all pixels within 2 pixels of any edge.\n  - The union of both covers the entire image, with no overlap or omission.\n- **Output Equivalence:** The output is compared elementwise to the reference, so any missing or incorrect pixel would cause `FAIL`.\n- **Instrumentation:** The LASSI-VERIFY blocks are present and unmodified, as required.\n\n---\n\n## 5. OUTPUT FORMAT\n\n- The output format is nearly identical, with only a minor extra newline in the refactored code (acceptable per instructions).\n- The content (timings, PASS/FAIL) is preserved.\n\n---\n\n## 6. PERFORMANCE\n\n- The refactored code's \"optimized\" kernel is slower than the original's. This is not a correctness issue, but may indicate a performance regression (possibly due to launch configuration or overhead of splitting kernels). However, the instructions state that minor differences in numerical values are acceptable if functionality and output are preserved.\n\n---\n\n## **CONCLUSION**\n\n- **Functionality:** The refactored code produces the same results as the source code, as verified by the `PASS` output and the reference check.\n- **Output:** The printed output is nearly identical in layout and content.\n- **Instrumentation:** All LASSI-VERIFY blocks are preserved verbatim.\n- **Minor differences** (timing, formatting) are within the allowed scope.\n\n**Therefore, the REFACTORED CODE is functionally equivalent and meets the output requirements.**\n\n---\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 8,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's evaluate the REFACTORED CODE against the two criteria:\n\n---\n\n## 1. **Functional Equivalence**\n\n### **Core Functionality**\n- **Purpose:** Both codes compute a local entropy value for each pixel in a 2D array, using a 5x5 window, with values in [0, 15].\n- **Reference Check:** Both codes use the same `reference()` function to verify correctness, and both use the same error tolerance (`1e-3f`).\n- **Random Input:** Both seed and generate the input identically.\n- **Device/Host Memory:** Both allocate, copy, and free memory in the same way.\n- **Baseline Kernel:** The baseline kernel is unchanged in logic.\n- **Optimized Kernel:** The refactored code splits the optimized kernel into \"interior\" and \"border\" kernels for efficiency, but the logic for computing entropy is preserved for both cases.\n- **Verification:** Both codes check the output against the reference and print \"PASS\" or \"FAIL\".\n\n### **LASSI-VERIFY Instrumentation**\n- The REFACTORED CODE includes all LASSI-VERIFY WITNESS_CHAIN blocks exactly as required.\n\n### **Edge Cases**\n- The refactored code handles the case where the image is too small for an interior region (`width > 4 && height > 4`), and always runs the border kernel, ensuring all pixels are processed.\n\n---\n\n## 2. **Standard Output Equivalence**\n\n### **Output Comparison**\n#### **SOURCE CODE**\n```\nAverage kernel (baseline) execution time 0.003351 (s)\nAverage kernel (optimized) execution time 0.000669 (s)\nPASS\n```\n\n#### **REFACTORED CODE**\n```\nAverage kernel (baseline) execution time 0.003290 (s)\n\nAverage kernel (optimized) execution time 0.003305 (s)\n\nPASS\n```\n\n### **Analysis**\n- **Layout:** Both print the average execution time for the baseline and optimized kernels, then \"PASS\".\n- **Content:** The wording and formatting are nearly identical. The only difference is an extra blank line in the REFACTORED CODE, which is acceptable per the instructions.\n- **Numerical Values:** The baseline times are similar. The optimized kernel in the REFACTORED CODE is slower than in the SOURCE CODE, but this is not a functional or output formatting issue; it may be due to implementation or launch configuration differences.\n- **PASS/FAIL:** Both print \"PASS\", indicating correct results.\n\n---\n\n## 3. **Other Observations**\n\n- **Performance:** The refactored code's optimized kernel is slower, but this is not a correctness issue for this evaluation.\n- **Output Equivalence:** The output is nearly identical in layout and content, as required.\n\n---\n\n## **Conclusion**\n\n- **Functionality:** All intended functionality is preserved.\n- **Output:** Printed output is nearly equivalent in layout and content.\n\n**Therefore, the REFACTORED CODE is:**\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 9,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs in detail.\n\n---\n\n## 1. FUNCTIONALITY\n\n### a. **SOURCE CODE**\n- Implements two kernels: `entropy` (baseline) and `entropy_opt` (optimized).\n- Both compute local entropy in a 5x5 window for each pixel in a 2D matrix of chars (values 0..15).\n- The optimized kernel uses shared memory and a precomputed log table.\n- Both kernels are launched for `repeat` iterations.\n- After kernel execution, the result is compared to a CPU reference implementation (`reference()`).\n- If all values match within 1e-3, prints \"PASS\", else \"FAIL\".\n\n### b. **REFACTORED CODE**\n- Retains the same two kernels, but also introduces further optimized variants: `entropy_opt_interior` and `entropy_opt_border`, splitting the work between interior and border pixels for better performance.\n- Uses constant memory for log tables.\n- Adds LASSI-VERIFY witness chain instrumentation (for verification, not affecting computation).\n- The main logic (data generation, memory allocation, kernel launches, verification) is preserved.\n- The optimized kernel launch is split: \n  - For interior pixels (not near border), uses `entropy_opt_interior`.\n  - For border pixels, uses `entropy_opt_border`.\n- The output is still compared to the reference and prints \"PASS\" or \"FAIL\".\n\n### c. **Comparison**\n- **Computation**: Both codes compute the same entropy for each pixel, using the same window and logic.\n- **Verification**: Both compare the output to a reference and print \"PASS\" or \"FAIL\".\n- **Instrumentation**: The refactored code adds LASSI-VERIFY blocks, which do not affect the computation.\n- **Kernel Launches**: The refactored code splits the optimized kernel into two specialized kernels for interior and border, but covers all pixels.\n- **Random Input**: Both use the same random seed and input generation.\n- **Tolerance**: Both use the same error tolerance (1e-3f) for verification.\n\n**Conclusion: The refactored code preserves all intended functionality of the source code.**\n\n---\n\n## 2. STANDARD OUTPUT\n\n### a. **SOURCE CODE OUTPUT**\n```\nAverage kernel (baseline) execution time 0.003351 (s)\nAverage kernel (optimized) execution time 0.000669 (s)\nPASS\n```\n\n### b. **REFACTORED CODE OUTPUT**\n```\nAverage kernel (baseline) execution time 0.003282 (s)\n\nAverage kernel (optimized) execution time 0.003335 (s)\n\nPASS\n```\n\n### c. **Comparison**\n- **Layout**: Both print the average execution time for baseline and optimized kernels, then \"PASS\".\n- **Content**: The refactored code adds a blank line between the two timing lines, but otherwise the output is the same.\n- **Numerical Values**: The baseline times are similar. The optimized kernel in the refactored code is slower (0.0033s vs 0.0007s), but this is not a functional issue; it may be due to the more complex kernel splitting or launch overhead.\n- **PASS/FAIL**: Both print \"PASS\", indicating correctness.\n\n**Conclusion: The printed output is nearly equivalent in layout and content. The only difference is a blank line and a slower optimized kernel, which is allowed as per the instructions.**\n\n---\n\n## 3. OTHER CONSIDERATIONS\n\n- **LASSI-VERIFY Blocks**: The refactored code correctly preserves all LASSI-VERIFY instrumentation blocks, as required.\n- **Numerical Differences**: The output is \"PASS\" in both cases, so any minor numerical differences are within tolerance.\n- **Formatting**: The only formatting difference is a blank line, which is acceptable.\n\n---\n\n## FINAL VERDICT\n\n- **Functionality**: Preserved.\n- **Output**: Nearly equivalent, with only minor, acceptable differences.\n\n**Conclusion:**\n\nVALID",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 10,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's analyze the two codes and their outputs step by step.\n\n---\n\n## 1. **Functionality Comparison**\n\n### **SOURCE CODE**\n- Implements two kernels: `entropy` (baseline) and `entropy_opt` (optimized).\n- Both kernels compute the entropy in a 5x5 window for each pixel in a 2D array of chars (values 0-15).\n- The optimized kernel uses shared memory and a precomputed log table for efficiency.\n- The main function:\n  - Allocates and initializes input/output.\n  - Runs both kernels for a specified number of repeats, timing each.\n  - Verifies output against a reference CPU implementation.\n  - Prints \"PASS\" if all outputs are within tolerance.\n\n### **REFACTORED CODE**\n- Preserves the baseline kernel (`entropy`), with minor improvements (early return for out-of-bounds, unrolling, type safety).\n- The optimized kernel is split into three:\n  - `entropy_opt_interior` for the interior region (using shared memory for speed).\n  - `entropy_opt_border` for the border region (handles edge cases).\n  - `entropy_opt` (not used in main, but present).\n- Uses `__constant__` memory for log tables for faster access.\n- Adds LASSI-VERIFY witness chain blocks for instrumentation (these do not affect computation).\n- Uses a macro for CUDA error checking.\n- The main function:\n  - Launches the baseline kernel as before.\n  - For the optimized kernel, launches both `entropy_opt_interior` and `entropy_opt_border` to cover the whole image, or just border if the image is too small.\n  - Verifies output as before.\n\n---\n\n## 2. **Standard Output Comparison**\n\n### **SOURCE CODE OUTPUT**\n```\nAverage kernel (baseline) execution time 0.003351 (s)\nAverage kernel (optimized) execution time 0.000669 (s)\nPASS\n```\n\n### **REFACTORED CODE OUTPUT**\n```\nAverage kernel (baseline) execution time 0.003294 (s)\n\nAverage kernel (optimized) execution time 0.003324 (s)\n\nPASS\n```\n\n#### **Observations**\n- Both codes print the average execution time for baseline and optimized kernels, and \"PASS\" if the output matches the reference.\n- The formatting is nearly identical, except for an extra blank line in the refactored code (acceptable per instructions).\n- The optimized kernel in the refactored code is much slower than in the source code (0.0033s vs 0.0007s), but this is not a correctness issue\u2014just a performance regression.\n\n---\n\n## 3. **Functional Equivalence**\n\n- **Entropy Calculation:** Both codes compute entropy in a 5x5 window for each pixel, handling borders correctly.\n- **Optimized Kernel:** The refactored code splits the optimized kernel into interior and border kernels, but the logic matches the original (with some improvements for memory access and edge handling).\n- **Verification:** Both codes compare the GPU output to a CPU reference and print \"PASS\" if within tolerance.\n- **Output:** Both codes print the same information, with only minor formatting differences.\n\n---\n\n## 4. **Conclusion**\n\n- **Functionality is preserved:** The refactored code computes the same result as the source code, as evidenced by the \"PASS\" output and the matching verification logic.\n- **Standard output is nearly equivalent:** The output contains the same information, with only minor formatting differences that are allowed.\n- **Performance regression:** The refactored code's optimized kernel is slower, but this does not affect functional equivalence or output correctness.\n\n---\n\n**Final verdict:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 11,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's break down the evaluation step by step:\n\n---\n\n## 1. **Functional Equivalence**\n\n### **a. Core Algorithm**\n- **SOURCE CODE**: Implements two kernels: `entropy` (baseline) and `entropy_opt` (optimized). Both compute the local entropy in a 5x5 window for each pixel in a 2D matrix of values in [0, 15]. The optimized kernel uses shared memory and a log table for efficiency.\n- **REFACTORED CODE**: \n    - Retains both kernels, with the same logic for entropy calculation.\n    - The baseline kernel is nearly identical, with some minor improvements (e.g., early return for out-of-bounds, unrolling, type casts).\n    - The optimized kernel is more sophisticated: it uses shared memory tiling, and splits the logic for interior/border pixels for efficiency, but the main entropy calculation is preserved.\n    - The refactored code also introduces additional kernels (`entropy_opt_interior`, `entropy_opt_border`), but only calls `entropy_opt` in the main loop, so the functional path is the same as the source.\n\n### **b. Data Preparation and Verification**\n- Both codes:\n    - Allocate and fill input arrays identically.\n    - Copy data to device, run kernels, copy results back.\n    - Use the same reference function for CPU verification.\n    - Use the same tolerance (`1e-3f`) for result comparison.\n    - Print \"PASS\" or \"FAIL\" based on this check.\n\n### **c. LASSI-VERIFY Instrumentation**\n- The refactored code **preserves all LASSI-VERIFY blocks verbatim** as required.\n\n### **d. Output**\n- Both codes print the average kernel execution time for baseline and optimized kernels, and then \"PASS\" or \"FAIL\".\n\n---\n\n## 2. **Standard Output Equivalence**\n\n### **a. Output Content**\n- **SOURCE CODE:**\n    ```\n    Average kernel (baseline) execution time 0.003351 (s)\n    Average kernel (optimized) execution time 0.000669 (s)\n    PASS\n    ```\n- **REFACTORED CODE:**\n    ```\n    Average kernel (baseline) execution time 0.003286 (s)\n\n    Average kernel (optimized) execution time 0.003260 (s)\n\n    PASS\n    ```\n- The output lines are nearly identical in content and layout:\n    - Both print the average execution time for baseline and optimized kernels, with similar formatting.\n    - Both print \"PASS\" at the end.\n    - The only difference is that the refactored code has an extra blank line between the two timing lines and before \"PASS\". This is a minor formatting difference and does not affect the key details.\n\n### **b. Output Values**\n- The actual timing numbers differ, but this is expected due to code changes and system variability.\n- The optimized kernel in the refactored code is not faster than the baseline, but this does not affect functional equivalence (the code still produces the correct result and prints \"PASS\").\n\n---\n\n## 3. **Other Observations**\n\n- The refactored code adds error checking macros (`CUDA_CHECK`), which is a best practice but does not affect output or functionality.\n- The refactored code uses constant memory for log tables, which is a performance optimization and does not change results.\n- The refactored code preserves all original functionality, including the entropy calculation, input/output handling, and verification.\n\n---\n\n## **Conclusion**\n\n- **Functionality**: The refactored code preserves all intended functionality of the source code.\n- **Output**: The printed standard output is nearly equivalent in layout and content, with only minor, acceptable formatting differences.\n- **LASSI-VERIFY**: All instrumentation blocks are preserved exactly.\n\n---\n\n**Final verdict:**\n\n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    },
+    {
+      "code_version": 12,
+      "zero_shot": false,
+      "judge_baseline_verdict": "VALID",
+      "judge_response_text": "Let's carefully evaluate the functional and output equivalence of the REFACTORED CODE compared to the SOURCE CODE.\n\n---\n\n### 1. **Functional Equivalence**\n\n#### **Core Algorithm**\n- **SOURCE CODE**: \n  - Implements a baseline kernel (`entropy`) and an optimized kernel (`entropy_opt`).\n  - The optimized kernel uses a log table and computes entropy over a 5x5 window, with special handling for borders.\n  - Both kernels are launched over the full image.\n  - Verification is performed by comparing the output to a reference CPU implementation.\n\n- **REFACTORED CODE**:\n  - Retains the baseline kernel unchanged.\n  - The optimized kernel is split into three: `entropy_opt_interior` (for the interior region), and `entropy_opt_border` (for the borders, with launch offsets).\n  - The border regions are handled by launching the border kernel only over the necessary bands (top, bottom, left, right), reducing unnecessary thread launches.\n  - The entropy calculation logic is preserved, with the same log table and normalization.\n  - Verification is performed identically.\n\n#### **LASSI-VERIFY Instrumentation**\n- All LASSI-VERIFY blocks are preserved verbatim in the REFACTORED CODE.\n\n#### **Edge Cases**\n- The refactored code includes logic to handle small images (where width or height \u2264 4), ensuring correctness for all image sizes.\n\n#### **Device Memory and Synchronization**\n- Both codes allocate, copy, and free device memory in the same way.\n- Both codes synchronize before and after kernel launches.\n\n#### **Conclusion on Functionality**\n- The REFACTORED CODE preserves all intended functionality of the SOURCE CODE.\n- The entropy calculation, memory management, and verification logic are equivalent.\n- The only difference is the more efficient handling of border regions in the optimized kernel, which does not alter the output.\n\n---\n\n### 2. **Standard Output Equivalence**\n\n#### **SOURCE CODE Output**\n```\nAverage kernel (baseline) execution time 0.003351 (s)\nAverage kernel (optimized) execution time 0.000669 (s)\nPASS\n```\n\n#### **REFACTORED CODE Output**\n```\nAverage kernel (baseline) execution time 0.003288 (s)\n\nAverage kernel (optimized) execution time 0.003347 (s)\n\nPASS\n```\n\n#### **Analysis**\n- **Layout**: Both outputs print the average execution time for the baseline and optimized kernels, followed by \"PASS\".\n- **Content**: \n  - The execution times are similar in magnitude, but the optimized kernel in the REFACTORED CODE is slower than in the SOURCE CODE (0.003347s vs 0.000669s).\n  - The \"PASS\" result is present in both, indicating correct output.\n- **Formatting**: The REFACTORED CODE adds an extra newline between the two timing lines, but this is a minor formatting difference and does not affect the key details.\n\n#### **Numerical Differences**\n- The optimized kernel is slower in the REFACTORED CODE. This is likely due to the more complex launch logic and possibly less efficient use of shared memory or kernel splitting. However, the output is still correct (\"PASS\"), and the timing is reasonable for the same workload.\n\n---\n\n### 3. **Conclusion**\n\n- **Functionality**: Fully preserved.\n- **Standard Output**: Nearly equivalent; all key details (timing and PASS/FAIL) are present and formatted similarly. Minor formatting and timing differences are acceptable per the instructions.\n\n---\n\n**Final Judgment:**  \n**VALID**",
+      "tier1_verdict": "PASS",
+      "tier2_verdict": "PASS",
+      "tier3_verdict": "PASS",
+      "final_verdict": "VALID"
+    }
+  ],
+  "tier3_enabled": true,
+  "tier3_tolerance": 1e-05,
+  "tier3_contract": {
+    "relations": [
+      {
+        "name": "value_relabeling_invariance",
+        "type": "INVARIANCE",
+        "description": "Local entropy depends only on the 5x5 histogram counts of symbol equality classes, so applying a fixed bijection on the alphabet 0..15 (for example v -> (v + 1) mod 16) to every input cell leaves every local histogram and therefore the final entropy output unchanged.",
+        "factor": 1.0,
+        "input_variables": [
+          "input"
+        ],
+        "observation_points": [
+          "final_entropy_output"
+        ],
+        "expected_relationship": "output = original_output (within tolerance)",
+        "tolerance": 1e-05,
+        "cost": "cheap",
+        "source_status": "PASS",
+        "canonical_transform": {
+          "default": "    for (int i = 0; i < height * width; i++) input[i] = (char)((input[i] + 1) % 16);"
+        },
+        "canonical_target_index": {},
+        "_canonical_target_index": null
+      },
+      {
+        "name": "attribute_negation_invariance",
+        "type": "INVARIANCE",
+        "description": "Because the kernel uses input values only as histogram-bin labels, replacing each symbol by another one-to-one label such as 15 - v preserves all local count multisets in every 5x5 neighborhood, so the entropy field is unchanged.",
+        "factor": 1.0,
+        "input_variables": [
+          "input"
+        ],
+        "observation_points": [
+          "final_entropy_output"
+        ],
+        "expected_relationship": "output = original_output (within tolerance)",
+        "tolerance": 1e-05,
+        "cost": "cheap",
+        "source_status": "PASS",
+        "canonical_transform": {
+          "default": "  for (int i = 0; i < height * width; i++) input[i] = (char)(15 - input[i]);"
+        },
+        "canonical_target_index": {},
+        "_canonical_target_index": null
+      },
+      {
+        "name": "input_symbol_sensitivity",
+        "type": "SENSITIVITY",
+        "description": "The local-entropy output must genuinely depend on the input symbol grid: perturbing one valid input element value within the 0..15 domain must change at least one observed entropy statistic or sample unless the implementation is incorrectly ignoring data.",
+        "factor": null,
+        "input_variables": [
+          "input"
+        ],
+        "observation_points": [
+          "final_entropy_output"
+        ],
+        "expected_relationship": "output must differ from original_output in at least one statistic or sampled position beyond tolerance",
+        "tolerance": 1e-05,
+        "cost": "cheap",
+        "source_status": "PASS",
+        "perturbations": [
+          {
+            "id": "p_small",
+            "spec": "A MINIMAL perturbation: the smallest change that could plausibly produce a measurable kernel response \u2014 e.g. flip the least-significant bit of one byte, or add 1 to one element of the chosen input array. Prefer a single-bit or single-element change so the response is attributable to that input dimension."
+          },
+          {
+            "id": "p_outlier",
+            "spec": "A LARGE OUTLIER perturbation: set ONE element of the chosen input array to a value FAR OUTSIDE the observed range of the sampled input \u2014 e.g. well beyond the current min/max of that array, or several orders of magnitude larger in magnitude. This guarantees a response from rank / threshold / argmax / comparison-based kernels where a minimal bump may not cross a decision boundary. Express it GENERICALLY in terms of the input's own observed range (scan the array for its min/max first, then push one element past it) \u2014 do NOT hard-code a value specific to any particular kernel. IMPORTANT: 'far outside the observed range' means far outside the range actually seen in THIS array \u2014 not the full numeric range of the storage type. If the code elsewhere reveals a hard domain constraint on this input (e.g. a fixed-size lookup/histogram table indexed directly by the value, or an existing invariant-assertion checking the value's range), the outlier must stay within that declared domain \u2014 push it toward the domain's boundary rather than past it, so it remains a value the kernel is actually designed to process."
+          }
+        ],
+        "canonical_transform": {
+          "p_small": "  if (height * width > 0) input[0] = (char)((input[0] + 1) & 15);",
+          "p_outlier": "  {\n      long long mt_input_N = (long long)width * (long long)height;\n      if (mt_input_N > 0) {\n          char mt_min = input[0];\n          char mt_max = input[0];\n          for (long long mt_i = 1; mt_i < mt_input_N; ++mt_i) {\n              if (input[mt_i] < mt_min) mt_min = input[mt_i];\n              if (input[mt_i] > mt_max) mt_max = input[mt_i];\n          }\n          char mt_new_value = (mt_max < 15) ? 15 : 0;\n          if (input[mt_target_idx] == mt_new_value) {\n              mt_new_value = (mt_min > 0) ? 0 : 15;\n          }\n          if (input[mt_target_idx] == mt_new_value) {\n              mt_new_value = (char)((input[mt_target_idx] + 1) & 15);\n          }\n          input[mt_target_idx] = mt_new_value;\n      }\n  }"
+        },
+        "canonical_target_index": {
+          "p_outlier": "  mt_target_idx = ((long long)height * (long long)width > 0) ? (((long long)height * (long long)width) / 2) : 0;"
+        },
+        "active_perturbations": [
+          "p_small",
+          "p_outlier"
+        ]
+      }
+    ]
+  },
+  "tier3_active_relations": [
+    "value_relabeling_invariance",
+    "attribute_negation_invariance",
+    "input_symbol_sensitivity"
+  ],
+  "tier3_results": [
+    {
+      "code_version": 3,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "value_relabeling_invariance",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "value_relabeling_invariance",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied INVARIANCE relation (output unchanged within rtol=2.9e-06, atol=|orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "attribute_negation_invariance",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "attribute_negation_invariance",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied INVARIANCE relation (output unchanged within rtol=2.9e-06, atol=|orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "input_symbol_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 4,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "value_relabeling_invariance",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "value_relabeling_invariance",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied INVARIANCE relation (output unchanged within rtol=2.9e-06, atol=|orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "attribute_negation_invariance",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "attribute_negation_invariance",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied INVARIANCE relation (output unchanged within rtol=2.9e-06, atol=|orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "input_symbol_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 5,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "value_relabeling_invariance",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "value_relabeling_invariance",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied INVARIANCE relation (output unchanged within rtol=2.9e-06, atol=|orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "attribute_negation_invariance",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "attribute_negation_invariance",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied INVARIANCE relation (output unchanged within rtol=2.9e-06, atol=|orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "input_symbol_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 6,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "value_relabeling_invariance",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "value_relabeling_invariance",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied INVARIANCE relation (output unchanged within rtol=2.9e-06, atol=|orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "attribute_negation_invariance",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "attribute_negation_invariance",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied INVARIANCE relation (output unchanged within rtol=2.9e-06, atol=|orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "input_symbol_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 7,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "value_relabeling_invariance",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "value_relabeling_invariance",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied INVARIANCE relation (output unchanged within rtol=2.9e-06, atol=|orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "attribute_negation_invariance",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "attribute_negation_invariance",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied INVARIANCE relation (output unchanged within rtol=2.9e-06, atol=|orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "input_symbol_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 8,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "value_relabeling_invariance",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "value_relabeling_invariance",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied INVARIANCE relation (output unchanged within rtol=2.9e-06, atol=|orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "attribute_negation_invariance",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "attribute_negation_invariance",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied INVARIANCE relation (output unchanged within rtol=2.9e-06, atol=|orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "input_symbol_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 9,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "value_relabeling_invariance",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "value_relabeling_invariance",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied INVARIANCE relation (output unchanged within rtol=2.9e-06, atol=|orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "attribute_negation_invariance",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "attribute_negation_invariance",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied INVARIANCE relation (output unchanged within rtol=2.9e-06, atol=|orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "input_symbol_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 10,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "value_relabeling_invariance",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "value_relabeling_invariance",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied INVARIANCE relation (output unchanged within rtol=2.9e-06, atol=|orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "attribute_negation_invariance",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "attribute_negation_invariance",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied INVARIANCE relation (output unchanged within rtol=2.9e-06, atol=|orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "input_symbol_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 11,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "value_relabeling_invariance",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "value_relabeling_invariance",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied INVARIANCE relation (output unchanged within rtol=2.9e-06, atol=|orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "attribute_negation_invariance",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "attribute_negation_invariance",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied INVARIANCE relation (output unchanged within rtol=2.9e-06, atol=|orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "input_symbol_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "code_version": 12,
+      "verdict": "PASS",
+      "results": [
+        {
+          "name": "value_relabeling_invariance",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "value_relabeling_invariance",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied INVARIANCE relation (output unchanged within rtol=2.9e-06, atol=|orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "attribute_negation_invariance",
+          "verdict": "PASS",
+          "diagnostic": {
+            "verdict": "PASS",
+            "relation_name": "attribute_negation_invariance",
+            "factor": 1.0,
+            "blocks_compared": 1,
+            "failures": [],
+            "summary": "PASS: 1 block(s) satisfied INVARIANCE relation (output unchanged within rtol=2.9e-06, atol=|orig_max|*rtol per block)."
+          }
+        },
+        {
+          "name": "input_symbol_sensitivity",
+          "verdict": "PASS",
+          "perturbation_verdicts": {
+            "p_small": "PASS",
+            "p_outlier": "PASS"
+          }
+        }
+      ]
+    }
+  ],
+  "tier3_pass_count": 10,
+  "verify_zeroshot": true,
+  "zeroshot_tier1_verdict": "PASS",
+  "zeroshot_tier2_verdict": "PASS",
+  "zeroshot_tier3_verdict": "PASS",
+  "zeroshot_empirical_verdict": "PASS",
+  "witness_chain_status": "applied_decision_tree_case_3",
+  "source_verify_consistency_verdict": "PASS",
+  "source_verify_consistency_mismatches": [],
+  "source_verify_consistency_run2_status": "0",
+  "tier2_per_block_tolerance": {
+    "final_entropy_output": {
+      "type": "float",
+      "max_magnitude": 3.923856019973755,
+      "buffer_size": 10240000,
+      "N_safety_factor": 24,
+      "atol": 1.1226242122575059e-05,
+      "rtol": 2.86102294921875e-06,
+      "tolerance_source": "default_log2_derived"
+    }
+  },
+  "tier2_tolerance_atol_max": 1.1226242122575059e-05,
+  "tier2_tolerance_rtol_max": 2.86102294921875e-06,
+  "tolerance_safety_factor": null,
+  "zeroshot_tier1_diagnostic": {
+    "verdict": "PASS",
+    "failing_labels": [],
+    "passing_labels": [
+      "entry_args_and_dims_valid",
+      "host_allocations_valid",
+      "input_symbol_range_pre_h2d",
+      "d_input_ready_pre_h2d",
+      "device_output_allocation_valid",
+      "logtable_values_finite_and_base_cases",
+      "d_logtable_ready_pre_h2d",
+      "output_finite_post_d2h",
+      "output_entropy_range_post_d2h",
+      "final_result_buffers_valid"
+    ],
+    "pass_count": 10,
+    "fail_count": 0,
+    "summary": "PASS: All assertion(s) passed (sentinel confirmed, no failures detected)."
+  },
+  "zeroshot_tier2_diagnostic": {
+    "verdict": "PASS",
+    "method": "deterministic",
+    "tolerance": 1e-06,
+    "blocks_compared": 2,
+    "failures": [],
+    "max_relative_error": 0.0,
+    "summary": "PASS: 2 passthrough block(s) matched within ULP-aware allclose tolerance (per-block; see per_block_tolerance for type/atol/rtol/N_safety_factor).",
+    "per_block_tolerance": {
+      "final_entropy_output": {
+        "type": "float",
+        "max_magnitude": 3.923856019973755,
+        "buffer_size": 10240000,
+        "N_safety_factor": 24,
+        "atol": 1.1226242122575059e-05,
+        "rtol": 2.86102294921875e-06,
+        "tolerance_source": "default_log2_derived"
+      }
+    }
+  },
+  "zeroshot_tier3_diagnostic": {},
+  "zeroshot_tier3_results": [
+    {
+      "name": "value_relabeling_invariance",
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "relation_name": "value_relabeling_invariance",
+        "factor": 1.0,
+        "blocks_compared": 1,
+        "failures": [],
+        "summary": "PASS: 1 block(s) satisfied INVARIANCE relation (output unchanged within rtol=2.9e-06, atol=|orig_max|*rtol per block)."
+      }
+    },
+    {
+      "name": "attribute_negation_invariance",
+      "verdict": "PASS",
+      "diagnostic": {
+        "verdict": "PASS",
+        "relation_name": "attribute_negation_invariance",
+        "factor": 1.0,
+        "blocks_compared": 1,
+        "failures": [],
+        "summary": "PASS: 1 block(s) satisfied INVARIANCE relation (output unchanged within rtol=2.9e-06, atol=|orig_max|*rtol per block)."
+      }
+    },
+    {
+      "name": "input_symbol_sensitivity",
+      "verdict": "PASS",
+      "perturbation_verdicts": {
+        "p_small": "PASS",
+        "p_outlier": "PASS"
+      }
+    }
+  ]
+}

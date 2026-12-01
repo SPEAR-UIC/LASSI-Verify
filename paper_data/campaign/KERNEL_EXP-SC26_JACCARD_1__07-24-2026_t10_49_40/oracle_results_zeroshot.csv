@@ -1,0 +1,4 @@
+app_name,trial_number,code_version,generation_type,oracle_class,oracle_method,oracle_verdict,class1_verdict,class2_verdict,oracle_detail,strip_status,run_args,source_fingerprint,variant_fingerprint,source_signal,variant_signal,tolerance
+jaccard,1,2,zeroshot,class1,builtin_check,UNTESTABLE_COMPILE,,,"/tmp/oracle_v8zssss5/variant.cu(104): error: calling a __host__ function(""T1  ::std::upper_bound<const int *, int> (T1, T1, const T2 &)"") from a __global__ function(""jaccard_is_warp<(bool)1, float> "")",ok,1024 512 1000,,,,,
+jaccard,2,2,zeroshot,class1,builtin_check,UNTESTABLE_COMPILE,,,"/tmp/oracle_v8zssss5/variant.cu(118): error: calling a __host__ function(""T1  ::std::upper_bound<const int *, int> (T1, T1, const T2 &)"") from a __global__ function(""jaccard_is_edge_parallel<(bool)1, ",ok,1024 512 1000,,,,,
+jaccard,3,2,zeroshot,class1,builtin_check,PASS,PASS,,,ok,1024 512 1000,,,,,

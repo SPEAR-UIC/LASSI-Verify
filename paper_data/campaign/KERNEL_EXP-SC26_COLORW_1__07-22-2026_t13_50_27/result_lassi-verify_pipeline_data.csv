@@ -1,0 +1,28 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,source_verify_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,zeroshot_runtime_s,zeroshot_compile_status,zeroshot_execute_status,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,compile_selfcorrections,execute_selfcorrections,tier1_selfcorrections,tier2_selfcorrections,tier3_selfcorrections,global_counter_at_end,total_code_versions,total_code_attempts,total_eeiterations,pipeline_runtime_min,tier2_pass_count,tier2_fail_total,tier2_tolerance_atol_max,tier2_tolerance_rtol_max,tier3_pass_count,tier3_fail_total,tier3_active_relations,tier3_inactive_relations,tier1_test_count,tier2_test_count,tier3_test_count,judge_false_positives,judge_false_negatives,lassiee_clean_status,lassiee_clean_runtime_s,lassiee_clean_runtime_diff,lassiee_clean_energy_J,lassiee_clean_energy_diff,basellm_zs_verify_status,basellm_zs_verify_runtime_s,basellm_zs_verify_energy_J,zeroshot_tier1_verdict,zeroshot_tier2_verdict,zeroshot_tier3_verdict,zeroshot_empirical_verdict,witness_chain_status,witness_chain_mismatches,stage0_abort_reason
+1,07-22-2026_t13_50_27,KERNEL_EXP-SC26_COLORW_1,NVIDIA,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,154,gpt54,gpt54,gpt41,0.0,0,29.45526957511902,42.1634,0.0,0,1.6799225807189941,INVALID,NA,NA,-96.02,1.6799225807189941,success,success,0.0,0.0,3.3017,VALID,9,0.6,0,7,N/A,N/A,-94.64,"- Hoisting color wheel initialization out of the per-pixel `computeColor` path
+- Using GPU constant memory (`__constant__`) for the read-only color wheel lookup table
+- Precomputing scalar constants (`scale`, `inv_truerange`) to replace repeated divisions with multiplications
+- Hoisting loop-invariant calculations on the CPU side (`fy`, `fy_norm`, `row_base`)
+- Parallelizing CPU reference image generation with OpenMP
+- Using CUDA events for kernel timing instead of host chrono timing with full-device synchronizations
+- Reducing synchronization overhead by replacing broad `cudaDeviceSynchronize()` timing barriers with event-based synchronization
+- Minor index/arithmetic simplification to reduce repeated operations in host and device loops",3,0,0,0,3,0,4,11,15,4,71.14,10,1,0,0.0,10,0,truerange_sensitivity,,8,2,1,1,0,success,1.5784,-94.64,NA,NA,compile_error,NA,NA,INSTRUMENT_ERROR,SKIP,SKIP,FAIL,applied_decision_tree_case_1,0,
+2,07-22-2026_t15_02_28,KERNEL_EXP-SC26_COLORW_1,NVIDIA,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,154,gpt54,gpt54,gpt41,0.0,0,29.60385298728943,30.5921,0.0,0,1.6848347187042236,VALID,NA,NA,-94.49,1.6848347187042236,success,success,0.0,0.0,3.6411,VALID,6,0.4,0,4,N/A,N/A,-93.3,"- Precomputed the color wheel once instead of rebuilding it inside every `computeColor()` call
+- Moved the GPU color wheel into `__constant__` memory and populated it with `cudaMemcpyToSymbol`
+- Simplified `computeColor()` to only perform interpolation/output work, removing repeated lookup-table construction
+- Hoisted kernel-invariant coordinate normalization into precomputed scale/bias terms
+- Replaced per-pixel divisions with cheaper multiply-add style coordinate mapping
+- Applied the same scale/bias precomputation to the CPU reference loop
+- Changed block geometry from `16x16` to `32x8` to better match x-major traversal and warp layout
+- Reduced likely register/local-memory pressure by eliminating the local color wheel array from GPU threads",0,0,0,0,0,0,0,9,9,3,54.61,9,0,0.001094341278,4.291534423828125e-06,9,0,"repeat_invariance,size_sensitivity",,7,1,2,0,0,success,1.9831,-93.3,NA,NA,success,3.4547,NA,PASS,PASS,PASS,PASS,applied_decision_tree_case_1,0,
+3,07-22-2026_t15_57_56,KERNEL_EXP-SC26_COLORW_1,NVIDIA,colorwheel-cuda_main_ee_refactorcode_CUDA_expKERNEL_EXP-SC26_COLORW_1,154,gpt54,gpt54,gpt41,0.0,0,29.65793466567993,30.6841,0.0,0,1.7312417030334473,VALID,NA,NA,-94.36,1.7312417030334473,success,success,0.0,0.0,3.2948,VALID,7,0.2,0,5,N/A,N/A,-94.66,"- Precomputed the color wheel once on the host instead of rebuilding it per pixel/thread
+- Moved the color wheel to GPU `__constant__` memory for cached read-only access
+- Split host/device color routines so the device path could be specialized and simplified
+- Replaced kernel divisions with precomputed normalization scale and bias
+- Reduced device arithmetic in the hot path
+- Manually unrolled the fixed 3-channel color loop in device code
+- Replaced repeated division by 255 with multiplication by a reciprocal constant
+- Explicitly wrote black axis pixels in the kernel, removing dependence on prior device-wide zero initialization
+- Precomputed host-side normalized coordinate arrays (`xnorm`, `ynorm`)
+- Parallelized CPU reference-image generation with OpenMP
+- Reduced repeated host-side index arithmetic using row-base addressing",4,0,0,0,3,1,5,10,14,5,48.73,9,1,0.001094341278,4.291534423828125e-06,9,0,output_sensitivity_to_range,,7,1,1,1,0,success,1.583,-94.66,NA,NA,success,3.4226,NA,PASS,PASS,PASS,PASS,applied_decision_tree_case_1,0,
