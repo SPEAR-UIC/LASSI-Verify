@@ -26,7 +26,7 @@ wants help citing the work:
   > refactoring of parallel scientific codes for energy efficiency," Proceedings of the 3rd
   > International Workshop on Energy Efficiency with Sustainable Performance (EESP '26),
   > held with SC26: The International Conference for High Performance Computing,
-  > Networking, Storage and Analysis (Nov. 2026) (to appear).
+  > Networking, Storage and Analysis (Nov. 2026). DOI: 10.1109/SCW72768.2026.00196
 - **LASSI-Verify** (this repository) — replaces human review / LLM-judge screening with
   a three-tier empirical verification framework (invariant assertions, observational
   equivalence, metamorphic testing) plus a witness chain for cheat-resistant
@@ -36,7 +36,7 @@ wants help citing the work:
   > verification of LLM-generated parallel scientific code transformations," Proceedings
   > of the 10th International Workshop on Software Correctness for HPC Applications
   > (Correctness '26), held with SC26: The International Conference for High Performance
-  > Computing, Networking, Storage and Analysis (Nov. 2026) (to appear).
+  > Computing, Networking, Storage and Analysis (Nov. 2026). DOI: 10.1109/SCW72768.2026.00051
 
 See [`CITATION.cff`](CITATION.cff) for the machine-readable citation of this repository.
 
