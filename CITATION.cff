@@ -45,5 +45,5 @@ preferred-citation:
   location: "Chicago, Illinois, USA"
   year: 2026
   month: 11
-  notes: "To appear."
-  # DOI not yet assigned; proceedings are not indexed until around the conference date.
+  doi: "10.1109/SCW72768.2026.00051"
+  url: "https://doi.ieeecomputersociety.org/10.1109/SCW72768.2026.00051"

@@ -207,7 +207,7 @@ See the Citation section below for references to all three.
 
 If you use LASSI-Verify in your research, please cite:
 
-> M. T. Dearing, X. Wu, Z. Lan, and V. Taylor, "LASSI-Verify: Adaptive empirical verification of LLM-generated parallel scientific code transformations," in *Proceedings of the 10th International Workshop on Software Correctness for HPC Applications (Correctness '26), held with SC26: The International Conference for High Performance Computing, Networking, Storage and Analysis*, Nov. 2026 (to appear).
+> M. T. Dearing, X. Wu, Z. Lan, and V. Taylor, "LASSI-Verify: Adaptive empirical verification of LLM-generated parallel scientific code transformations," in *Proceedings of the 10th International Workshop on Software Correctness for HPC Applications (Correctness '26), held with SC26: The International Conference for High Performance Computing, Networking, Storage and Analysis*, Nov. 2026. DOI: [10.1109/SCW72768.2026.00051](https://doi.ieeecomputersociety.org/10.1109/SCW72768.2026.00051)
 
 See [`CITATION.cff`](CITATION.cff) for a machine-readable version.
 
@@ -215,7 +215,7 @@ See [`CITATION.cff`](CITATION.cff) for a machine-readable version.
 
 > M. T. Dearing, Y. Tao, X. Wu, Z. Lan, and V. Taylor, "LASSI: An LLM-based Automated Self-Correcting Pipeline for Translating Parallel Scientific Codes," in *International Workshop on Large Language Models and HPC (LLMxHPC), IEEE International Conference on Cluster Computing (CLUSTER)*, 2024. DOI: [10.1109/CLUSTERWorkshops61563.2024.00029](https://doi.org/10.1109/CLUSTERWorkshops61563.2024.00029)
 
-> M. T. Dearing, Y. Tao, X. Wu, Z. Lan, and V. Taylor, "LASSI-EE: LLM-based automated refactoring of parallel scientific codes for energy efficiency," in *Proceedings of the 3rd International Workshop on Energy Efficiency with Sustainable Performance (EESP '26), held with SC26: The International Conference for High Performance Computing, Networking, Storage and Analysis*, Nov. 2026 (to appear).
+> M. T. Dearing, Y. Tao, X. Wu, Z. Lan, and V. Taylor, "LASSI-EE: LLM-based automated refactoring of parallel scientific codes for energy efficiency," in *Proceedings of the 3rd International Workshop on Energy Efficiency with Sustainable Performance (EESP '26), held with SC26: The International Conference for High Performance Computing, Networking, Storage and Analysis*, Nov. 2026. DOI: [10.1109/SCW72768.2026.00196](https://doi.ieeecomputersociety.org/10.1109/SCW72768.2026.00196)
 
 ## License
 
